@@ -1,10 +1,11 @@
-"""Time-bounded statutory pre-fetcher for limitation & core domain rules (0 LLM tokens)."""
+"""General domain-driven statutory pre-fetcher backed by AuthorityResolver."""
 from __future__ import annotations
 
-import re
 import time
 from typing import Any, Dict, List, Set, Tuple
 
+from .authority import AuthorityResolver
+from .limitation import LIMITATION_RULES
 from .statute_rules import match_applicable_rules
 from .tools import LookupTracker
 
@@ -17,64 +18,85 @@ _PRIORITY_DOMAINS = (
     "consumer",
     "arbitration",
     "pocso",
+    "registration",
+    "labour",
 )
 
-_SEC_ACT_RE = re.compile(
-    r"\b(?:Sections?|Sec\.?|s\.)\s*(\d+[A-Z]?)\b(?:\s*\([^)]+\)){0,3}\s+(?:of\s+(?:the\s+)?)?"
-    r"([A-Z][A-Za-z0-9,\s&-]{2,45}?(?:Act(?:,\s*\d{4})?|Code(?:,\s*\d{4})?|Sanhita(?:,\s*\d{4})?|Adhiniyam(?:,\s*\d{4})?|BNSS|BNS|BSA|CPC|CrPC|IPC|NI Act|TPA|HMA|IBC|RERA|RTI))",
-    re.IGNORECASE,
-)
+# General mapping from statutory domain to related co-applicable procedural/limitation rules.
+_RELATED_DOMAIN_LAWS: Dict[str, Tuple[Tuple[str, str, str], ...]] = {
+    "income_tax": (
+        ("Income-tax Act, 1961", "275", "section"),
+        ("Income-tax Act, 1961", "270A", "section"),
+        ("Income-tax Act, 2025", "536", "section"),
+    ),
+    "civil_appeal": (
+        ("Limitation Act, 1963", "116", "article"),
+        ("Limitation Act, 1963", "12", "section"),
+        ("Limitation Act, 1963", "5", "section"),
+    ),
+    "registration": (
+        ("Registration Act, 1908", "17", "section"),
+        ("Registration Act, 1908", "49", "section"),
+        ("Transfer of Property Act, 1882", "107", "section"),
+    ),
+    "pocso": (
+        ("POCSO", "19", "section"),
+        ("POCSO", "21", "section"),
+    ),
+}
 
 
 def prefetch_authorities(
     case: Dict[str, Any],
     tracker: LookupTracker,
-    max_items: int = 2,
+    max_items: int = 5,
     time_budget_s: float = 6.0,
 ) -> str:
-    """Look up up to `max_items` high-priority statutory sections within `time_budget_s`."""
+    """Resolve up to `max_items` domain-matched statutory texts via `AuthorityResolver`."""
     full_text = "\n".join((d.get("text") or "") for d in (case.get("documents") or []))
     if not full_text.strip():
         return ""
 
     t0 = time.time()
+    resolver = AuthorityResolver(tracker)
     blocks: List[str] = []
-    seen_queries: Set[Tuple[str, str]] = set()
+    seen_queries: Set[Tuple[str, str, str]] = set()
 
     matched_rules = match_applicable_rules(case)
-    # Sort so limitation/deadline-bearing domains come first
     matched_rules.sort(
         key=lambda r: _PRIORITY_DOMAINS.index(r.domain) if r.domain in _PRIORITY_DOMAINS else len(_PRIORITY_DOMAINS)
     )
 
+    candidate_specs: List[Tuple[str, str, str]] = []
     for rule in matched_rules:
+        candidate_specs.append((rule.act, rule.section, rule.unit))
+        for rel in _RELATED_DOMAIN_LAWS.get(rule.domain, ()):
+            candidate_specs.append(rel)
+
+    # Also ensure relevant limitation rules matching domain keywords are queued.
+    low_txt = full_text.lower()
+    for lrule in LIMITATION_RULES:
+        if any(kw.lower() in low_txt for kw in lrule.expected_keywords[:2]):
+            candidate_specs.append((lrule.act, lrule.section, lrule.unit))
+
+    for act, section, unit in candidate_specs:
         if len(blocks) >= max_items or (time.time() - t0) >= time_budget_s:
             break
-        key = (rule.act.lower(), rule.section.lower())
-        if key in seen_queries:
+        qkey = (act.lower(), section.lower(), unit.lower())
+        if qkey in seen_queries:
             continue
-        seen_queries.add(key)
-        res = tracker._lookups.get_section(rule.act, rule.section, unit=rule.unit)
-        if res and res.get("handle"):
-            tracker._record(res)
-            blocks.append(
-                f"[sec:{res['handle']}] {res.get('act')} {res.get('unit')} {res.get('section')}:\n"
-                f"{(res.get('text') or '')[:3000]}"
-            )
+        seen_queries.add(qkey)
 
-    # Also fetch Income-tax s.275 if s.249 was fetched in an income-tax case (covers both appeal & penalty limits)
-    if ("income-tax act, 1961", "249") in seen_queries and len(blocks) < max_items + 1 and (time.time() - t0) < time_budget_s:
-        res275 = tracker._lookups.get_section("Income-tax Act, 1961", "275", unit="section")
-        if res275 and res275.get("handle"):
-            tracker._record(res275)
+        vs = resolver.verify_section(act, section, unit=unit)
+        if vs.handle and vs.text:
             blocks.append(
-                f"[sec:{res275['handle']}] {res275.get('act')} {res275.get('unit')} {res275.get('section')}:\n"
-                f"{(res275.get('text') or '')[:3000]}"
+                f"[sec:{vs.handle}] {vs.act} {vs.unit} {vs.section} ({vs.binding_level}):\n"
+                f"{vs.text[:3000]}"
             )
 
     if not blocks:
         return ""
     return (
-        "PRE-FETCHED STATUTORY TEXTS (fetched from database; use these exact handles and verify limits/provisos against computed dates):\n"
+        "PRE-FETCHED STATUTORY TEXTS (database-verified; cite exact handles and check conditions/saving clauses):\n"
         + "\n---\n".join(blocks)
     )

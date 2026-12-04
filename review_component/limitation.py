@@ -1,0 +1,993 @@
+"""Deterministic Statutory Limitation Engine (Code-First, DB-verified, Auditable)."""
+from __future__ import annotations
+
+import re
+from datetime import date, timedelta
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+from .authority import AuthorityResolver
+from .extractors import (
+    add_months,
+    add_years,
+    end_of_quarter,
+    extract_events,
+    extract_tenancy_date_ranges,
+    financial_year_end,
+    infer_document_roles,
+    make_quote_at,
+    parse_date_token,
+)
+from .models import CalculationRecord, DateEvent, DeterministicFinding, LimitationRule
+
+# Explicit, inspectable statutory limitation rule definitions.
+LIMITATION_RULES: Tuple[LimitationRule, ...] = (
+    LimitationRule(
+        rule_id="IT_275_1_A",
+        act="Income-tax Act, 1961",
+        section="275",
+        unit="section",
+        jurisdiction="India",
+        applicable_proceeding="Income-tax penalty order where assessment/reassessment order is not appealed under s.246/246A/253",
+        triggering_event="Completion of assessment/reassessment proceedings in which penalty action was initiated",
+        period_value=6,
+        period_unit="months_from_quarter_end",
+        exclusions=("rehearing_129", "court_stay_vacation_period"),
+        extensions="For pre-01.04.2025 triggers: end of financial year or 6 months from end of month, whichever expires later; w.e.f. 01.04.2025 (Act 7 of 2025): 6 months from end of quarter.",
+        condonation_rule="None (statutory jurisdictional bar rendering time-barred penalty order void)",
+        effective_dates="Act 7 of 2025 Note 22 w.e.f. 2025-04-01; pre-2026-04-01 saving u/s 536(2) Income-tax Act, 2025",
+        source_reference="Income-tax Act, 1961 s.275(1)(a)",
+        expected_keywords=("275", "penalty", "six months", "quarter"),
+    ),
+    LimitationRule(
+        rule_id="IT_249_2_B",
+        act="Income-tax Act, 1961",
+        section="249",
+        unit="section",
+        jurisdiction="India",
+        applicable_proceeding="Appeal to CIT(A)/JCIT(A) against assessment or penalty order",
+        triggering_event="Date of service of notice of demand relating to assessment or penalty",
+        period_value=30,
+        period_unit="days",
+        exclusions=("s146_reopening_period", "s270AA_immunity_period"),
+        extensions="None",
+        condonation_rule="Section 249(3): discretionary condonation if sufficient cause is shown",
+        effective_dates="Active; pre-2026-04-01 tax years saved u/s 536(2) Income-tax Act, 2025",
+        source_reference="Income-tax Act, 1961 s.249(2)(b), s.249(3)",
+        expected_keywords=("thirty days", "notice of demand", "sufficient cause"),
+    ),
+    LimitationRule(
+        rule_id="LIM_ART_116_B",
+        act="Limitation Act, 1963",
+        section="116",
+        unit="article",
+        jurisdiction="India",
+        applicable_proceeding="First appeal under CPC from decree/order to any court other than a High Court",
+        triggering_event="Date of the decree or order",
+        period_value=30,
+        period_unit="days",
+        exclusions=("day_of_judgment_s12_1_2", "requisite_time_certified_copy_s12_2_3"),
+        extensions="None automatically; s.12 exclusions apply strictly",
+        condonation_rule="Section 5, Limitation Act, 1963 (sufficient cause application + affidavit u/O XLI R.3A CPC)",
+        effective_dates="Limitation Act, 1963",
+        source_reference="Limitation Act, 1963 Article 116(b); s.12; s.5",
+        expected_keywords=("thirty days", "ninety days", "decree"),
+    ),
+    LimitationRule(
+        rule_id="LIM_ART_116_A",
+        act="Limitation Act, 1963",
+        section="116",
+        unit="article",
+        jurisdiction="India",
+        applicable_proceeding="Appeal under CPC from decree/order to a High Court",
+        triggering_event="Date of the decree or order",
+        period_value=90,
+        period_unit="days",
+        exclusions=("day_of_judgment_s12_1_2", "requisite_time_certified_copy_s12_2_3"),
+        extensions="None automatically",
+        condonation_rule="Section 5, Limitation Act, 1963 (sufficient cause)",
+        effective_dates="Limitation Act, 1963",
+        source_reference="Limitation Act, 1963 Article 116(a); s.12; s.5",
+        expected_keywords=("ninety days", "high court", "decree"),
+    ),
+    LimitationRule(
+        rule_id="BNSS_262_1",
+        act="BNSS",
+        section="262",
+        unit="section",
+        jurisdiction="India",
+        applicable_proceeding="Application for discharge in warrant case instituted on police report before Magistrate",
+        triggering_event="Date of supply of copies of documents under Section 230 BNSS",
+        period_value=60,
+        period_unit="days",
+        exclusions=(),
+        extensions="None specified in sub-section (1)",
+        condonation_rule="No express statutory condonation clause inside s.262(1)",
+        effective_dates="Effective 2024-07-01 (Bharatiya Nagarik Suraksha Sanhita, 2023)",
+        source_reference="BNSS s.262(1)",
+        expected_keywords=("sixty", "230", "discharge"),
+    ),
+    LimitationRule(
+        rule_id="NI_138_142",
+        act="NI Act",
+        section="138",
+        unit="section",
+        jurisdiction="India",
+        applicable_proceeding="Dishonour of cheque demand notice (30d) & cure window (15d) + complaint (1 month u/s 142)",
+        triggering_event="Receipt of cheque return information / demand notice receipt",
+        period_value=30,
+        period_unit="days",
+        exclusions=(),
+        extensions="s.142(1)(b) proviso allows condonation for sufficient cause on complaint delay",
+        condonation_rule="Section 142(1)(b) proviso (complaint only; NOT 30-day demand notice)",
+        effective_dates="Negotiable Instruments Act, 1881",
+        source_reference="NI Act s.138, s.142(1)(b)",
+        expected_keywords=("thirty days", "fifteen days", "notice"),
+    ),
+    LimitationRule(
+        rule_id="CPA_69",
+        act="Consumer Protection Act, 2019",
+        section="69",
+        unit="section",
+        jurisdiction="India",
+        applicable_proceeding="Consumer complaint before District/State/National Commission",
+        triggering_event="Date on which the cause of action has arisen",
+        period_value=2,
+        period_unit="years",
+        exclusions=(),
+        extensions="None",
+        condonation_rule="Section 69(2): sufficient cause recorded in writing",
+        effective_dates="Consumer Protection Act, 2019",
+        source_reference="Consumer Protection Act, 2019 s.69",
+        expected_keywords=("two years", "cause of action"),
+    ),
+    LimitationRule(
+        rule_id="ARB_34_3",
+        act="Arbitration and Conciliation Act, 1996",
+        section="34",
+        unit="section",
+        jurisdiction="India",
+        applicable_proceeding="Application for setting aside arbitral award",
+        triggering_event="Date on which party making application received the arbitral award",
+        period_value=3,
+        period_unit="months",
+        exclusions=(),
+        extensions="Further period of 30 days (not thereafter) u/s 34(3) proviso",
+        condonation_rule="Strict 30-day outer proviso; Section 5 Limitation Act excluded",
+        effective_dates="Arbitration and Conciliation Act, 1996",
+        source_reference="Arbitration and Conciliation Act, 1996 s.34(3)",
+        expected_keywords=("three months", "thirty days"),
+    ),
+    LimitationRule(
+        rule_id="CGST_107",
+        act="Central Goods and Services Tax Act, 2017",
+        section="107",
+        unit="section",
+        jurisdiction="India",
+        applicable_proceeding="Appeal to Appellate Authority under CGST",
+        triggering_event="Date on which the decision or order is communicated",
+        period_value=3,
+        period_unit="months",
+        exclusions=(),
+        extensions="Further period of 1 month u/s 107(4)",
+        condonation_rule="Section 107(4): sufficient cause within further 1 month cap",
+        effective_dates="CGST Act, 2017",
+        source_reference="CGST Act, 2017 s.107(1), s.107(4)",
+        expected_keywords=("three months", "one month"),
+    ),
+    LimitationRule(
+        rule_id="CPC_O8_R1",
+        act="Code of Civil Procedure, 1908",
+        section="VIII",
+        unit="order",
+        jurisdiction="India",
+        applicable_proceeding="Written statement after service of summons",
+        triggering_event="Date of service of summons",
+        period_value=30,
+        period_unit="days",
+        exclusions=(),
+        extensions="90 days (ordinary civil suit); 120 days mandatory cap (Commercial Courts)",
+        condonation_rule="Reasons recorded in writing within statutory ceiling",
+        effective_dates="CPC 1908 / Commercial Courts Act 2015",
+        source_reference="CPC Order VIII Rule 1",
+        expected_keywords=("thirty days", "written statement"),
+    ),
+)
+
+_RULE_BY_ID: Dict[str, LimitationRule] = {r.rule_id: r for r in LIMITATION_RULES}
+
+
+def get_rule_definition(rule_id: str) -> LimitationRule:
+    """Return rule metadata by canonical ID."""
+    return _RULE_BY_ID[rule_id]
+
+
+def compute_deadline(
+    rule: LimitationRule,
+    trigger_date: date,
+    excluded_days: int = 0,
+    keep_month_end: bool = True,
+) -> Tuple[date, date]:
+    """Compute `(base_deadline, adjusted_deadline)` from a structured LimitationRule.
+
+    Handles exact calendar days, calendar months, calendar years (leap-year safe),
+    and quarter-end / FY-end tax penalty limitation formulas.
+    """
+    if rule.period_unit == "days":
+        base = trigger_date + timedelta(days=rule.period_value)
+    elif rule.period_unit == "months":
+        base = add_months(trigger_date, rule.period_value, keep_month_end=False)
+    elif rule.period_unit == "years":
+        base = add_years(trigger_date, rule.period_value)
+    elif rule.period_unit == "months_from_quarter_end":
+        if trigger_date >= date(2025, 4, 1):
+            base = add_months(end_of_quarter(trigger_date), rule.period_value, keep_month_end=keep_month_end)
+        else:
+            # Pre-Act 7 of 2025: expiry of financial year OR 6 months from end of month, whichever later
+            fy_dt = financial_year_end(trigger_date)
+            eom = date(trigger_date.year, trigger_date.month, add_months(date(trigger_date.year, trigger_date.month, 1), 1).day) if False else None
+            # End of month of trigger date + 6 months
+            next_m_first = add_months(date(trigger_date.year, trigger_date.month, 1), 1)
+            end_of_m = next_m_first - timedelta(days=1)
+            six_m_dt = add_months(end_of_m, rule.period_value, keep_month_end=True)
+            base = max(fy_dt, six_m_dt)
+    elif rule.period_unit == "months_from_fy_end":
+        base = add_months(financial_year_end(trigger_date), rule.period_value, keep_month_end=True)
+    else:
+        raise ValueError(f"Unsupported period_unit: {rule.period_unit}")
+
+    adjusted = base + timedelta(days=max(0, excluded_days))
+    return base, adjusted
+
+
+def evaluate_deadline(
+    rule: LimitationRule,
+    trigger_date: date,
+    comparison_date: date,
+    *,
+    excluded_days: int = 0,
+    excluded_days_max: Optional[int] = None,
+    extension_days: int = 0,
+    verification_status: str = "verified",
+    handle: Optional[str] = None,
+    trigger_label: str = "Trigger event",
+    comparison_label: str = "Comparison date",
+    exclusion_note: str = "",
+    ambiguity_notes: Optional[List[str]] = None,
+    doc_id: str = "doc1",
+    page: Optional[int] = None,
+    quote: str = "",
+    pleaded_in_draft: Optional[bool] = None,
+) -> CalculationRecord:
+    """Evaluate a date against a rule boundary deterministically and emit CalculationRecord."""
+    base_dl, adj_min = compute_deadline(rule, trigger_date, excluded_days=excluded_days)
+    if excluded_days_max is not None and excluded_days_max > excluded_days:
+        _, adj_max = compute_deadline(rule, trigger_date, excluded_days=excluded_days_max)
+    else:
+        adj_max = adj_min
+
+    elapsed = (comparison_date - trigger_date).days
+    # Use conservative worst-case expiry check against adj_max (or adj_min if no range):
+    # Strictly expired when comparison_date > adj_max!
+    margin_min = (adj_min - comparison_date).days
+    margin_max = (adj_max - comparison_date).days
+    ambig = list(ambiguity_notes or [])
+
+    if verification_status == "unresolved":
+        status = "unresolved"
+        is_barred = None
+    elif comparison_date > adj_max:
+        status = "expired"
+        is_barred = True
+    elif adj_min < comparison_date <= adj_max:
+        status = "ambiguous"
+        is_barred = None
+        ambig.append(
+            f"Comparison date {comparison_date.isoformat()} falls between strict deadline "
+            f"{adj_min.isoformat()} and generous deadline {adj_max.isoformat()}; verify exact certified-copy days."
+        )
+    elif extension_days > 0 and comparison_date > adj_max and comparison_date <= adj_max + timedelta(days=extension_days):
+        status = "condonable_expired"
+        is_barred = True
+    else:
+        status = "within_limit"
+        is_barred = False
+
+    return CalculationRecord(
+        rule_id=rule.rule_id,
+        status=status,
+        statute_ref=rule.source_reference,
+        handle=handle,
+        verification_status=verification_status,
+        trigger_label=trigger_label,
+        trigger_date=trigger_date,
+        comparison_label=comparison_label,
+        comparison_date=comparison_date,
+        base_deadline=base_dl,
+        excluded_days=excluded_days,
+        exclusion_note=exclusion_note,
+        adjusted_deadline=adj_min,
+        adjusted_deadline_max=adj_max if adj_max != adj_min else None,
+        elapsed_days=elapsed,
+        is_time_barred=is_barred,
+        margin_days=margin_max,
+        ambiguity_notes=ambig,
+        condonation_note=rule.condonation_rule,
+        doc_id=doc_id,
+        page=page,
+        quote=quote,
+        pleaded_in_draft=pleaded_in_draft,
+    )
+
+
+class LimitationEngine:
+    """Code-first deterministic evaluator converting case events into CalculationRecords & Findings."""
+
+    def __init__(self, resolver: Optional[AuthorityResolver] = None) -> None:
+        self.resolver = resolver
+
+    def _verify(self, rule: LimitationRule, effective_year_hint: Optional[int] = None) -> Tuple[Optional[str], str]:
+        if self.resolver is None:
+            return None, "unresolved"
+        vs = self.resolver.verify_section(
+            rule.act,
+            rule.section,
+            unit=rule.unit,
+            expected_keywords=rule.expected_keywords,
+            effective_year_hint=effective_year_hint,
+        )
+        return vs.handle, vs.verification_status
+
+    def analyze_case(
+        self,
+        case: Dict[str, Any],
+        events: Optional[List[DateEvent]] = None,
+    ) -> Tuple[List[CalculationRecord], List[DeterministicFinding]]:
+        """Run all applicable limitation calculations and emit verified findings."""
+        docs = case.get("documents") or []
+        if not docs:
+            return [], []
+
+        events = events if events is not None else extract_events(case)
+        roles = infer_document_roles(case)
+        today_raw = (case.get("context") or {}).get("today")
+        today_dt = parse_date_token(str(today_raw)) if today_raw else None
+        full_text = "\n".join((d.get("text") or "") for d in docs)
+
+        records: List[CalculationRecord] = []
+        findings: List[DeterministicFinding] = []
+
+        if roles["is_income_tax"]:
+            r_list, f_list = self._eval_income_tax(case, docs, events, today_dt, full_text)
+            records.extend(r_list)
+            findings.extend(f_list)
+
+        if roles["is_civil_appeal"]:
+            r_list, f_list = self._eval_civil_appeal(case, docs, events, today_dt, full_text)
+            records.extend(r_list)
+            findings.extend(f_list)
+
+        if roles["is_criminal"]:
+            r_list, f_list = self._eval_criminal_discharge(case, docs, events, today_dt, full_text)
+            records.extend(r_list)
+            findings.extend(f_list)
+
+        if roles["is_ni_138"]:
+            r_list, f_list = self._eval_ni_138(case, docs, events, today_dt, full_text)
+            records.extend(r_list)
+            findings.extend(f_list)
+
+        if roles["is_lease"]:
+            r_list, f_list = self._eval_lease_duration(case, docs, full_text)
+            records.extend(r_list)
+            findings.extend(f_list)
+
+        if roles["is_writ_or_227"]:
+            r_list, f_list = self._eval_writ_laches(case, docs, events, today_dt, full_text)
+            records.extend(r_list)
+            findings.extend(f_list)
+
+        return records, findings
+
+    def _eval_income_tax(
+        self,
+        case: Dict[str, Any],
+        docs: List[Dict[str, Any]],
+        events: List[DateEvent],
+        today_dt: Optional[date],
+        full_text: str,
+    ) -> Tuple[List[CalculationRecord], List[DeterministicFinding]]:
+        records: List[CalculationRecord] = []
+        findings: List[DeterministicFinding] = []
+
+        # 1. Section 275(1)(a) penalty imposition time-bar (assessment -> penalty order)
+        assess_evs = [e for e in events if e.event_type == "assessment_order"]
+        pen_evs = [e for e in events if e.event_type == "penalty_order"]
+        if assess_evs and pen_evs:
+            # Check if an appeal against the assessment order is absent or expressly stated not filed.
+            no_assess_appeal = bool(
+                re.search(
+                    r"no\s+appeal\s+(?:was|has\s+been)\s+(?:filed|preferred)\s+against\s+(?:the\s+)?(?:said\s+)?(?:assessment|reassessment|order\s+(?:u/s|under\s+section)\s*(?:147|143|144))",
+                    full_text,
+                    re.I,
+                )
+            )
+            has_assess_appeal = bool(
+                re.search(r"appeal\s+(?:was\s+)?filed\s+against\s+(?:the\s+)?(?:assessment|147|143\(3\))\s+order", full_text, re.I)
+            )
+            if no_assess_appeal or not has_assess_appeal:
+                a_ev = assess_evs[0]
+                p_ev = pen_evs[0]
+                if p_ev.parsed_date >= a_ev.parsed_date:
+                    rule = get_rule_definition("IT_275_1_A")
+                    handle, vstatus = self._verify(rule, effective_year_hint=2025)
+                    # Also verify s.536 IT Act 2025 if present for pre-2026 tax year transition
+                    handle_536, _ = (
+                        (self.resolver.verify_section("Income-tax Act, 2025", "536", "section", ("repeal", "1961")).handle, "ok")
+                        if self.resolver
+                        else (None, "unresolved")
+                    )
+                    pleaded_275 = bool(re.search(r"\b275\b|\btime[- ]?barred\b|\bbeyond\s+limitation\b", full_text, re.I))
+                    ambig: List[str] = []
+                    if not no_assess_appeal:
+                        ambig.append("Verify whether any appeal under s.246A/253 was filed against the assessment order (changes clause from 275(1)(a) to 275(1)(c)).")
+                    rec = evaluate_deadline(
+                        rule,
+                        a_ev.parsed_date,
+                        p_ev.parsed_date,
+                        verification_status=vstatus,
+                        handle=handle,
+                        trigger_label=f"Assessment/reassessment order u/s 147/143(3) ({a_ev.raw_text})",
+                        comparison_label=f"Penalty order passed ({p_ev.raw_text})",
+                        ambiguity_notes=ambig,
+                        doc_id=p_ev.doc_id,
+                        page=p_ev.page,
+                        quote=p_ev.quote,
+                        pleaded_in_draft=pleaded_275,
+                    )
+                    records.append(rec)
+
+                    if rec.is_time_barred and not pleaded_275 and vstatus != "unresolved":
+                        # Anchor onto Grounds / liberty clause in the appeal paperbook if present
+                        target_doc, target_page, target_quote, fix_type = self._find_grounds_anchor(docs, p_ev)
+                        auths = []
+                        if handle:
+                            auths.append({"handle": handle, "use": "s.275(1)(a): penalty order must be passed within six months from end of quarter of assessment completion."})
+                        if handle_536:
+                            auths.append({"handle": handle_536, "use": "Saves 1961 Act penalty proceedings for earlier assessment years."})
+                        sec_tag = f" [sec:{handle}]" if handle else ""
+                        findings.append(
+                            DeterministicFinding(
+                                rule_id="IT_275_1_A_UNPLEADED_BAR",
+                                category="limitation",
+                                severity="critical",
+                                document=target_doc,
+                                page=target_page,
+                                quote=target_quote,
+                                problem=(
+                                    f"Omission of threshold limitation ground: the assessment order dated {a_ev.parsed_date.strftime('%d.%m.%Y')} "
+                                    f"(quarter ending {end_of_quarter(a_ev.parsed_date).strftime('%d.%m.%Y')}) had a statutory penalty deadline of "
+                                    f"{rec.adjusted_deadline.strftime('%d.%m.%Y')} under Section 275(1)(a) of the Income-tax Act, 1961, whereas the "
+                                    f"penalty order is dated {p_ev.parsed_date.strftime('%d.%m.%Y')} ({abs(rec.margin_days or 0)} days past expiry)."
+                                ),
+                                why_it_matters=(
+                                    f"A penalty order passed beyond the limitation prescribed under Section 275(1)(a){sec_tag} is without jurisdiction "
+                                    f"and void in law, warranting quashing at the threshold without entering into merits."
+                                ),
+                                fix=(
+                                    f"Insert a preliminary Ground 1 stating that the penalty order dated {p_ev.parsed_date.strftime('%d.%m.%Y')} is "
+                                    f"barred by limitation under Section 275(1)(a) of the Income-tax Act, 1961 (expiry: "
+                                    f"{rec.adjusted_deadline.strftime('%d.%m.%Y')}, six months from end of the quarter "
+                                    f"{end_of_quarter(a_ev.parsed_date).strftime('%d.%m.%Y')}) and deserves to be quashed."
+                                ),
+                                fix_type=fix_type,
+                                authorities=auths,
+                                verification_status=vstatus,
+                                impact_tags=("time_bar", "void_order", "critical_statutory_bar"),
+                            )
+                        )
+
+        # 2. Section 249(2)(b) CIT(A) appeal presentation 30-day check
+        srv_evs = [e for e in events if e.event_type == "demand_notice_served"]
+        app_evs = [e for e in events if e.event_type == "appeal_filed"]
+        cmp_dt = app_evs[0].parsed_date if app_evs else today_dt
+        cmp_ev = app_evs[0] if app_evs else None
+        if srv_evs and cmp_dt:
+            s_ev = srv_evs[0]
+            if cmp_dt >= s_ev.parsed_date:
+                rule = get_rule_definition("IT_249_2_B")
+                handle, vstatus = self._verify(rule, effective_year_hint=2025)
+                has_condon = bool(re.search(r"249\s*\(\s*3\s*\)|condon(?:e|ation)|sufficient\s+cause", full_text, re.I))
+                rec = evaluate_deadline(
+                    rule,
+                    s_ev.parsed_date,
+                    cmp_dt,
+                    verification_status=vstatus,
+                    handle=handle,
+                    trigger_label=f"Service of notice of demand/penalty order ({s_ev.raw_text})",
+                    comparison_label=f"Appeal date ({cmp_ev.raw_text if cmp_ev else cmp_dt.isoformat()})",
+                    doc_id=cmp_ev.doc_id if cmp_ev else s_ev.doc_id,
+                    page=cmp_ev.page if cmp_ev else s_ev.page,
+                    quote=cmp_ev.quote if cmp_ev else s_ev.quote,
+                    pleaded_in_draft=has_condon,
+                )
+                records.append(rec)
+                if rec.is_time_barred and vstatus != "unresolved":
+                    target = cmp_ev or s_ev
+                    t_doc, t_page, t_quote, f_type = self._find_compliance_claim_anchor(
+                        docs,
+                        r"(?:within\s+the\s+period\s+of\s+limitation|section\s+249\s*\(\s*2\s*\)|Appeal\s+is\s+(?:filed\s+)?within\s+time)",
+                        target,
+                    )
+                    sec_tag = f" [sec:{handle}]" if handle else ""
+                    findings.append(
+                        DeterministicFinding(
+                            rule_id="IT_249_2_B_DELAY",
+                            category="limitation",
+                            severity="important",
+                            document=t_doc,
+                            page=t_page,
+                            quote=t_quote,
+                            problem=(
+                                f"Appeal filed/dated {rec.elapsed_days} days after service of the notice of demand "
+                                f"({s_ev.parsed_date.strftime('%d.%m.%Y')} to {cmp_dt.strftime('%d.%m.%Y')}), exceeding the "
+                                f"30-day period under Section 249(2)(b) by {abs(rec.margin_days or 0)} days"
+                                + (" without an accompanying Section 249(3) condonation application." if not has_condon else ".")
+                            ),
+                            why_it_matters=(
+                                f"Under Section 249(2)(b){sec_tag}, an appeal must be presented within 30 days of service; "
+                                f"unless delay is explained for sufficient cause under Section 249(3), the appeal risks summary rejection."
+                            ),
+                            fix=(
+                                "Correct the limitation statement and attach a separate delay-condonation application and supporting affidavit "
+                                "under Section 249(3) setting out sufficient cause for the days beyond the 30-day limit."
+                            ),
+                            fix_type=f_type,
+                            authorities=[{"handle": handle, "use": "s.249(2)(b) 30-day appeal window & s.249(3) condonation"}] if handle else [],
+                            verification_status=vstatus,
+                            impact_tags=("condonable_delay",),
+                        )
+                    )
+        return records, findings
+
+    def _eval_civil_appeal(
+        self,
+        case: Dict[str, Any],
+        docs: List[Dict[str, Any]],
+        events: List[DateEvent],
+        today_dt: Optional[date],
+        full_text: str,
+    ) -> Tuple[List[CalculationRecord], List[DeterministicFinding]]:
+        records: List[CalculationRecord] = []
+        findings: List[DeterministicFinding] = []
+
+        low_all = full_text.lower()
+        req_low = ((case.get("request") or {}).get("text") or "").lower()
+        # Exclude execution proceedings (Order XXI) & already-numbered High Court appeals unless fresh appeal contemplated.
+        if re.search(r"\b(?:decree\s+holder|judgment\s+debtor|execution\s+petition|order\s+xxi|order\s+21)\b", low_all):
+            return records, findings
+        if re.search(r"\b(?:r\.f\.a\.?\s+no\.|first\s+appeal\s+no\.|note\s+(?:for|to)\s+counsel)\b", low_all) and not re.search(
+            r"\b(?:find\s+out\s+the\s+loopholes|prefer(?:ring)?\s+(?:an?\s+)?appeal)\b", req_low + " " + low_all
+        ):
+            return records, findings
+        if not (
+            re.search(r"\b(?:first\s+appeal|section\s+96|order\s+xli|copy\s+application|certified\s+copy)\b", low_all)
+            or re.search(r"\b(?:appeal|loopholes)\b", req_low)
+        ):
+            return records, findings
+
+        decree_evs = [e for e in events if e.event_type == "decree_or_judgment"]
+        copy_app_evs = [e for e in events if e.event_type == "copy_applied"]
+        copy_rdy_evs = [e for e in events if e.event_type == "copy_ready"]
+        copy_del_evs = [e for e in events if e.event_type == "copy_delivered"]
+        if not decree_evs:
+            return records, findings
+
+        d_ev = decree_evs[-1]  # Actual pronouncement/decree line in judgment body
+        # Determine appellate forum: High Court (Art. 116(a), 90d) vs subordinate court (Art. 116(b), 30d)
+        sub_court = bool(
+            re.search(
+                r"\b(?:junior\s+civil\s+judge|senior\s+civil\s+judge|civil\s+judge\s*\((?:junior|senior)\s+division\)|munsiff|sub-?judge)\b",
+                full_text,
+                re.I,
+            )
+        )
+        hc_appeal = bool(
+            re.search(r"\b(?:appeal\s+to\s+(?:the\s+)?high\s+court|first\s+appeal\s+before\s+(?:the\s+)?high\s+court|r\.f\.a\.|a\.s\.\s*no\.?\s*before\s+high\s+court)\b", full_text, re.I)
+        )
+        rule_id = "LIM_ART_116_A" if hc_appeal and not sub_court else "LIM_ART_116_B"
+        rule = get_rule_definition(rule_id)
+        h_art, vstatus = self._verify(rule)
+        h_s12, _ = (
+            (self.resolver.verify_section("Limitation Act, 1963", "12", "section", ("requisite", "copy")).handle, "ok")
+            if self.resolver
+            else (None, "unresolved")
+        )
+        h_s5, _ = (
+            (self.resolver.verify_section("Limitation Act, 1963", "5", "section", ("sufficient cause",)).handle, "ok")
+            if self.resolver
+            else (None, "unresolved")
+        )
+
+        # Compute Section 12(2)/(3) certified-copy exclusion if copy endorsement dates exist
+        excl_min = 0
+        excl_max = 0
+        excl_note = "No certified-copy requisition dates extracted."
+        ambig: List[str] = []
+
+        # Also filter out earlier copy stamps unrelated to the decree (i.e. keep dates >= decree date)
+        app_after = [e for e in copy_app_evs if e.parsed_date >= d_ev.parsed_date]
+        rdy_after = [e for e in copy_rdy_evs if e.parsed_date >= d_ev.parsed_date]
+        del_after = [e for e in copy_del_evs if e.parsed_date >= d_ev.parsed_date]
+
+        if app_after and (rdy_after or del_after):
+            ca_dt = app_after[0].parsed_date
+            end_rdy = rdy_after[0].parsed_date if rdy_after else del_after[0].parsed_date
+            end_del = del_after[0].parsed_date if del_after else end_rdy
+            if end_rdy >= ca_dt:
+                excl_min = (end_rdy - ca_dt).days + 1
+                excl_max = max(excl_min, (end_del - ca_dt).days + 1)
+                excl_note = (
+                    f"s.12 exclusion: applied {ca_dt.strftime('%d.%m.%Y')}, ready {end_rdy.strftime('%d.%m.%Y')} "
+                    f"({excl_min}d)"
+                    + (f", delivered {end_del.strftime('%d.%m.%Y')} ({excl_max}d)" if excl_max != excl_min else "")
+                )
+
+        # Comparison date: appeal filing date if stated, else context.today
+        cmp_dt = today_dt
+        cmp_lbl = f"Reference date context.today ({today_dt.isoformat()})" if today_dt else "No comparison date"
+        if not cmp_dt:
+            return records, findings
+        if cmp_dt < d_ev.parsed_date:
+            return records, findings
+
+        rec = evaluate_deadline(
+            rule,
+            d_ev.parsed_date,
+            cmp_dt,
+            excluded_days=excl_min,
+            excluded_days_max=excl_max,
+            verification_status=vstatus,
+            handle=h_art,
+            trigger_label=f"Decree/judgment pronounced ({d_ev.raw_text})",
+            comparison_label=cmp_lbl,
+            exclusion_note=excl_note,
+            ambiguity_notes=ambig,
+            doc_id=d_ev.doc_id,
+            page=d_ev.page,
+            quote=d_ev.quote,
+            pleaded_in_draft=bool(re.search(r"section\s+5|condon(?:e|ation)|article\s+116", full_text, re.I)),
+        )
+        records.append(rec)
+
+        if (rec.is_time_barred or rec.status == "ambiguous") and not rec.pleaded_in_draft and vstatus != "unresolved":
+            auths = []
+            if h_art:
+                auths.append({"handle": h_art, "use": f"Article 116({'a' if rule_id == 'LIM_ART_116_A' else 'b'}): {rule.period_value}-day limitation period for first appeal."})
+            if h_s12:
+                auths.append({"handle": h_s12, "use": "s.12: excludes day of pronouncement and time requisite for obtaining certified copy."})
+            if h_s5:
+                auths.append({"handle": h_s5, "use": "s.5: condonation application required for delay beyond prescribed period."})
+            dl_str = rec.adjusted_deadline.strftime("%d.%m.%Y")
+            if rec.adjusted_deadline_max:
+                dl_str = f"{dl_str} to {rec.adjusted_deadline_max.strftime('%d.%m.%Y')}"
+            art_tag = f" [sec:{h_art}]" if h_art else ""
+            s12_tag = f" [sec:{h_s12}]" if h_s12 else ""
+            s5_tag = f" [sec:{h_s5}]" if h_s5 else ""
+            findings.append(
+                DeterministicFinding(
+                    rule_id=f"{rule_id}_LIMITATION",
+                    category="limitation",
+                    severity="critical",
+                    document=d_ev.doc_id,
+                    page=d_ev.page,
+                    quote=d_ev.quote,
+                    problem=(
+                        f"First appeal is out of time: the decree is dated {d_ev.parsed_date.strftime('%d.%m.%Y')} and under "
+                        f"Article 116({'a' if rule_id == 'LIM_ART_116_A' else 'b'}) of the Limitation Act, 1963{art_tag} the limitation is "
+                        f"{rule.period_value} days. Even after Section 12{s12_tag} exclusion ({excl_note}), the extended deadline expired on "
+                        f"{dl_str}; as of {cmp_dt.strftime('%d.%m.%Y')}, the appeal is barred by {abs(rec.margin_days or 0)} days."
+                    ),
+                    why_it_matters=(
+                        f"An appeal presented after expiry of limitation without a formal application for condonation of delay under "
+                        f"Section 5 of the Limitation Act{s5_tag} (and Order XLI Rule 3A CPC) is liable to be returned or dismissed in limine."
+                    ),
+                    fix=(
+                        f"File the first appeal under Section 96 CPC immediately accompanied by a Section 5 Limitation Act condonation "
+                        f"application and affidavit explaining day-by-day delay after certified copy delivery, claiming Section 12(2)-(3) exclusion."
+                    ),
+                    fix_type="action",
+                    authorities=auths,
+                    verification_status=vstatus,
+                    impact_tags=("time_bar", "critical_statutory_bar"),
+                )
+            )
+        return records, findings
+
+    def _eval_criminal_discharge(
+        self,
+        case: Dict[str, Any],
+        docs: List[Dict[str, Any]],
+        events: List[DateEvent],
+        today_dt: Optional[date],
+        full_text: str,
+    ) -> Tuple[List[CalculationRecord], List[DeterministicFinding]]:
+        records: List[CalculationRecord] = []
+        findings: List[DeterministicFinding] = []
+
+        sup_evs = [e for e in events if e.event_type == "copies_supplied_230"]
+        app_evs = [e for e in events if e.event_type == "application_date"]
+        if not sup_evs or not (app_evs or today_dt):
+            return records, findings
+
+        s_ev = sup_evs[0]
+        cmp_ev = app_evs[-1] if app_evs else None
+        cmp_dt = cmp_ev.parsed_date if cmp_ev else today_dt
+        if not cmp_dt or cmp_dt < s_ev.parsed_date:
+            return records, findings
+
+        rule = get_rule_definition("BNSS_262_1")
+        handle, vstatus = self._verify(rule)
+        rec = evaluate_deadline(
+            rule,
+            s_ev.parsed_date,
+            cmp_dt,
+            verification_status=vstatus,
+            handle=handle,
+            trigger_label=f"Supply of copies u/s 230 BNSS ({s_ev.raw_text})",
+            comparison_label=f"Application date ({cmp_ev.raw_text if cmp_ev else cmp_dt.isoformat()})",
+            doc_id=s_ev.doc_id,
+            page=s_ev.page,
+            quote=s_ev.quote,
+        )
+        records.append(rec)
+
+        if rec.is_time_barred and vstatus != "unresolved":
+            sec_tag = f" [sec:{handle}]" if handle else ""
+            t_doc, t_page, t_quote, f_type = self._find_compliance_claim_anchor(
+                docs,
+                r"(?:within\s+(?:the\s+)?(?:period\s+of\s+)?sixty\s+days[^\n]{0,60}262|filed\s+within\s+the\s+period\s+of\s+sixty\s+days)",
+                s_ev,
+            )
+            findings.append(
+                DeterministicFinding(
+                    rule_id="BNSS_262_1_DISCHARGE_TIME_BAR",
+                    category="limitation",
+                    severity="critical",
+                    document=t_doc,
+                    page=t_page,
+                    quote=t_quote,
+                    problem=(
+                        f"Discharge application is filed after {rec.elapsed_days} days from supply of copies u/s 230 BNSS "
+                        f"({s_ev.parsed_date.strftime('%d.%m.%Y')} to {cmp_dt.strftime('%d.%m.%Y')}), exceeding the 60-day limit in "
+                        f"Section 262(1) BNSS{sec_tag} by {abs(rec.margin_days or 0)} days (deadline was {rec.adjusted_deadline.strftime('%d.%m.%Y')})."
+                    ),
+                    why_it_matters=(
+                        "Section 262(1) BNSS fixes a 60-day window from copy supply; falsely stating compliance exposes the application to threshold dismissal."
+                    ),
+                    fix=(
+                        "Replace any assertion claiming filing within 60 days and specifically explain the delay or address cognizance/powers before the Magistrate."
+                    ),
+                    fix_type=f_type,
+                    authorities=[{"handle": handle, "use": "BNSS s.262(1) 60-day discharge window"}] if handle else [],
+                    verification_status=vstatus,
+                    impact_tags=("time_bar", "critical_statutory_bar"),
+                )
+            )
+        return records, findings
+
+    def _eval_ni_138(
+        self,
+        case: Dict[str, Any],
+        docs: List[Dict[str, Any]],
+        events: List[DateEvent],
+        today_dt: Optional[date],
+        full_text: str,
+    ) -> Tuple[List[CalculationRecord], List[DeterministicFinding]]:
+        records: List[CalculationRecord] = []
+        findings: List[DeterministicFinding] = []
+        dis_evs = [e for e in events if e.event_type == "cheque_dishonour"]
+        not_evs = [e for e in events if e.event_type == "demand_notice_dispatch"]
+        if not (dis_evs and not_evs):
+            return records, findings
+
+        d_ev = dis_evs[0]
+        n_ev = not_evs[0]
+        if n_ev.parsed_date < d_ev.parsed_date:
+            return records, findings
+
+        rule = get_rule_definition("NI_138_142")
+        handle, vstatus = self._verify(rule)
+        rec = evaluate_deadline(
+            rule,
+            d_ev.parsed_date,
+            n_ev.parsed_date,
+            verification_status=vstatus,
+            handle=handle,
+            trigger_label=f"Cheque dishonour ({d_ev.raw_text})",
+            comparison_label=f"Demand notice dispatch ({n_ev.raw_text})",
+            doc_id=n_ev.doc_id,
+            page=n_ev.page,
+            quote=n_ev.quote,
+        )
+        records.append(rec)
+
+        if rec.is_time_barred and vstatus != "unresolved":
+            sec_tag = f" [sec:{handle}]" if handle else ""
+            findings.append(
+                DeterministicFinding(
+                    rule_id="NI_138_PROVISO_B_NOTICE_BAR",
+                    category="limitation",
+                    severity="critical",
+                    document=n_ev.doc_id,
+                    page=n_ev.page,
+                    quote=n_ev.quote,
+                    problem=(
+                        f"Demand notice dispatched {rec.elapsed_days} days after cheque dishonour ({d_ev.parsed_date.strftime('%d.%m.%Y')} to "
+                        f"{n_ev.parsed_date.strftime('%d.%m.%Y')}), exceeding the non-condonable 30-day statutory period under proviso (b) to Section 138 NI Act{sec_tag}."
+                    ),
+                    why_it_matters="Service of demand notice within 30 days of return memo receipt is a mandatory condition precedent; failure bars NI Act s.138 maintainability.",
+                    fix="Verify the exact date of bank return memo receipt (not merely cheque date) and address limitation/alternate civil recovery remedies if >30 days.",
+                    fix_type="action",
+                    authorities=[{"handle": handle, "use": "NI Act s.138 proviso (b): 30 days from return memo receipt"}] if handle else [],
+                    verification_status=vstatus,
+                    impact_tags=("time_bar", "critical_statutory_bar"),
+                )
+            )
+        return records, findings
+
+    def _eval_lease_duration(
+        self,
+        case: Dict[str, Any],
+        docs: List[Dict[str, Any]],
+        full_text: str,
+    ) -> Tuple[List[CalculationRecord], List[DeterministicFinding]]:
+        records: List[CalculationRecord] = []
+        findings: List[DeterministicFinding] = []
+        ranges = extract_tenancy_date_ranges(case)
+        if not ranges:
+            return records, findings
+
+        h_reg, vs_reg = (
+            (lambda v: (v.handle, v.verification_status))(
+                self.resolver.verify_section("Registration Act, 1908", "17", "section", ("exceeding one year", "leases"))
+            )
+            if self.resolver
+            else (None, "unresolved")
+        )
+        h_49, _ = (
+            (lambda v: (v.handle, v.verification_status))(
+                self.resolver.verify_section("Registration Act, 1908", "49", "section", ("received as evidence",))
+            )
+            if self.resolver
+            else (None, "unresolved")
+        )
+        h_107, _ = (
+            (lambda v: (v.handle, v.verification_status))(
+                self.resolver.verify_section("Transfer of Property Act, 1882", "107", "section", ("exceeding one year", "registered instrument"))
+            )
+            if self.resolver
+            else (None, "unresolved")
+        )
+
+        for r in ranges:
+            if not r["exceeds_one_year"]:
+                continue
+            auths = []
+            if h_reg:
+                auths.append({"handle": h_reg, "use": "Registration Act s.17(1)(d): leases exceeding one year require compulsory registration."})
+            if h_49:
+                auths.append({"handle": h_49, "use": "Registration Act s.49: unregistered compulsorily registrable lease cannot affect immovable property or be received as evidence."})
+            if h_107:
+                auths.append({"handle": h_107, "use": "Transfer of Property Act s.107: lease >1 year can only be made by a registered instrument."})
+            t_tag = f" [sec:{h_reg}]" if h_reg else ""
+            s49_tag = f" [sec:{h_49}]" if h_49 else ""
+            findings.append(
+                DeterministicFinding(
+                    rule_id="LEASE_EXCEEDS_ONE_YEAR_UNREGISTERED",
+                    category="stamp_registration",
+                    severity="critical",
+                    document=r["doc_id"],
+                    page=r["page"],
+                    quote=r["quote"],
+                    problem=(
+                        f"Lease term labels the tenancy as {r['stated_months']} months, but its stated dates run from "
+                        f"{r['start_date'].strftime('%d.%m.%Y')} to {r['end_date'].strftime('%d.%m.%Y')} ({r['months_spanned']} months / "
+                        f"{r['actual_days']} days, exceeding 1 year), while claiming registration is not required."
+                    ),
+                    why_it_matters=(
+                        f"Under Section 17(1)(d) of the Registration Act, 1908{t_tag} and Section 107 TPA, a lease for a term exceeding one year "
+                        f"must be registered; if left unregistered, Section 49{s49_tag} bars it from affecting the property or being received in evidence."
+                    ),
+                    fix=(
+                        f"Align the end date so the term does not exceed 11 months (or 1 year), or execute and register the lease deed "
+                        f"on appropriate stamp duty."
+                    ),
+                    fix_type="replace",
+                    authorities=auths,
+                    verification_status=vs_reg if h_reg else "unresolved",
+                    impact_tags=("registration_bar", "void_enforceability", "critical_statutory_bar"),
+                )
+            )
+        return records, findings
+
+    def _eval_writ_laches(
+        self,
+        case: Dict[str, Any],
+        docs: List[Dict[str, Any]],
+        events: List[DateEvent],
+        today_dt: Optional[date],
+        full_text: str,
+    ) -> Tuple[List[CalculationRecord], List[DeterministicFinding]]:
+        records: List[CalculationRecord] = []
+        findings: List[DeterministicFinding] = []
+        # Check extreme gap (>365d) between appellate/impugned order and copy application / today without delay explanation
+        dec_evs = [e for e in events if e.event_type == "decree_or_judgment"]
+        copy_evs = [e for e in events if e.event_type == "copy_applied"]
+        if dec_evs and copy_evs:
+            d0 = dec_evs[0]
+            c0 = copy_evs[0]
+            gap = (c0.parsed_date - d0.parsed_date).days
+            has_delay_expl = bool(
+                re.search(
+                    r"(?:reason\s+for\s+delay|delay[^\n.]{0,50}caused\s+by|sufficient\s+cause\s+for\s+(?:the\s+)?delay|condonation\s+of\s+delay)",
+                    full_text,
+                    re.I,
+                )
+            )
+            if gap >= 365 and not has_delay_expl:
+                findings.append(
+                    DeterministicFinding(
+                        rule_id="WRIT_EXTREME_LACHES",
+                        category="limitation",
+                        severity="critical",
+                        document=c0.doc_id,
+                        page=c0.page,
+                        quote=c0.quote,
+                        problem=(
+                            f"Extraordinary unexplained delay/laches: the impugned order is dated {d0.parsed_date.strftime('%d.%m.%Y')}, "
+                            f"yet certified copy was applied for only on {c0.parsed_date.strftime('%d.%m.%Y')} ({gap} days / ~{gap/365:.1f} years later) "
+                            f"without an explanation for the intervening period."
+                        ),
+                        why_it_matters=(
+                            "While Article 227 has no rigid statutory limitation period, discretionary relief is routinely refused on delay and laches "
+                            "when a litigant sleeps over rights for years without explanation."
+                        ),
+                        fix=(
+                            "Insert a candid paragraph explaining the delay from the impugned order date through certified copy application with documentary support, "
+                            "or flag laches risk upfront."
+                        ),
+                        fix_type="action",
+                        authorities=[],
+                        verification_status="fact_only",
+                        impact_tags=("laches_risk", "dismissal_risk"),
+                    )
+                )
+        return records, findings
+
+    @staticmethod
+    def _find_compliance_claim_anchor(
+        docs: List[Dict[str, Any]], pattern: str, fallback_ev: DateEvent
+    ) -> Tuple[str, Optional[int], str, str]:
+        """Anchor onto an explicit false-compliance limitation averment when present."""
+        for doc in docs:
+            text = doc.get("text") or ""
+            m = re.search(pattern, text, re.I)
+            if m:
+                page, quote = make_quote_at(doc, m.start(), m.end())
+                return doc["id"], page, quote, "replace"
+        return fallback_ev.doc_id, fallback_ev.page, fallback_ev.quote, "action"
+
+    @staticmethod
+    def _find_grounds_anchor(
+        docs: List[Dict[str, Any]], fallback_ev: DateEvent
+    ) -> Tuple[str, Optional[int], str, str]:
+        """Locate the Grounds liberty/closing paragraph in an appeal book for `insert_before`, else fallback event."""
+        for doc in docs:
+            text = doc.get("text") or ""
+            m = re.search(r"The\s+Appellant\s+seeks\s+liberty\s+to\s+add[^\n]{0,120}", text, re.I)
+            if not m:
+                m = re.search(r"(?:^|\n)\s*3\s*\|\s*Grounds\b[^\n]*|(?:^|\n)\s*Grounds\s+of\s+Appeal\b[^\n]*", text, re.I)
+            if m:
+                page, quote = make_quote_at(doc, m.start(), m.end())
+                return doc["id"], page, quote, "action"
+        return fallback_ev.doc_id, fallback_ev.page, fallback_ev.quote, "action"

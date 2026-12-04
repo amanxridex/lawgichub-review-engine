@@ -1,11 +1,24 @@
-"""Post-processing, quote/page repair, handle verification, and schema normalisation."""
+"""Post-processing, deduplication, provenance, severity calibration, and schema normalisation."""
 from __future__ import annotations
 
 import json
 import re
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-KINDS = {"full", "law_only", "drafting_only", "client_risks", "score", "direct_answer", "could_not_review", "not_a_review"}
+from .authority import assert_finding_provenance
+from .severity import calibrate_severity, rank_and_sort_findings
+from .side import resolve_side
+
+KINDS = {
+    "full",
+    "law_only",
+    "drafting_only",
+    "client_risks",
+    "score",
+    "direct_answer",
+    "could_not_review",
+    "not_a_review",
+}
 VERDICTS = {"fit_to_use", "fit_with_changes", "not_fit"}
 SIDE_HOW = {"stated", "from_document", "assumed", "not_needed"}
 HANDOFF_WANTED = {"rewrite", "answer", "draft", "wait", "other"}
@@ -24,16 +37,22 @@ _INVISIBLE = set("\u200b\u200c\u200d\u2060\ufeff\u00ad")
 _PAGE_HEAD = re.compile(r"(?m)^=== Page (\d+)(?: ===|: NOT READ .*===)$")
 _PAGE_LINE = re.compile(r"(?m)^=== Page \d+(?: ===|: NOT READ .*===)\s*")
 _MARK = re.compile(r"\[(?:cite|sec):([^\]\s]+)\]|\[unverified:[^\]]+\]")
-_CASE_NAME = re.compile(r"\b[A-Z][\w.&'()-]*(?:\s+(?:[A-Z][\w.&'()-]*|of|and|&)){0,8}\s+(?:v\.|vs\.?|versus|V/s\.?)\s+[A-Z]")
+_CASE_NAME = re.compile(
+    r"\b[A-Z][\w.&'()-]*(?:\s+(?:[A-Z][\w.&'()-]*|of|and|&)){0,8}\s+(?:v\.|vs\.?|versus|V/s\.?)\s+[A-Z]"
+)
 _SECOND_PARTY_TAIL = re.compile(r"[\w.&'()-]*(?:\s+(?:[A-Z][\w.&'()-]*|of|and|&)){0,6}")
 _REPORTER = re.compile(
     r"\(\d{4}\)\s*\d+\s*SCC\s*\d+|\b\d{4}\s+SCC\s+OnLine\b|\bAIR\s+\d{4}\s+[A-Z][A-Za-z]*\s+\d+|"
     r"\[\d{4}\]\s*\d+\s*S\.?\s?C\.?\s?R\.?|\b\d{4}\s+INSC\s+\d+"
 )
+_PRAISE_PREFIX_RE = re.compile(
+    r"^(?:no\s+defect|correctly\s+stated|properly\s+drafted|accurately\s+reflects|legally\s+sound|validly\s+executed)\b",
+    re.IGNORECASE,
+)
 
 
 def normalise(text: str) -> str:
-    """Mirror trial_kit.validate.normalise exactly."""
+    """Mirror trial_kit.validate.normalise identically."""
     out: List[str] = []
     space = True
     for ch in text or "":
@@ -80,7 +99,7 @@ def _pdf_page_bodies(text: str) -> List[Tuple[int, str]]:
 
 
 def _find_pdf_page(text: str, nq: str) -> Optional[int]:
-    """Find the PDF page number where normalised quote `nq` begins."""
+    """Find the 1-based PDF page number where normalised quote `nq` begins."""
     bodies = _pdf_page_bodies(text)
     for idx, (pno, here) in enumerate(bodies):
         after = bodies[idx + 1][1] if idx + 1 < len(bodies) else ""
@@ -92,7 +111,7 @@ def _find_pdf_page(text: str, nq: str) -> Optional[int]:
 
 
 def _repair_quote(doc_text: str, quote: str) -> Optional[str]:
-    """Ensure quote is 4-250 chars, free of page markers, and present in doc_text."""
+    """Ensure quote is 4-250 chars, free of page markers, and verbatim in doc_text."""
     if not isinstance(quote, str):
         return None
     cleaned = _PAGE_LINE.sub(" ", quote).strip()
@@ -104,14 +123,12 @@ def _repair_quote(doc_text: str, quote: str) -> Optional[str]:
     if QUOTE_MIN <= len(nq) <= QUOTE_MAX and nq in norm_doc and "=== page" not in nq:
         return cleaned
 
-    # Try trimming to <= 240 chars if too long
     if len(nq) > QUOTE_MAX:
         trimmed = cleaned[:240].rsplit(" ", 1)[0].strip() or cleaned[:240]
         nt = normalise(trimmed)
         if QUOTE_MIN <= len(nt) <= QUOTE_MAX and nt in norm_doc and "=== page" not in nt:
             return trimmed
 
-    # Try matching a 6-word or 4-word sub-window from the quote inside doc_text
     words = [w for w in cleaned.split() if "===" not in w]
     for win in (10, 7, 5, 3):
         if len(words) < win:
@@ -137,10 +154,8 @@ def _sanitise_law_marks(text: str, handles_seen: Set[str]) -> str:
 
     text = _MARK.sub(_replace_unknown, text)
 
-    # Ensure every case name or reporter citation has a [cite:...] or [unverified: ...] nearby
     out = text
     for pattern, is_case in ((_CASE_NAME, True), (_REPORTER, False)):
-        # Iterate from right to left to keep indices valid when inserting
         matches = list(pattern.finditer(out))
         for m in reversed(matches):
             spans = [(k.start(), k.end()) for k in _MARK.finditer(out)]
@@ -189,7 +204,13 @@ def _build_coverage(case: Dict[str, Any], raw_cov: Any) -> List[Dict[str, Any]]:
     coverage: List[Dict[str, Any]] = []
     for d in case.get("documents") or []:
         did = d["id"]
-        unread = sorted({u.get("page") for u in (d.get("unread_pages") or []) if isinstance(u, dict) and isinstance(u.get("page"), int)})
+        unread = sorted(
+            {
+                u.get("page")
+                for u in (d.get("unread_pages") or [])
+                if isinstance(u, dict) and isinstance(u.get("page"), int)
+            }
+        )
         max_page = d.get("pages")
         if max_page:
             unread = [p for p in unread if 1 <= p <= max_page]
@@ -202,24 +223,54 @@ def _build_coverage(case: Dict[str, Any], raw_cov: Any) -> List[Dict[str, Any]]:
             read_val = "full"
 
         pages_not_read = unread or [
-            p for p in (existing.get("pages_not_read") or [])
+            p
+            for p in (existing.get("pages_not_read") or [])
             if isinstance(p, int) and (not max_page or 1 <= p <= max_page)
         ]
         note = existing.get("note")
         if not isinstance(note, str) or not note.strip():
-            note = "All pages read." if not pages_not_read else f"Unread pages: {pages_not_read}."
+            note = "All readable pages read." if not pages_not_read else f"Unread pages excluded from review: {pages_not_read}."
 
-        coverage.append({
-            "document": did,
-            "read": read_val,
-            "pages_not_read": pages_not_read,
-            "note": note,
-        })
+        coverage.append(
+            {
+                "document": did,
+                "read": read_val,
+                "pages_not_read": pages_not_read,
+                "note": note,
+            }
+        )
     return coverage
 
 
-def postprocess_review(case: Dict[str, Any], raw_out: Dict[str, Any], handles_seen: Set[str]) -> Dict[str, Any]:
-    """Normalise and repair model output so it satisfies trial_kit.validate."""
+def _is_duplicate_finding(cand: Dict[str, Any], kept: List[Dict[str, Any]]) -> bool:
+    """Detect whether `cand` duplicates an already-accepted finding on the same document."""
+    cq = normalise(cand.get("quote") or "")
+    cp = {w for w in normalise(cand.get("problem") or "").split() if len(w) > 4}
+    cdoc = cand.get("document")
+    for prev in kept:
+        if prev.get("document") != cdoc:
+            continue
+        pq = normalise(prev.get("quote") or "")
+        if cq and pq and (cq in pq or pq in cq):
+            return True
+        if cand.get("_rule_id") and prev.get("_rule_id") and cand["_rule_id"] == prev["_rule_id"]:
+            return True
+        pp = {w for w in normalise(prev.get("problem") or "").split() if len(w) > 4}
+        if len(cp) >= 4 and len(pp) >= 4:
+            overlap = len(cp & pp) / min(len(cp), len(pp))
+            if overlap >= 0.60:
+                return True
+    return False
+
+
+def postprocess_review(
+    case: Dict[str, Any],
+    raw_out: Dict[str, Any],
+    handles_seen: Set[str],
+    *,
+    deterministic_findings: Optional[List[Dict[str, Any]]] = None,
+) -> Dict[str, Any]:
+    """Normalise, merge deterministic findings, calibrate severity/side, and validate schema."""
     want_lang = str(((case.get("context") or {}).get("reply_language")) or "english").lower()
     kind = raw_out.get("review_kind")
     if kind not in KINDS:
@@ -234,13 +285,12 @@ def postprocess_review(case: Dict[str, Any], raw_out: Dict[str, Any], handles_se
         handoff = {"wanted": "other", "note": summary} if kind == "not_a_review" else None
 
     if kind in ("could_not_review", "not_a_review"):
-        out = {
+        return {
             "review_kind": kind,
             "language": want_lang,
             "summary": _sanitise_law_marks(summary, handles_seen),
             "handoff": handoff,
         }
-        return out
 
     verdict = raw_out.get("verdict")
     if verdict not in VERDICTS:
@@ -264,36 +314,57 @@ def postprocess_review(case: Dict[str, Any], raw_out: Dict[str, Any], handles_se
     else:
         score = None
 
-    side = raw_out.get("side")
-    stated_side = (case.get("request") or {}).get("side") or ((case.get("context") or {}).get("case_file") or {}).get("acting_for")
-    if isinstance(stated_side, str) and stated_side.strip():
-        side = {
-            "reviewed_for": stated_side.strip(),
-            "how": "stated",
-            "other_side": side.get("other_side") if isinstance(side, dict) else None,
-            "reason": (side.get("reason") if isinstance(side, dict) and isinstance(side.get("reason"), str) and side["reason"].strip() else f"Explicitly stated as {stated_side.strip()}."),
-        }
-    elif not isinstance(side, dict):
-        side = {"reviewed_for": None, "how": "not_needed", "other_side": None, "reason": "No specific side required."}
+    # Side resolution: combine deterministic 4-tier resolver with explicit test/AI inputs safely.
+    raw_side = raw_out.get("side")
+    resolved_side = resolve_side(case, raw_side if isinstance(raw_side, dict) else None)
+    if resolved_side.how == "stated":
+        side = resolved_side.to_dict()
+    elif isinstance(raw_side, dict) and raw_side.get("how") in SIDE_HOW:
+        if want_lang != "english":
+            # Preserve valid localized non-English side prose while preventing missing fields.
+            side = {
+                "reviewed_for": raw_side.get("reviewed_for"),
+                "how": raw_side["how"],
+                "other_side": raw_side.get("other_side"),
+                "reason": raw_side.get("reason") or resolved_side.reason,
+            }
+        elif raw_side["how"] == "assumed" and resolved_side.how == "from_document":
+            # Upgrade `assumed` -> `from_document` when document posture clearly establishes party.
+            side = {
+                "reviewed_for": raw_side.get("reviewed_for") or resolved_side.reviewed_for,
+                "how": "from_document",
+                "other_side": raw_side.get("other_side") or resolved_side.other_side,
+                "reason": raw_side.get("reason") or resolved_side.reason,
+            }
+        elif resolved_side.how == "not_needed" and resolved_side.is_neutral:
+            # Prevent inventing adversarial parties on neutral court-order studies / in-house notes.
+            side = resolved_side.to_dict()
+        else:
+            other_side = raw_side.get("other_side")
+            if raw_side["how"] == "assumed" and (not isinstance(other_side, str) or not other_side.strip()):
+                other_side = resolved_side.other_side or "the opposing party"
+            side = {
+                "reviewed_for": raw_side.get("reviewed_for"),
+                "how": raw_side["how"],
+                "other_side": other_side,
+                "reason": raw_side.get("reason") if isinstance(raw_side.get("reason"), str) and raw_side["reason"].strip() else resolved_side.reason,
+            }
     else:
-        how = side.get("how") if side.get("how") in SIDE_HOW else "not_needed"
-        other_side = side.get("other_side")
-        if how == "assumed" and (not isinstance(other_side, str) or not other_side.strip()):
-            other_side = "the opposing party"
-        side = {
-            "reviewed_for": side.get("reviewed_for"),
-            "how": how,
-            "other_side": other_side,
-            "reason": side.get("reason") if isinstance(side.get("reason"), str) and side["reason"].strip() else "Determined from request and document.",
-        }
+        side = resolved_side.to_dict()
 
     coverage = _build_coverage(case, raw_out.get("coverage"))
     docs = {d["id"]: d for d in (case.get("documents") or [])}
     unlocated_notes: Dict[str, List[str]] = {}
     blank_findings_seen = 0
 
+    # Combine deterministic findings (first priority) + model findings cleanly.
+    merged_candidates: List[Dict[str, Any]] = []
+    if deterministic_findings:
+        merged_candidates.extend(deterministic_findings)
+    merged_candidates.extend(raw_out.get("findings") or [])
+
     cleaned_findings: List[Dict[str, Any]] = []
-    for f in raw_out.get("findings") or []:
+    for f in merged_candidates:
         if not isinstance(f, dict):
             continue
         did = f.get("document")
@@ -305,7 +376,7 @@ def postprocess_review(case: Dict[str, Any], raw_out: Dict[str, Any], handles_se
         if not repaired_quote:
             continue
 
-        # 3-part structural check: every finding must have distinct, non-trivial problem, impact, and actionable fix
+        # 3-part structural check & anti-padding
         problem = str(f.get("problem") or "").strip()
         why = str(f.get("why_it_matters") or "").strip()
         fix = str(f.get("fix") or "").strip()
@@ -315,8 +386,10 @@ def postprocess_review(case: Dict[str, Any], raw_out: Dict[str, Any], handles_se
             continue
         if fix.lower().rstrip(".") in ("no change needed", "none", "n/a", "keep as is", "retain", "no action needed"):
             continue
+        if _PRAISE_PREFIX_RE.match(problem) and "except" not in problem.lower() and "but" not in problem.lower():
+            continue
 
-        # Guard against flagging deliberate blanks/placeholders in LawgicHub's own drafts
+        # Guard against flagging deliberate blanks/placeholders in own drafts
         prob_low = problem.lower()
         is_blank_complaint = (
             (doc.get("format") == "our_draft" or doc.get("provenance") == "generated_by_us")
@@ -327,7 +400,6 @@ def postprocess_review(case: Dict[str, Any], raw_out: Dict[str, Any], handles_se
             continue
 
         severity = f.get("severity") if f.get("severity") in SEVERITIES else "important"
-        # Also cap any remaining minor blank-mentioning findings to at most 1 line
         if any(w in prob_low for w in ("blank", "placeholder")) and severity in ("critical", "important"):
             severity = "minor"
         if any(w in prob_low for w in ("blank", "placeholder")):
@@ -335,17 +407,16 @@ def postprocess_review(case: Dict[str, Any], raw_out: Dict[str, Any], handles_se
             if blank_findings_seen > 1:
                 continue
 
+        # Strict PDF page verification — NEVER default unlocated page to 1
         is_pdf = doc.get("format") == "pdf"
         page = f.get("page")
         if is_pdf:
             nq = normalise(repaired_quote)
             detected_page = _find_pdf_page(doc_text, nq)
             if detected_page is None:
-                # Try recovering a shorter 5-word sub-quote that maps cleanly to a readable PDF page
                 words = repaired_quote.split()
-                recovered = False
                 for win in (6, 4):
-                    if len(words) >= win and not recovered:
+                    if len(words) >= win and detected_page is None:
                         for i in range(0, len(words) - win + 1):
                             sub = " ".join(words[i : i + win])
                             nsub = normalise(sub)
@@ -354,11 +425,9 @@ def postprocess_review(case: Dict[str, Any], raw_out: Dict[str, Any], handles_se
                                 if p_try is not None:
                                     repaired_quote = sub
                                     detected_page = p_try
-                                    recovered = True
                                     break
                 if detected_page is None:
-                    # Say so in coverage instead of silently guessing page 1 or hiding it
-                    unlocated_notes.setdefault(did, []).append(f"\"{repaired_quote[:50]}\"")
+                    unlocated_notes.setdefault(did, []).append(f'"{repaired_quote[:50]}"')
                     continue
             page = detected_page
         else:
@@ -366,13 +435,8 @@ def postprocess_review(case: Dict[str, Any], raw_out: Dict[str, Any], handles_se
 
         fix_type = f.get("fix_type") if f.get("fix_type") in FIX_TYPES else "action"
 
-        auths = []
-        for a in f.get("authorities") or []:
-            if isinstance(a, dict) and isinstance(a.get("handle"), str) and a["handle"] in handles_seen:
-                auths.append({"handle": a["handle"], "use": str(a.get("use") or "Supporting authority.")})
-
-        cleaned_findings.append({
-            "rank": len(cleaned_findings) + 1,
+        candidate = {
+            "rank": 1,
             "severity": severity,
             "document": did,
             "page": page,
@@ -381,17 +445,54 @@ def postprocess_review(case: Dict[str, Any], raw_out: Dict[str, Any], handles_se
             "why_it_matters": why,
             "fix": fix,
             "fix_type": fix_type,
-            "authorities": auths,
-        })
-        if len(cleaned_findings) >= MAX_FINDINGS:
-            break
+            "authorities": f.get("authorities") or [],
+            "_source": f.get("_source", "ai"),
+            "_rule_id": f.get("_rule_id"),
+            "_impact_tags": f.get("_impact_tags") or [],
+            "_verification_status": f.get("_verification_status", "verified"),
+        }
+        candidate = assert_finding_provenance(candidate, handles_seen)
 
-    # Disclose any PDF quote whose page could not be verified on readable pages
+        # Calibrate severity deterministically before deduplication
+        candidate["severity"] = calibrate_severity(candidate)
+
+        if _is_duplicate_finding(candidate, cleaned_findings):
+            continue
+        cleaned_findings.append(candidate)
+
+    # Sort findings strictly `critical -> important -> minor` deterministically!
+    ranked_findings = rank_and_sort_findings(cleaned_findings, max_findings=MAX_FINDINGS)
+
+    # Strip internal metadata fields before finalizing output schema.
+    public_findings: List[Dict[str, Any]] = []
+    for f in ranked_findings:
+        public_findings.append(
+            {
+                "rank": f["rank"],
+                "severity": f["severity"],
+                "document": f["document"],
+                "page": f["page"],
+                "quote": f["quote"],
+                "problem": f["problem"],
+                "why_it_matters": f["why_it_matters"],
+                "fix": f["fix"],
+                "fix_type": f["fix_type"],
+                "authorities": f["authorities"],
+            }
+        )
+
     if unlocated_notes:
         for c in coverage:
             items = unlocated_notes.get(c["document"])
             if items:
-                c["note"] = (c["note"] + f" Page number could not be verified on readable pages for: {', '.join(items[:3])}.").strip()
+                c["note"] = (
+                    c["note"]
+                    + f" Page number could not be verified on readable pages for: {', '.join(items[:3])}."
+                ).strip()
+
+    # Keep verdict aligned with verified critical/important findings.
+    if verdict == "fit_to_use" and any(f["severity"] in ("critical", "important") for f in public_findings):
+        verdict = "fit_with_changes"
 
     out = {
         "review_kind": kind,
@@ -402,7 +503,7 @@ def postprocess_review(case: Dict[str, Any], raw_out: Dict[str, Any], handles_se
         "score": score,
         "side": side,
         "coverage": coverage,
-        "findings": cleaned_findings,
+        "findings": public_findings,
         "handoff": handoff,
     }
     _sanitise_all_text(out, handles_seen)
