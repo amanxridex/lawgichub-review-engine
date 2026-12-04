@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import math
 import os
 import re
 import zipfile
@@ -476,49 +477,299 @@ def _parse_tounicode_cmap(cmap_bytes: bytes) -> Dict[bytes, str]:
 
 
 class _PdfDoc:
+    """Pure-Python PDF container parser respecting incremental /Prev xref revision chains."""
+
     def __init__(self, buf: bytes) -> None:
         self.buf = buf
         self.objects: Dict[int, Any] = {}
         self.objstm_entries: Dict[int, Tuple[int, int]] = {}
         self.trailer: Dict[str, Any] = {}
         self.warnings: List[str] = []
+        self.revisions_count: int = 0
         self._load()
 
+    def _read_indirect_at(self, offset: int, expected_onum: Optional[int] = None) -> Tuple[Optional[int], Any, bool]:
+        """Parse `N G obj <val> endobj` starting near `offset`. Returns (obj_num, value, is_complete)."""
+        n = len(self.buf)
+        if offset < 0 or offset >= n:
+            return None, None, False
+        window = self.buf[offset : min(n, offset + 96)]
+        m = re.match(rb"[\s\x00]*(\d+)\s+(\d+)\s+obj\b", window)
+        if not m:
+            return None, None, False
+        onum = int(m.group(1))
+        if expected_onum is not None and onum != expected_onum:
+            return None, None, False
+        val_pos = offset + m.end()
+        val, next_pos = _read_pdf_obj(self.buf, val_pos)
+        tail_slice = self.buf[next_pos : min(n, next_pos + 128)]
+        if isinstance(val, _PdfStream):
+            is_complete = bool(re.match(rb"\s*endobj\b", tail_slice))
+        else:
+            is_complete = b"endobj" in self.buf[val_pos : min(n, next_pos + 64)]
+        return onum, val, is_complete
+
+    def _parse_classic_xref(self, offset: int) -> Optional[Dict[str, Any]]:
+        """Parse a classic `xref ... trailer <<...>>` section at `offset`."""
+        n = len(self.buf)
+        if offset < 0 or offset >= n:
+            return None
+        pos = offset
+        while pos < n and self.buf[pos] in _WS_BYTES:
+            pos += 1
+        if self.buf[pos : pos + 4] != b"xref":
+            return None
+        pos += 4
+        entries: Dict[int, Tuple[str, int, int]] = {}
+        while pos < n:
+            while pos < n and self.buf[pos] in _WS_BYTES:
+                pos += 1
+            if self.buf[pos : pos + 7] == b"trailer":
+                break
+            line_end = self.buf.find(b"\n", pos)
+            if line_end == -1:
+                line_end = self.buf.find(b"\r", pos)
+            if line_end == -1:
+                return None
+            hdr_line = self.buf[pos:line_end].decode("latin-1", errors="replace").strip()
+            parts = hdr_line.split()
+            if len(parts) != 2 or not (parts[0].isdigit() and parts[1].isdigit()):
+                return None
+            start_obj = int(parts[0])
+            count = int(parts[1])
+            pos = line_end + 1
+            for i in range(count):
+                rec_m = re.match(rb"\s*(\d{10})\s+(\d{5})\s+([nf])", self.buf[pos : pos + 32])
+                if not rec_m:
+                    return None
+                byte_off = int(rec_m.group(1))
+                gen = int(rec_m.group(2))
+                kind = rec_m.group(3)
+                obj_num = start_obj + i
+                if kind == b"f":
+                    entries[obj_num] = ("free", gen, 0)
+                else:
+                    if byte_off >= n:
+                        return None
+                    entries[obj_num] = ("offset", gen, byte_off)
+                pos += rec_m.end()
+        if self.buf[pos : pos + 7] != b"trailer":
+            return None
+        pos += 7
+        td, _ = _read_pdf_obj(self.buf, pos)
+        if not isinstance(td, dict):
+            return None
+        hybrid_off = td.get("/XRefStm")
+        if isinstance(hybrid_off, int) and 0 < hybrid_off < n:
+            hybrid_rev = self._parse_xref_stream(hybrid_off)
+            if hybrid_rev:
+                for k, v in hybrid_rev["entries"].items():
+                    entries.setdefault(k, v)
+        return {"offset": offset, "entries": entries, "trailer": td}
+
+    def _parse_xref_stream(self, offset: int) -> Optional[Dict[str, Any]]:
+        """Parse a PDF 1.5+ `/Type /XRef` cross-reference stream object at `offset`."""
+        onum, obj, complete = self._read_indirect_at(offset)
+        if onum is None or not complete or not isinstance(obj, _PdfStream):
+            return None
+        if str(obj.header.get("/Type") or "") != "/XRef":
+            return None
+        raw, err = _decode_pdf_stream(obj)
+        if raw is None:
+            self.warnings.append(f"XRef stream {onum} could not be decoded: {err}")
+            return None
+        w = obj.header.get("/W")
+        if not isinstance(w, list) or len(w) != 3 or not all(isinstance(x, int) and x >= 0 for x in w):
+            return None
+        w0, w1, w2 = int(w[0]), int(w[1]), int(w[2])
+        rec_size = w0 + w1 + w2
+        if rec_size <= 0:
+            return None
+        size = int(obj.header.get("/Size") or 0)
+        index_raw = obj.header.get("/Index")
+        ranges: List[Tuple[int, int]] = []
+        if isinstance(index_raw, list) and len(index_raw) >= 2 and len(index_raw) % 2 == 0:
+            for j in range(0, len(index_raw), 2):
+                ranges.append((int(index_raw[j]), int(index_raw[j + 1])))
+        else:
+            ranges.append((0, size))
+
+        entries: Dict[int, Tuple[str, int, int]] = {}
+        pos = 0
+        for start_obj, count in ranges:
+            for i in range(count):
+                if pos + rec_size > len(raw):
+                    return None
+                f0 = int.from_bytes(raw[pos : pos + w0], "big") if w0 else 1
+                f1 = int.from_bytes(raw[pos + w0 : pos + w0 + w1], "big") if w1 else 0
+                f2 = int.from_bytes(raw[pos + w0 + w1 : pos + rec_size], "big") if w2 else 0
+                pos += rec_size
+                obj_num = start_obj + i
+                if f0 == 0:
+                    entries[obj_num] = ("free", f2, 0)
+                elif f0 == 1:
+                    if f1 >= len(self.buf):
+                        return None
+                    entries[obj_num] = ("offset", f2, f1)
+                elif f0 == 2:
+                    entries[obj_num] = ("objstm", f1, f2)
+        return {"offset": offset, "entries": entries, "trailer": dict(obj.header)}
+
+    def _parse_xref_at(self, offset: int) -> Optional[Dict[str, Any]]:
+        rev = self._parse_classic_xref(offset)
+        if rev is not None:
+            return rev
+        return self._parse_xref_stream(offset)
+
     def _load(self) -> None:
-        # Index top-level `N G obj` definitions accurately for random-access resolution.
-        for m in re.finditer(rb"(?:^|[\r\n])\s*(\d+)\s+(\d+)\s+obj\b", self.buf):
-            onum = int(m.group(1))
-            val, _ = _read_pdf_obj(self.buf, m.end())
-            if onum not in self.objects:
-                self.objects[onum] = val
+        n = len(self.buf)
+        # Check for trailing non-whitespace bytes after final %%EOF (truncated incremental update).
+        eof_matches = list(re.finditer(rb"%%EOF\b", self.buf))
+        if eof_matches:
+            after_last_eof = self.buf[eof_matches[-1].end() :].strip()
+            if len(after_last_eof) > 8:
+                self.warnings.append(
+                    "Trailing bytes after final %%EOF appear to be a malformed/truncated incremental update and were ignored."
+                )
 
-        # Read trailers (classic trailer dict OR /XRef stream dict) picking last valid one containing /Root.
-        for tm in re.finditer(rb"trailer\s*(<<)", self.buf):
-            td, _ = _read_pdf_obj(self.buf, tm.start(1))
-            if isinstance(td, dict) and td.get("/Root"):
-                self.trailer = td
-        if not self.trailer.get("/Root"):
-            for obj in self.objects.values():
-                if isinstance(obj, _PdfStream) and str(obj.header.get("/Type")) == "/XRef" and obj.header.get("/Root"):
-                    self.trailer = obj.header
+        startxref_offsets = [int(m.group(1)) for m in re.finditer(rb"startxref\s+(\d+)", self.buf)]
+        revisions_newest_first: List[Dict[str, Any]] = []
+        head_rev: Optional[Dict[str, Any]] = None
 
-        # Unpack compressed /ObjStm streams cleanly so indirect objects inside PDF 1.5+ files work!
-        for onum, obj in list(self.objects.items()):
-            if isinstance(obj, _PdfStream) and str(obj.header.get("/Type")) == "/ObjStm":
-                raw, err = _decode_pdf_stream(obj)
-                if raw is None:
-                    self.warnings.append(f"Compressed PDF object stream {onum} could not be decoded: {err}")
+        for sx_idx in range(len(startxref_offsets) - 1, -1, -1):
+            sx_off = startxref_offsets[sx_idx]
+            cand = self._parse_xref_at(sx_off)
+            if cand is not None:
+                head_rev = cand
+                if sx_idx < len(startxref_offsets) - 1:
+                    self.warnings.append(
+                        f"Latest startxref at offset {sx_off} rejected malformed newer incremental revision; rolled back to valid xref."
+                    )
+                break
+            else:
+                self.warnings.append(
+                    f"Malformed or truncated incremental PDF cross-reference at startxref offset {sx_off}; ignoring incomplete revision."
+                )
+
+        if head_rev is not None:
+            seen_offsets: Set[int] = set()
+            cur: Optional[Dict[str, Any]] = head_rev
+            while cur is not None:
+                cur_off = cur["offset"]
+                if cur_off in seen_offsets:
+                    break
+                seen_offsets.add(cur_off)
+                revisions_newest_first.append(cur)
+                prev_off = cur["trailer"].get("/Prev")
+                if isinstance(prev_off, int) and 0 <= prev_off < n and prev_off not in seen_offsets:
+                    nxt = self._parse_xref_at(prev_off)
+                    if nxt is None:
+                        self.warnings.append(f"Broken /Prev cross-reference offset {prev_off}; stopped chain cleanly.")
+                        break
+                    cur = nxt
+                else:
+                    cur = None
+
+        revisions_oldest_first = list(reversed(revisions_newest_first))
+        self.revisions_count = len(revisions_oldest_first)
+
+        # Track per-object history in revision order (oldest -> newest) so later revisions
+        # supersede earlier revisions while still allowing fallback if a newer object body is truncated.
+        revision_history: Dict[int, List[Tuple[str, int, int]]] = {}
+        active_entries: Dict[int, Tuple[str, int, int]] = {}
+
+        if revisions_oldest_first:
+            for rev in revisions_oldest_first:
+                td = rev["trailer"]
+                if isinstance(td, dict) and td.get("/Root"):
+                    self.trailer = dict(td)
+                for onum, entry in rev["entries"].items():
+                    revision_history.setdefault(onum, []).append(entry)
+                    if entry[0] == "free":
+                        active_entries.pop(onum, None)
+                    else:
+                        active_entries[onum] = entry
+
+            # Materialize uncompressed objects using latest valid revision per obj_num.
+            needed_objstms: Set[int] = set()
+            for onum, entry in sorted(active_entries.items()):
+                etype, arg1, arg2 = entry
+                if etype == "offset":
+                    loaded_ok = False
+                    # Walk newest -> oldest candidate entries for this obj_num in case latest body is truncated.
+                    for cand_entry in reversed(revision_history.get(onum, [])):
+                        if cand_entry[0] == "free":
+                            loaded_ok = True
+                            break
+                        if cand_entry[0] == "offset":
+                            got_num, val, is_complete = self._read_indirect_at(cand_entry[2], expected_onum=onum)
+                            if got_num == onum and is_complete:
+                                self.objects[onum] = val
+                                loaded_ok = True
+                                break
+                    if not loaded_ok:
+                        self.warnings.append(
+                            f"PDF object {onum} at incremental offset could not be parsed cleanly."
+                        )
+                elif etype == "objstm":
+                    needed_objstms.add(arg1)
+
+            # Unpack compressed /ObjStm streams strictly respecting active revision ownership.
+            for stm_num in sorted(needed_objstms):
+                stm_obj = self.objects.get(stm_num)
+                if not (isinstance(stm_obj, _PdfStream) and str(stm_obj.header.get("/Type") or "") == "/ObjStm"):
                     continue
-                first = int(obj.header.get("/First") or 0)
-                n_items = int(obj.header.get("/N") or 0)
+                raw, err = _decode_pdf_stream(stm_obj)
+                if raw is None:
+                    self.warnings.append(f"Compressed PDF object stream {stm_num} could not be decoded: {err}")
+                    continue
+                first = int(stm_obj.header.get("/First") or 0)
+                n_items = int(stm_obj.header.get("/N") or 0)
                 hdr = raw[:first].decode("latin-1", errors="replace").split()
                 for idx in range(n_items):
                     if 2 * idx + 1 >= len(hdr):
                         break
                     child_num = int(hdr[2 * idx])
                     child_off = first + int(hdr[2 * idx + 1])
-                    child_val, _ = _read_pdf_obj(raw, child_off)
-                    self.objects.setdefault(child_num, child_val)
+                    act = active_entries.get(child_num)
+                    if act and act[0] == "objstm" and act[1] == stm_num:
+                        child_val, _ = _read_pdf_obj(raw, child_off)
+                        self.objects[child_num] = child_val
+
+        # Secondary fallback if no valid xref table was available (damaged xref PDF).
+        if not self.objects or not self.trailer.get("/Root"):
+            if revisions_oldest_first:
+                self.warnings.append("Falling back to complete top-level object scan ordered by %%EOF sections.")
+            eof_cutoffs = [m.end() for m in eof_matches]
+            scan_limit = eof_cutoffs[-1] if eof_cutoffs else n
+            for m in re.finditer(rb"(?:^|[\r\n])\s*(\d+)\s+(\d+)\s+obj\b", self.buf[:scan_limit]):
+                onum = int(m.group(1))
+                val, next_pos = _read_pdf_obj(self.buf[:scan_limit], m.end())
+                is_complete = b"endobj" in self.buf[m.end() : min(scan_limit, next_pos + 64)]
+                if is_complete:
+                    self.objects[onum] = val
+            for tm in re.finditer(rb"trailer\s*(<<)", self.buf[:scan_limit]):
+                td, _ = _read_pdf_obj(self.buf[:scan_limit], tm.start(1))
+                if isinstance(td, dict) and td.get("/Root"):
+                    self.trailer = td
+            if not self.trailer.get("/Root"):
+                for obj in self.objects.values():
+                    if isinstance(obj, _PdfStream) and str(obj.header.get("/Type")) == "/XRef" and obj.header.get("/Root"):
+                        self.trailer = obj.header
+            for onum, obj in list(self.objects.items()):
+                if isinstance(obj, _PdfStream) and str(obj.header.get("/Type")) == "/ObjStm":
+                    raw, err = _decode_pdf_stream(obj)
+                    if raw is not None:
+                        first = int(obj.header.get("/First") or 0)
+                        n_items = int(obj.header.get("/N") or 0)
+                        hdr = raw[:first].decode("latin-1", errors="replace").split()
+                        for idx in range(n_items):
+                            if 2 * idx + 1 >= len(hdr):
+                                break
+                            child_num = int(hdr[2 * idx])
+                            child_off = first + int(hdr[2 * idx + 1])
+                            child_val, _ = _read_pdf_obj(raw, child_off)
+                            self.objects.setdefault(child_num, child_val)
 
     def resolve(self, obj: Any) -> Any:
         seen: Set[int] = set()
@@ -557,6 +808,134 @@ def _decode_pdf_text_bytes(raw: bytes, cmap: Optional[Dict[bytes, str]]) -> str:
     if raw.startswith(b"\xfe\xff"):
         return raw[2:].decode("utf-16-be", errors="replace")
     return raw.decode("cp1252", errors="replace")
+
+
+def _mul_affine(m1: List[float], m2: List[float]) -> List[float]:
+    """Multiply two 2D PDF affine matrices [a, b, c, d, e, f]."""
+    return [
+        m1[0] * m2[0] + m1[1] * m2[2],
+        m1[0] * m2[1] + m1[1] * m2[3],
+        m1[2] * m2[0] + m1[3] * m2[2],
+        m1[2] * m2[1] + m1[3] * m2[3],
+        m1[4] * m2[0] + m1[5] * m2[2] + m2[4],
+        m1[4] * m2[1] + m1[5] * m2[3] + m2[5],
+    ]
+
+
+def _estimate_pdf_text_width(text: str, font_size: float) -> float:
+    """Estimate horizontal advance width in user units to distinguish kerning splits from word gaps."""
+    if not text:
+        return 0.0
+    total = 0.0
+    for ch in text:
+        if ch == " ":
+            total += 0.28
+        elif ch in "iIljft.,;:'!|":
+            total += 0.30
+        elif ch in "mwMWGOQ@#%":
+            total += 0.78
+        elif ch.isupper():
+            total += 0.66
+        elif ch.isdigit():
+            total += 0.54
+        else:
+            total += 0.48
+    return total * max(1.0, abs(font_size))
+
+
+def _decode_pdf_meta_str(val: Any) -> Optional[str]:
+    if val is None:
+        return None
+    if isinstance(val, bytes):
+        if val.startswith(b"\xfe\xff"):
+            return val[2:].decode("utf-16-be", errors="replace").rstrip("\x00")
+        return val.decode("latin-1", errors="replace").rstrip("\x00")
+    s = str(val)
+    return s if s else None
+
+
+def inspect_pdf_signatures(
+    doc: _PdfDoc,
+    root: Dict[str, Any],
+    leaf_pages: List[Tuple[Dict[str, Any], Dict[str, Any]]],
+) -> Tuple[bool, List[Dict[str, Any]], int]:
+    """Expose read-only AcroForm / page annotation digital signature metadata (no crypto verification)."""
+    acro = doc.resolve(root.get("/AcroForm"))
+    acro_present = isinstance(acro, dict)
+    total_annots = 0
+    widget_dicts: List[Tuple[Optional[int], Dict[str, Any]]] = []
+    seen_sig_keys: Set[Tuple[Optional[str], Optional[str], Optional[str]]] = set()
+
+    page_obj_map = {id(pdict): pno for pno, (pdict, _pres) in enumerate(leaf_pages, start=1)}
+
+    for pno, (pdict, _pres) in enumerate(leaf_pages, start=1):
+        annots = doc.resolve(pdict.get("/Annots"))
+        if not isinstance(annots, list):
+            continue
+        for aref in annots:
+            aobj = doc.resolve(aref)
+            if isinstance(aobj, dict):
+                total_annots += 1
+                if str(doc.resolve(aobj.get("/FT")) or "") == "/Sig":
+                    widget_dicts.append((pno, aobj))
+
+    if acro_present:
+        fields = doc.resolve(acro.get("/Fields"))
+        if isinstance(fields, list):
+            stack = list(fields)
+            while stack:
+                fref = stack.pop(0)
+                fobj = doc.resolve(fref)
+                if not isinstance(fobj, dict):
+                    continue
+                kids = doc.resolve(fobj.get("/Kids"))
+                if isinstance(kids, list):
+                    stack.extend(kids)
+                if str(doc.resolve(fobj.get("/FT")) or "") == "/Sig":
+                    p_resolved = doc.resolve(fobj.get("/P"))
+                    p_idx = page_obj_map.get(id(p_resolved)) if isinstance(p_resolved, dict) else None
+                    widget_dicts.append((p_idx, fobj))
+
+    signatures: List[Dict[str, Any]] = []
+    for p_idx, wdict in widget_dicts:
+        vobj = doc.resolve(wdict.get("/V"))
+        sig_dict = vobj if isinstance(vobj, dict) else {}
+        field_name = _decode_pdf_meta_str(doc.resolve(wdict.get("/T")))
+        signer_name = _decode_pdf_meta_str(doc.resolve(sig_dict.get("/Name")))
+        signing_time = _decode_pdf_meta_str(doc.resolve(sig_dict.get("/M")))
+        subfilter = str(doc.resolve(sig_dict.get("/SubFilter")) or "") or None
+        filt = str(doc.resolve(sig_dict.get("/Filter")) or "") or None
+        reason = _decode_pdf_meta_str(doc.resolve(sig_dict.get("/Reason")))
+        br_raw = doc.resolve(sig_dict.get("/ByteRange"))
+        byte_range = [int(x) for x in br_raw] if isinstance(br_raw, list) and all(isinstance(x, int) for x in br_raw) else None
+        rect_raw = doc.resolve(wdict.get("/Rect"))
+        rect = [float(x) for x in rect_raw] if isinstance(rect_raw, list) else None
+
+        dedup_key = (field_name, signer_name, signing_time)
+        if dedup_key in seen_sig_keys:
+            # Prefer non-None page number if second entry has it.
+            if p_idx is not None:
+                for prev in signatures:
+                    if (prev.get("field_name"), prev.get("signer_name"), prev.get("signing_time")) == dedup_key and prev.get("page") is None:
+                        prev["page"] = p_idx
+            continue
+        seen_sig_keys.add(dedup_key)
+        signatures.append(
+            {
+                "field_name": field_name,
+                "page": p_idx,
+                "signer_name": signer_name,
+                "signing_time": signing_time,
+                "subfilter": subfilter,
+                "filter": filt,
+                "reason": reason,
+                "byte_range": byte_range,
+                "rect": rect,
+                "cryptographically_verified": False,
+                "verification_note": "Digital signature metadata preserved from PDF revision; cryptographic verification is not performed locally.",
+            }
+        )
+    return acro_present, signatures, total_annots
 
 
 def _extract_content_text_and_media(
@@ -625,7 +1004,95 @@ def _extract_content_text_and_media(
 
     out_chunks: List[str] = []
     active_font: Optional[str] = None
+    font_size: float = 12.0
     in_bt = False
+
+    # Graphics CTM stack and text positioning state (persists baseline anchor across ET -> BT!).
+    ctm: List[float] = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    ctm_stack: List[List[float]] = []
+    tm: List[float] = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    lm: List[float] = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    leading: float = 0.0
+
+    anchor_y: Optional[float] = None
+    anchor_fsize: float = 12.0
+    pen_x: Optional[float] = None
+    explicit_newline_pending: bool = False
+
+    def _current_pos_and_size() -> Tuple[float, float, float]:
+        ux = ctm[0] * tm[4] + ctm[2] * tm[5] + ctm[4]
+        uy = ctm[1] * tm[4] + ctm[3] * tm[5] + ctm[5]
+        tm_scale_y = math.hypot(tm[2], tm[3]) or 1.0
+        ctm_scale_y = math.hypot(ctm[2], ctm[3]) or 1.0
+        eff_size = max(1.0, abs(font_size) * tm_scale_y * ctm_scale_y)
+        return ux, uy, eff_size
+
+    def _emit_segment(decoded: str, *, force_newline: bool = False, advance_x_only: float = 0.0) -> None:
+        nonlocal anchor_y, anchor_fsize, pen_x, explicit_newline_pending
+        if not decoded and advance_x_only == 0.0:
+            return
+        cur_x, cur_y, cur_fsize = _current_pos_and_size()
+        if not decoded:
+            if pen_x is not None:
+                pen_x += advance_x_only * (cur_fsize / 1000.0)
+            return
+
+        need_newline = False
+        is_superscript = False
+        if force_newline or explicit_newline_pending:
+            need_newline = bool(out_chunks)
+        elif anchor_y is not None:
+            dy = abs(cur_y - anchor_y)
+            ref_size = max(anchor_fsize, cur_fsize)
+            if cur_fsize <= 0.78 * anchor_fsize and dy <= 0.65 * ref_size:
+                # Inline superscript/subscript (e.g. footnote '1' or ordinal 'th'): keep main line anchor.
+                is_superscript = True
+            elif dy >= 2.0:
+                need_newline = True
+
+        explicit_newline_pending = False
+
+        if need_newline:
+            if out_chunks and not out_chunks[-1].endswith("\n"):
+                out_chunks.append("\n")
+            anchor_y = cur_y
+            anchor_fsize = cur_fsize
+            pen_x = cur_x
+        else:
+            if anchor_y is None:
+                anchor_y = cur_y
+                anchor_fsize = cur_fsize
+            elif not is_superscript and cur_fsize >= anchor_fsize * 0.9:
+                anchor_y = cur_y
+                anchor_fsize = cur_fsize
+
+            if out_chunks and not out_chunks[-1].endswith((" ", "\n")):
+                prev_ch = out_chunks[-1][-1]
+                first_ch = decoded[0]
+                no_space_before = first_ch in " \t\n.,;:)!?%]}'\u2019\u201d"
+                no_space_after = prev_ch in " \t\n([{\"\u2018\u201c/"
+                if not no_space_before and not no_space_after:
+                    suppress_super_ord = (
+                        is_superscript
+                        and prev_ch.isdigit()
+                        and decoded.strip().lower() in ("st", "nd", "rd", "th")
+                        and (pen_x is None or (cur_x - pen_x) <= 0.45 * anchor_fsize)
+                    )
+                    if not suppress_super_ord:
+                        if pen_x is not None:
+                            gap = cur_x - pen_x
+                            if gap > 0.18 * ref_fsize_for_gap(anchor_fsize, cur_fsize) or gap < -2.0 * ref_fsize_for_gap(anchor_fsize, cur_fsize):
+                                out_chunks.append(" ")
+                        elif cur_x != 0.0:
+                            out_chunks.append(" ")
+
+        out_chunks.append(decoded)
+        w = _estimate_pdf_text_width(decoded, cur_fsize)
+        tm[4] += w / max(0.01, math.hypot(ctm[0], ctm[1]))
+        pen_x = (cur_x + w) if (pen_x is None or need_newline or cur_x >= pen_x - 2.0 * cur_fsize) else (pen_x + w)
+
+    def ref_fsize_for_gap(a_sz: float, c_sz: float) -> float:
+        return max(1.0, min(a_sz, c_sz))
 
     operands: List[Any] = []
     for tok in tokens:
@@ -633,52 +1100,96 @@ def _extract_content_text_and_media(
             operands.append(tok)
             continue
 
-        if tok == "BT":
+        if tok == "q":
+            ctm_stack.append(list(ctm))
+            operands.clear()
+        elif tok == "Q":
+            if ctm_stack:
+                ctm = ctm_stack.pop()
+            operands.clear()
+        elif tok == "cm" and len(operands) >= 6:
+            try:
+                m = [float(x) for x in operands[-6:]]
+                ctm = _mul_affine(m, ctm)
+            except Exception:
+                pass
+            operands.clear()
+        elif tok == "BT":
             in_bt = True
+            tm = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+            lm = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
             operands.clear()
         elif tok == "ET":
             in_bt = False
-            if out_chunks and not out_chunks[-1].endswith("\n"):
-                out_chunks.append("\n")
             operands.clear()
         elif tok == "Tf" and len(operands) >= 2:
             active_font = str(operands[-2])
+            if isinstance(operands[-1], (int, float)):
+                font_size = float(operands[-1])
             operands.clear()
-        elif tok in ("Td", "TD", "T*") and in_bt:
-            if tok == "T*" or (len(operands) >= 2 and isinstance(operands[-1], (int, float)) and abs(float(operands[-1])) >= 2.0):
-                if out_chunks and not out_chunks[-1].endswith("\n"):
-                    out_chunks.append("\n")
-            elif out_chunks and not out_chunks[-1].endswith((" ", "\n")):
-                out_chunks.append(" ")
+        elif tok == "TL" and operands and isinstance(operands[-1], (int, float)):
+            leading = float(operands[-1])
             operands.clear()
-        elif tok == "Tm" and in_bt:
-            if out_chunks and not out_chunks[-1].endswith("\n"):
-                out_chunks.append("\n")
+        elif tok in ("Td", "TD") and in_bt and len(operands) >= 2:
+            if isinstance(operands[-2], (int, float)) and isinstance(operands[-1], (int, float)):
+                dx, dy = float(operands[-2]), float(operands[-1])
+                if tok == "TD":
+                    leading = -dy
+                new_x = lm[4] + lm[0] * dx + lm[2] * dy
+                new_y = lm[5] + lm[1] * dx + lm[3] * dy
+                lm = [lm[0], lm[1], lm[2], lm[3], new_x, new_y]
+                tm = list(lm)
+            operands.clear()
+        elif tok == "T*" and in_bt:
+            dy = -leading
+            new_x = lm[4] + lm[2] * dy
+            new_y = lm[5] + lm[3] * dy
+            lm = [lm[0], lm[1], lm[2], lm[3], new_x, new_y]
+            tm = list(lm)
+            if abs(dy) < 0.1:
+                explicit_newline_pending = True
+            operands.clear()
+        elif tok == "Tm" and in_bt and len(operands) >= 6:
+            try:
+                vals = [float(x) for x in operands[-6:]]
+                tm = list(vals)
+                lm = list(vals)
+            except Exception:
+                pass
             operands.clear()
         elif tok == "Tj" and operands and isinstance(operands[-1], bytes):
             cmap = font_cmaps.get(active_font or "")
-            out_chunks.append(_decode_pdf_text_bytes(operands[-1], cmap))
+            _emit_segment(_decode_pdf_text_bytes(operands[-1], cmap))
             operands.clear()
         elif tok == "'" and operands and isinstance(operands[-1], bytes):
-            if out_chunks and not out_chunks[-1].endswith("\n"):
-                out_chunks.append("\n")
+            dy = -leading
+            lm[4] += lm[2] * dy
+            lm[5] += lm[3] * dy
+            tm = list(lm)
             cmap = font_cmaps.get(active_font or "")
-            out_chunks.append(_decode_pdf_text_bytes(operands[-1], cmap))
+            _emit_segment(_decode_pdf_text_bytes(operands[-1], cmap), force_newline=True)
             operands.clear()
         elif tok == '"' and len(operands) >= 3 and isinstance(operands[-1], bytes):
-            if out_chunks and not out_chunks[-1].endswith("\n"):
-                out_chunks.append("\n")
+            dy = -leading
+            lm[4] += lm[2] * dy
+            lm[5] += lm[3] * dy
+            tm = list(lm)
             cmap = font_cmaps.get(active_font or "")
-            out_chunks.append(_decode_pdf_text_bytes(operands[-1], cmap))
+            _emit_segment(_decode_pdf_text_bytes(operands[-1], cmap), force_newline=True)
             operands.clear()
         elif tok == "TJ" and operands and isinstance(operands[-1], list):
             cmap = font_cmaps.get(active_font or "")
+            # Concatenate string pieces + kerning gaps cleanly on the same text segment.
+            buf_parts: List[str] = []
             for item in operands[-1]:
                 if isinstance(item, bytes):
-                    out_chunks.append(_decode_pdf_text_bytes(item, cmap))
-                elif isinstance(item, (int, float)) and float(item) <= -120.0:
-                    if out_chunks and not out_chunks[-1].endswith((" ", "\n")):
-                        out_chunks.append(" ")
+                    buf_parts.append(_decode_pdf_text_bytes(item, cmap))
+                elif isinstance(item, (int, float)) and float(item) <= -180.0:
+                    if buf_parts and not buf_parts[-1].endswith((" ", "\n")):
+                        buf_parts.append(" ")
+            joined = "".join(buf_parts)
+            if joined:
+                _emit_segment(joined)
             operands.clear()
         elif tok == "Do" and operands and isinstance(operands[-1], _PdfName) and isinstance(xobjs, dict):
             xname = str(operands[-1])
@@ -695,7 +1206,11 @@ def _extract_content_text_and_media(
                             doc, f_bytes, sub_res if isinstance(sub_res, dict) else resources, depth=depth + 1
                         )
                         if sub_txt.strip():
+                            if out_chunks and not out_chunks[-1].endswith("\n"):
+                                out_chunks.append("\n")
                             out_chunks.append(sub_txt)
+                            anchor_y = None
+                            pen_x = None
                         if sub_img:
                             has_image = True
                         warnings.extend(sub_warn)
@@ -839,6 +1354,7 @@ def _ingest_pdf(data: bytes, filename: str) -> Dict[str, Any]:
             unread_pages.append({"page": pno, "why": why})
             text_blocks.append(f"=== Page {pno}: NOT READ ({why}); nothing from it is here ===\n")
 
+    acroform_present, pdf_signatures, annotations_count = inspect_pdf_signatures(doc, root, leaf_pages)
     return {
         "ok": True,
         "pages": len(leaf_pages),
@@ -847,6 +1363,10 @@ def _ingest_pdf(data: bytes, filename: str) -> Dict[str, Any]:
         "ocr_failures": ocr_failures,
         "warnings": warnings,
         "text": "\n".join(text_blocks).strip() + "\n",
+        "revisions_count": doc.revisions_count,
+        "acroform_present": acroform_present,
+        "annotations_count": annotations_count,
+        "pdf_signatures": pdf_signatures,
     }
 
 
@@ -1005,6 +1525,10 @@ def ingest_uploaded_file(
             "ocr_failures": ocr_failures,
             "parsing_warnings": warns,
             "text_preview": pdf_res["text"][:1500],
+            "pdf_revisions_count": pdf_res.get("revisions_count", 1),
+            "acroform_present": bool(pdf_res.get("acroform_present", False)),
+            "annotations_count": int(pdf_res.get("annotations_count", 0)),
+            "pdf_signatures": list(pdf_res.get("pdf_signatures") or []),
             "document": doc_obj,
         }
     )

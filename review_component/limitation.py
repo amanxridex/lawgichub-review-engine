@@ -644,7 +644,7 @@ class LimitationEngine:
             records.extend(r_list)
             findings.extend(f_list)
 
-        if roles["is_civil_appeal"]:
+        if roles.get("is_pending_civil_appeal_limitation", roles["is_civil_appeal"]):
             r_list, f_list = self._eval_civil_appeal(case, docs, events, today_dt, full_text)
             records.extend(r_list)
             findings.extend(f_list)
@@ -669,7 +669,7 @@ class LimitationEngine:
             records.extend(r_list)
             findings.extend(f_list)
 
-        if roles["is_writ_or_227"]:
+        if roles.get("is_active_writ_or_227", roles["is_writ_or_227"]):
             r_list, f_list = self._eval_writ_laches(case, docs, events, full_text)
             records.extend(r_list)
             findings.extend(f_list)

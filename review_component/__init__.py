@@ -7,7 +7,7 @@ from typing import Any, Dict, List, Optional, Sequence
 
 from .authority import AuthorityResolver
 from .budget import BudgetExceededError, BudgetGuard
-from .extractors import extract_events, infer_review_kind_and_handoff
+from .extractors import extract_events, infer_document_roles, infer_review_kind_and_handoff
 from .limitation import LimitationEngine, get_rule_capabilities
 from .llm import (
     DEFAULT_MODEL,
@@ -34,6 +34,7 @@ from .prompts import (
 from .providers import AIProvider, MockAIProvider, NullAIProvider, OpenRouterProvider
 from .rule_engine import run_legal_and_consistency_rules
 from .side import resolve_side
+from .status import build_review_status_report, classify_case_documents
 from .tools import LookupTracker, TOOL_SCHEMAS
 
 MAX_TOOL_ROUNDS = 7
@@ -145,6 +146,7 @@ def run_deterministic_pipeline(
 
     t_ext0 = time.perf_counter()
     events = extract_events(case)
+    roles = infer_document_roles(case)
     review_kind, handoff = infer_review_kind_and_handoff(case)
     side_res = resolve_side(case)
     t_ext_ms = (time.perf_counter() - t_ext0) * 1000.0
@@ -183,9 +185,25 @@ def run_deterministic_pipeline(
     prechecks = run_prechecks(case, lookups=lookups)
 
     cov_snapshot = _build_coverage(case, [])
+    calc_dicts = [r.to_dict() for r in calc_records]
     if not readable_docs:
         raw_summary = (
             "Review could not be completed because no readable text could be extracted from the attached document(s)."
+        )
+        status_report = build_review_status_report(
+            case,
+            roles=roles,
+            calc_records=calc_dicts,
+            det_findings=[],
+            public_findings=[],
+            handles_seen=tracker.handles_seen,
+            det_enabled=True,
+            det_status="unreadable_documents",
+            ai_enabled=False,
+            ai_status="offline_skipped",
+            mode="deterministic_only",
+            intended_review_kind=review_kind,
+            actual_verdict=None,
         )
         draft: Dict[str, Any] = {
             "review_kind": "could_not_review",
@@ -199,7 +217,6 @@ def run_deterministic_pipeline(
             "findings": [],
             "handoff": None,
         }
-        calc_dicts = [r.to_dict() for r in calc_records]
         processed = postprocess_review(
             case,
             draft,
@@ -217,28 +234,53 @@ def run_deterministic_pipeline(
                 "rule_capabilities": get_rule_capabilities(),
                 "calculations_count": len(calc_dicts),
                 "coverage_detail": cov_snapshot,
+                "review_status": status_report["review_status"],
+                "substantive_review_complete": False,
+                "intended_review_kind": review_kind,
+                "review_status_report": status_report,
             },
         )
     else:
-        raw_summary = _build_deterministic_summary(calc_records, det_dicts, side_res.reason)
+        has_findings = bool(det_dicts)
+        effective_verdict = "fit_with_changes" if has_findings else None
+        effective_kind = review_kind if has_findings else "could_not_review"
+        status_report = build_review_status_report(
+            case,
+            roles=roles,
+            calc_records=calc_dicts,
+            det_findings=det_dicts,
+            public_findings=det_dicts,
+            handles_seen=tracker.handles_seen,
+            det_enabled=True,
+            det_status="succeeded",
+            ai_enabled=False,
+            ai_status="offline_skipped",
+            mode="deterministic_only",
+            intended_review_kind=review_kind,
+            actual_verdict=effective_verdict,
+        )
+        raw_summary = _build_deterministic_summary(
+            calc_records,
+            det_dicts,
+            side_res.reason,
+            status_report=status_report,
+        )
         if any_unread_pages:
             raw_summary = (
                 f"{raw_summary} Note: coverage is partial because unreadable page(s) were excluded and could not be reviewed."
             ).strip()
-        has_serious = any(f.get("severity") in ("critical", "important") for f in det_dicts)
         draft = {
-            "review_kind": review_kind,
+            "review_kind": effective_kind,
             "language": ((case.get("context") or {}).get("reply_language")) or "english",
-            "verdict": "fit_with_changes" if has_serious else "fit_to_use",
+            "verdict": effective_verdict,
             "summary": raw_summary,
-            "answer": raw_summary if review_kind == "direct_answer" else None,
-            "score": {"value": 6, "out_of": 10, "basis": raw_summary} if review_kind == "score" else None,
+            "answer": raw_summary if effective_kind == "direct_answer" else None,
+            "score": {"value": 6, "out_of": 10, "basis": raw_summary} if effective_kind == "score" else None,
             "side": side_res.to_dict(),
             "coverage": [],
             "findings": [],
-            "handoff": handoff,
+            "handoff": handoff if has_findings else None,
         }
-        calc_dicts = [r.to_dict() for r in calc_records]
         processed = postprocess_review(
             case,
             draft,
@@ -248,7 +290,7 @@ def run_deterministic_pipeline(
                 "mode": "deterministic_only",
                 "deterministic_enabled": True,
                 "ai_enabled": False,
-                "partial_review": any_unread_pages,
+                "partial_review": True,
                 "deterministic_status": "succeeded",
                 "ai_status": "offline_skipped",
                 "prompt_version": PROMPT_VERSION,
@@ -256,6 +298,10 @@ def run_deterministic_pipeline(
                 "rule_capabilities": get_rule_capabilities(),
                 "calculations_count": len(calc_dicts),
                 "coverage_detail": cov_snapshot,
+                "review_status": status_report["review_status"],
+                "substantive_review_complete": status_report["substantive_review_complete"],
+                "intended_review_kind": review_kind,
+                "review_status_report": status_report,
             },
         )
     processed = _localize_offline_output(case, processed)
@@ -293,19 +339,41 @@ def _build_deterministic_summary(
     calc_records: List[CalculationRecord],
     det_findings: List[Dict[str, Any]],
     side_reason: str,
+    status_report: Optional[Dict[str, Any]] = None,
 ) -> str:
     parts: List[str] = []
     crit_n = sum(1 for f in det_findings if f.get("severity") == "critical")
     imp_n = sum(1 for f in det_findings if f.get("severity") == "important")
     min_n = sum(1 for f in det_findings if f.get("severity") == "minor")
+    r_status = (status_report or {}).get("review_status") or "review_incomplete"
+    cls_info = (status_report or {}).get("document_classification") or {}
+    auth_info = (status_report or {}).get("authority_verification") or {}
+
     if det_findings:
         parts.append(
-            f"Deterministic legal verification identified {len(det_findings)} issue(s) "
-            f"({crit_n} critical, {imp_n} important, {min_n} minor)."
+            f"Partial deterministic legal review ({r_status}) identified {len(det_findings)} issue(s) "
+            f"({crit_n} critical, {imp_n} important, {min_n} minor); AI substantive review was skipped (ai_status=offline_skipped)."
+        )
+    elif r_status == "unsupported_document_type":
+        parts.append(
+            f"Document parsed completely, but substantive legal review could not be performed offline ({r_status}): "
+            f"classified as {cls_info.get('primary_type', 'unsupported document')} "
+            f"({cls_info.get('sub_type', '')}); 0 applicable deterministic findings/calculations ran, "
+            f"authority verification is {auth_info.get('status', 'not_performed')}, and AI review was skipped (ai_status=offline_skipped). "
+            "Zero findings does NOT indicate that the document is legally sound or fit to use."
+        )
+    elif r_status == "partially_reviewed":
+        parts.append(
+            f"Partial deterministic checks executed ({len(calc_records)} calculation(s), 0 findings), "
+            f"but full substantive legal review did not run (ai_status=offline_skipped; authority={auth_info.get('status', 'not_performed')}). "
+            "No fit_to_use verdict is issued without substantive review."
         )
     else:
         parts.append(
-            "Code-first deterministic checks completed with no automated statutory or structural defect triggered."
+            f"Document text was parsed cleanly ({r_status}), but substantive legal review did not occur: "
+            f"0 deterministic findings triggered (calculations_count={len(calc_records)}), "
+            f"authority verification is {auth_info.get('status', 'not_performed')}, and AI review was skipped (ai_status=offline_skipped). "
+            "Zero findings does NOT indicate legal fitness or fit_to_use."
         )
     expired_lims = [r for r in calc_records if r.is_time_barred]
     if expired_lims:
@@ -472,10 +540,27 @@ def review(
                     }
                 )
             return out_det
+        err_status_rep = build_review_status_report(
+            case,
+            calc_records=[],
+            det_findings=[],
+            public_findings=[],
+            handles_seen=set(),
+            det_enabled=True,
+            det_status="failed",
+            ai_enabled=False,
+            ai_status="offline_skipped",
+            ai_error=det_error,
+            mode="deterministic_only",
+            intended_review_kind="full",
+            actual_verdict=None,
+        )
         err_det = {
             "review_kind": "could_not_review",
             "language": want_lang,
+            "verdict": None,
             "summary": _sanitise_law_marks(f"Deterministic pipeline error in offline mode: {det_error}", set()),
+            "findings": [],
             "handoff": None,
             "metadata": {
                 "mode": "deterministic_only",
@@ -485,6 +570,9 @@ def review(
                 "deterministic_status": "failed",
                 "deterministic_error": det_error,
                 "ai_status": "offline_skipped",
+                "review_status": err_status_rep["review_status"],
+                "substantive_review_complete": False,
+                "review_status_report": err_status_rep,
             },
         }
         if telemetry_out is not None:
@@ -942,9 +1030,33 @@ def review(
             audit_out=post_audit,
             disable_deterministic_overrides=(resolved_mode == "ai_only"),
         )
+        final_meta = dict(final_out.get("metadata") or {})
+        eff_ai_stat = final_meta.get("ai_status") or ai_stat
+        status_rep = build_review_status_report(
+            case,
+            calc_records=det_calcs if det_enabled else [],
+            det_findings=det_dicts if det_enabled else [],
+            public_findings=final_out.get("findings") or [],
+            handles_seen=tracker.handles_seen,
+            det_enabled=det_enabled,
+            det_status=det_status,
+            ai_enabled=True,
+            ai_status=eff_ai_stat,
+            ai_error=final_meta.get("ai_error"),
+            mode=resolved_mode,
+            intended_review_kind=final_out.get("review_kind") or "full",
+            actual_verdict=final_out.get("verdict"),
+        )
+        final_meta["review_status"] = status_rep["review_status"]
+        final_meta["substantive_review_complete"] = status_rep["substantive_review_complete"]
+        final_meta["intended_review_kind"] = status_rep["intended_review_kind"]
+        final_meta["review_status_report"] = status_rep
+        if not status_rep["substantive_review_complete"]:
+            final_meta["partial_review"] = True
+        final_out["metadata"] = final_meta
     elif resolved_mode == "hybrid" and det_pipe is not None:
         det_out = dict(det_pipe["output"])
-        has_det_substance = bool(det_out.get("findings")) or bool(det_calcs)
+        has_det_substance = bool(det_out.get("findings"))
         if has_det_substance:
             meta = dict(det_out.get("metadata") or {})
             meta.update(
@@ -962,6 +1074,24 @@ def review(
                     "ai_error": ai_error,
                 }
             )
+            status_rep = build_review_status_report(
+                case,
+                calc_records=det_calcs,
+                det_findings=det_dicts,
+                public_findings=det_out.get("findings") or [],
+                handles_seen=tracker.handles_seen,
+                det_enabled=True,
+                det_status="succeeded",
+                ai_enabled=True,
+                ai_status=ai_status_detail,
+                ai_error=ai_error,
+                mode="hybrid",
+                intended_review_kind=det_out.get("review_kind") or "full",
+                actual_verdict=det_out.get("verdict"),
+            )
+            meta["review_status"] = status_rep["review_status"]
+            meta["substantive_review_complete"] = False
+            meta["review_status_report"] = status_rep
             det_out["metadata"] = meta
             if want_lang == "english":
                 det_out["summary"] = (
@@ -973,10 +1103,28 @@ def review(
             if want_lang != "english":
                 tpl = _LOCALIZED_OFFLINE_TEMPLATES.get(want_lang)
                 err_msg = tpl["summary_clean"] if tpl else f"error ({want_lang})"
+            status_rep = build_review_status_report(
+                case,
+                calc_records=det_calcs,
+                det_findings=[],
+                public_findings=[],
+                handles_seen=tracker.handles_seen,
+                det_enabled=True,
+                det_status="succeeded_no_findings",
+                ai_enabled=True,
+                ai_status=ai_status_detail,
+                ai_error=ai_error,
+                mode="hybrid",
+                intended_review_kind=det_out.get("metadata", {}).get("intended_review_kind") or "full",
+                actual_verdict=None,
+            )
             final_out = {
                 "review_kind": "could_not_review",
                 "language": want_lang,
+                "verdict": None,
                 "summary": _sanitise_law_marks(err_msg, tracker.handles_seen),
+                "coverage": _build_coverage(case, []),
+                "findings": [],
                 "handoff": None,
                 "metadata": {
                     "mode": "hybrid",
@@ -991,6 +1139,10 @@ def review(
                     "ai_status": ai_status_detail,
                     "ai_error": ai_error,
                     "rule_capabilities": get_rule_capabilities(),
+                    "calculations_count": len(det_calcs),
+                    "review_status": status_rep["review_status"],
+                    "substantive_review_complete": False,
+                    "review_status_report": status_rep,
                 },
             }
     else:
@@ -1003,10 +1155,28 @@ def review(
         if want_lang != "english":
             tpl = _LOCALIZED_OFFLINE_TEMPLATES.get(want_lang)
             reason_msg = tpl["summary_clean"] if tpl else f"error ({want_lang})"
+        status_rep = build_review_status_report(
+            case,
+            calc_records=[],
+            det_findings=[],
+            public_findings=[],
+            handles_seen=tracker.handles_seen,
+            det_enabled=det_enabled,
+            det_status=det_status,
+            ai_enabled=True,
+            ai_status=ai_status_detail,
+            ai_error=ai_error,
+            mode=resolved_mode,
+            intended_review_kind="full",
+            actual_verdict=None,
+        )
         final_out = {
             "review_kind": "could_not_review",
             "language": want_lang,
+            "verdict": None,
             "summary": _sanitise_law_marks(reason_msg, tracker.handles_seen),
+            "coverage": _build_coverage(case, []),
+            "findings": [],
             "handoff": None,
             "metadata": {
                 "mode": resolved_mode,
@@ -1021,6 +1191,9 @@ def review(
                 "deterministic_error": det_error,
                 "ai_status": ai_status_detail,
                 "ai_error": ai_error,
+                "review_status": status_rep["review_status"],
+                "substantive_review_complete": False,
+                "review_status_report": status_rep,
             },
         }
 

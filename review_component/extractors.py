@@ -332,6 +332,49 @@ def infer_review_kind_and_handoff(case: Dict[str, Any]) -> Tuple[str, Optional[D
     return "full", handoff
 
 
+def _doc_is_judgment_or_order(doc: Dict[str, Any]) -> Tuple[bool, bool]:
+    """Return `(is_judgment_or_order, is_supreme_court_judgment)` for a single document."""
+    raw = doc.get("text") or ""
+    clean = re.sub(r"(?m)^=== Page \d+(?: ===|: NOT READ .*===)\s*", "", raw).strip()
+    head = clean[:2500]
+    head_low = head.lower()
+    tail_low = clean[-1800:].lower() if len(clean) > 1800 else head_low
+    name_low = (doc.get("name") or "").lower()
+
+    has_judgment_signal = bool(
+        re.search(
+            r"\b(?:j\s*u\s*d\s*g\s*m\s*e\s*n\s*t|reportable|coram\s*:|per\s+curiam|"
+            r"leave\s+granted\.?|pronounced\s+in\s+(?:the\s+)?open\s+court|"
+            r"called\s+on\s+for\s+pronouncement)\b",
+            head_low + "\n" + tail_low,
+        )
+        or re.search(r"in\s+the\s+supreme\s+court\s+of\s+india", head_low)
+        or re.search(r"(?:^|\n)\s*[A-Z][A-Z .]{2,30},\s*J\.\s*(?:$|\n)", head)
+        or re.search(r"\b(?:appeal|appeals)\s+(?:is|are)\s+(?:allowed|dismissed|disposed\s+of)\b", tail_low)
+    )
+    has_court_order_header = bool(
+        (any(k in head_low for k in ("order", "judgment", "decree", "pronounced in open court"))
+         and any(k in head_low for k in ("hon'ble", "judge", "magistrate", "tribunal", "court of", "supreme court")))
+        or ("judgment" in name_low or "order" in name_low)
+    )
+    looks_like_draft_pleading_or_appeal_filing = bool(
+        re.search(
+            r"\b(?:written\s+statement|para-?wise\s+reply|petitioner\s+most\s+respectfully\s+sheweth|"
+            r"objections\s+to\s+the|first\s+appeal\s+(?:under|before)|appeal\s+under\s+section\s+96|"
+            r"memorandum\s+of\s+(?:appeal|first\s+appeal)|note\s+(?:for|to)\s+counsel|"
+            r"copy\s+application\s+presented)\b",
+            clean.lower(),
+        )
+    )
+    is_sc = bool(
+        re.search(r"in\s+the\s+supreme\s+court\s+of\s+india", head_low)
+        and (has_judgment_signal or has_court_order_header)
+        and not looks_like_draft_pleading_or_appeal_filing
+    )
+    is_judg = bool((has_judgment_signal or has_court_order_header) and not looks_like_draft_pleading_or_appeal_filing)
+    return is_judg, is_sc
+
+
 def infer_document_roles(case: Dict[str, Any]) -> Dict[str, Any]:
     """Identify general legal domain and document types present in the case bundle."""
     docs = case.get("documents") or []
@@ -340,26 +383,92 @@ def infer_document_roles(case: Dict[str, Any]) -> Dict[str, Any]:
     all_low = (combined + "\n" + req_text).lower()
 
     has_court_order = False
+    is_sc_judgment = False
+    all_docs_judgments = bool(docs)
     for d in docs:
-        head = (d.get("text") or "")[:900].lower()
-        name = (d.get("name") or "").lower()
-        if any(k in head for k in ("order", "judgment", "decree", "pronounced in open court")) and any(
-            k in head for k in ("hon'ble", "judge", "magistrate", "tribunal", "court of")
-        ):
+        is_j, is_sc = _doc_is_judgment_or_order(d)
+        if is_j:
             has_court_order = True
-        if "judgment" in name or "order" in name:
-            has_court_order = True
+        else:
+            all_docs_judgments = False
+        if is_sc:
+            is_sc_judgment = True
+
+    first_raw = (docs[0].get("text") or "") if docs else ""
+    first_page1 = re.split(r"(?m)^=== Page 2\b", first_raw, maxsplit=1)[0]
+    first_head = re.sub(r"(?m)^=== Page \d+ ===\s*", "", first_page1)[:1200].lower()
+    is_final_judgment_or_order = bool(docs and all_docs_judgments and has_court_order)
+
+    is_civil_appeal = bool(
+        re.search(
+            r"\b(?:decree|first\s+appeal|section\s+96|o\.s\.|original\s+suit|"
+            r"junior\s+civil\s+judge|senior\s+civil\s+judge|"
+            r"civil\s+appeal(?:\s+no\.?)?|civil\s+appellate\s+jurisdiction|"
+            r"arising\s+out\s+of\s+s\.?l\.?p\.?\s*\(\s*c\s*\))\b",
+            all_low,
+        )
+    )
+    # Article 116 filing limitation applies to pending lower-court / High Court first appeals,
+    # NOT already-decided Supreme Court Civil Appeal judgments.
+    is_decided_sc_appeal = bool(is_sc_judgment and is_final_judgment_or_order)
+    is_pending_civil_appeal_limitation = bool(
+        is_civil_appeal
+        and not is_decided_sc_appeal
+        and not (
+            is_final_judgment_or_order
+            and re.search(r"\b(?:appeal|appeals)\s+(?:is|are)\s+(?:allowed|dismissed|disposed\s+of)\b", all_low)
+            and not re.search(r"\b(?:copy\s+application|first\s+appeal|advise\s+on\s+(?:first\s+)?appeal)\b", all_low)
+        )
+    )
+
+    raw_writ_mention = bool(re.search(r"\b(?:article\s+226|article\s+227|writ\s+petition|miscellaneous\s+petition)\b", all_low))
+    header_is_active_writ = bool(
+        re.search(
+            r"\b(?:writ\s+petition\s*(?:\([^)]+\))?\s+no\.|w\.?p\.?\s*\(?(?:c|civil|crl)?\)?\s+no\.|"
+            r"miscellaneous\s+petition\s+no\.|petition\s+under\s+article\s+22[67])\b",
+            first_head,
+        )
+    )
+    # A finalized Supreme Court / Civil Appeal judgment mentioning an earlier HC writ petition is NOT an active writ!
+    if is_final_judgment_or_order and (is_sc_judgment or is_civil_appeal) and not header_is_active_writ:
+        is_active_writ_or_227 = False
+    else:
+        is_active_writ_or_227 = raw_writ_mention
+
+    is_pleading_reply = bool(re.search(r"\b(?:written\s+statement|objections|para-?wise|parawise\s+reply|reply\s+to\s+the\s+i\.?a)\b", all_low))
+    is_pleading_or_application = bool(
+        not is_final_judgment_or_order
+        and (
+            is_pleading_reply
+            or re.search(r"\b(?:plaint|petition|application|affidavit|written\s+statement|bail\s+application|discharge\s+application)\b", first_head)
+        )
+    )
+    is_legal_notice = bool(
+        not is_final_judgment_or_order
+        and re.search(r"\b(?:legal\s+notice|statutory\s+notice|demand\s+notice|show\s+cause\s+notice)\b", first_head)
+    )
+    is_agreement = bool(
+        not is_final_judgment_or_order
+        and re.search(r"\b(?:this\s+(?:deed|agreement|mou|memorandum\s+of\s+understanding|lease)|executed\s+(?:at|on))\b", first_head)
+    )
 
     return {
         "is_income_tax": bool(re.search(r"\b(?:income-tax|270a|275\(1\)|246a|249\(|cit\(a\)|faceless penalty)\b", all_low)),
-        "is_civil_appeal": bool(re.search(r"\b(?:decree|first appeal|section 96|o\.s\.|original suit|junior civil judge|senior civil judge)\b", all_low)),
+        "is_civil_appeal": is_civil_appeal,
+        "is_pending_civil_appeal_limitation": is_pending_civil_appeal_limitation,
+        "is_supreme_court_judgment": is_sc_judgment,
+        "is_final_judgment_or_order": is_final_judgment_or_order,
         "is_arbitration": bool(re.search(r"\b(?:arbitral\s+award|section\s+34[^\n]{0,40}arbitration|arbitration\s+and\s+conciliation\s+act)\b", all_low)),
-        "is_writ_or_227": bool(re.search(r"\b(?:article\s+226|article\s+227|writ\s+petition|miscellaneous\s+petition)\b", all_low)),
+        "is_writ_or_227": is_active_writ_or_227,
+        "is_active_writ_or_227": is_active_writ_or_227,
         "is_criminal": bool(re.search(r"\b(?:bail|fir|cr\.?p\.?c|bnss|ipc|bns|accused|complainant|discharge|section\s+262|section\s+230|magistrate)\b", all_low)),
         "is_ni_138": bool(re.search(r"\b(?:section\s+138|negotiable\s+instruments|dishonour|cheque\s+return\s+memo)\b", all_low)),
         "is_lease": bool(re.search(r"\b(?:lease|tenancy|rent\s+agreement|lessor|lessee|landlord|tenant)\b", all_low)),
         "is_contract": bool(re.search(r"\b(?:agreement|contract\s+price|indemnify|indemnification|clause\s+\d+|distributor|contractor)\b", all_low)),
-        "is_pleading_reply": bool(re.search(r"\b(?:written\s+statement|objections|para-?wise|parawise\s+reply|reply\s+to\s+the\s+i\.?a)\b", all_low)),
+        "is_pleading_reply": is_pleading_reply,
+        "is_pleading_or_application": is_pleading_or_application,
+        "is_legal_notice": is_legal_notice,
+        "is_agreement": is_agreement,
         "is_labour_ss": bool(re.search(r"\b(?:social\s+security|provident\s+fund|\bepf\b|\besi\b|agency\s+workers|contract\s+workers|minimum\s+number\s+of\s+employees)\b", all_low)),
         "has_pocso_signal": bool(
             re.search(r"\b(?:minor|girl\s+trainee|child|\b1[0-7]-year-old|\b(?:10|11|12|13|14|15|16|17)\s+years?\s+old)\b", all_low)
@@ -377,6 +486,13 @@ def infer_document_roles(case: Dict[str, Any]) -> Dict[str, Any]:
 # ── Typed Date & Procedural Event Extraction ──
 
 
+_TENANCY_CONTEXT_RE = re.compile(
+    r"\b(?:lease|tenancy|tenant|landlord|lessor|lessee|rent\s+agreement|"
+    r"demised\s+premises|leave\s+and\s+licen[cs]e|monthly\s+rent|leasehold|rental\s+period)\b",
+    re.IGNORECASE,
+)
+
+
 def extract_events(case: Dict[str, Any]) -> List[DateEvent]:
     """Extract typed legal events with dates, PDF page numbers, and verbatim quotes."""
     events: List[DateEvent] = []
@@ -385,6 +501,8 @@ def extract_events(case: Dict[str, Any]) -> List[DateEvent]:
     for doc in docs:
         did = doc["id"]
         text = doc.get("text") or ""
+        doc_is_judgment, _ = _doc_is_judgment_or_order(doc)
+        doc_has_tenancy = bool(_TENANCY_CONTEXT_RE.search(text))
         # Evaluate line-by-line and sentence-window for clean event classification.
         for line_m in re.finditer(r"[^\n]+", text):
             line = line_m.group(0)
@@ -394,6 +512,8 @@ def extract_events(case: Dict[str, Any]) -> List[DateEvent]:
             if not date_matches:
                 continue
             low = line.lower()
+            nearby = text[max(0, line_start - 350) : min(len(text), line_m.end() + 250)]
+            has_tenancy_ctx = doc_has_tenancy and bool(_TENANCY_CONTEXT_RE.search(nearby))
 
             for dm in date_matches:
                 raw_tok = dm.group(0)
@@ -412,8 +532,16 @@ def extract_events(case: Dict[str, Any]) -> List[DateEvent]:
                         w_lo = w_lo + last_sep + 1
                 win = line[w_lo:w_hi].lower()
                 ctx = win if (len(date_matches) > 1 and "|" not in line) else low
+                local_pre = line[max(0, dm.start() - 75) : dm.start()].lower()
 
-                ev_type = _classify_event_type(ctx, dm.start(), line)
+                ev_type = _classify_event_type(
+                    ctx,
+                    dm.start(),
+                    line,
+                    local_pre=local_pre,
+                    doc_is_judgment=doc_is_judgment,
+                    has_tenancy_context=has_tenancy_ctx,
+                )
                 if not ev_type:
                     # Keep generic dated event only when relevant to key legal transitions
                     ev_type = "dated_event"
@@ -434,7 +562,15 @@ def extract_events(case: Dict[str, Any]) -> List[DateEvent]:
     return events
 
 
-def _classify_event_type(ctx: str, dm_pos: int, full_line: str) -> Optional[str]:
+def _classify_event_type(
+    ctx: str,
+    dm_pos: int,
+    full_line: str,
+    *,
+    local_pre: Optional[str] = None,
+    doc_is_judgment: bool = False,
+    has_tenancy_context: Optional[bool] = None,
+) -> Optional[str]:
     """Classify legal procedural role of a date token from its local window."""
     # Certified copy endorsement stamp events (Civil/High Court copies)
     if re.search(
@@ -479,8 +615,10 @@ def _classify_event_type(ctx: str, dm_pos: int, full_line: str) -> Optional[str]
     if re.search(r"application\s+(?:under\s+section\s+34|to\s+set\s+aside[^\n]{0,30}award)\s+(?:was\s+|is\s+)?(?:filed|presented|dated)|set[- ]aside\s+(?:petition|application)\s+filed", ctx):
         return "set_aside_filed"
 
-    # Extract signature/footer Date: DD.MM.YYYY lines on applications/petitions
+    # Extract signature/footer Date: DD.MM.YYYY lines on applications/petitions — NEVER on court judgments!
     if re.match(r"^\s*date\s*:\s*\d", full_line, re.I):
+        if doc_is_judgment or re.search(r"\b(?:called\s+on\s+for\s+pronouncement|pronounce[d]?|supreme\s+court|coram)\b", full_line, re.I):
+            return "judgment_date"
         return "application_date"
 
     # Criminal procedure: BNSS 230 / discharge / FIR / complaint / proceeding / incident
@@ -493,7 +631,7 @@ def _classify_event_type(ctx: str, dm_pos: int, full_line: str) -> Optional[str]
         ctx,
     ):
         return "proceeding_commencement"
-    if re.search(r"application\s+is\s+dated|discharge\s+application.*dated|dated\s+this", ctx):
+    if re.search(r"application\s+is\s+dated|discharge\s+application.*dated|dated\s+this", ctx) and not doc_is_judgment:
         return "application_date"
     if re.search(
         r"(?:alleged\s+incident|date\s+of\s+(?:incident|occurrence|offence|assault)|"
@@ -519,10 +657,12 @@ def _classify_event_type(ctx: str, dm_pos: int, full_line: str) -> Optional[str]
     if re.search(r"notice\s+(?:was\s+)?(?:received|delivered|served)", ctx):
         return "demand_notice_received"
 
-    # Lease / tenancy start and end markers
-    if re.search(r"commenc(?:e|ing)\s+from|w\.e\.f\.|period\s+of.*from", ctx):
+    # Lease / tenancy start and end markers — require lease/tenancy context!
+    tenancy_ok = bool(_TENANCY_CONTEXT_RE.search(full_line)) if has_tenancy_context is None else bool(has_tenancy_context)
+    pre_win = local_pre if local_pre is not None else (ctx[:dm_pos] if len(ctx) > dm_pos else ctx)
+    if tenancy_ok and re.search(r"commenc(?:e|ing)\s+from|w\.e\.f\.|period\s+of.*from", ctx):
         return "tenancy_start"
-    if re.search(r"(?:ending\s+on|expir(?:e|ing)\s+on|up\s*to|till)\s*$", ctx[:dm_pos] if len(ctx) > dm_pos else ctx):
+    if tenancy_ok and re.search(r"(?:ending\s+on|expir(?:e|ing)\s+on|up\s*to|till|until)\s*$", pre_win):
         return "tenancy_end"
 
     # Termination / relieving / dismissal (service/limitation)

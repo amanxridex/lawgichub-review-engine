@@ -604,24 +604,45 @@
     }
 
     /* Coverage Table */
+    .table-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+    }
     table.cov-table {
       width: 100%;
+      min-width: 640px;
       border-collapse: collapse;
       font-size: 13px;
+      font-variant-numeric: tabular-nums;
     }
     table.cov-table th, table.cov-table td {
       text-align: left;
-      padding: 9px 10px;
+      padding: 9px 11px;
       border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
       vertical-align: top;
     }
+    table.cov-table th:last-child, table.cov-table td:last-child {
+      border-right: none;
+    }
+    table.cov-table tbody tr:last-child td {
+      border-bottom: none;
+    }
     table.cov-table th {
-      font-size: 11.5px;
+      font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
       background: var(--bg);
-      font-weight: 600;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    table.cov-table td.cov-col-compact {
+      white-space: nowrap;
     }
 
     .mono { font-family: var(--mono); }
@@ -785,6 +806,7 @@
 
           <div class="side-row hidden" id="sideDetailRow"></div>
           <div class="side-row hidden" id="handoffDetailRow"></div>
+          <div id="reviewScopeDetails" style="margin-top: 12px;"></div>
         </div>
 
         <!-- Findings -->
@@ -945,6 +967,10 @@
         const prevDiv = u.text_preview
           ? `<div id="prev_${esc(u.upload_id)}" class="preview-box hidden">${esc(u.text_preview)}</div>`
           : "";
+        const sigs = u.pdf_signatures || [];
+        const sigNote = sigs.length
+          ? `<div style="margin-top: 6px; font-size: 11.5px; color: var(--ink-secondary);"><strong>PDF Digital Signature Metadata (cryptographically unverified):</strong> ${sigs.map((s) => `${esc(s.signer_name || s.field_name || "Sig")} (Page ${s.page || "?"}, ${esc(s.subfilter || "Sig")})`).join("; ")}</div>`
+          : "";
         return `
           <div class="file-item" data-upload-id="${esc(u.upload_id)}">
             <div class="file-top">
@@ -954,6 +980,7 @@
               </div>
               ${statusBadgeHtml(u)}
             </div>
+            ${sigNote}
             ${warnHtml}
             ${errHtml}
             <div class="file-actions">
@@ -1042,23 +1069,47 @@
       const tel = data.telemetry || {};
       const findings = data.findings || [];
 
-      // Partial coverage / warning banner
+      // Partial coverage / trustworthy scope disclosure banner
       const partialMsgs = [];
+      const seenMsgs = new Set();
+      const pushMsg = (m) => {
+        if (m && !seenMsgs.has(m)) {
+          seenMsgs.add(m);
+          partialMsgs.push(m);
+        }
+      };
       if ((cov.documents_skipped || []).length) {
-        partialMsgs.push(`${cov.documents_skipped.length} uploaded file(s) skipped due to parse failure or unsupported format.`);
+        pushMsg(`${cov.documents_skipped.length} uploaded file(s) skipped due to parse failure or unsupported format.`);
       }
       if (ov.pages_unread_count > 0) {
-        partialMsgs.push(`${ov.pages_unread_count} page(s) were not read (no OCR / unreadable text) and are excluded from review.`);
+        pushMsg(`${ov.pages_unread_count} page(s) were not read (no OCR / unreadable text) and are excluded from review.`);
       }
       if (!ov.validate_pass) {
-        partialMsgs.push(`Schema validation flagged ${(ov.validate_errors || []).length} issue(s).`);
+        pushMsg(`Schema validation flagged ${(ov.validate_errors || []).length} issue(s).`);
       }
       if (ov.ai_error) {
-        partialMsgs.push(`AI layer message: ${ov.ai_error}`);
+        pushMsg(`AI layer message: ${ov.ai_error}`);
       }
+      if (ov.review_status === "unsupported_document_type") {
+        pushMsg("Unsupported document type for offline deterministic rules: text extraction succeeded, but legal merits remain unreviewed.");
+      }
+      if (ov.ai_status && ov.ai_status !== "succeeded") {
+        pushMsg(`AI execution did not run or did not complete (ai_status=${ov.ai_status}).`);
+      }
+      if ((ov.calculations_count || 0) === 0 && findings.length === 0) {
+        pushMsg("0 applicable deterministic legal calculations ran and 0 defects were triggered — zero findings does NOT confirm legal validity.");
+      }
+      if (["not_performed", "prefetched_unused", "unresolved"].includes(ov.authority_verification_status)) {
+        pushMsg(`Statutory/precedent authority verification was incomplete or unused (status=${ov.authority_verification_status}).`);
+      }
+      if (!ov.substantive_review_complete) {
+        pushMsg(`Substantive legal review status: ${ov.review_status || "review_incomplete"} (complete parsing does not equal complete legal review).`);
+      }
+      (ov.disclosure_reasons || []).forEach((r) => pushMsg(r));
+
       const bannerEl = $("partialBanner");
       if (partialMsgs.length) {
-        bannerEl.innerHTML = `<strong>Coverage &amp; Execution Disclosure:</strong> ${partialMsgs.map(esc).join(" ")}`;
+        bannerEl.innerHTML = `<strong>Truthful Review Scope &amp; Limitations Notice (${esc(ov.review_status || "review_incomplete")}):</strong><ul style="margin: 6px 0 0 18px; padding: 0;">${partialMsgs.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>`;
         bannerEl.classList.remove("hidden");
       } else {
         bannerEl.classList.add("hidden");
@@ -1066,13 +1117,16 @@
 
       // Overview header + badges
       $("reviewIdSubline").textContent = `Review ID: ${data.review_id} · Mode: ${data.mode} · Completed ${new Date(data.created_at_utc).toLocaleString()}`;
+      const rStat = ov.review_status || "review_incomplete";
+      const rStatBadgeCls = rStat === "substantively_reviewed" ? "b-ok" : (rStat === "partially_reviewed" ? "b-imp" : "b-crit");
+      const rStatBadge = `<span class="badge ${rStatBadgeCls}">Review Status: ${esc(rStat)}</span>`;
       const vBadge = ov.verdict
         ? `<span class="badge ${ov.verdict === "fit_to_use" ? "b-ok" : ov.verdict === "fit_with_changes" ? "b-imp" : "b-crit"}">Verdict: ${esc(ov.verdict)}</span>`
-        : `<span class="badge b-crit">Status: ${esc(ov.review_kind)}</span>`;
+        : `<span class="badge b-crit">Verdict: Not Issued (${esc(rStat)})</span>`;
       const fitBadge = ov.validate_pass
         ? `<span class="badge b-ok">Schema Valid</span>`
         : `<span class="badge b-crit">Validation Issue</span>`;
-      $("overviewBadges").innerHTML = `${vBadge}${fitBadge}`;
+      $("overviewBadges").innerHTML = `${rStatBadge}${vBadge}${fitBadge}`;
 
       const sideObj = ov.side || {};
       const sideText = sideObj.reviewed_for
@@ -1080,16 +1134,43 @@
         : (sideObj.how ? `Neutral (${sideObj.how})` : "Not applicable");
       const procMs = ov.processing_time_ms != null ? `${Number(ov.processing_time_ms).toFixed(1)} ms` : "—";
       const aiModelStr = ov.model_id ? `${ov.model_id}` : "None (Deterministic Only)";
+      const docCls = ov.document_classification || {};
+      const docTypeStr = docCls.primary_type ? `${docCls.primary_type}${docCls.sub_type ? ` (${docCls.sub_type})` : ""}` : "unclassified";
+      const extStatStr = `${ov.pages_read_count} read · ${ov.pages_unread_count} unread (${ov.text_extraction_status || "unknown"})`;
+      const authStr = `${ov.authority_verification_status || "not_performed"} (${ov.handles_seen_count || 0} prefetched/seen)`;
 
       $("overviewGrid").innerHTML = `
-        <div class="stat-tile"><div class="stat-label">Review Status</div><div class="stat-val">${esc(ov.review_kind || "—")}</div></div>
-        <div class="stat-tile"><div class="stat-label">Verdict</div><div class="stat-val">${esc(ov.verdict || "N/A")}</div></div>
-        <div class="stat-tile"><div class="stat-label">Reviewed Party / Side</div><div class="stat-val">${esc(sideText)}</div></div>
-        <div class="stat-tile"><div class="stat-label">Documents Processed</div><div class="stat-val">${ov.documents_processed} / ${ov.documents_uploaded}</div></div>
-        <div class="stat-tile"><div class="stat-label">Pages Read / Unread</div><div class="stat-val">${ov.pages_read_count} read &middot; ${ov.pages_unread_count} unread</div></div>
-        <div class="stat-tile"><div class="stat-label">Processing Time</div><div class="stat-val mono">${esc(procMs)}</div></div>
-        <div class="stat-tile"><div class="stat-label">AI Model Used</div><div class="stat-val mono">${esc(aiModelStr)}</div></div>
-        <div class="stat-tile"><div class="stat-label">AI Status</div><div class="stat-val mono">${esc(ov.ai_status || "—")}</div></div>
+        <div class="stat-tile"><div class="stat-label">Legal Review Status</div><div class="stat-val mono">${esc(rStat)}</div></div>
+        <div class="stat-tile"><div class="stat-label">Verdict</div><div class="stat-val">${esc(ov.verdict || "Not Reviewed (Incomplete)")}</div></div>
+        <div class="stat-tile"><div class="stat-label">Document Classification</div><div class="stat-val mono">${esc(docTypeStr)}</div></div>
+        <div class="stat-tile"><div class="stat-label">Text Extraction Coverage</div><div class="stat-val">${esc(extStatStr)}</div></div>
+        <div class="stat-tile"><div class="stat-label">Deterministic Checks</div><div class="stat-val mono">${ov.calculations_count || 0} calcs &middot; ${findings.length} findings</div></div>
+        <div class="stat-tile"><div class="stat-label">Authority Verification</div><div class="stat-val mono">${esc(authStr)}</div></div>
+        <div class="stat-tile"><div class="stat-label">AI Execution</div><div class="stat-val mono">${esc(ov.ai_status || "—")} (${esc(aiModelStr)})</div></div>
+        <div class="stat-tile"><div class="stat-label">Reviewed Side &amp; Latency</div><div class="stat-val">${esc(sideText)} &middot; <span class="mono">${esc(procMs)}</span></div></div>
+      `;
+
+      const rep = ov.review_status_report || {};
+      const appList = rep.checks_applicable || [];
+      const skipList = rep.checks_skipped || [];
+      const execObj = rep.checks_executed || {};
+      $("reviewScopeDetails").innerHTML = `
+        <details style="border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; background: var(--bg);">
+          <summary style="cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--ink);">
+            9-Dimension Review Scope Breakdown (Applicable: ${appList.length} · Executed Calcs: ${execObj.calculations_count || 0} · Skipped Checks: ${skipList.length})
+          </summary>
+          <div style="margin-top: 10px; font-size: 12px; display: grid; gap: 6px;">
+            <div><strong>1. Ingestion:</strong> ${esc((rep.ingestion || {}).status || "—")} (${esc(ov.documents_processed)}/${esc(ov.documents_uploaded)} docs)</div>
+            <div><strong>2. Text Extraction:</strong> ${esc((rep.text_extraction || {}).status || "—")} (${esc(ov.pages_read_count)} read, ${esc(ov.pages_unread_count)} unread)</div>
+            <div><strong>3. Classification:</strong> ${esc(docCls.classification_basis || docTypeStr)} (Deterministic supported: ${docCls.supported_for_deterministic_review ? "Yes" : "No"})</div>
+            <div><strong>4. Applicable Deterministic Rules (${appList.length}):</strong> ${appList.length ? esc(appList.map((c) => c.rule_id).join(", ")) : "None"}</div>
+            <div><strong>5. Executed Checks:</strong> ${esc(execObj.calculations_count || 0)} limitation/rule calc(s); structural scans: ${esc((execObj.structural_scans_run || []).join(", ") || "None")}</div>
+            <div><strong>6. Skipped Checks (${skipList.length}):</strong> ${skipList.length ? `<ul style="margin: 4px 0 0 18px; padding: 0;">${skipList.map((s) => `<li><span class="mono">${esc(s.rule_id)}</span>: ${esc(s.reason)}</li>`).join("")}</ul>` : "None"}</div>
+            <div><strong>7. Authority Verification:</strong> ${esc((rep.authority_verification || {}).detail || authStr)}</div>
+            <div><strong>8. AI Status:</strong> ${esc((rep.ai_execution || {}).ai_status || ov.ai_status || "—")}</div>
+            <div><strong>9. Substantive Completeness:</strong> ${ov.substantive_review_complete ? "Complete" : "Incomplete"} (${esc(rStat)})</div>
+          </div>
+        </details>
       `;
 
       $("overviewSummary").textContent = ov.summary || "No summary produced.";
@@ -1205,6 +1286,27 @@
       if (state.reviewResult) renderFindingsSection(state.reviewResult.findings || []);
     };
 
+    function formatPageRanges(pages) {
+      if (!Array.isArray(pages) || !pages.length) return "None";
+      const nums = Array.from(new Set(pages.map((x) => Number(x)).filter((n) => Number.isInteger(n) && n > 0)))
+        .sort((a, b) => a - b);
+      if (!nums.length) return "None";
+      const parts = [];
+      let start = nums[0];
+      let end = nums[0];
+      for (let i = 1; i < nums.length; i++) {
+        if (nums[i] === end + 1) {
+          end = nums[i];
+        } else {
+          parts.push(start === end ? `${start}` : `${start}\u2013${end}`);
+          start = end = nums[i];
+        }
+      }
+      parts.push(start === end ? `${start}` : `${start}\u2013${end}`);
+      const unit = nums.length === 1 ? "page" : "pages";
+      return `${parts.join(", ")} (${nums.length} ${unit})`;
+    }
+
     function renderCoverageSection(cov) {
       const docs = cov.documents || [];
       const ocrFails = cov.ocr_failures || [];
@@ -1214,37 +1316,39 @@
       let html = "";
       if (docs.length) {
         html += `
-          <table class="cov-table">
-            <thead>
-              <tr>
-                <th>Document</th>
-                <th>Format</th>
-                <th>Coverage Status</th>
-                <th>Pages Read</th>
-                <th>Pages Not Read</th>
-                <th>Coverage Note</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${docs.map((d) => {
-                const badgeCls = d.read === "full" ? "b-ok" : d.read === "partial" ? "b-imp" : "b-crit";
-                const readList = d.format === "pdf"
-                  ? ((d.pages_read || []).length ? (d.pages_read || []).join(", ") : "None")
-                  : "Full text (no pages)";
-                const unreadList = (d.pages_not_read || []).length ? (d.pages_not_read || []).join(", ") : "None";
-                return `
-                  <tr>
-                    <td><strong>${esc(d.filename)}</strong><div class="mono muted" style="font-size: 11px;">${fmtBytes(d.size_bytes)}</div></td>
-                    <td class="mono">${esc(d.format)}</td>
-                    <td><span class="badge ${badgeCls}">${esc(d.read)}</span></td>
-                    <td class="mono">${esc(readList)}</td>
-                    <td class="mono">${esc(unreadList)}</td>
-                    <td>${esc(d.note || "—")}</td>
-                  </tr>
-                `;
-              }).join("")}
-            </tbody>
-          </table>
+          <div class="table-scroll-wrap" id="covTableScrollWrap">
+            <table class="cov-table" id="covTable">
+              <thead>
+                <tr>
+                  <th>Document</th>
+                  <th>Format</th>
+                  <th>Text Coverage</th>
+                  <th>Pages Read</th>
+                  <th>Pages Not Read</th>
+                  <th>Coverage Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${docs.map((d) => {
+                  const badgeCls = d.read === "full" ? "b-ok" : d.read === "partial" ? "b-imp" : "b-crit";
+                  const readList = d.format === "pdf"
+                    ? formatPageRanges(d.pages_read || [])
+                    : "Full text (no pages)";
+                  const unreadList = formatPageRanges(d.pages_not_read || []);
+                  return `
+                    <tr>
+                      <td><strong>${esc(d.filename)}</strong><div class="mono muted" style="font-size: 11px;">${fmtBytes(d.size_bytes)}</div></td>
+                      <td class="cov-col-compact"><span class="badge b-neutral mono">${esc(d.format)}</span></td>
+                      <td class="cov-col-compact"><span class="badge ${badgeCls}">${esc(d.read)}</span></td>
+                      <td class="mono cov-col-compact">${esc(readList)}</td>
+                      <td class="mono cov-col-compact">${esc(unreadList)}</td>
+                      <td>${esc(d.note || "—")}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
         `;
       }
 

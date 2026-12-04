@@ -409,10 +409,21 @@ def postprocess_review(
     partial_from_ai_cnr = False
 
     if kind == "not_a_review" or (kind == "could_not_review" and not has_det):
+        cnr_cov = _build_coverage(case, raw_out.get("coverage")) if case.get("documents") else []
+        raw_side = raw_out.get("side")
+        cnr_side = (
+            raw_side
+            if isinstance(raw_side, dict) and raw_side.get("how") in SIDE_HOW
+            else resolve_side(case, raw_side if isinstance(raw_side, dict) else None).to_dict()
+        )
         out = {
             "review_kind": kind,
             "language": want_lang,
+            "verdict": None,
             "summary": _sanitise_law_marks(summary, handles_seen),
+            "side": cnr_side,
+            "coverage": cnr_cov,
+            "findings": [],
             "handoff": handoff,
         }
         if extra_metadata is not None:
@@ -691,9 +702,17 @@ def postprocess_review(
                     + f" Page number could not be verified on readable pages for: {', '.join(items[:3])}."
                 ).strip()
 
-    # Keep verdict aligned with verified critical/important findings.
-    if verdict == "fit_to_use" and any(f["severity"] in ("critical", "important") for f in public_findings):
+    # Keep verdict aligned with verified findings and extraction/review completeness.
+    any_non_full_cov = any(c.get("read") != "full" for c in coverage)
+    meta = dict(extra_metadata or {})
+    if verdict == "fit_to_use" and (
+        any(f["severity"] in ("critical", "important") for f in public_findings)
+        or (public_findings and meta.get("ai_status") not in (None, "succeeded"))
+        or any_non_full_cov
+    ):
         verdict = "fit_with_changes"
+    if any_non_full_cov:
+        meta["partial_review"] = True
 
     out: Dict[str, Any] = {
         "review_kind": kind,
@@ -707,7 +726,6 @@ def postprocess_review(
         "findings": public_findings,
         "handoff": handoff,
     }
-    meta = dict(extra_metadata or {})
     if partial_from_ai_cnr:
         meta["partial_review"] = True
         meta["ai_status"] = "could_not_review"

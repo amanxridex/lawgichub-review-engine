@@ -41,6 +41,7 @@ from review_component.ingestion import (
 )
 from review_component.llm import redact_secrets, resolve_verified_model, validate_model_id
 from review_component.prechecks import run_prechecks
+from review_component.status import build_review_status_report
 from tests.score_runs import score_case
 from trial_kit.lookups import Lookups
 from trial_kit.validate import validate
@@ -170,6 +171,10 @@ def _sanitize_upload_public(rec: Dict[str, Any]) -> Dict[str, Any]:
         "parsing_warnings": rec["parsing_warnings"],
         "parsing_errors": rec["parsing_errors"],
         "text_preview": rec["text_preview"],
+        "pdf_revisions_count": rec.get("pdf_revisions_count"),
+        "acroform_present": rec.get("acroform_present"),
+        "annotations_count": rec.get("annotations_count"),
+        "pdf_signatures": rec.get("pdf_signatures") or [],
     }
 
 
@@ -343,10 +348,28 @@ def _execute_review_request(state: AppState, body: Dict[str, Any]) -> Tuple[int,
         reasons = "; ".join(
             d.get("reason") or "Unreadable" for d in skipped_docs
         ) or "No readable uploaded document."
+        status_rep = build_review_status_report(
+            case,
+            calc_records=[],
+            det_findings=[],
+            public_findings=[],
+            handles_seen=set(),
+            det_enabled=mode != "ai_only",
+            det_status="no_readable_documents",
+            ai_enabled=False,
+            ai_status="skipped_no_readable_documents",
+            mode=mode,
+            intended_review_kind="full",
+            actual_verdict=None,
+            skipped_docs_count=len(skipped_docs),
+            total_uploaded_docs=len(upload_recs),
+        )
         out = {
             "review_kind": "could_not_review",
             "language": reply_language,
+            "verdict": None,
             "summary": f"Review could not run because no attached file yielded readable document text ({reasons}).",
+            "findings": [],
             "handoff": None,
             "metadata": {
                 "mode": mode,
@@ -355,6 +378,11 @@ def _execute_review_request(state: AppState, body: Dict[str, Any]) -> Tuple[int,
                 "model_id": clean_model_id,
                 "ai_status": "skipped_no_readable_documents",
                 "deterministic_status": "no_readable_documents",
+                "calculations_count": 0,
+                "review_status": status_rep["review_status"],
+                "substantive_review_complete": False,
+                "intended_review_kind": "full",
+                "review_status_report": status_rep,
             },
         }
         tel: Dict[str, Any] = {
@@ -471,16 +499,58 @@ def _execute_review_request(state: AppState, body: Dict[str, Any]) -> Tuple[int,
                 "pages_not_read": ec.get("pages_not_read") or [u.get("page") for u in p_unread_objs],
                 "unread_reasons": p_unread_objs,
                 "note": ec.get("note") or "",
+                "pdf_revisions_count": rec.get("pdf_revisions_count"),
+                "acroform_present": rec.get("acroform_present"),
+                "pdf_signatures": rec.get("pdf_signatures") or [],
             }
         )
 
-    meta_out = out.get("metadata") or {}
+    meta_out = dict(out.get("metadata") or {})
+    status_rep = dict(meta_out.get("review_status_report") or {})
+    if not status_rep:
+        status_rep = build_review_status_report(
+            case,
+            calc_records=[],
+            det_findings=[],
+            public_findings=rich_findings,
+            handles_seen=set(tel.get("handles_seen") or []),
+            det_enabled=bool(meta_out.get("deterministic_enabled", mode != "ai_only")),
+            det_status=str(meta_out.get("deterministic_status") or "unknown"),
+            ai_enabled=bool(meta_out.get("ai_enabled", False)),
+            ai_status=str(meta_out.get("ai_status") or "offline_skipped"),
+            ai_error=meta_out.get("ai_error"),
+            mode=mode,
+            intended_review_kind=str(meta_out.get("intended_review_kind") or out.get("review_kind") or "full"),
+            actual_verdict=out.get("verdict"),
+            skipped_docs_count=len(skipped_docs),
+            total_uploaded_docs=len(upload_recs),
+        )
+    else:
+        status_rep = dict(status_rep)
+        status_rep["ingestion"] = {
+            "status": "failed" if not case["documents"] else ("partial" if skipped_docs else "complete"),
+            "documents_uploaded": len(upload_recs),
+            "documents_processed": len(case["documents"]),
+            "documents_skipped": len(skipped_docs),
+        }
+        if skipped_docs and status_rep.get("review_status") == "substantively_reviewed":
+            status_rep["review_status"] = "partially_reviewed"
+            status_rep["substantive_review_complete"] = False
+            reasons_list = list(status_rep.get("disclosure_reasons") or [])
+            reasons_list.append(f"{len(skipped_docs)} uploaded file(s) failed or were skipped during ingestion.")
+            status_rep["disclosure_reasons"] = reasons_list
+
+    eff_review_status = str(status_rep.get("review_status") or meta_out.get("review_status") or "review_incomplete")
+    substantive_done = bool(status_rep.get("substantive_review_complete", False))
     payload: Dict[str, Any] = {
         "review_id": review_id,
         "created_at_utc": created_at,
         "mode": mode,
         "overview": {
             "review_kind": out.get("review_kind"),
+            "intended_review_kind": status_rep.get("intended_review_kind") or meta_out.get("intended_review_kind") or out.get("review_kind"),
+            "review_status": eff_review_status,
+            "substantive_review_complete": substantive_done,
             "verdict": out.get("verdict"),
             "language": out.get("language"),
             "summary": out.get("summary"),
@@ -491,14 +561,22 @@ def _execute_review_request(state: AppState, body: Dict[str, Any]) -> Tuple[int,
             "documents_uploaded": len(upload_recs),
             "documents_processed": len(case["documents"]),
             "documents_skipped": len(skipped_docs),
+            "ingestion_status": (status_rep.get("ingestion") or {}).get("status"),
+            "text_extraction_status": (status_rep.get("text_extraction") or {}).get("status"),
             "pages_read_count": total_pages_read,
             "pages_unread_count": total_pages_unread,
             "processing_time_ms": tel.get("latency_ms"),
+            "calculations_count": meta_out.get("calculations_count", 0),
+            "handles_seen_count": len(tel.get("handles_seen") or []),
+            "authority_verification_status": (status_rep.get("authority_verification") or {}).get("status", "not_performed"),
+            "document_classification": status_rep.get("document_classification"),
+            "disclosure_reasons": status_rep.get("disclosure_reasons") or [],
+            "review_status_report": status_rep,
             "model_id": meta_out.get("model_id") or tel.get("model_id"),
             "model_version": meta_out.get("model_version") or tel.get("model_version"),
             "ai_status": meta_out.get("ai_status") or tel.get("ai_status"),
             "ai_error": meta_out.get("ai_error"),
-            "partial_review": bool(meta_out.get("partial_review", False) or skipped_docs or total_pages_unread > 0),
+            "partial_review": bool(meta_out.get("partial_review", False) or skipped_docs or total_pages_unread > 0 or not substantive_done),
             "validate_pass": len(v_errs) == 0,
             "validate_errors": v_errs,
         },
