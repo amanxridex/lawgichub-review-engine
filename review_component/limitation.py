@@ -375,11 +375,14 @@ def evaluate_deadline(
     rule_status = "verified_legal_rule" if is_auth_verified else "unverified_legal_rule"
 
     sub_lbl = verified_section.subsection if verified_section is not None else rule.subsection
-    rel_iso = (
-        verified_section.relevant_date
-        if verified_section is not None and verified_section.relevant_date
-        else (relevant_date.isoformat() if relevant_date else (trigger_date.isoformat() if trigger_date else None))
-    )
+    if verified_section is not None:
+        rel_iso = (
+            verified_section.relevant_date
+            if verified_section.relevant_date is not None
+            else (relevant_date.isoformat() if relevant_date is not None else None)
+        )
+    else:
+        rel_iso = relevant_date.isoformat() if relevant_date else (trigger_date.isoformat() if trigger_date else None)
     amend_eff_iso = verified_section.amendment_effective_date if verified_section is not None else None
     ver_app = verified_section.version_applicable if verified_section is not None else (True if is_auth_verified else None)
     eff_dt_stat = verified_section.effective_date_status if verified_section is not None else ""
@@ -547,6 +550,8 @@ class LimitationEngine:
         relevant_date: Optional[date] = None,
         savings_applicable: Optional[bool] = None,
         require_effective_date: bool = False,
+        require_savings_when_undated: bool = False,
+        savings_conflict: bool = False,
     ) -> VerifiedSection:
         if self.resolver is None:
             return VerifiedSection(
@@ -572,7 +577,48 @@ class LimitationEngine:
             require_effective_date=require_effective_date,
             required_propositions=rule.required_propositions,
             savings_applicable=savings_applicable,
+            require_savings_when_undated=require_savings_when_undated,
+            savings_conflict=savings_conflict,
         )
+
+    def _verify_income_tax_rule(
+        self,
+        rule: LimitationRule,
+        *,
+        tax_info: Dict[str, Any],
+        event_date: Optional[date],
+    ) -> VerifiedSection:
+        """Verify Income-tax Act, 1961 rule while never letting an old date override conflicting tax years."""
+        t_status = tax_info["status"]
+        if t_status == "conflicting_tax_year":
+            return self._verify_rule(
+                rule,
+                effective_year_hint=2025,
+                relevant_date=None,
+                savings_applicable=None,
+                savings_conflict=True,
+            )
+        eff_date = event_date
+        if t_status == "ineligible_tax_year" and eff_date is None:
+            eff_date = tax_info.get("relevant_date")
+        return self._verify_rule(
+            rule,
+            effective_year_hint=2025,
+            relevant_date=eff_date,
+            savings_applicable=tax_info["savings_applicable"],
+            require_savings_when_undated=True,
+        )
+
+    @staticmethod
+    def _merge_missing(*fact_lists: Sequence[str]) -> List[str]:
+        out: List[str] = []
+        seen: set = set()
+        for lst in fact_lists:
+            for item in lst:
+                if item and item not in seen:
+                    seen.add(item)
+                    out.append(item)
+        return out
 
     def analyze_case(
         self,
@@ -669,22 +715,27 @@ class LimitationEngine:
             re.search(r"\b(?:stay\s+(?:on\s+proceeding|was\s+granted)[^\n]{0,40}penalty|reheard\s+under\s+(?:proviso\s+to\s+)?section\s*129)\b", full_text, re.I)
         )
         tax_info = analyze_income_tax_savings(events, full_text)
+        t_status = tax_info["status"]
         tax_year_saved = tax_info["savings_applicable"]
-        tax_conflict_missing = tax_info["missing_facts"] if tax_info["status"] == "conflicting_tax_year" else []
+        tax_conflict_missing = tax_info["missing_facts"] if t_status == "conflicting_tax_year" else []
 
         if pen_evs and (assess_evs or no_assess_appeal or has_assess_appeal):
             p_ev = pen_evs[0]
             if no_assess_appeal and has_assess_appeal:
                 rule = get_rule_definition("IT_275_1_A")
                 trig_dt = assess_evs[0].parsed_date if assess_evs else None
-                vs = self._verify_rule(rule, effective_year_hint=2025, relevant_date=trig_dt, savings_applicable=tax_year_saved)
+                vs = self._verify_income_tax_rule(rule, tax_info=tax_info, event_date=trig_dt or p_ev.parsed_date)
                 records.append(
                     evaluate_deadline(
                         rule,
                         trig_dt,
                         p_ev.parsed_date,
                         verified_section=vs,
-                        missing_facts=["conflicting_assessment_appeal_status: document contains both appeal-filed and no-appeal assertions"],
+                        missing_facts=self._merge_missing(
+                            ["conflicting_assessment_appeal_status: document contains both appeal-filed and no-appeal assertions"],
+                            tax_conflict_missing,
+                            tax_info["missing_facts"] if t_status == "missing_tax_year" and not vs.is_authoritative else [],
+                        ),
                         fact_status="missing_fact",
                         doc_id=p_ev.doc_id,
                         page=p_ev.page,
@@ -693,7 +744,8 @@ class LimitationEngine:
                 )
             elif has_s253_appeal:
                 rule_c = get_rule_definition("IT_275_1_C")
-                vs_c = self._verify_rule(rule_c, effective_year_hint=2025, relevant_date=p_ev.parsed_date, savings_applicable=tax_year_saved)
+                rel_dt_253 = assess_evs[0].parsed_date if assess_evs else p_ev.parsed_date
+                vs_c = self._verify_income_tax_rule(rule_c, tax_info=tax_info, event_date=rel_dt_253)
                 records.append(
                     evaluate_deadline(
                         rule_c,
@@ -702,7 +754,11 @@ class LimitationEngine:
                         verified_section=vs_c,
                         trigger_label="Further appeal u/s 253 ITAT (governed by s.275(1)(d))",
                         comparison_label=f"Penalty order passed ({p_ev.raw_text})",
-                        missing_facts=["itat_order_receipt_date_u_s_275_1_d_precludes_275_1_c"],
+                        missing_facts=self._merge_missing(
+                            ["itat_order_receipt_date_u_s_275_1_d_precludes_275_1_c"],
+                            tax_conflict_missing,
+                            tax_info["missing_facts"] if t_status == "missing_tax_year" and not vs_c.is_authoritative else [],
+                        ),
                         fact_status="missing_fact",
                         doc_id=p_ev.doc_id,
                         page=p_ev.page,
@@ -713,7 +769,11 @@ class LimitationEngine:
                 rule_c = get_rule_definition("IT_275_1_C")
                 if app_rec_evs:
                     ar_ev = app_rec_evs[0]
-                    vs_c = self._verify_rule(rule_c, effective_year_hint=2025, relevant_date=ar_ev.parsed_date, savings_applicable=tax_year_saved)
+                    vs_c = self._verify_income_tax_rule(rule_c, tax_info=tax_info, event_date=ar_ev.parsed_date)
+                    c_missing = self._merge_missing(
+                        tax_conflict_missing,
+                        tax_info["missing_facts"] if t_status == "missing_tax_year" and not vs_c.is_authoritative else [],
+                    )
                     rec = evaluate_deadline(
                         rule_c,
                         ar_ev.parsed_date,
@@ -721,15 +781,16 @@ class LimitationEngine:
                         verified_section=vs_c,
                         trigger_label=f"Appellate order receipt u/s 246/246A ({ar_ev.raw_text})",
                         comparison_label=f"Penalty order passed ({p_ev.raw_text})",
-                        missing_facts=tax_conflict_missing or None,
-                        fact_status="missing_fact" if tax_conflict_missing else "established_fact",
+                        missing_facts=c_missing or None,
+                        fact_status="missing_fact" if c_missing else "established_fact",
                         doc_id=p_ev.doc_id,
                         page=p_ev.page,
                         quote=p_ev.quote,
                     )
                     records.append(rec)
                 else:
-                    vs_c = self._verify_rule(rule_c, effective_year_hint=2025, relevant_date=p_ev.parsed_date, savings_applicable=tax_year_saved)
+                    rel_dt_246 = assess_evs[0].parsed_date if assess_evs else p_ev.parsed_date
+                    vs_c = self._verify_income_tax_rule(rule_c, tax_info=tax_info, event_date=rel_dt_246)
                     records.append(
                         evaluate_deadline(
                             rule_c,
@@ -738,7 +799,11 @@ class LimitationEngine:
                             verified_section=vs_c,
                             trigger_label="Appellate order receipt u/s 246/246A",
                             comparison_label=f"Penalty order passed ({p_ev.raw_text})",
-                            missing_facts=["appellate_order_receipt_date_u_s_275_1_c"],
+                            missing_facts=self._merge_missing(
+                                ["appellate_order_receipt_date_u_s_275_1_c"],
+                                tax_conflict_missing,
+                                tax_info["missing_facts"] if t_status == "missing_tax_year" and not vs_c.is_authoritative else [],
+                            ),
                             fact_status="missing_fact",
                             doc_id=p_ev.doc_id,
                             page=p_ev.page,
@@ -748,7 +813,7 @@ class LimitationEngine:
             elif not no_assess_appeal:
                 rule = get_rule_definition("IT_275_1_A")
                 trig_dt = assess_evs[0].parsed_date if assess_evs else None
-                vs = self._verify_rule(rule, effective_year_hint=2025, relevant_date=trig_dt, savings_applicable=tax_year_saved)
+                vs = self._verify_income_tax_rule(rule, tax_info=tax_info, event_date=trig_dt or p_ev.parsed_date)
                 records.append(
                     evaluate_deadline(
                         rule,
@@ -757,7 +822,11 @@ class LimitationEngine:
                         verified_section=vs,
                         trigger_label=f"Assessment order ({assess_evs[0].raw_text})" if assess_evs else "Missing assessment order",
                         comparison_label=f"Penalty order ({p_ev.raw_text})",
-                        missing_facts=["assessment_appeal_status: establish whether assessment order was appealed u/s 246/246A/253 before selecting clause 275(1)(a) vs (1)(c)"],
+                        missing_facts=self._merge_missing(
+                            ["assessment_appeal_status: establish whether assessment order was appealed u/s 246/246A/253 before selecting clause 275(1)(a) vs (1)(c)"],
+                            tax_conflict_missing,
+                            tax_info["missing_facts"] if t_status == "missing_tax_year" and not vs.is_authoritative else [],
+                        ),
                         fact_status="missing_fact",
                         doc_id=p_ev.doc_id,
                         page=p_ev.page,
@@ -767,14 +836,18 @@ class LimitationEngine:
             else:
                 if not assess_evs:
                     rule = get_rule_definition("IT_275_1_A")
-                    vs = self._verify_rule(rule, effective_year_hint=2025, relevant_date=p_ev.parsed_date, savings_applicable=tax_year_saved)
+                    vs = self._verify_income_tax_rule(rule, tax_info=tax_info, event_date=p_ev.parsed_date)
                     records.append(
                         evaluate_deadline(
                             rule,
                             None,
                             p_ev.parsed_date,
                             verified_section=vs,
-                            missing_facts=["assessment_completion_date"],
+                            missing_facts=self._merge_missing(
+                                ["assessment_completion_date"],
+                                tax_conflict_missing,
+                                tax_info["missing_facts"] if t_status == "missing_tax_year" and not vs.is_authoritative else [],
+                            ),
                             fact_status="missing_fact",
                             doc_id=p_ev.doc_id,
                             page=p_ev.page,
@@ -784,12 +857,7 @@ class LimitationEngine:
                 else:
                     a_ev = assess_evs[0]
                     rule = get_rule_definition("IT_275_1_A")
-                    vs = self._verify_rule(
-                        rule,
-                        effective_year_hint=2025,
-                        relevant_date=a_ev.parsed_date,
-                        savings_applicable=tax_year_saved,
-                    )
+                    vs = self._verify_income_tax_rule(rule, tax_info=tax_info, event_date=a_ev.parsed_date)
                     handle = vs.handle if vs.is_authoritative else None
                     vstatus = vs.verification_status
                     sver = vs.statutory_version
@@ -801,14 +869,16 @@ class LimitationEngine:
                             ("repealed income-tax act", "continue to apply"),
                             subsection="(2)",
                         )
-                        if self.resolver
+                        if self.resolver and vs.is_authoritative
                         else None
                     )
                     handle_536 = v_536.handle if v_536 and v_536.is_authoritative else None
                     pleaded_275 = bool(re.search(r"\b275\b|\btime[- ]?barred\b|\bbeyond\s+limitation\b", full_text, re.I))
-                    extra_missing = list(tax_conflict_missing)
-                    if has_stay_or_129:
-                        extra_missing.append("s275_5_stay_or_129_exclusion_days_unquantified")
+                    extra_missing = self._merge_missing(
+                        tax_conflict_missing,
+                        tax_info["missing_facts"] if t_status == "missing_tax_year" and not vs.is_authoritative else [],
+                        ["s275_5_stay_or_129_exclusion_days_unquantified"] if has_stay_or_129 else [],
+                    )
                     rec = evaluate_deadline(
                         rule,
                         a_ev.parsed_date,
@@ -871,7 +941,7 @@ class LimitationEngine:
         if srv_evs:
             s_ev = srv_evs[0]
             rule = get_rule_definition("IT_249_2_B")
-            vs_249 = self._verify_rule(rule, effective_year_hint=2025, relevant_date=s_ev.parsed_date, savings_applicable=tax_year_saved)
+            vs_249 = self._verify_income_tax_rule(rule, tax_info=tax_info, event_date=s_ev.parsed_date)
             vs_249_3 = (
                 self.resolver.verify_section(
                     "Income-tax Act, 1961",
@@ -880,8 +950,10 @@ class LimitationEngine:
                     ("sufficient cause",),
                     subsection="(3)",
                     effective_year_hint=2025,
-                    relevant_date=s_ev.parsed_date,
+                    relevant_date=None if t_status == "conflicting_tax_year" else s_ev.parsed_date,
                     savings_applicable=tax_year_saved,
+                    require_savings_when_undated=True,
+                    savings_conflict=(t_status == "conflicting_tax_year"),
                 )
                 if self.resolver
                 else None
@@ -899,7 +971,11 @@ class LimitationEngine:
                         verified_section=vs_249,
                         trigger_label=f"Service of notice of demand/penalty order ({s_ev.raw_text})",
                         comparison_label="Appeal filing date",
-                        missing_facts=["appeal_filing_date"],
+                        missing_facts=self._merge_missing(
+                            ["appeal_filing_date"],
+                            tax_conflict_missing,
+                            tax_info["missing_facts"] if t_status == "missing_tax_year" and not vs_249.is_authoritative else [],
+                        ),
                         fact_status="missing_fact",
                         doc_id=s_ev.doc_id,
                         page=s_ev.page,
@@ -911,9 +987,11 @@ class LimitationEngine:
                 cmp_ev = app_evs[0]
                 cmp_dt = cmp_ev.parsed_date
                 if cmp_dt >= s_ev.parsed_date:
-                    s249_missing = list(tax_conflict_missing)
-                    if has_270aa_or_146:
-                        s249_missing.append("s249_2_b_proviso_exclusion_days_unquantified")
+                    s249_missing = self._merge_missing(
+                        tax_conflict_missing,
+                        tax_info["missing_facts"] if t_status == "missing_tax_year" and not vs_249.is_authoritative else [],
+                        ["s249_2_b_proviso_exclusion_days_unquantified"] if has_270aa_or_146 else [],
+                    )
                     rec = evaluate_deadline(
                         rule,
                         s_ev.parsed_date,
@@ -1170,14 +1248,40 @@ class LimitationEngine:
         s_ev = sup_evs[0]
         rule = get_rule_definition("BNSS_262_1")
         trans = analyze_criminal_transition(events, full_text)
-        pre_cutoff_proc = trans["status"] == "saved_pre_cutoff"
-        trans_conflict = trans["missing_facts"] if trans["status"] == "conflicting" else []
-        # If pre-01.07.2024 CrPC proceeding is pending (BNSS s.531(2) savings), BNSS s.262(1) does NOT apply!
-        vs_bnss = self._verify_rule(
-            rule,
-            relevant_date=s_ev.parsed_date,
-            savings_applicable=False if pre_cutoff_proc else None,
-        )
+        t_status = trans["status"]
+
+        # Transition-gated BNSS applicability: NEVER use copies_supplied_230 (s_ev.parsed_date) as relevant_date!
+        if t_status == "saved_pre_cutoff":
+            vs_bnss = self._verify_rule(
+                rule,
+                relevant_date=trans["relevant_date"],
+                savings_applicable=False,
+            )
+            trans_missing: List[str] = []
+        elif t_status == "post_cutoff":
+            vs_bnss = self._verify_rule(
+                rule,
+                relevant_date=trans["relevant_date"],
+                savings_applicable=True,
+            )
+            trans_missing = []
+        elif t_status == "conflicting":
+            vs_bnss = self._verify_rule(
+                rule,
+                relevant_date=None,
+                savings_applicable=None,
+                savings_conflict=True,
+            )
+            trans_missing = list(trans["missing_facts"])
+        else:  # missing_proceeding_date
+            vs_bnss = self._verify_rule(
+                rule,
+                relevant_date=None,
+                savings_applicable=None,
+                require_savings_when_undated=True,
+            )
+            trans_missing = list(trans["missing_facts"])
+
         handle = vs_bnss.handle if vs_bnss.is_authoritative else None
         vstatus = vs_bnss.verification_status
 
@@ -1191,7 +1295,7 @@ class LimitationEngine:
                     verified_section=vs_bnss,
                     trigger_label=f"Supply of copies u/s 230 BNSS ({s_ev.raw_text})",
                     comparison_label="Discharge application date missing",
-                    missing_facts=[*trans_conflict, "discharge_application_date"],
+                    missing_facts=self._merge_missing(trans_missing, ["discharge_application_date"]),
                     fact_status="missing_fact",
                     doc_id=s_ev.doc_id,
                     page=s_ev.page,
@@ -1212,15 +1316,15 @@ class LimitationEngine:
             verified_section=vs_bnss,
             trigger_label=f"Supply of copies u/s 230 BNSS ({s_ev.raw_text})",
             comparison_label=f"Application date ({cmp_ev.raw_text})",
-            missing_facts=trans_conflict or None,
-            fact_status="missing_fact" if trans_conflict else "established_fact",
+            missing_facts=trans_missing or None,
+            fact_status="missing_fact" if trans_missing else "established_fact",
             doc_id=s_ev.doc_id,
             page=s_ev.page,
             quote=s_ev.quote,
         )
         records.append(rec)
 
-        if rec.is_time_barred and vs_bnss.is_authoritative:
+        if t_status == "post_cutoff" and rec.is_time_barred and vs_bnss.is_authoritative:
             sec_tag = f" [sec:{handle}]" if handle else ""
             t_doc, t_page, t_quote, f_type = self._find_compliance_claim_anchor(
                 docs,

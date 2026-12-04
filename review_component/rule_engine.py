@@ -485,11 +485,25 @@ def _check_repealed_criminal_evidence_codes(
     first_page, first_quote = make_quote_at(first_doc, first_m.start(), first_m.end())
 
     if t_status in ("conflicting", "missing_proceeding_date"):
+        v_bsa_unres = (
+            resolver.verify_section(
+                "BSA",
+                "63",
+                "section",
+                ("electronic record", "admissible"),
+                subsection="(1)",
+                relevant_date=None,
+                savings_conflict=(t_status == "conflicting"),
+                require_savings_when_undated=True,
+            )
+            if resolver
+            else None
+        )
         _record_unresolved_rule(
             unresolved_out,
             rule_id="REPEALED_IEA_65B_TO_BSA_63",
             statute_ref="BSA s.63 & s.170(2)",
-            vs=None,
+            vs=v_bsa_unres,
             doc_id=first_doc["id"],
             page=first_page,
             quote=first_quote,
@@ -686,11 +700,24 @@ def _check_tax_penalty_percentage(
     for doc, m in doc_hits:
         page, quote = make_quote_at(doc, m.start(), m.end())
         if t_status == "conflicting_tax_year":
+            v_conf = (
+                resolver.verify_section(
+                    "Income-tax Act, 1961",
+                    "270A",
+                    "section",
+                    ("fifty per cent", "under-reported income"),
+                    subsection="(7)",
+                    relevant_date=None,
+                    savings_conflict=True,
+                )
+                if resolver
+                else None
+            )
             _record_unresolved_rule(
                 unresolved_out,
                 rule_id="IT_270A_7_RATE_ERROR",
                 statute_ref="Income-tax Act, 1961 s.270A(7)",
-                vs=None,
+                vs=v_conf,
                 doc_id=doc["id"],
                 page=page,
                 quote=quote,

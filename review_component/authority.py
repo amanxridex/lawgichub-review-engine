@@ -473,6 +473,7 @@ class AuthorityResolver:
         savings_applicable: Optional[bool] = None,
         allow_missing_subsection_fallback: bool = False,
         require_savings_when_undated: bool = False,
+        savings_conflict: bool = False,
     ) -> VerifiedSection:
         """Fetch bare-act provision and independently verify Act, unit, section, clause, version, and proposition."""
         normalized_act = act.strip()
@@ -507,6 +508,7 @@ class AuthorityResolver:
             allow_search_fallback,
             allow_missing_subsection_fallback,
             require_savings_when_undated,
+            savings_conflict,
         )
         if key in self._section_cache:
             return self._section_cache[key]
@@ -726,6 +728,7 @@ class AuthorityResolver:
             require_effective_date=require_effective_date,
             savings_applicable=savings_applicable,
             require_savings_when_undated=require_savings_when_undated,
+            savings_conflict=savings_conflict,
         )
         if ver_fail:
             fail_eff_status = (
@@ -743,7 +746,7 @@ class AuthorityResolver:
                 amendment_eff=eff_iso,
                 eff_to=eff_to_iso,
                 eff_status=fail_eff_status,
-                version_applicable=False if ver_fail != "missing_effective_date" else None,
+                version_applicable=None if ver_fail in ("missing_effective_date", "conflicting_versions") else False,
                 savings_note=sav_note,
             )
             self._section_cache[key] = out
@@ -894,8 +897,15 @@ class AuthorityResolver:
         require_effective_date: bool,
         savings_applicable: Optional[bool],
         require_savings_when_undated: bool = False,
+        savings_conflict: bool = False,
     ) -> Tuple[Optional[str], str, str]:
         """Verify version applicability against effective dates, repeal, and savings rules."""
+        if savings_conflict:
+            return (
+                "conflicting_versions",
+                "Conflicting tax-year or transition-date indicators prevent determining whether the prior or current statute applies.",
+                "",
+            )
         if raw_vstatus in ("outdated", "superseded", "archived"):
             return "outdated_version", f"Retrieved provision marks version_status={raw_vstatus!r}.", ""
         if raw_vstatus == "repealed" and not savings_applicable:
@@ -971,17 +981,31 @@ class AuthorityResolver:
                 )
 
         if act_core in ("bharatiya nagarik suraksha sanhita", "bharatiya sakshya adhiniyam", "bharatiya nyaya sanhita"):
+            if savings_applicable is False:
+                sav_ref = ""
+                if self.tracker is not None:
+                    sav_sec = "531" if act_core == "bharatiya nagarik suraksha sanhita" else ("170" if act_core == "bharatiya sakshya adhiniyam" else None)
+                    if sav_sec:
+                        sav_row = self.tracker._lookups.get_section(returned_act, sav_sec, unit="section")
+                        if sav_row and "pending" in (sav_row.get("text") or "").lower():
+                            self.tracker._record(sav_row)
+                            sav_ref = f" (verified {returned_act} s.{sav_sec}(2))"
+                return (
+                    "not_applicable_due_to_savings",
+                    f"Pre-01.07.2024 pending proceeding saved under CrPC/IEA via BNSS s.531(2) / BSA s.170(2){sav_ref}; {returned_act} inapplicable.",
+                    f"Saved prior-code regime u/s 531(2) BNSS / 170(2) BSA{sav_ref}.",
+                )
             if relevant_date is not None and relevant_date < date(2024, 7, 1):
                 return (
                     "future_effective_amendment",
                     f"{returned_act} was not in force prior to 2024-07-01 (relevant_date={relevant_date.isoformat()}).",
                     "",
                 )
-            if savings_applicable is False:
+            if relevant_date is None and require_savings_when_undated and savings_applicable is not True:
                 return (
-                    "not_applicable_due_to_savings",
-                    f"Pre-01.07.2024 pending proceeding saved under CrPC/IEA via BNSS s.531(2) / BSA s.170(2); {returned_act} inapplicable.",
-                    "Saved prior-code regime u/s 531(2) BNSS / 170(2) BSA.",
+                    "missing_effective_date",
+                    f"{returned_act} applicability (vs. prior-code savings) cannot be established without a verified FIR/proceeding commencement date.",
+                    "",
                 )
 
         if require_effective_date and eff_status != "explicit_w_e_f":

@@ -1,12 +1,12 @@
-# Benchmark Report — Round 3.1 Hardening (`runs/v4_offline`) & Historical Baseline (`runs/v3_full`)
+# Benchmark Report — Round 3.2 Hardening (`runs/v4_offline`) & Historical Baseline (`runs/v3_full`)
 
-**Branch:** `feature/deterministic-legal-review-v2` (Round 3.1 Transition-Date & Tax-Savings Hardening)  
+**Branch:** `feature/deterministic-legal-review-v2` (Round 3.2 Cross-Path Transition & Savings Hardening)  
 **Dataset:** `cases/D01` – `cases/D30` (`30` cases, `235` planted defects, `109` trap clauses)
 
 > **Reporting Integrity Note (Strict Metric Separation):**
-> - **Fresh Deterministic Only (`runs/v4_offline`):** Freshly executed on Round 3.1 code with `NullAIProvider` (`0` LLM calls, `$0.00` spend).
+> - **Fresh Deterministic Only (`runs/v4_offline`):** Freshly executed on Round 3.2 code with `NullAIProvider` (`0` LLM calls, `$0.00` spend).
 > - **Fresh AI-Only & Fresh Merged Hybrid (End-to-End):** **NOT RUN** during offline hardening (no OpenRouter API calls permitted; hybrid merge & AI-failure preservation are verified offline via `MockAIProvider` in unit tests).
-> - **Offline Replay Using Historical `runs/v3_full` AI Findings:** Historical pre-refactor OpenRouter AI outputs (`runs/v3_full` on `main`, left untouched) re-evaluated offline through the Round 3.1 deterministic merger, deduplicator, side resolver, and severity calibrator. This is historical AI replay, **not** fresh AI generation.
+> - **Offline Replay Using Historical `runs/v3_full` AI Findings:** Historical pre-refactor OpenRouter AI outputs (`runs/v3_full` on `main`, left untouched) re-evaluated offline through the Round 3.2 deterministic merger, deduplicator, side resolver, and severity calibrator. This is historical AI replay, **not** fresh AI generation.
 
 ---
 
@@ -24,7 +24,7 @@
 | **False-Positive Trap Rate (`traps_hit / total_traps`)** | `15/109` (`13.8%`) | **`0/109` (`0.00%`)** | `15/109` (`13.8%`, historical un-rerun AI) |
 | **Authority Handle Validity (`valid / emitted_refs`)** | `100%` | **`18/18` (`100.0%`)** | **`225/225` (`100.0%`)** |
 | **Severity Exact Match (`exact / matched`)** | `68/123` (`55.3%`; `47` promo / `27`->crit; `8` demo / `6` crit->imp) | **`15/15` (`100.0%`; `0` promo / `0` demo)** | **`90/126` (`71.4%`; `30` promo / `12`->crit; `6` demo / `4` crit->imp)** |
-| **Runtime (Mean / Max)** | `46.4s` / `87.4s` | **`574.11 ms` (`0.57s`) / `3,741.37 ms` (`3.74s`)** | `N/A` (offline post-process) |
+| **Runtime (Mean / Max)** | `46.4s` / `87.4s` | **`565.59 ms` (`0.57s`) / `3,994.89 ms` (`3.99s`)** | `N/A` (offline post-process) |
 | **AI Spend / DB Lookups** | `$0.4235` recorded | **`$0.00` / `115` SQLite lookups** | `N/A` |
 
 ---

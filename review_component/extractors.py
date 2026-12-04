@@ -942,17 +942,20 @@ def analyze_criminal_transition(events: List[DateEvent], full_text: str) -> Dict
 
     Explicitly separates:
     - `incident_date` (offence/occurrence date)
-    - `complaint_or_fir_date` / `proceeding_commencement` / `copies_supplied_230` (procedural institution dates)
+    - `complaint_or_fir_date` / `proceeding_commencement` (procedural institution dates establishing regime)
+    - `copies_supplied_230` (post-institution procedural event; NEVER substitutes for missing FIR/commencement date)
     - `pending` textual posture
     Ignores unrelated non-criminal dates (`service_termination`, `application_date` document signatures, `dated_event`).
     """
-    proc_evs = [
+    init_evs = [
         e for e in events
-        if e.event_type in ("complaint_or_fir_date", "proceeding_commencement", "copies_supplied_230")
+        if e.event_type in ("complaint_or_fir_date", "proceeding_commencement")
     ]
+    copy_evs = [e for e in events if e.event_type == "copies_supplied_230"]
     inc_evs = [e for e in events if e.event_type == "incident_date"]
 
-    proc_dates = sorted(e.parsed_date for e in proc_evs)
+    init_dates = sorted(e.parsed_date for e in init_evs)
+    proc_dates = sorted([*(e.parsed_date for e in init_evs), *(e.parsed_date for e in copy_evs)])
     inc_dates = sorted(e.parsed_date for e in inc_evs)
 
     has_pre_pending_text = bool(_PRE_CUTOFF_PENDING_RE.search(full_text or ""))
@@ -962,17 +965,9 @@ def analyze_criminal_transition(events: List[DateEvent], full_text: str) -> Dict
     latest_inc = inc_dates[-1] if inc_dates else None
 
     # 1. Explicit conflicting timelines MUST fail closed:
-    # - Proceeding/FIR date precedes incident date (chronologically impossible), OR
+    # - Proceeding/FIR/copy-supply date precedes incident date (chronologically impossible), OR
     # - Multiple criminal institution dates straddle 01.07.2024, OR
     # - Contradictory pending-pre-cutoff vs commenced-post-cutoff assertions.
-    has_pre_proc = any(d < _CRIMINAL_CUTOFF for d in proc_dates)
-    has_post_proc = any(d >= _CRIMINAL_CUTOFF for d in proc_dates)
-    # Wait: copies_supplied_230 naturally follows a pre-cutoff FIR! Straddling FIR/commencement dates only conflict
-    # when actual initiation events (complaint_or_fir_date / proceeding_commencement) straddle 2024-07-01 OR
-    # a post-cutoff FIR accompanies an explicit pre-cutoff pending claim, OR incident > earliest_proc.
-    init_dates = sorted(
-        e.parsed_date for e in proc_evs if e.event_type in ("complaint_or_fir_date", "proceeding_commencement")
-    )
     init_pre = any(d < _CRIMINAL_CUTOFF for d in init_dates)
     init_post = any(d >= _CRIMINAL_CUTOFF for d in init_dates)
 
@@ -984,7 +979,7 @@ def analyze_criminal_transition(events: List[DateEvent], full_text: str) -> Dict
         return {
             "status": "conflicting",
             "applicable_code": "unresolved",
-            "relevant_date": earliest_proc,
+            "relevant_date": None,
             "reason": "Conflicting incident, FIR/proceeding commencement, or pending-status dates across the 01.07.2024 criminal transition.",
             "missing_facts": ["conflicting_incident_or_proceeding_dates"],
         }
@@ -994,37 +989,32 @@ def analyze_criminal_transition(events: List[DateEvent], full_text: str) -> Dict
         return {
             "status": "saved_pre_cutoff",
             "applicable_code": "IEA_CrPC",
-            "relevant_date": init_dates[0] if init_dates else earliest_proc,
+            "relevant_date": init_dates[0] if init_dates else None,
             "reason": "Proceeding/FIR/investigation commenced or was pending prior to 01.07.2024; saved under prior code (s.170(2) BSA / s.531(2) BNSS).",
             "missing_facts": [],
         }
 
-    # 3. Established post-cutoff criminal initiation (>= 2024-07-01)
-    if proc_dates and proc_dates[0] >= _CRIMINAL_CUTOFF:
-        # Careful: if incident preceded 2024-07-01 AND only copies_supplied_230 is known (no FIR/commencement date),
-        # we don't know whether investigation/FIR started before or after 01.07.2024 -> fail closed!
-        if not init_dates and inc_dates and inc_dates[0] < _CRIMINAL_CUTOFF:
-            return {
-                "status": "missing_proceeding_date",
-                "applicable_code": "unresolved",
-                "relevant_date": None,
-                "reason": "Pre-01.07.2024 incident is present without an FIR/proceeding commencement date to establish whether proceedings were pending before 01.07.2024.",
-                "missing_facts": ["proceeding_commencement_or_fir_date"],
-            }
+    # 3. Established post-cutoff criminal initiation (>= 2024-07-01); NEVER infer from copies_supplied_230 alone!
+    if init_dates and init_dates[0] >= _CRIMINAL_CUTOFF:
         return {
             "status": "post_cutoff",
             "applicable_code": "BSA_BNSS",
-            "relevant_date": init_dates[0] if init_dates else proc_dates[0],
-            "reason": f"Criminal proceeding/FIR commenced on {(init_dates[0] if init_dates else proc_dates[0]).isoformat()} (>= 2024-07-01); BSA/BNSS applies.",
+            "relevant_date": init_dates[0],
+            "reason": f"Criminal proceeding/FIR commenced on {init_dates[0].isoformat()} (>= 2024-07-01); BSA/BNSS applies.",
             "missing_facts": [],
         }
 
-    # 4. Missing criminal proceeding commencement date (do NOT substitute document signature date or service_termination!)
+    # 4. Missing criminal proceeding commencement date (never substitute incident, copy-supply, application, or service_termination dates!)
+    reason = (
+        "Pre-01.07.2024 incident is present without an FIR/proceeding commencement date to establish whether proceedings were pending before 01.07.2024."
+        if inc_dates and inc_dates[0] < _CRIMINAL_CUTOFF
+        else "No criminal FIR, complaint, charge-sheet, cognizance, or proceeding commencement date extracted; cannot establish CrPC vs BNSS / IEA vs BSA transition."
+    )
     return {
         "status": "missing_proceeding_date",
         "applicable_code": "unresolved",
         "relevant_date": None,
-        "reason": "No criminal FIR, complaint, charge-sheet, cognizance, or proceeding commencement date extracted; cannot determine BSA vs IEA transition.",
+        "reason": reason,
         "missing_facts": ["proceeding_commencement_or_fir_date"],
     }
 
