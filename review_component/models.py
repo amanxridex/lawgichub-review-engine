@@ -65,7 +65,7 @@ class CalculationRecord:
     rule_id: str
     # Legal statuses:
     # "within_limit" | "ambiguous" | "potentially_extendable" | "condonable_expired"
-    # | "expired" | "unresolved" | "laches_risk"
+    # | "expired" | "unresolved" | "laches_risk" | "applicable" | "not_applicable_saved"
     status: str
     statute_ref: str
     handle: Optional[str]

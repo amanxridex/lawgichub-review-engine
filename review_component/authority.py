@@ -472,6 +472,7 @@ class AuthorityResolver:
         required_propositions: Sequence[Union[str, Pattern[str], Callable[[str], bool]]] = (),
         savings_applicable: Optional[bool] = None,
         allow_missing_subsection_fallback: bool = False,
+        require_savings_when_undated: bool = False,
     ) -> VerifiedSection:
         """Fetch bare-act provision and independently verify Act, unit, section, clause, version, and proposition."""
         normalized_act = act.strip()
@@ -505,6 +506,7 @@ class AuthorityResolver:
             savings_applicable,
             allow_search_fallback,
             allow_missing_subsection_fallback,
+            require_savings_when_undated,
         )
         if key in self._section_cache:
             return self._section_cache[key]
@@ -723,6 +725,7 @@ class AuthorityResolver:
             raw_vstatus=raw_vstatus,
             require_effective_date=require_effective_date,
             savings_applicable=savings_applicable,
+            require_savings_when_undated=require_savings_when_undated,
         )
         if ver_fail:
             fail_eff_status = (
@@ -890,6 +893,7 @@ class AuthorityResolver:
         raw_vstatus: str,
         require_effective_date: bool,
         savings_applicable: Optional[bool],
+        require_savings_when_undated: bool = False,
     ) -> Tuple[Optional[str], str, str]:
         """Verify version applicability against effective dates, repeal, and savings rules."""
         if raw_vstatus in ("outdated", "superseded", "archived"):
@@ -926,14 +930,30 @@ class AuthorityResolver:
         act_core = _canonical_act_core(returned_act)
         savings_note = ""
 
-        if act_core == "income tax act" and ret_year == 1961 and relevant_date is not None:
-            # Income-tax Act, 2025 commences 2026-04-01; s.536(2)(c)-(d) saves pre-2026-04-01 tax years.
-            if relevant_date >= date(2026, 4, 1):
+        if act_core == "income tax act" and ret_year == 1961:
+            # Income-tax Act, 2025 commences 2026-04-01; s.536(2)(c)-(d) saves pre-2026-04-01 tax years ONLY.
+            needs_s536_check = (
+                savings_applicable is False
+                or (relevant_date is not None and relevant_date >= date(2026, 4, 1))
+            )
+            s536_valid = False
+            if needs_s536_check and self.tracker is not None:
+                s536 = self.tracker._lookups.get_section("Income-tax Act, 2025", "536", unit="section")
+                s536_valid = bool(s536 and "continue to apply" in (s536.get("text") or "").lower())
+                if s536_valid:
+                    self.tracker._record(s536)
+
+            if savings_applicable is False:
+                s536_msg = (
+                    "Income-tax Act, 2025 s.536(2) verified, but this matter's tax year does not qualify for 1961 Act savings."
+                    if s536_valid
+                    else "Income-tax Act, 1961 excluded by explicit ineligible tax year."
+                )
+                return "repealed_not_saved", s536_msg, s536_msg
+
+            if relevant_date is not None and relevant_date >= date(2026, 4, 1):
                 if savings_applicable is True:
-                    # Independently confirm s.536(2) savings provision exists in DB when available
-                    s536 = self.tracker._lookups.get_section("Income-tax Act, 2025", "536", unit="section") if self.tracker else None
-                    if s536 and "continue to apply" in (s536.get("text") or "").lower():
-                        self.tracker._record(s536)
+                    if s536_valid:
                         savings_note = "Saved under Income-tax Act, 2025 s.536(2)(c)-(d) for pre-01.04.2026 tax year."
                     else:
                         return "repealed_not_saved", "Unable to verify Income-tax Act, 2025 s.536 savings clause in database.", ""
@@ -943,6 +963,12 @@ class AuthorityResolver:
                         f"Income-tax Act, 1961 repealed w.e.f. 2026-04-01 (s.536 IT Act 2025) and no pre-01.04.2026 tax-year savings established for relevant_date {relevant_date.isoformat()}.",
                         "",
                     )
+            elif relevant_date is None and require_savings_when_undated and savings_applicable is not True:
+                return (
+                    "missing_effective_date",
+                    "Income-tax Act, 1961 applicability cannot be assumed without a pre-01.04.2026 event date or established qualifying tax-year savings.",
+                    "",
+                )
 
         if act_core in ("bharatiya nagarik suraksha sanhita", "bharatiya sakshya adhiniyam", "bharatiya nyaya sanhita"):
             if relevant_date is not None and relevant_date < date(2024, 7, 1):

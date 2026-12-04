@@ -2,11 +2,11 @@
 
 Place or extract these files at the **LawgicHub project kit root** (alongside `trial_kit/`, `cases/`, `example/`, and `data/`).
 
-## 1. Run Offline Unit & Hardening Tests (`73` tests, zero network calls)
+## 1. Run Offline Unit & Hardening Tests (`86` tests, zero network calls)
 ```bash
 python3.11 -m unittest discover -s tests -v
-# Or run Round 3 adversarial authority & version suite standalone (14 tests):
-python3.11 -m unittest tests.test_round3_authority -v
+# Or run Round 3 & Round 3.1 suites standalone (14 + 13 tests):
+python3.11 -m unittest tests.test_round3_authority tests.test_round3_1_transitions -v
 ```
 
 ## 2. Run Offline Code-First Benchmark & Repeatability Verification (`runs/v4_offline/`)

@@ -7,6 +7,8 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .authority import AuthorityResolver, VerifiedSection
 from .extractors import (
+    analyze_criminal_transition,
+    analyze_income_tax_savings,
     extract_annexure_mismatches,
     extract_bail_declaration_contradictions,
     extract_events,
@@ -22,6 +24,17 @@ from .extractors import (
 from .models import CalculationRecord, DateEvent, DeterministicFinding
 
 
+def _append_calc_record(
+    rec: CalculationRecord,
+    calc_out: Optional[List[CalculationRecord]] = None,
+    unresolved_out: Optional[List[CalculationRecord]] = None,
+) -> None:
+    if calc_out is not None:
+        calc_out.append(rec)
+    if unresolved_out is not None and unresolved_out is not calc_out and rec.status == "unresolved":
+        unresolved_out.append(rec)
+
+
 def _record_unresolved_rule(
     unresolved_out: Optional[List[CalculationRecord]],
     *,
@@ -32,45 +45,47 @@ def _record_unresolved_rule(
     page: Optional[int],
     quote: str,
     note: str,
+    missing_facts: Optional[List[str]] = None,
+    calc_out: Optional[List[CalculationRecord]] = None,
 ) -> None:
-    if unresolved_out is None:
+    if unresolved_out is None and calc_out is None:
         return
     vstat = vs.verification_status if vs else "unavailable"
-    unresolved_out.append(
-        CalculationRecord(
-            rule_id=rule_id,
-            status="unresolved",
-            statute_ref=statute_ref,
-            handle=None,
-            verification_status="unresolved" if vstat == "unavailable" else vstat,
-            authority_source_status="unavailable" if vstat == "unavailable" else (
-                "search_snippet_only" if vstat == "search_snippet_only" else "retrieved"
-            ),
-            statutory_version=vs.statutory_version if vs else "",
-            subsection=vs.subsection if vs else "",
-            relevant_date=vs.relevant_date if vs else None,
-            amendment_effective_date=vs.amendment_effective_date if vs else None,
-            version_applicable=vs.version_applicable if vs else None,
-            effective_date_status=vs.effective_date_status if vs else "",
-            savings_note=vs.savings_note if vs else "",
-            trigger_label=note,
-            trigger_date=None,
-            comparison_label="Statutory rule verification",
-            comparison_date=None,
-            base_deadline=None,
-            excluded_days=0,
-            exclusion_note="",
-            adjusted_deadline=None,
-            adjusted_deadline_max=None,
-            ambiguity_notes=[note],
-            fact_status="established_fact",
-            rule_status="unverified_legal_rule",
-            conclusion_type="unresolved_result",
-            doc_id=doc_id,
-            page=page,
-            quote=quote,
-        )
+    rec = CalculationRecord(
+        rule_id=rule_id,
+        status="unresolved",
+        statute_ref=statute_ref,
+        handle=None,
+        verification_status="unresolved" if vstat == "unavailable" else vstat,
+        authority_source_status="unavailable" if vstat == "unavailable" else (
+            "search_snippet_only" if vstat == "search_snippet_only" else "retrieved"
+        ),
+        statutory_version=vs.statutory_version if vs else "",
+        subsection=vs.subsection if vs else "",
+        relevant_date=vs.relevant_date if vs else None,
+        amendment_effective_date=vs.amendment_effective_date if vs else None,
+        version_applicable=vs.version_applicable if vs else None,
+        effective_date_status=vs.effective_date_status if vs else "",
+        savings_note=vs.savings_note if vs else "",
+        trigger_label=note,
+        trigger_date=None,
+        comparison_label="Statutory rule verification",
+        comparison_date=None,
+        base_deadline=None,
+        excluded_days=0,
+        exclusion_note="",
+        adjusted_deadline=None,
+        adjusted_deadline_max=None,
+        ambiguity_notes=[note],
+        missing_facts=list(missing_facts or []),
+        fact_status="missing_fact" if missing_facts else "established_fact",
+        rule_status="unverified_legal_rule",
+        conclusion_type="unresolved_result",
+        doc_id=doc_id,
+        page=page,
+        quote=quote,
     )
+    _append_calc_record(rec, calc_out=calc_out, unresolved_out=unresolved_out)
 
 
 def run_legal_and_consistency_rules(
@@ -78,6 +93,7 @@ def run_legal_and_consistency_rules(
     resolver: Optional[AuthorityResolver] = None,
     events: Optional[List[DateEvent]] = None,
     unresolved_out: Optional[List[CalculationRecord]] = None,
+    calc_out: Optional[List[CalculationRecord]] = None,
 ) -> List[DeterministicFinding]:
     """Execute general Python legal and document-consistency rules grounded in lookups."""
     docs = case.get("documents") or []
@@ -93,8 +109,8 @@ def run_legal_and_consistency_rules(
     findings.extend(_check_unanswered_paragraphs(case, resolver, unresolved_out))
     findings.extend(_check_worker_headcounts(case, resolver, unresolved_out))
     findings.extend(_check_pocso_reporting_duty(case, roles, resolver, unresolved_out))
-    findings.extend(_check_repealed_criminal_evidence_codes(case, events, resolver, unresolved_out))
-    findings.extend(_check_tax_penalty_percentage(case, events, resolver, unresolved_out))
+    findings.extend(_check_repealed_criminal_evidence_codes(case, events, resolver, unresolved_out, calc_out))
+    findings.extend(_check_tax_penalty_percentage(case, events, resolver, unresolved_out, calc_out))
     findings.extend(_check_hma_jurisdiction(case, resolver, unresolved_out))
     findings.extend(_check_small_company_exclusion(case, resolver, unresolved_out))
     findings.extend(_check_pleading_verification(case, resolver, unresolved_out))
@@ -450,94 +466,198 @@ def _check_repealed_criminal_evidence_codes(
     events: List[DateEvent],
     resolver: Optional[AuthorityResolver],
     unresolved_out: Optional[List[CalculationRecord]] = None,
+    calc_out: Optional[List[CalculationRecord]] = None,
 ) -> List[DeterministicFinding]:
-    """Check repealed IEA/CrPC usage vs BSA/BNSS strictly respecting incident/pending saving clauses."""
+    """Check repealed IEA s.65B vs BSA s.63 strictly from procedural initiation dates & s.170(2) savings."""
     docs = case.get("documents") or []
-
-    all_dates = [e.parsed_date for e in events]
-    has_pre_cutoff_suit_or_fir = any(
-        d < date(2024, 7, 1) and e.event_type in ("complaint_or_fir_date", "incident_date", "service_termination")
-        for d, e in zip(all_dates, events)
+    full_text = "\n".join((d.get("text") or "") for d in docs)
+    iea_65b_re = re.compile(
+        r"[^\n]{0,80}\bSection\s+65B\b[^\n]{0,80}\b(?:Indian\s+Evidence\s+Act|Evidence\s+Act)\b[^\n]{0,80}",
+        re.I,
     )
-    if has_pre_cutoff_suit_or_fir:
+    doc_hits = [(doc, m) for doc in docs for m in [iea_65b_re.search(doc.get("text") or "")] if m]
+    if not doc_hits:
         return []
 
-    post_cutoff_dates = [d for d in all_dates if d >= date(2025, 1, 1)]
-    if not post_cutoff_dates:
-        return []
-    proc_dt = max(post_cutoff_dates)
+    trans = analyze_criminal_transition(events, full_text)
+    t_status = trans["status"]
+    first_doc, first_m = doc_hits[0]
+    first_page, first_quote = make_quote_at(first_doc, first_m.start(), first_m.end())
 
-    out: List[DeterministicFinding] = []
-    for doc in docs:
-        text = doc.get("text") or ""
-        m = re.search(
-            r"[^\n]{0,80}\bSection\s+65B\b[^\n]{0,80}\b(?:Indian\s+Evidence\s+Act|Evidence\s+Act)\b[^\n]{0,80}",
-            text,
-            re.I,
+    if t_status in ("conflicting", "missing_proceeding_date"):
+        _record_unresolved_rule(
+            unresolved_out,
+            rule_id="REPEALED_IEA_65B_TO_BSA_63",
+            statute_ref="BSA s.63 & s.170(2)",
+            vs=None,
+            doc_id=first_doc["id"],
+            page=first_page,
+            quote=first_quote,
+            note=trans["reason"],
+            missing_facts=trans["missing_facts"],
+            calc_out=calc_out,
         )
-        if m:
-            page, quote = make_quote_at(doc, m.start(), m.end())
-            v1 = (
-                resolver.verify_section(
-                    "BSA",
-                    "63",
-                    "section",
-                    ("electronic record", "admissible"),
-                    subsection="(1)",
-                    relevant_date=proc_dt,
-                )
-                if resolver
-                else None
+        return []
+
+    if t_status == "saved_pre_cutoff":
+        vs170 = (
+            resolver.verify_section(
+                "BSA",
+                "170",
+                "section",
+                ("indian evidence act, 1872", "pending"),
+                subsection="(2)",
             )
-            v4 = (
-                resolver.verify_section(
-                    "BSA",
-                    "63",
-                    "section",
-                    ("certificate",),
-                    subsection="(4)",
-                    relevant_date=proc_dt,
-                )
-                if resolver
-                else None
+            if resolver
+            else None
+        )
+        vs63_saved = (
+            resolver.verify_section(
+                "BSA",
+                "63",
+                "section",
+                ("electronic record",),
+                subsection="(1)",
+                savings_applicable=False,
             )
-            if not (v1 and v1.is_authoritative and v4 and v4.is_authoritative):
-                bad_v = v1 if (v1 and not v1.is_authoritative) else v4
-                _record_unresolved_rule(
-                    unresolved_out,
-                    rule_id="REPEALED_IEA_65B_TO_BSA_63",
-                    statute_ref="BSA s.63(1) & s.63(4)",
-                    vs=bad_v,
-                    doc_id=doc["id"],
-                    page=page,
-                    quote=quote,
-                    note="BSA s.63(1)/(4) failed strict statutory verification.",
-                )
-                continue
-            h_bsa = v1.handle
-            vs = v1.verification_status
-            tag = f" [sec:{h_bsa}]" if h_bsa else ""
-            out.append(
-                DeterministicFinding(
-                    rule_id="REPEALED_IEA_65B_TO_BSA_63",
-                    category="repealed_or_old_code",
-                    severity="important",
-                    document=doc["id"],
-                    page=page,
-                    quote=quote,
-                    problem=(
-                        "Reliance on repealed Section 65B of the Indian Evidence Act, 1872 in a proceeding initiated after 1 July 2024."
-                    ),
-                    why_it_matters=(
-                        f"For proceedings instituted on or after 1 July 2024, the Bharatiya Sakshya Adhiniyam, 2023 applies; "
-                        f"electronic record admissibility is governed by Section 63 BSA{tag}."
-                    ),
-                    fix="Replace 'Section 65B of the Indian Evidence Act, 1872' with 'Section 63 of the Bharatiya Sakshya Adhiniyam, 2023 (BSA)'.",
-                    fix_type="replace",
-                    authorities=[{"handle": h_bsa, "use": "BSA s.63(1)/(4) replaces IEA s.65B for post-01.07.2024 proceedings"}] if h_bsa else [],
-                    verification_status=vs,
-                )
+            if resolver
+            else None
+        )
+        saved_ok = bool(vs170 and vs170.is_authoritative)
+        rel_iso = trans["relevant_date"].isoformat() if trans["relevant_date"] else None
+        rec = CalculationRecord(
+            rule_id="REPEALED_IEA_65B_TO_BSA_63",
+            status="not_applicable_saved" if saved_ok else "unresolved",
+            statute_ref="BSA s.170(2) (saves Indian Evidence Act, 1872 s.65B)",
+            handle=vs170.handle if saved_ok else None,
+            verification_status="not_applicable_due_to_savings" if saved_ok else "unresolved",
+            authority_source_status="retrieved" if vs170 else "unavailable",
+            statutory_version="Bharatiya Sakshya Adhiniyam, 2023 s.170(2)",
+            subsection="(2)",
+            relevant_date=rel_iso,
+            version_applicable=False if saved_ok else None,
+            savings_note=trans["reason"],
+            trigger_label="Pre-01.07.2024 criminal proceeding saved u/s 170(2) BSA",
+            comparison_label="01.07.2024 criminal code commencement cutoff",
+            base_deadline=None,
+            excluded_days=0,
+            exclusion_note="",
+            adjusted_deadline=None,
+            adjusted_deadline_max=None,
+            trigger_date=trans["relevant_date"],
+            comparison_date=date(2024, 7, 1),
+            ambiguity_notes=[vs63_saved.verification_notes[0]] if (vs63_saved and vs63_saved.verification_notes) else [],
+            fact_status="established_fact",
+            rule_status="verified_legal_rule" if saved_ok else "unverified_legal_rule",
+            conclusion_type="calculated_result" if saved_ok else "unresolved_result",
+            doc_id=first_doc["id"],
+            page=first_page,
+            quote=first_quote,
+        )
+        _append_calc_record(rec, calc_out=calc_out, unresolved_out=unresolved_out)
+        return []
+
+    # Post-cutoff (proceeding commenced on or after 2024-07-01): BSA applies!
+    proc_dt: date = trans["relevant_date"]
+    out: List[DeterministicFinding] = []
+    for doc, m in doc_hits:
+        page, quote = make_quote_at(doc, m.start(), m.end())
+        v1 = (
+            resolver.verify_section(
+                "BSA",
+                "63",
+                "section",
+                ("electronic record", "admissible"),
+                subsection="(1)",
+                relevant_date=proc_dt,
+                savings_applicable=True,
             )
+            if resolver
+            else None
+        )
+        v4 = (
+            resolver.verify_section(
+                "BSA",
+                "63",
+                "section",
+                ("certificate",),
+                subsection="(4)",
+                relevant_date=proc_dt,
+                savings_applicable=True,
+            )
+            if resolver
+            else None
+        )
+        if not (v1 and v1.is_authoritative and v4 and v4.is_authoritative):
+            bad_v = v1 if (v1 and not v1.is_authoritative) else v4
+            _record_unresolved_rule(
+                unresolved_out,
+                rule_id="REPEALED_IEA_65B_TO_BSA_63",
+                statute_ref="BSA s.63(1) & s.63(4)",
+                vs=bad_v,
+                doc_id=doc["id"],
+                page=page,
+                quote=quote,
+                note="BSA s.63(1)/(4) failed strict statutory verification.",
+                calc_out=calc_out,
+            )
+            continue
+        _append_calc_record(
+            CalculationRecord(
+                rule_id="REPEALED_IEA_65B_TO_BSA_63",
+                status="applicable",
+                statute_ref="BSA s.63(1) & s.63(4)",
+                handle=v1.handle,
+                verification_status=v1.verification_status,
+                authority_source_status="retrieved",
+                statutory_version=v1.statutory_version,
+                subsection="(1)",
+                relevant_date=proc_dt.isoformat(),
+                version_applicable=True,
+                effective_date_status=v1.effective_date_status,
+                trigger_label=f"Criminal proceeding commenced ({proc_dt.isoformat()})",
+                trigger_date=proc_dt,
+                comparison_label="01.07.2024 criminal code commencement cutoff",
+                comparison_date=date(2024, 7, 1),
+                base_deadline=None,
+                excluded_days=0,
+                exclusion_note="",
+                adjusted_deadline=None,
+                adjusted_deadline_max=None,
+                fact_status="established_fact",
+                rule_status="verified_legal_rule",
+                conclusion_type="calculated_result",
+                doc_id=doc["id"],
+                page=page,
+                quote=quote,
+            ),
+            calc_out=calc_out,
+            unresolved_out=unresolved_out,
+        )
+        h_bsa = v1.handle
+        vs = v1.verification_status
+        tag = f" [sec:{h_bsa}]" if h_bsa else ""
+        out.append(
+            DeterministicFinding(
+                rule_id="REPEALED_IEA_65B_TO_BSA_63",
+                category="repealed_or_old_code",
+                severity="important",
+                document=doc["id"],
+                page=page,
+                quote=quote,
+                problem=(
+                    f"Reliance on repealed Section 65B of the Indian Evidence Act, 1872 in a proceeding commenced on {proc_dt.strftime('%d.%m.%Y')} (on/after 1 July 2024)."
+                ),
+                why_it_matters=(
+                    f"For proceedings instituted on or after 1 July 2024, the Bharatiya Sakshya Adhiniyam, 2023 applies; "
+                    f"electronic record admissibility is governed by Section 63 BSA{tag}."
+                ),
+                fix="Replace 'Section 65B of the Indian Evidence Act, 1872' with 'Section 63 of the Bharatiya Sakshya Adhiniyam, 2023 (BSA)'.",
+                fix_type="replace",
+                authorities=[{"handle": h_bsa, "use": "BSA s.63(1)/(4) replaces IEA s.65B for post-01.07.2024 proceedings"}] if h_bsa else [],
+                verification_status=vs,
+            )
+        )
     return out
 
 
@@ -546,72 +666,126 @@ def _check_tax_penalty_percentage(
     events: List[DateEvent],
     resolver: Optional[AuthorityResolver],
     unresolved_out: Optional[List[CalculationRecord]] = None,
+    calc_out: Optional[List[CalculationRecord]] = None,
 ) -> List[DeterministicFinding]:
-    """Flag misstatement that s.270A(7) under-reporting penalty is 100% instead of 50%."""
+    """Flag misstatement that s.270A(7) under-reporting penalty is 100% instead of 50% (never assuming savings)."""
     docs = case.get("documents") or []
-    full_text = "\n".join((d.get("text") or "") for d in docs)
-    tax_year_saved = bool(
-        any(e.parsed_date < date(2026, 4, 1) for e in events if e.event_type in ("assessment_order", "penalty_order"))
-        or re.search(r"(?:assessment\s+year|a\.y\.?|previous\s+year|f\.y\.?)\s*20(?:1\d|2[0-5])", full_text, re.I)
-    )
-    out: List[DeterministicFinding] = []
     pat = re.compile(
         r"[^\n]{0,90}\b270A\s*\(\s*7\s*\)[^\n]{0,120}\b(?:100\s*%|one\s+hundred\s+per\s*cent|100\s+per\s*cent)[^\n]{0,80}",
         re.I,
     )
-    for doc in docs:
-        text = doc.get("text") or ""
-        m = pat.search(text)
-        if m:
-            page, quote = make_quote_at(doc, m.start(), m.end())
-            v = (
-                resolver.verify_section(
-                    "Income-tax Act, 1961",
-                    "270A",
-                    "section",
-                    ("fifty per cent", "under-reported income"),
-                    subsection="(7)",
-                    effective_year_hint=2025,
-                    savings_applicable=tax_year_saved or True,
-                    required_propositions=(r"sum\s+equal\s+to\s+fifty\s+per\s+cent.*?under-reported\s+income",),
-                )
-                if resolver
-                else None
+    doc_hits = [(doc, m) for doc in docs for m in [pat.search(doc.get("text") or "")] if m]
+    if not doc_hits:
+        return []
+
+    full_text = "\n".join((d.get("text") or "") for d in docs)
+    tax_info = analyze_income_tax_savings(events, full_text)
+    t_status = tax_info["status"]
+
+    out: List[DeterministicFinding] = []
+    for doc, m in doc_hits:
+        page, quote = make_quote_at(doc, m.start(), m.end())
+        if t_status == "conflicting_tax_year":
+            _record_unresolved_rule(
+                unresolved_out,
+                rule_id="IT_270A_7_RATE_ERROR",
+                statute_ref="Income-tax Act, 1961 s.270A(7)",
+                vs=None,
+                doc_id=doc["id"],
+                page=page,
+                quote=quote,
+                note=tax_info["reason"],
+                missing_facts=tax_info["missing_facts"],
+                calc_out=calc_out,
             )
-            if not (v and v.is_authoritative):
-                _record_unresolved_rule(
-                    unresolved_out,
-                    rule_id="IT_270A_7_RATE_ERROR",
-                    statute_ref="Income-tax Act, 1961 s.270A(7)",
-                    vs=v,
-                    doc_id=doc["id"],
-                    page=page,
-                    quote=quote,
-                    note="Income-tax Act s.270A(7) failed strict clause verification.",
-                )
-                continue
-            h_270a = v.handle
-            vs = v.verification_status
-            tag = f" [sec:{h_270a}]" if h_270a else ""
-            out.append(
-                DeterministicFinding(
-                    rule_id="IT_270A_7_RATE_ERROR",
-                    category="wrong_law",
-                    severity="important",
-                    document=doc["id"],
-                    page=page,
-                    quote=quote,
-                    problem="Misstates the penalty rate under Section 270A(7) of the Income-tax Act, 1961 as 100% instead of 50%.",
-                    why_it_matters=(
-                        f"Under Section 270A(7){tag}, penalty for under-reporting is 50% of the tax payable on under-reported income "
-                        f"(200% applies only to misreporting u/s 270A(8))."
-                    ),
-                    fix="Correct '100%' / 'one hundred per cent' under Section 270A(7) to '50%' / 'fifty per cent'.",
-                    fix_type="replace",
-                    authorities=[{"handle": h_270a, "use": "s.270A(7) fixes under-reporting penalty at 50% of tax"}] if h_270a else [],
-                    verification_status=vs,
-                )
+            continue
+
+        v = (
+            resolver.verify_section(
+                "Income-tax Act, 1961",
+                "270A",
+                "section",
+                ("fifty per cent", "under-reported income"),
+                subsection="(7)",
+                relevant_date=tax_info["relevant_date"],
+                savings_applicable=tax_info["savings_applicable"],
+                require_savings_when_undated=True,
+                required_propositions=(r"sum\s+equal\s+to\s+fifty\s+per\s+cent.*?under-reported\s+income",),
             )
+            if resolver
+            else None
+        )
+        if not (v and v.is_authoritative):
+            _record_unresolved_rule(
+                unresolved_out,
+                rule_id="IT_270A_7_RATE_ERROR",
+                statute_ref="Income-tax Act, 1961 s.270A(7)",
+                vs=v,
+                doc_id=doc["id"],
+                page=page,
+                quote=quote,
+                note=(v.verification_notes[0] if (v and v.verification_notes) else tax_info["reason"]),
+                missing_facts=tax_info["missing_facts"],
+                calc_out=calc_out,
+            )
+            continue
+
+        _append_calc_record(
+            CalculationRecord(
+                rule_id="IT_270A_7_RATE_ERROR",
+                status="applicable",
+                statute_ref="Income-tax Act, 1961 s.270A(7)",
+                handle=v.handle,
+                verification_status=v.verification_status,
+                authority_source_status="retrieved",
+                statutory_version=v.statutory_version,
+                subsection="(7)",
+                relevant_date=v.relevant_date,
+                amendment_effective_date=v.amendment_effective_date,
+                version_applicable=True,
+                effective_date_status=v.effective_date_status,
+                savings_note=v.savings_note or tax_info["reason"],
+                trigger_label=tax_info["reason"],
+                trigger_date=tax_info["relevant_date"],
+                comparison_label="Penalty rate comparison u/s 270A(7)",
+                comparison_date=None,
+                base_deadline=None,
+                excluded_days=0,
+                exclusion_note="",
+                adjusted_deadline=None,
+                adjusted_deadline_max=None,
+                fact_status="established_fact",
+                rule_status="verified_legal_rule",
+                conclusion_type="calculated_result",
+                doc_id=doc["id"],
+                page=page,
+                quote=quote,
+            ),
+            calc_out=calc_out,
+            unresolved_out=unresolved_out,
+        )
+        h_270a = v.handle
+        vs = v.verification_status
+        tag = f" [sec:{h_270a}]" if h_270a else ""
+        out.append(
+            DeterministicFinding(
+                rule_id="IT_270A_7_RATE_ERROR",
+                category="wrong_law",
+                severity="important",
+                document=doc["id"],
+                page=page,
+                quote=quote,
+                problem="Misstates the penalty rate under Section 270A(7) of the Income-tax Act, 1961 as 100% instead of 50%.",
+                why_it_matters=(
+                    f"Under Section 270A(7){tag}, penalty for under-reporting is 50% of the tax payable on under-reported income "
+                    f"(200% applies only to misreporting u/s 270A(8))."
+                ),
+                fix="Correct '100%' / 'one hundred per cent' under Section 270A(7) to '50%' / 'fifty per cent'.",
+                fix_type="replace",
+                authorities=[{"handle": h_270a, "use": "s.270A(7) fixes under-reporting penalty at 50% of tax"}] if h_270a else [],
+                verification_status=vs,
+            )
+        )
     return out
 
 

@@ -9,6 +9,8 @@ from .authority import VERIFIED_AUTHORITY_STATUSES, AuthorityResolver, VerifiedS
 from .extractors import (
     add_months,
     add_years,
+    analyze_criminal_transition,
+    analyze_income_tax_savings,
     end_of_quarter,
     extract_events,
     extract_tenancy_date_ranges,
@@ -666,10 +668,9 @@ class LimitationEngine:
         has_stay_or_129 = bool(
             re.search(r"\b(?:stay\s+(?:on\s+proceeding|was\s+granted)[^\n]{0,40}penalty|reheard\s+under\s+(?:proviso\s+to\s+)?section\s*129)\b", full_text, re.I)
         )
-        tax_year_saved = bool(
-            any(e.parsed_date < date(2026, 4, 1) for e in assess_evs)
-            or re.search(r"(?:assessment\s+year|a\.y\.?|previous\s+year|f\.y\.?)\s*20(?:1\d|2[0-5])", full_text, re.I)
-        )
+        tax_info = analyze_income_tax_savings(events, full_text)
+        tax_year_saved = tax_info["savings_applicable"]
+        tax_conflict_missing = tax_info["missing_facts"] if tax_info["status"] == "conflicting_tax_year" else []
 
         if pen_evs and (assess_evs or no_assess_appeal or has_assess_appeal):
             p_ev = pen_evs[0]
@@ -720,6 +721,8 @@ class LimitationEngine:
                         verified_section=vs_c,
                         trigger_label=f"Appellate order receipt u/s 246/246A ({ar_ev.raw_text})",
                         comparison_label=f"Penalty order passed ({p_ev.raw_text})",
+                        missing_facts=tax_conflict_missing or None,
+                        fact_status="missing_fact" if tax_conflict_missing else "established_fact",
                         doc_id=p_ev.doc_id,
                         page=p_ev.page,
                         quote=p_ev.quote,
@@ -803,7 +806,9 @@ class LimitationEngine:
                     )
                     handle_536 = v_536.handle if v_536 and v_536.is_authoritative else None
                     pleaded_275 = bool(re.search(r"\b275\b|\btime[- ]?barred\b|\bbeyond\s+limitation\b", full_text, re.I))
-                    extra_missing = ["s275_5_stay_or_129_exclusion_days_unquantified"] if has_stay_or_129 else None
+                    extra_missing = list(tax_conflict_missing)
+                    if has_stay_or_129:
+                        extra_missing.append("s275_5_stay_or_129_exclusion_days_unquantified")
                     rec = evaluate_deadline(
                         rule,
                         a_ev.parsed_date,
@@ -811,8 +816,8 @@ class LimitationEngine:
                         verified_section=vs,
                         trigger_label=f"Assessment/reassessment order u/s 147/143(3) ({a_ev.raw_text})",
                         comparison_label=f"Penalty order passed ({p_ev.raw_text})",
-                        missing_facts=extra_missing,
-                        fact_status="missing_fact" if has_stay_or_129 else "established_fact",
+                        missing_facts=extra_missing or None,
+                        fact_status="missing_fact" if extra_missing else "established_fact",
                         doc_id=p_ev.doc_id,
                         page=p_ev.page,
                         quote=p_ev.quote,
@@ -906,6 +911,9 @@ class LimitationEngine:
                 cmp_ev = app_evs[0]
                 cmp_dt = cmp_ev.parsed_date
                 if cmp_dt >= s_ev.parsed_date:
+                    s249_missing = list(tax_conflict_missing)
+                    if has_270aa_or_146:
+                        s249_missing.append("s249_2_b_proviso_exclusion_days_unquantified")
                     rec = evaluate_deadline(
                         rule,
                         s_ev.parsed_date,
@@ -913,8 +921,8 @@ class LimitationEngine:
                         verified_section=vs_249,
                         trigger_label=f"Service of notice of demand/penalty order ({s_ev.raw_text})",
                         comparison_label=f"Appeal filed ({cmp_ev.raw_text})",
-                        missing_facts=["s249_2_b_proviso_exclusion_days_unquantified"] if has_270aa_or_146 else None,
-                        fact_status="missing_fact" if has_270aa_or_146 else "established_fact",
+                        missing_facts=s249_missing or None,
+                        fact_status="missing_fact" if s249_missing else "established_fact",
                         doc_id=cmp_ev.doc_id,
                         page=cmp_ev.page,
                         quote=cmp_ev.quote,
@@ -1161,10 +1169,9 @@ class LimitationEngine:
 
         s_ev = sup_evs[0]
         rule = get_rule_definition("BNSS_262_1")
-        pre_cutoff_proc = any(
-            e.parsed_date < date(2024, 7, 1) and e.event_type in ("complaint_or_fir_date", "incident_date")
-            for e in events
-        )
+        trans = analyze_criminal_transition(events, full_text)
+        pre_cutoff_proc = trans["status"] == "saved_pre_cutoff"
+        trans_conflict = trans["missing_facts"] if trans["status"] == "conflicting" else []
         # If pre-01.07.2024 CrPC proceeding is pending (BNSS s.531(2) savings), BNSS s.262(1) does NOT apply!
         vs_bnss = self._verify_rule(
             rule,
@@ -1184,7 +1191,7 @@ class LimitationEngine:
                     verified_section=vs_bnss,
                     trigger_label=f"Supply of copies u/s 230 BNSS ({s_ev.raw_text})",
                     comparison_label="Discharge application date missing",
-                    missing_facts=["discharge_application_date"],
+                    missing_facts=[*trans_conflict, "discharge_application_date"],
                     fact_status="missing_fact",
                     doc_id=s_ev.doc_id,
                     page=s_ev.page,
@@ -1205,6 +1212,8 @@ class LimitationEngine:
             verified_section=vs_bnss,
             trigger_label=f"Supply of copies u/s 230 BNSS ({s_ev.raw_text})",
             comparison_label=f"Application date ({cmp_ev.raw_text})",
+            missing_facts=trans_conflict or None,
+            fact_status="missing_fact" if trans_conflict else "established_fact",
             doc_id=s_ev.doc_id,
             page=s_ev.page,
             quote=s_ev.quote,

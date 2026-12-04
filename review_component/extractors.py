@@ -411,7 +411,7 @@ def extract_events(case: Dict[str, Any]) -> List[DateEvent]:
                     if not (pre_seg[last_sep : last_sep + 2].startswith(".") and pre_seg[max(0, last_sep - 1) : last_sep].isdigit()):
                         w_lo = w_lo + last_sep + 1
                 win = line[w_lo:w_hi].lower()
-                ctx = win if "|" not in line else low
+                ctx = win if (len(date_matches) > 1 and "|" not in line) else low
 
                 ev_type = _classify_event_type(ctx, dm.start(), line)
                 if not ev_type:
@@ -455,9 +455,15 @@ def _classify_event_type(ctx: str, dm_pos: int, full_line: str) -> Optional[str]
     if re.search(r"(?:delivered\s+in\s+open\s+court|judgment\s+(?:dated|pronounced)|decree\s+(?:is\s+of|dated)|appellate\s+judgment\s+is\s+of)", ctx):
         return "decree_or_judgment"
 
-    # Income-tax & assessment/penalty/demand events
-    if re.search(r"(?:reassessment\s+order|order\s+(?:u/s|under\s+section)\s*(?:147|143\(3\)|144b)|assessment\s+order)", ctx):
-        return "assessment_order"
+    # Income-tax & assessment/penalty/demand events (most specific before generic "assessment order")
+    if re.search(r"(?:order\s+of\s+appeal|appellate\s+order|cit\(a\)\s+order|itat\s+order)[^\n]{0,80}(?:received|communicated)", ctx):
+        return "appellate_order_received"
+    if not re.search(r"\bno\s+(?:further\s+)?appeal\b", ctx) and re.search(
+        r"(?:present\s+)?appeal\s+(?:was\s+|has\s+been\s+|is\s+)?(?:filed|presented)\b|"
+        r"date\s+of\s+filing\s+(?:of\s+)?appeal|form\s*(?:no\.?)?\s*35",
+        ctx,
+    ):
+        return "appeal_filed"
     if re.search(r"penalty\s+order\s+(?:u/s|under\s+section)?\s*270a|270a\s+dated", ctx):
         return "penalty_order"
     if re.search(r"notice\s+(?:u/s|under\s+section)\s*274", ctx):
@@ -466,14 +472,8 @@ def _classify_event_type(ctx: str, dm_pos: int, full_line: str) -> Optional[str]
         if "served" in ctx:
             return "demand_notice_served"
         return "demand_notice_date"
-    if re.search(r"(?:order\s+of\s+appeal|appellate\s+order|cit\(a\)\s+order|itat\s+order)[^\n]{0,80}(?:received|communicated)", ctx):
-        return "appellate_order_received"
-    if re.search(
-        r"(?:present\s+)?appeal\s+(?:was\s+|has\s+been\s+|is\s+)?(?:filed|presented)\b|"
-        r"date\s+of\s+filing\s+(?:of\s+)?appeal|form\s*(?:no\.?)?\s*35",
-        ctx,
-    ):
-        return "appeal_filed"
+    if re.search(r"(?:reassessment\s+order|order\s+(?:u/s|under\s+section)\s*(?:147|143\(3\)|144b)|assessment\s+order)", ctx):
+        return "assessment_order"
     if re.search(r"arbitral\s+award\s+(?:was\s+)?(?:received|delivered|signed\s+and\s+received)|receipt\s+of\s+(?:the\s+)?(?:signed\s+)?(?:arbitral\s+)?award", ctx):
         return "award_received"
     if re.search(r"application\s+(?:under\s+section\s+34|to\s+set\s+aside[^\n]{0,30}award)\s+(?:was\s+|is\s+)?(?:filed|presented|dated)|set[- ]aside\s+(?:petition|application)\s+filed", ctx):
@@ -483,14 +483,32 @@ def _classify_event_type(ctx: str, dm_pos: int, full_line: str) -> Optional[str]
     if re.match(r"^\s*date\s*:\s*\d", full_line, re.I):
         return "application_date"
 
-    # Criminal procedure: BNSS 230 / discharge / FIR / complaint / incident
+    # Criminal procedure: BNSS 230 / discharge / FIR / complaint / proceeding / incident
     if re.search(r"(?:section|sec\.?|s\.)\s*230.*suppl|copies\s+(?:were\s+)?supplied\s+(?:under\s+section\s*230)?", ctx):
         return "copies_supplied_230"
+    if re.search(
+        r"(?:(?:police\s+report|charge[- ]?sheet|final\s+report)[^\n]{0,45}\b(?:filed|submitted|presented)|"
+        r"cognizance\s+(?:was\s+)?taken|took\s+cognizance|"
+        r"(?:criminal\s+)?(?:proceeding|proceedings|prosecution|trial|inquiry|investigation)\s+(?:was\s+|were\s+|is\s+|has\s+been\s+)?(?:commenced|instituted|initiated|filed|started))",
+        ctx,
+    ):
+        return "proceeding_commencement"
     if re.search(r"application\s+is\s+dated|discharge\s+application.*dated|dated\s+this", ctx):
         return "application_date"
-    if re.search(r"(?:alleged\s+incident|date\s+of\s+(?:incident|occurrence|offence|assault))", ctx):
+    if re.search(
+        r"(?:alleged\s+incident|date\s+of\s+(?:incident|occurrence|offence|assault)|"
+        r"incident\s+(?:took\s+place|occurred|happened|is\s+said\s+to\s+have\s+taken\s+place)|"
+        r"arises\s+out\s+of\s+(?:a|an)\s+(?:quarrel|incident|dispute|occurrence)\s+on)",
+        ctx,
+    ):
         return "incident_date"
-    if re.search(r"(?:complaint\s+(?:was\s+)?(?:presented|filed)|fir\s+(?:registered|dated))", ctx):
+    if re.search(
+        r"(?:(?:written\s+)?complaint\s+(?:was\s+)?(?:presented|filed|lodged)|"
+        r"lodged\s+(?:a\s+)?(?:written\s+)?complaint|"
+        r"\bf\.?i\.?r\.?(?:\s+no\.?[^\n]{0,30})?\s*(?:registered|dated|lodged|was\s+registered)|"
+        r"criminal\s+case\s+(?:no\.?[^\n]{0,30})?(?:registered|instituted))",
+        ctx,
+    ):
         return "complaint_or_fir_date"
 
     # NI Act 138 events
@@ -899,3 +917,200 @@ def extract_repeated_sentences(case: Dict[str, Any], min_len: int = 90) -> List[
                 break
             seen[norm] = m.start()
     return out
+
+
+# ── Statutory Transition & Savings Fact Analyzers ──
+
+_CRIMINAL_CUTOFF = date(2024, 7, 1)
+_INCOME_TAX_2025_CUTOFF = date(2026, 4, 1)
+
+_PRE_CUTOFF_PENDING_RE = re.compile(
+    r"\b(?:proceeding|proceedings|trial|inquiry|investigation|appeal|application|case)\b[^\n.]{0,60}"
+    r"\b(?:pending\s+(?:since|prior\s+to|before)|instituted\s+(?:before|prior\s+to)|commenced\s+(?:before|prior\s+to))\b[^\n.]{0,40}"
+    r"(?:0?1\.0?7\.2024|1(?:st)?\s+july,?\s+2024|2023|2022|2021|2020|cr\.?p\.?c)",
+    re.IGNORECASE,
+)
+_POST_CUTOFF_PENDING_RE = re.compile(
+    r"\b(?:proceeding|proceedings|trial|inquiry|investigation)\b[^\n.]{0,60}"
+    r"\b(?:commenced|instituted|initiated)\s+(?:on\s+or\s+after|after)\s+(?:0?1\.0?7\.2024|1(?:st)?\s+july,?\s+2024)",
+    re.IGNORECASE,
+)
+
+
+def analyze_criminal_transition(events: List[DateEvent], full_text: str) -> Dict[str, Any]:
+    """Classify IEA/CrPC vs BSA/BNSS transition posture strictly from procedural facts.
+
+    Explicitly separates:
+    - `incident_date` (offence/occurrence date)
+    - `complaint_or_fir_date` / `proceeding_commencement` / `copies_supplied_230` (procedural institution dates)
+    - `pending` textual posture
+    Ignores unrelated non-criminal dates (`service_termination`, `application_date` document signatures, `dated_event`).
+    """
+    proc_evs = [
+        e for e in events
+        if e.event_type in ("complaint_or_fir_date", "proceeding_commencement", "copies_supplied_230")
+    ]
+    inc_evs = [e for e in events if e.event_type == "incident_date"]
+
+    proc_dates = sorted(e.parsed_date for e in proc_evs)
+    inc_dates = sorted(e.parsed_date for e in inc_evs)
+
+    has_pre_pending_text = bool(_PRE_CUTOFF_PENDING_RE.search(full_text or ""))
+    has_post_pending_text = bool(_POST_CUTOFF_PENDING_RE.search(full_text or ""))
+
+    earliest_proc = proc_dates[0] if proc_dates else None
+    latest_inc = inc_dates[-1] if inc_dates else None
+
+    # 1. Explicit conflicting timelines MUST fail closed:
+    # - Proceeding/FIR date precedes incident date (chronologically impossible), OR
+    # - Multiple criminal institution dates straddle 01.07.2024, OR
+    # - Contradictory pending-pre-cutoff vs commenced-post-cutoff assertions.
+    has_pre_proc = any(d < _CRIMINAL_CUTOFF for d in proc_dates)
+    has_post_proc = any(d >= _CRIMINAL_CUTOFF for d in proc_dates)
+    # Wait: copies_supplied_230 naturally follows a pre-cutoff FIR! Straddling FIR/commencement dates only conflict
+    # when actual initiation events (complaint_or_fir_date / proceeding_commencement) straddle 2024-07-01 OR
+    # a post-cutoff FIR accompanies an explicit pre-cutoff pending claim, OR incident > earliest_proc.
+    init_dates = sorted(
+        e.parsed_date for e in proc_evs if e.event_type in ("complaint_or_fir_date", "proceeding_commencement")
+    )
+    init_pre = any(d < _CRIMINAL_CUTOFF for d in init_dates)
+    init_post = any(d >= _CRIMINAL_CUTOFF for d in init_dates)
+
+    if (
+        (earliest_proc is not None and latest_inc is not None and latest_inc > earliest_proc)
+        or (init_pre and init_post)
+        or (has_pre_pending_text and (init_post or has_post_pending_text))
+    ):
+        return {
+            "status": "conflicting",
+            "applicable_code": "unresolved",
+            "relevant_date": earliest_proc,
+            "reason": "Conflicting incident, FIR/proceeding commencement, or pending-status dates across the 01.07.2024 criminal transition.",
+            "missing_facts": ["conflicting_incident_or_proceeding_dates"],
+        }
+
+    # 2. Pre-cutoff pending proceeding / FIR / prosecution -> saved under s.170(2) BSA / s.531(2) BNSS
+    if (init_dates and init_dates[0] < _CRIMINAL_CUTOFF) or has_pre_pending_text:
+        return {
+            "status": "saved_pre_cutoff",
+            "applicable_code": "IEA_CrPC",
+            "relevant_date": init_dates[0] if init_dates else earliest_proc,
+            "reason": "Proceeding/FIR/investigation commenced or was pending prior to 01.07.2024; saved under prior code (s.170(2) BSA / s.531(2) BNSS).",
+            "missing_facts": [],
+        }
+
+    # 3. Established post-cutoff criminal initiation (>= 2024-07-01)
+    if proc_dates and proc_dates[0] >= _CRIMINAL_CUTOFF:
+        # Careful: if incident preceded 2024-07-01 AND only copies_supplied_230 is known (no FIR/commencement date),
+        # we don't know whether investigation/FIR started before or after 01.07.2024 -> fail closed!
+        if not init_dates and inc_dates and inc_dates[0] < _CRIMINAL_CUTOFF:
+            return {
+                "status": "missing_proceeding_date",
+                "applicable_code": "unresolved",
+                "relevant_date": None,
+                "reason": "Pre-01.07.2024 incident is present without an FIR/proceeding commencement date to establish whether proceedings were pending before 01.07.2024.",
+                "missing_facts": ["proceeding_commencement_or_fir_date"],
+            }
+        return {
+            "status": "post_cutoff",
+            "applicable_code": "BSA_BNSS",
+            "relevant_date": init_dates[0] if init_dates else proc_dates[0],
+            "reason": f"Criminal proceeding/FIR commenced on {(init_dates[0] if init_dates else proc_dates[0]).isoformat()} (>= 2024-07-01); BSA/BNSS applies.",
+            "missing_facts": [],
+        }
+
+    # 4. Missing criminal proceeding commencement date (do NOT substitute document signature date or service_termination!)
+    return {
+        "status": "missing_proceeding_date",
+        "applicable_code": "unresolved",
+        "relevant_date": None,
+        "reason": "No criminal FIR, complaint, charge-sheet, cognizance, or proceeding commencement date extracted; cannot determine BSA vs IEA transition.",
+        "missing_facts": ["proceeding_commencement_or_fir_date"],
+    }
+
+
+def analyze_income_tax_savings(events: List[DateEvent], full_text: str) -> Dict[str, Any]:
+    """Determine whether Income-tax Act, 1961 s.536(2) savings applies from tax-year & order facts.
+
+    Returns:
+      status: "saved_pre_2026_tax_year" | "ineligible_tax_year" | "conflicting_tax_year" | "missing_tax_year"
+      savings_applicable: True | False | None
+    Under Income-tax Act, 2025 s.536(2)(c)-(d):
+      - `Tax Year YYYY-YY` / `F.Y.` / `P.Y.` beginning `< 2026-04-01` (e.g. `2025-26`) qualifies (`True`).
+      - `Assessment Year YYYY-YY` (`A.Y.`): `A.Y. 2026-27` corresponds to P.Y. `2025-26` (qualifies `True`); `A.Y. 2027-28`+ starts `2026-04-01`+ (`False`).
+      - Assessment/reassessment/initiation order passed BEFORE `2026-04-01` establishes a pending/pre-cutoff proceeding (`True`).
+    """
+    text = full_text or ""
+    pre_2026_evidence: List[str] = []
+    post_2026_evidence: List[str] = []
+
+    # 1. Tax Year / Financial Year / Previous Year mentions
+    for m in re.finditer(
+        r"\b(?:tax\s+year|t\.?y\.?|previous\s+year|p\.?y\.?|financial\s+year|f\.?y\.?)\s*[:\-]?\s*(\d{4})(?:\s*[-–/]\s*\d{2,4})?",
+        text,
+        re.IGNORECASE,
+    ):
+        yr = int(m.group(1))
+        if yr < 2026:
+            pre_2026_evidence.append(m.group(0).strip())
+        else:
+            post_2026_evidence.append(m.group(0).strip())
+
+    # 2. Assessment Year mentions (`A.Y. 2026-27` == previous year `2025-26` -> start yr 2025; `A.Y. 2027-28` -> start yr 2026!)
+    for m in re.finditer(
+        r"\b(?:assessment\s+year|a\.?y\.?)\s*[:\-]?\s*(\d{4})(?:\s*[-–/]\s*\d{2,4})?",
+        text,
+        re.IGNORECASE,
+    ):
+        ay_yr = int(m.group(1))
+        if ay_yr <= 2026:
+            pre_2026_evidence.append(m.group(0).strip())
+        else:
+            post_2026_evidence.append(m.group(0).strip())
+
+    # 3. Order / initiation procedural posture
+    assess_evs = [e for e in events if e.event_type in ("assessment_order", "penalty_initiation")]
+    pen_evs = [e for e in events if e.event_type == "penalty_order"]
+    order_dates = [e.parsed_date for e in [*assess_evs, *pen_evs]]
+
+    has_pre_2026_order = any(d < _INCOME_TAX_2025_CUTOFF for d in [*[e.parsed_date for e in assess_evs]])
+    has_pre_2026_penalty = any(d < _INCOME_TAX_2025_CUTOFF for d in [e.parsed_date for e in pen_evs])
+    has_explicit_pending = bool(
+        re.search(r"\bpending\s+(?:on|before|prior\s+to)\s+(?:0?1\.0?4\.2026|1(?:st)?\s+april,?\s+2026)", text, re.I)
+    )
+    if has_pre_2026_order or has_pre_2026_penalty or has_explicit_pending:
+        pre_2026_evidence.append("pre_2026_04_01_order_or_pending")
+
+    latest_rel_dt = max(order_dates) if order_dates else None
+
+    if pre_2026_evidence and post_2026_evidence:
+        return {
+            "status": "conflicting_tax_year",
+            "savings_applicable": None,
+            "relevant_date": latest_rel_dt,
+            "reason": f"Conflicting tax-year indicators: pre-01.04.2026 ({pre_2026_evidence[:2]}) vs post-01.04.2026 ({post_2026_evidence[:2]}).",
+            "missing_facts": ["conflicting_tax_year_evidence"],
+        }
+    if post_2026_evidence and not pre_2026_evidence:
+        return {
+            "status": "ineligible_tax_year",
+            "savings_applicable": False,
+            "relevant_date": latest_rel_dt or date(2026, 4, 1),
+            "reason": f"Tax year ({post_2026_evidence[0]}) begins on or after 01.04.2026; does not qualify under s.536(2) Income-tax Act, 2025.",
+            "missing_facts": [],
+        }
+    if pre_2026_evidence:
+        return {
+            "status": "saved_pre_2026_tax_year",
+            "savings_applicable": True,
+            "relevant_date": latest_rel_dt or date(2026, 3, 31),
+            "reason": f"Qualifying pre-01.04.2026 tax year or pending proceeding established ({pre_2026_evidence[0]}).",
+            "missing_facts": [],
+        }
+    return {
+        "status": "missing_tax_year",
+        "savings_applicable": None,
+        "relevant_date": latest_rel_dt,
+        "reason": "Neither tax year / assessment year nor pre-01.04.2026 assessment/initiation date is established.",
+        "missing_facts": ["qualifying_pre_2026_tax_year_or_pending_proceeding"],
+    }
