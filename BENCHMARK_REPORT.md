@@ -108,8 +108,9 @@
   - `ai_only` (`MockAIProvider`): `2/2` valid, `2` `ai` findings (`0` `deterministic` — verified isolated), `2/4` planted, `0/1` traps, `4` logical/HTTP requests, `880` input / `440` output tokens, `$0.070356` max est / `$0.00176` mock actual.
   - `hybrid` (`MockAIProvider`): `2/2` valid, `4` findings (`1` `both`, `2` `ai`, `1` `deterministic`), `4/4` planted, `0/1` traps, `1` suppressed praise-padding finding, `1` duplicate merged, `1` severity mismatch conflict logged, `0` lost findings.
 
-- **Round 4.1 Model & Budget Guard Hardening (`test_round4_1_guards.py` — `14` tests; `120/120` full suite passing):**
-  - Explicit catalog-verified model pinning and active `BudgetGuard` (positive USD cap + valid pricing) enforced across `chat_completion()`, `OpenRouterProvider.complete()`, live `review()`, and `benchmark_r4` (no silent `DEFAULT_MODEL` fallback; provider model-substitution rejected; per-retry & per-stage budget checks; `MockAIProvider`/`NullAIProvider` blocked from live verification; `deterministic_only` unaffected).
+- **Round 4.1 Model & Budget Guard Hardening (`test_round4_1_guards.py` — `14` tests) & Round 4.2 Real-Document GUI (`test_round4_2_gui.py` — `6` tests; `126/126` full suite passing):**
+  - Explicit catalog-verified model pinning and active `BudgetGuard` (positive USD cap + valid pricing) enforced across `chat_completion()`, `OpenRouterProvider.complete()`, live `review()`, `benchmark_r4`, and `gui_server.py` (no silent `DEFAULT_MODEL` fallback; provider model-substitution rejected; per-retry & per-stage budget checks; `MockAIProvider`/`NullAIProvider` blocked from live verification; `deterministic_only` unaffected).
+  - Browser-verified document upload (`POST /api/review/upload`, `POST /api/review/run`, `GET /api/review/{review_id}`, `GET /api/health`) on `gui_samples/synthetic_bail_and_petition_review.pdf` (`2/2` pages read, `2` deterministic findings on Pages `2` & `1` with SQLite authority handle `[sec:S-69311b2135]`, `0` LLM calls, `$0.00` spend, honest rejection of `.png` and scanned-only PDFs).
 
 ### Not Yet Tested (Awaiting Explicit Live Approval)
 - Fresh live OpenRouter **`ai_only`** evaluation on `cases/D01..D30` (`NOT RUN`).

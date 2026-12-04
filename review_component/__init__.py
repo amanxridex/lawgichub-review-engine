@@ -19,7 +19,7 @@ from .llm import (
     validate_response_model,
 )
 from .models import CalculationRecord, DeterministicFinding, ExecutionTrace
-from .postprocess import _sanitise_law_marks, extract_json_object, postprocess_review
+from .postprocess import _PAGE_LINE, _build_coverage, _sanitise_law_marks, extract_json_object, postprocess_review
 from .prechecks import run_prechecks
 from .prefetch import prefetch_authorities
 from .prompts import (
@@ -173,42 +173,91 @@ def run_deterministic_pipeline(
     all_det: List[DeterministicFinding] = [*lim_findings, *rule_findings]
     det_dicts = [df.to_review_finding() for df in all_det]
 
+    docs_list = case.get("documents") or []
+    readable_docs = [
+        d for d in docs_list if _PAGE_LINE.sub("", d.get("text") or "").strip()
+    ]
+    any_unread_pages = any(bool(d.get("unread_pages")) for d in docs_list)
+
     prefetched = prefetch_authorities(case, tracker) if lookups is not None else ""
     prechecks = run_prechecks(case, lookups=lookups)
 
-    raw_summary = _build_deterministic_summary(calc_records, det_dicts, side_res.reason)
-    has_serious = any(f.get("severity") in ("critical", "important") for f in det_dicts)
-    draft: Dict[str, Any] = {
-        "review_kind": review_kind,
-        "language": ((case.get("context") or {}).get("reply_language")) or "english",
-        "verdict": "fit_with_changes" if has_serious else "fit_to_use",
-        "summary": raw_summary,
-        "answer": raw_summary if review_kind == "direct_answer" else None,
-        "score": {"value": 6, "out_of": 10, "basis": raw_summary} if review_kind == "score" else None,
-        "side": side_res.to_dict(),
-        "coverage": [],
-        "findings": [],
-        "handoff": handoff,
-    }
-    calc_dicts = [r.to_dict() for r in calc_records]
-    processed = postprocess_review(
-        case,
-        draft,
-        tracker.handles_seen,
-        deterministic_findings=det_dicts,
-        extra_metadata={
-            "mode": "deterministic_only",
-            "deterministic_enabled": True,
-            "ai_enabled": False,
-            "partial_review": False,
-            "deterministic_status": "succeeded",
-            "ai_status": "offline_skipped",
-            "prompt_version": PROMPT_VERSION,
-            "temperature": TEMPERATURE,
-            "rule_capabilities": get_rule_capabilities(),
-            "calculations_count": len(calc_dicts),
-        },
-    )
+    cov_snapshot = _build_coverage(case, [])
+    if not readable_docs:
+        raw_summary = (
+            "Review could not be completed because no readable text could be extracted from the attached document(s)."
+        )
+        draft: Dict[str, Any] = {
+            "review_kind": "could_not_review",
+            "language": ((case.get("context") or {}).get("reply_language")) or "english",
+            "verdict": None,
+            "summary": raw_summary,
+            "answer": None,
+            "score": None,
+            "side": side_res.to_dict(),
+            "coverage": cov_snapshot,
+            "findings": [],
+            "handoff": None,
+        }
+        calc_dicts = [r.to_dict() for r in calc_records]
+        processed = postprocess_review(
+            case,
+            draft,
+            tracker.handles_seen,
+            deterministic_findings=None,
+            extra_metadata={
+                "mode": "deterministic_only",
+                "deterministic_enabled": True,
+                "ai_enabled": False,
+                "partial_review": True,
+                "deterministic_status": "unreadable_documents",
+                "ai_status": "offline_skipped",
+                "prompt_version": PROMPT_VERSION,
+                "temperature": TEMPERATURE,
+                "rule_capabilities": get_rule_capabilities(),
+                "calculations_count": len(calc_dicts),
+                "coverage_detail": cov_snapshot,
+            },
+        )
+    else:
+        raw_summary = _build_deterministic_summary(calc_records, det_dicts, side_res.reason)
+        if any_unread_pages:
+            raw_summary = (
+                f"{raw_summary} Note: coverage is partial because unreadable page(s) were excluded and could not be reviewed."
+            ).strip()
+        has_serious = any(f.get("severity") in ("critical", "important") for f in det_dicts)
+        draft = {
+            "review_kind": review_kind,
+            "language": ((case.get("context") or {}).get("reply_language")) or "english",
+            "verdict": "fit_with_changes" if has_serious else "fit_to_use",
+            "summary": raw_summary,
+            "answer": raw_summary if review_kind == "direct_answer" else None,
+            "score": {"value": 6, "out_of": 10, "basis": raw_summary} if review_kind == "score" else None,
+            "side": side_res.to_dict(),
+            "coverage": [],
+            "findings": [],
+            "handoff": handoff,
+        }
+        calc_dicts = [r.to_dict() for r in calc_records]
+        processed = postprocess_review(
+            case,
+            draft,
+            tracker.handles_seen,
+            deterministic_findings=det_dicts,
+            extra_metadata={
+                "mode": "deterministic_only",
+                "deterministic_enabled": True,
+                "ai_enabled": False,
+                "partial_review": any_unread_pages,
+                "deterministic_status": "succeeded",
+                "ai_status": "offline_skipped",
+                "prompt_version": PROMPT_VERSION,
+                "temperature": TEMPERATURE,
+                "rule_capabilities": get_rule_capabilities(),
+                "calculations_count": len(calc_dicts),
+                "coverage_detail": cov_snapshot,
+            },
+        )
     processed = _localize_offline_output(case, processed)
 
     total_ms = (time.perf_counter() - t0) * 1000.0

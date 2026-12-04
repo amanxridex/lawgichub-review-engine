@@ -216,9 +216,12 @@ def _build_coverage(case: Dict[str, Any], raw_cov: Any) -> List[Dict[str, Any]]:
         if max_page:
             unread = [p for p in unread if 1 <= p <= max_page]
 
+        readable_body = _PAGE_LINE.sub("", d.get("text") or "").strip()
         existing = by_id.get(did) or {}
         read_val = existing.get("read")
-        if unread:
+        if not readable_body or (max_page and len(unread) >= int(max_page)):
+            read_val = "not_read"
+        elif unread:
             read_val = "not_read" if read_val == "not_read" else "partial"
         elif read_val not in READ_STATES:
             read_val = "full"
@@ -230,7 +233,12 @@ def _build_coverage(case: Dict[str, Any], raw_cov: Any) -> List[Dict[str, Any]]:
         ]
         note = existing.get("note")
         if not isinstance(note, str) or not note.strip():
-            note = "All readable pages read." if not pages_not_read else f"Unread pages excluded from review: {pages_not_read}."
+            if read_val == "not_read":
+                note = f"Document could not be read ({pages_not_read or 'no extractable text'})."
+            elif not pages_not_read:
+                note = "All readable pages read."
+            else:
+                note = f"Unread pages excluded from review: {pages_not_read}."
 
         coverage.append(
             {
