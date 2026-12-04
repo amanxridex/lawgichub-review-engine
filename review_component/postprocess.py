@@ -250,7 +250,75 @@ _KEY_STATUTE_REF_RE = re.compile(
 )
 
 
-def _merge_if_duplicate(cand: Dict[str, Any], kept: List[Dict[str, Any]]) -> bool:
+def _detect_conflict(
+    cand: Dict[str, Any],
+    kept: List[Dict[str, Any]],
+) -> List[Dict[str, Any]]:
+    """Identify conflicts across candidates (e.g. severity disagreement or limitation contradiction)."""
+    conflicts: List[Dict[str, Any]] = []
+    cdoc = cand.get("document")
+    cq = normalise(cand.get("quote") or "")
+    cp = _collapse_ws_words(cand.get("problem") or "")
+    c_src = cand.get("provenance") or cand.get("_source") or "ai"
+    c_sev = cand.get("severity")
+    c_prob_low = (cand.get("problem") or "").lower()
+    c_no_bar = bool(re.search(r"\b(?:within\s+(?:limitation|time)|not\s+(?:time[- ]?barred|barred)|timely\s+filed)\b", c_prob_low))
+    c_bar = bool(re.search(r"\b(?:time[- ]?barred|barred\s+by\s+limitation|exceed(?:ed|ing)\s+the[^\n]{0,30}(?:limit|period)|expired)\b", c_prob_low))
+
+    for prev in kept:
+        if prev.get("document") != cdoc:
+            continue
+        p_src = prev.get("provenance") or prev.get("_source") or "ai"
+        pq = normalise(prev.get("quote") or "")
+        p_sev = prev.get("severity")
+        p_prob_low = (prev.get("problem") or "").lower()
+        p_no_bar = bool(re.search(r"\b(?:within\s+(?:limitation|time)|not\s+(?:time[- ]?barred|barred)|timely\s+filed)\b", p_prob_low))
+        p_bar = bool(re.search(r"\b(?:time[- ]?barred|barred\s+by\s+limitation|exceed(?:ed|ing)\s+the[^\n]{0,30}(?:limit|period)|expired)\b", p_prob_low))
+
+        same_spot = bool(cq and pq and (cq in pq or pq in cq))
+        pp = _collapse_ws_words(prev.get("problem") or "")
+        word_overlap = bool(cp and pp and (len(cp & pp) / max(1, min(len(cp), len(pp))) >= 0.45))
+
+        if (c_bar and p_no_bar) or (c_no_bar and p_bar):
+            conflicts.append(
+                {
+                    "conflict_type": "limitation_position_conflict",
+                    "document": cdoc,
+                    "quote_preview": (cand.get("quote") or "")[:90],
+                    "source_a": p_src,
+                    "severity_a": p_sev,
+                    "problem_a": (prev.get("problem") or "")[:140],
+                    "source_b": c_src,
+                    "severity_b": c_sev,
+                    "problem_b": (cand.get("problem") or "")[:140],
+                }
+            )
+        elif (same_spot or word_overlap) and p_src != c_src and p_sev and c_sev and p_sev != c_sev:
+            conflicts.append(
+                {
+                    "conflict_type": "severity_mismatch",
+                    "document": cdoc,
+                    "quote_preview": (cand.get("quote") or "")[:90],
+                    "source_a": p_src,
+                    "severity_a": p_sev,
+                    "problem_a": (prev.get("problem") or "")[:140],
+                    "source_b": c_src,
+                    "severity_b": c_sev,
+                    "problem_b": (cand.get("problem") or "")[:140],
+                }
+            )
+    return conflicts
+
+
+def _collapse_ws_words(text: str) -> Set[str]:
+    return {w for w in normalise(text).split() if len(w) > 4}
+
+
+def _merge_if_duplicate(
+    cand: Dict[str, Any],
+    kept: List[Dict[str, Any]],
+    dup_out: Optional[List[Dict[str, Any]]] = None,
+) -> bool:
     """Detect duplicate findings across sources, upgrading kept provenance to `both` when matched."""
     cq = normalise(cand.get("quote") or "")
     cp = {w for w in normalise(cand.get("problem") or "").split() if len(w) > 4}
@@ -290,6 +358,17 @@ def _merge_if_duplicate(cand: Dict[str, Any], kept: List[Dict[str, Any]]) -> boo
                 if isinstance(a, dict) and a.get("handle") and a["handle"] not in existing_handles:
                     prev.setdefault("authorities", []).append(a)
                     existing_handles.add(a["handle"])
+            if dup_out is not None:
+                dup_out.append(
+                    {
+                        "kept_source": p_src,
+                        "merged_source": c_src,
+                        "updated_provenance": prev.get("provenance"),
+                        "document": cdoc,
+                        "quote_preview": (cand.get("quote") or "")[:90],
+                        "problem": (cand.get("problem") or "")[:140],
+                    }
+                )
             return True
     return False
 
@@ -301,6 +380,8 @@ def postprocess_review(
     *,
     deterministic_findings: Optional[List[Dict[str, Any]]] = None,
     extra_metadata: Optional[Dict[str, Any]] = None,
+    audit_out: Optional[Dict[str, Any]] = None,
+    disable_deterministic_overrides: bool = False,
 ) -> Dict[str, Any]:
     """Normalise, merge deterministic + AI findings with provenance, calibrate severity/side, and validate schema."""
     want_lang = str(((case.get("context") or {}).get("reply_language")) or "english").lower()
@@ -366,48 +447,76 @@ def postprocess_review(
 
     # Side resolution: combine deterministic 4-tier resolver with explicit test/AI inputs safely.
     raw_side = raw_out.get("side")
-    resolved_side = resolve_side(case, raw_side if isinstance(raw_side, dict) else None)
-    if resolved_side.how == "stated":
-        side = resolved_side.to_dict()
-    elif isinstance(raw_side, dict) and raw_side.get("how") in SIDE_HOW:
-        if want_lang != "english":
-            # Preserve valid localized non-English side prose while preventing missing fields.
-            side = {
-                "reviewed_for": raw_side.get("reviewed_for"),
-                "how": raw_side["how"],
-                "other_side": raw_side.get("other_side"),
-                "reason": raw_side.get("reason") or resolved_side.reason,
-            }
-        elif raw_side["how"] == "assumed" and resolved_side.how == "from_document":
-            # Upgrade `assumed` -> `from_document` when document posture clearly establishes party.
-            side = {
-                "reviewed_for": raw_side.get("reviewed_for") or resolved_side.reviewed_for,
-                "how": "from_document",
-                "other_side": raw_side.get("other_side") or resolved_side.other_side,
-                "reason": raw_side.get("reason") or resolved_side.reason,
-            }
-        elif resolved_side.how == "not_needed" and resolved_side.is_neutral:
-            # Prevent inventing adversarial parties on neutral court-order studies / in-house notes.
-            side = resolved_side.to_dict()
-        else:
-            other_side = raw_side.get("other_side")
-            if raw_side["how"] == "assumed" and (not isinstance(other_side, str) or not other_side.strip()):
-                other_side = resolved_side.other_side or "the opposing party"
-            side = {
-                "reviewed_for": raw_side.get("reviewed_for"),
-                "how": raw_side["how"],
-                "other_side": other_side,
-                "reason": raw_side.get("reason") if isinstance(raw_side.get("reason"), str) and raw_side["reason"].strip() else resolved_side.reason,
-            }
+    if disable_deterministic_overrides and isinstance(raw_side, dict) and raw_side.get("how") in SIDE_HOW:
+        other_side = raw_side.get("other_side")
+        if raw_side["how"] == "assumed" and (not isinstance(other_side, str) or not other_side.strip()):
+            other_side = "the opposing party"
+        side = {
+            "reviewed_for": raw_side.get("reviewed_for"),
+            "how": raw_side["how"],
+            "other_side": other_side,
+            "reason": raw_side.get("reason") if isinstance(raw_side.get("reason"), str) and raw_side["reason"].strip() else "As determined by AI.",
+        }
     else:
-        side = resolved_side.to_dict()
+        resolved_side = resolve_side(case, raw_side if isinstance(raw_side, dict) else None)
+        if resolved_side.how == "stated":
+            side = resolved_side.to_dict()
+        elif isinstance(raw_side, dict) and raw_side.get("how") in SIDE_HOW:
+            if want_lang != "english":
+                side = {
+                    "reviewed_for": raw_side.get("reviewed_for"),
+                    "how": raw_side["how"],
+                    "other_side": raw_side.get("other_side"),
+                    "reason": raw_side.get("reason") or resolved_side.reason,
+                }
+            elif raw_side["how"] == "assumed" and resolved_side.how == "from_document":
+                side = {
+                    "reviewed_for": raw_side.get("reviewed_for") or resolved_side.reviewed_for,
+                    "how": "from_document",
+                    "other_side": raw_side.get("other_side") or resolved_side.other_side,
+                    "reason": raw_side.get("reason") or resolved_side.reason,
+                }
+            elif resolved_side.how == "not_needed" and resolved_side.is_neutral:
+                side = resolved_side.to_dict()
+            else:
+                other_side = raw_side.get("other_side")
+                if raw_side["how"] == "assumed" and (not isinstance(other_side, str) or not other_side.strip()):
+                    other_side = resolved_side.other_side or "the opposing party"
+                side = {
+                    "reviewed_for": raw_side.get("reviewed_for"),
+                    "how": raw_side["how"],
+                    "other_side": other_side,
+                    "reason": raw_side.get("reason") if isinstance(raw_side.get("reason"), str) and raw_side["reason"].strip() else resolved_side.reason,
+                }
+        else:
+            side = resolved_side.to_dict()
 
     coverage = _build_coverage(case, raw_out.get("coverage"))
     docs = {d["id"]: d for d in (case.get("documents") or [])}
     unlocated_notes: Dict[str, List[str]] = {}
     blank_findings_seen = 0
 
-    # Combine deterministic findings (first priority) + model findings cleanly.
+    suppressed_audit: List[Dict[str, Any]] = []
+    duplicated_audit: List[Dict[str, Any]] = []
+    conflicting_audit: List[Dict[str, Any]] = []
+
+    def _log_suppress(cand_dict: Any, reason: str) -> None:
+        src = (
+            cand_dict.get("provenance") or cand_dict.get("_source") or "ai"
+            if isinstance(cand_dict, dict)
+            else "unknown"
+        )
+        suppressed_audit.append(
+            {
+                "source": src,
+                "reason": reason,
+                "document": cand_dict.get("document") if isinstance(cand_dict, dict) else None,
+                "quote_preview": str(cand_dict.get("quote") or "")[:90] if isinstance(cand_dict, dict) else "",
+                "problem": str(cand_dict.get("problem") or "")[:140] if isinstance(cand_dict, dict) else "",
+            }
+        )
+
+    # Combine deterministic findings (first priority when present) + model findings cleanly.
     merged_candidates: List[Dict[str, Any]] = []
     if deterministic_findings:
         merged_candidates.extend(deterministic_findings)
@@ -416,14 +525,17 @@ def postprocess_review(
     cleaned_findings: List[Dict[str, Any]] = []
     for f in merged_candidates:
         if not isinstance(f, dict):
+            _log_suppress(f, "non_dict_finding")
             continue
         did = f.get("document")
         if did not in docs:
+            _log_suppress(f, "unknown_document")
             continue
         doc = docs[did]
         doc_text = doc.get("text") or ""
         repaired_quote = _repair_quote(doc_text, f.get("quote") or "")
         if not repaired_quote:
+            _log_suppress(f, "unrepairable_quote")
             continue
 
         # 3-part structural check & anti-padding
@@ -431,12 +543,16 @@ def postprocess_review(
         why = str(f.get("why_it_matters") or "").strip()
         fix = str(f.get("fix") or "").strip()
         if len(problem) < 12 or len(why) < 12 or len(fix) < 4:
+            _log_suppress(f, "structural_length_failed")
             continue
         if normalise(problem) == normalise(why) or normalise(problem) == normalise(fix):
+            _log_suppress(f, "repeated_field_text")
             continue
         if fix.lower().rstrip(".") in ("no change needed", "none", "n/a", "keep as is", "retain", "no action needed"):
+            _log_suppress(f, "no_action_fix")
             continue
         if _PRAISE_PREFIX_RE.match(problem) and "except" not in problem.lower() and "but" not in problem.lower():
+            _log_suppress(f, "praise_padding")
             continue
 
         # Guard against flagging deliberate blanks/placeholders in own drafts
@@ -447,6 +563,7 @@ def postprocess_review(
             and any(w in prob_low for w in ("blank", "placeholder", "unfilled", "suit number", "to be filled"))
         )
         if is_blank_complaint:
+            _log_suppress(f, "deliberate_blank_trap")
             continue
 
         severity = f.get("severity") if f.get("severity") in SEVERITIES else "important"
@@ -455,6 +572,7 @@ def postprocess_review(
         if any(w in prob_low for w in ("blank", "placeholder")):
             blank_findings_seen += 1
             if blank_findings_seen > 1:
+                _log_suppress(f, "excess_blank_finding")
                 continue
 
         # Strict PDF page verification — NEVER default unlocated page to 1
@@ -478,6 +596,7 @@ def postprocess_review(
                                     break
                 if detected_page is None:
                     unlocated_notes.setdefault(did, []).append(f'"{repaired_quote[:50]}"')
+                    _log_suppress(f, "unlocated_pdf_page")
                     continue
             page = detected_page
         else:
@@ -508,15 +627,33 @@ def postprocess_review(
         }
         candidate = assert_finding_provenance(candidate, handles_seen)
 
+        # Detect conflicts before calibration/deduplication overwrites severity or merges.
+        conflicting_audit.extend(_detect_conflict(candidate, cleaned_findings))
+
         # Calibrate severity deterministically before deduplication
         candidate["severity"] = calibrate_severity(candidate)
 
-        if _merge_if_duplicate(candidate, cleaned_findings):
+        if _merge_if_duplicate(candidate, cleaned_findings, dup_out=duplicated_audit):
             continue
         cleaned_findings.append(candidate)
 
     # Sort findings strictly `critical -> important -> minor` deterministically!
     ranked_findings = rank_and_sort_findings(cleaned_findings, max_findings=MAX_FINDINGS)
+    if len(cleaned_findings) > MAX_FINDINGS:
+        kept_ids = {id(x) for x in ranked_findings}
+        for dropped in cleaned_findings:
+            if id(dropped) not in kept_ids:
+                _log_suppress(dropped, "exceeded_max_findings")
+
+    if audit_out is not None:
+        audit_out.update(
+            {
+                "suppressed": suppressed_audit,
+                "duplicated": duplicated_audit,
+                "conflicting": conflicting_audit,
+                "cleaned_before_cap": len(cleaned_findings),
+            }
+        )
 
     # Preserve provenance explicitly on each public finding.
     public_findings: List[Dict[str, Any]] = []

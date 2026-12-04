@@ -1,0 +1,77 @@
+{
+  "review_kind": "full",
+  "language": "english",
+  "verdict": "fit_with_changes",
+  "summary": "Offline hybrid sample review for SAMPLE_BAIL_01.",
+  "answer": null,
+  "score": null,
+  "side": {
+    "reviewed_for": "Petitioners",
+    "how": "from_document",
+    "other_side": "State",
+    "reason": "Filed on behalf of Petitioners."
+  },
+  "coverage": [
+    {
+      "document": "doc1",
+      "read": "full",
+      "pages_not_read": [],
+      "note": "All readable pages read."
+    }
+  ],
+  "findings": [
+    {
+      "rank": 1,
+      "severity": "critical",
+      "document": "doc1",
+      "page": null,
+      "quote": "43. The Petitioners declare on oath that neither of them has at any time filed an application for bail before this Court.",
+      "problem": "Internal contradiction in sworn declaration: this passage states no prior bail or warrant-cancellation application was ever filed, whereas an earlier passage in the same document references an earlier application ('12. The Petitioners had earlier moved a petition for bail on 07.07.2025, which was rejected.').",
+      "why_it_matters": "Litigants seeking bail must truthfully disclose previous bail/recall applications and their outcome; a declaration contradicted by the petition itself exposes the petitioner to summary dismissal and adverse suppression findings.",
+      "fix": "Amend the declaration to accurately disclose the particulars, date, court, and fate of the earlier bail/anticipatory bail application.",
+      "fix_type": "replace",
+      "authorities": [],
+      "provenance": "both"
+    },
+    {
+      "rank": 2,
+      "severity": "important",
+      "document": "doc1",
+      "page": null,
+      "quote": "The complainant claims Rs. 50,000 cash was paid on 01.08.2025 without receipt.",
+      "problem": "Complainant relies on unverified Rs. 50,000 cash payment without any receipt.",
+      "why_it_matters": "Absence of documentary proof weakens the inducement allegation.",
+      "fix": "Insert a specific ground challenging lack of bank transfer or receipt proof.",
+      "fix_type": "insert_after",
+      "authorities": [],
+      "provenance": "ai"
+    }
+  ],
+  "handoff": null,
+  "metadata": {
+    "mode": "hybrid",
+    "deterministic_enabled": true,
+    "ai_enabled": true,
+    "model_id": "mock/r4-offline-sample-v1",
+    "model_version": "mock/r4-offline-sample-v1-2026",
+    "prompt_version": "r4.0",
+    "temperature": 0.0,
+    "partial_review": false,
+    "deterministic_status": "succeeded",
+    "ai_status": "succeeded",
+    "rule_capabilities": {
+      "IT_275_1_A": "implemented_and_tested",
+      "IT_275_1_C": "implemented_and_tested",
+      "IT_249_2_B": "implemented_and_tested",
+      "LIM_ART_116_B": "implemented_and_tested",
+      "LIM_ART_116_A": "implemented_and_tested",
+      "BNSS_262_1": "implemented_and_tested",
+      "NI_138_142": "implemented_and_tested",
+      "ARB_34_3": "implemented_and_tested",
+      "CPA_69": "metadata_only",
+      "CGST_107": "metadata_only",
+      "CPC_O8_R1": "metadata_only"
+    },
+    "calculations_count": 0
+  }
+}

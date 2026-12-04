@@ -1,0 +1,52 @@
+{
+  "review_kind": "full",
+  "language": "english",
+  "verdict": "fit_with_changes",
+  "summary": "Offline ai_only sample review for SAMPLE_LEASE_02.",
+  "answer": null,
+  "score": null,
+  "side": {
+    "reviewed_for": "Lessee",
+    "how": "assumed",
+    "other_side": "Lessor",
+    "reason": "Assuming Lessee protective lens."
+  },
+  "coverage": [
+    {
+      "document": "doc1",
+      "read": "full",
+      "pages_not_read": [],
+      "note": "All readable pages read."
+    }
+  ],
+  "findings": [
+    {
+      "rank": 1,
+      "severity": "important",
+      "document": "doc1",
+      "page": null,
+      "quote": "3. The Lessee shall indemnify the Lessor for all indirect or remote structural failure.",
+      "problem": "Indemnity clause shifts indirect structural failure risk onto the Lessee.",
+      "why_it_matters": "Normal wear and latent structural defects should remain Lessor obligations.",
+      "fix": "Exclude indirect/remote structural losses from Lessee indemnity.",
+      "fix_type": "replace",
+      "authorities": [],
+      "provenance": "ai"
+    }
+  ],
+  "handoff": null,
+  "metadata": {
+    "mode": "ai_only",
+    "deterministic_enabled": false,
+    "ai_enabled": true,
+    "model_id": "mock/r4-offline-sample-v1",
+    "model_version": "mock/r4-offline-sample-v1-2026",
+    "prompt_version": "r4.0",
+    "temperature": 0.0,
+    "partial_review": false,
+    "deterministic_status": "disabled",
+    "ai_status": "succeeded",
+    "rule_capabilities": {},
+    "calculations_count": 0
+  }
+}

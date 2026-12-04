@@ -1,12 +1,13 @@
-# Benchmark Report — Round 3.2 Hardening (`runs/v4_offline`) & Historical Baseline (`runs/v3_full`)
+# Benchmark Report — Round 4 Offline Preparation & Historical Baseline (`runs/v3_full`)
 
-**Branch:** `feature/deterministic-legal-review-v2` (Round 3.2 Cross-Path Transition & Savings Hardening)  
+**Branch:** `feature/deterministic-legal-review-v2` (Round 4 Offline Evaluation Harness — ZERO live API calls)  
 **Dataset:** `cases/D01` – `cases/D30` (`30` cases, `235` planted defects, `109` trap clauses)
 
 > **Reporting Integrity Note (Strict Metric Separation):**
-> - **Fresh Deterministic Only (`runs/v4_offline`):** Freshly executed on Round 3.2 code with `NullAIProvider` (`0` LLM calls, `$0.00` spend).
-> - **Fresh AI-Only & Fresh Merged Hybrid (End-to-End):** **NOT RUN** during offline hardening (no OpenRouter API calls permitted; hybrid merge & AI-failure preservation are verified offline via `MockAIProvider` in unit tests).
-> - **Offline Replay Using Historical `runs/v3_full` AI Findings:** Historical pre-refactor OpenRouter AI outputs (`runs/v3_full` on `main`, left untouched) re-evaluated offline through the Round 3.2 deterministic merger, deduplicator, side resolver, and severity calibrator. This is historical AI replay, **not** fresh AI generation.
+> - **Fresh Deterministic Only (`runs/v4_offline` & Round 4 `deterministic_only` pass):** Freshly executed offline with `NullAIProvider` (`0` LLM calls, `$0.00` spend).
+> - **Fresh Live OpenRouter `ai_only` & `hybrid` (`cases/D01..D30`):** **NOT RUN** (zero live OpenRouter API calls permitted during Round 4 offline preparation; awaits explicit credential, model verification, budget cap, and repeat-count approval).
+> - **Synthetic 3-Mode Offline Sample (`runs/r4_offline_sample/`):** Generated 100% offline on non-confidential synthetic fixtures via `NullAIProvider` (`deterministic_only`) and `MockAIProvider` (`ai_only`, `hybrid`) solely to verify mode isolation, budget/model guards, and trace/artifact schema. These synthetic fixture metrics do **not** represent live AI capability.
+> - **Offline Replay Using Historical `runs/v3_full` AI Findings:** Historical pre-refactor OpenRouter AI outputs (`runs/v3_full` on `main`, left untouched) re-evaluated offline through the deterministic merger, deduplicator, side resolver, and severity calibrator. This is historical AI replay, **not** fresh AI generation.
 
 ---
 
@@ -94,3 +95,20 @@
 | `D28` | `fits` | OK | MISS | `from_document` | 5 | 1 | `1/8` (P4) | 0 |
 | `D29` | `fits` | OK | OK | `not_needed` | 6 | 1 | `1/7` (P2) | 0 |
 | `D30` | `fits` | OK | OK | `not_needed` | 1 | 0 | `0/3` | 0 |
+
+---
+
+## 5. Round 4 Harness Coverage Status (Offline Preparation)
+
+### Tested Offline (`0` External API Calls, `$0.00` Spend)
+- **30-Case `deterministic_only` via `benchmark_r4.py` (git-ignored `runs/r4_det_offline_d01_d30/`):**
+  - `30/30` `validate` pass, `30/30` `review_kind`, `29/30` `handoff`, `28/30` `side`, `16` emitted (`16` `deterministic`, `0` `ai`, `0` `both`), `15/235` planted recall (`93.75%` precision), `0/109` traps, `15/15` severity exact match, latency **`664.48 ms` mean / `462.64 ms` median / `2,023.72 ms` p95 / `4,186.98 ms` max**, `0` LLM requests, `$0.00` actual spend.
+- **Tracked 3-Mode Synthetic Sample Artifacts (`runs/r4_offline_sample/` via `tests/generate_r4_offline_samples.py`):**
+  - `deterministic_only`: `2/2` valid, `2` `deterministic` findings, `2/4` planted, `0/1` traps, `0` LLM requests, `$0.00`.
+  - `ai_only` (`MockAIProvider`): `2/2` valid, `2` `ai` findings (`0` `deterministic` — verified isolated), `2/4` planted, `0/1` traps, `4` logical/HTTP requests, `880` input / `440` output tokens, `$0.070356` max est / `$0.00176` mock actual.
+  - `hybrid` (`MockAIProvider`): `2/2` valid, `4` findings (`1` `both`, `2` `ai`, `1` `deterministic`), `4/4` planted, `0/1` traps, `1` suppressed praise-padding finding, `1` duplicate merged, `1` severity mismatch conflict logged, `0` lost findings.
+
+### Not Yet Tested (Awaiting Explicit Live Approval)
+- Fresh live OpenRouter **`ai_only`** evaluation on `cases/D01..D30` (`NOT RUN`).
+- Fresh live OpenRouter **`hybrid`** evaluation on `cases/D01..D30` (`NOT RUN`).
+- Live `/models` verification of `openai/gpt-5.6-luna` pricing/availability and multi-repeat (`3x`) live variance (`NOT RUN`).

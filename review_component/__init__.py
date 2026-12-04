@@ -6,14 +6,23 @@ import traceback
 from typing import Any, Dict, List, Optional
 
 from .authority import AuthorityResolver
+from .budget import BudgetExceededError, BudgetGuard
 from .extractors import extract_events, infer_review_kind_and_handoff
 from .limitation import LimitationEngine, get_rule_capabilities
-from .llm import DEFAULT_MODEL, chat_completion
+from .llm import DEFAULT_MODEL, ModelConfigError, chat_completion, redact_secrets, validate_model_id
 from .models import CalculationRecord, DeterministicFinding, ExecutionTrace
 from .postprocess import _sanitise_law_marks, extract_json_object, postprocess_review
 from .prechecks import run_prechecks
 from .prefetch import prefetch_authorities
-from .prompts import CRITIC_SYSTEM_PROMPT, SYSTEM_PROMPT, build_critic_prompt, build_user_prompt
+from .prompts import (
+    AI_ONLY_CRITIC_SYSTEM_PROMPT,
+    AI_ONLY_SYSTEM_PROMPT,
+    CRITIC_SYSTEM_PROMPT,
+    PROMPT_VERSION,
+    SYSTEM_PROMPT,
+    build_critic_prompt,
+    build_user_prompt,
+)
 from .providers import AIProvider, MockAIProvider, NullAIProvider, OpenRouterProvider
 from .rule_engine import run_legal_and_consistency_rules
 from .side import resolve_side
@@ -180,9 +189,14 @@ def run_deterministic_pipeline(
         tracker.handles_seen,
         deterministic_findings=det_dicts,
         extra_metadata={
+            "mode": "deterministic_only",
+            "deterministic_enabled": True,
+            "ai_enabled": False,
             "partial_review": False,
             "deterministic_status": "succeeded",
             "ai_status": "offline_skipped",
+            "prompt_version": PROMPT_VERSION,
+            "temperature": TEMPERATURE,
             "rule_capabilities": get_rule_capabilities(),
             "calculations_count": len(calc_dicts),
         },
@@ -249,43 +263,172 @@ def _build_deterministic_summary(
     return " ".join(parts)
 
 
+VALID_REVIEW_MODES = ("deterministic_only", "ai_only", "hybrid")
+
+
+def _sanitize_raw_response(resp: Any, fallback_model: Optional[str]) -> Dict[str, Any]:
+    """Build secret-free serializable snapshot of a raw AI provider response."""
+    if not isinstance(resp, dict):
+        return {"raw_type": type(resp).__name__}
+    choices = resp.get("choices") or []
+    usage = resp.get("usage") if isinstance(resp.get("usage"), dict) else None
+    msg = (choices[0].get("message") or {}) if choices and isinstance(choices[0], dict) else {}
+    return {
+        "id": resp.get("id"),
+        "model": resp.get("model") or resp.get("_requested_model") or fallback_model,
+        "provider": resp.get("provider"),
+        "http_attempts": resp.get("_http_attempts", 1),
+        "usage": usage,
+        "finish_reason": choices[0].get("finish_reason") if choices and isinstance(choices[0], dict) else None,
+        "content": redact_secrets(msg.get("content") or ""),
+        "tool_calls": msg.get("tool_calls") or [],
+    }
+
+
 def review(
     case: Dict[str, Any],
     lookups: Any,
     *,
     ai_provider: Optional[AIProvider] = None,
     offline_deterministic_only: bool = False,
+    mode: Optional[str] = None,
+    model_id: Optional[str] = None,
+    require_explicit_model: bool = False,
+    budget_guard: Optional[BudgetGuard] = None,
+    max_retries: int = 2,
+    telemetry_out: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """Run Code-First, AI-Second review with fault isolation preserving deterministic results."""
+    """Execute `deterministic_only`, `ai_only`, or `hybrid` review with strict mode, model & budget guards."""
+    t_start_perf = time.perf_counter()
     t0 = time.time()
     want_lang = str(((case.get("context") or {}).get("reply_language")) or "english").lower()
 
-    # ── Phase A: Independent Deterministic Execution ──
+    if mode is not None:
+        if mode not in VALID_REVIEW_MODES:
+            raise ValueError(f"Unsupported review mode {mode!r}; expected one of {VALID_REVIEW_MODES}.")
+        if offline_deterministic_only and mode != "deterministic_only":
+            raise ValueError(f"offline_deterministic_only=True conflicts with mode={mode!r}.")
+        resolved_mode = mode
+    elif offline_deterministic_only or isinstance(ai_provider, NullAIProvider):
+        resolved_mode = "deterministic_only"
+    else:
+        resolved_mode = "hybrid"
+
+    det_enabled = resolved_mode in ("deterministic_only", "hybrid")
+    ai_enabled = resolved_mode in ("ai_only", "hybrid")
+
+    # Determine explicit/configured model ID cleanly without silent fallback.
+    active_model_id: Optional[str] = None
+    if ai_enabled:
+        if require_explicit_model:
+            candidate_m = model_id or (getattr(ai_provider, "model_id", None) if ai_provider is not None else None)
+            active_model_id = validate_model_id(candidate_m, allow_env_default=False)
+        else:
+            candidate_m = model_id or (getattr(ai_provider, "model_id", None) if ai_provider is not None else None) or DEFAULT_MODEL
+            active_model_id = validate_model_id(candidate_m, allow_env_default=False)
+
+    # ── Phase A: Deterministic Engine (STRICTLY DISABLED in `ai_only`) ──
     det_pipe: Optional[Dict[str, Any]] = None
     det_error: Optional[str] = None
-    try:
-        det_pipe = run_deterministic_pipeline(case, lookups)
-    except Exception as exc:
-        det_error = f"{type(exc).__name__}: {exc}"
+    if det_enabled:
+        try:
+            det_pipe = run_deterministic_pipeline(case, lookups)
+        except Exception as exc:
+            det_error = redact_secrets(f"{type(exc).__name__}: {exc}")
 
-    if offline_deterministic_only or isinstance(ai_provider, NullAIProvider):
+    if resolved_mode == "deterministic_only":
         if det_pipe is not None:
-            return det_pipe["output"]
-        return {
+            out_det = det_pipe["output"]
+            if telemetry_out is not None:
+                telemetry_out.update(
+                    {
+                        "case_id": case.get("case_id"),
+                        "mode": "deterministic_only",
+                        "model_id": None,
+                        "model_version": None,
+                        "prompt_version": PROMPT_VERSION,
+                        "provider": "deterministic_python",
+                        "temperature": TEMPERATURE,
+                        "input_tokens": 0,
+                        "output_tokens": 0,
+                        "total_tokens": 0,
+                        "estimated_max_cost_usd": 0.0,
+                        "actual_cost_usd": 0.0,
+                        "actual_cost_status": "not_applicable",
+                        "latency_ms": round((time.perf_counter() - t_start_perf) * 1000.0, 2),
+                        "logical_requests": 0,
+                        "http_requests": 0,
+                        "errors": [],
+                        "retries": 0,
+                        "timeouts": 0,
+                        "raw_responses": [],
+                        "deterministic_findings": list(det_pipe["det_finding_dicts"]),
+                        "ai_findings": [],
+                        "merged_findings": list(out_det.get("findings") or []),
+                        "suppressed": [],
+                        "duplicated": [],
+                        "conflicting": [],
+                        "lost_findings": [],
+                        "ai_status": "offline_skipped",
+                        "deterministic_status": "succeeded",
+                        "handles_seen": list(det_pipe["handles_seen"]),
+                    }
+                )
+            return out_det
+        err_det = {
             "review_kind": "could_not_review",
             "language": want_lang,
             "summary": _sanitise_law_marks(f"Deterministic pipeline error in offline mode: {det_error}", set()),
             "handoff": None,
             "metadata": {
+                "mode": "deterministic_only",
+                "deterministic_enabled": True,
+                "ai_enabled": False,
                 "partial_review": False,
                 "deterministic_status": "failed",
                 "deterministic_error": det_error,
                 "ai_status": "offline_skipped",
             },
         }
+        if telemetry_out is not None:
+            telemetry_out.update(
+                {
+                    "case_id": case.get("case_id"),
+                    "mode": "deterministic_only",
+                    "model_id": None,
+                    "model_version": None,
+                    "prompt_version": PROMPT_VERSION,
+                    "provider": "deterministic_python",
+                    "temperature": TEMPERATURE,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "total_tokens": 0,
+                    "estimated_max_cost_usd": 0.0,
+                    "actual_cost_usd": 0.0,
+                    "actual_cost_status": "not_applicable",
+                    "latency_ms": round((time.perf_counter() - t_start_perf) * 1000.0, 2),
+                    "logical_requests": 0,
+                    "http_requests": 0,
+                    "errors": [det_error] if det_error else [],
+                    "retries": 0,
+                    "timeouts": 0,
+                    "raw_responses": [],
+                    "deterministic_findings": [],
+                    "ai_findings": [],
+                    "merged_findings": [],
+                    "suppressed": [],
+                    "duplicated": [],
+                    "conflicting": [],
+                    "lost_findings": [],
+                    "ai_status": "offline_skipped",
+                    "deterministic_status": "failed",
+                    "handles_seen": [],
+                }
+            )
+        return err_det
 
-    # Prepare context shared with AI phase (works cleanly even if det_pipe failed).
-    if det_pipe is not None:
+    # Prepare context shared with AI phase (strictly empty when `ai_only`!).
+    if det_pipe is not None and resolved_mode == "hybrid":
         tracker: LookupTracker = det_pipe["tracker"]
         det_dicts: List[Dict[str, Any]] = det_pipe["det_finding_dicts"]
         det_calcs: List[Dict[str, Any]] = det_pipe["calculations"]
@@ -298,18 +441,129 @@ def review(
         det_calcs = []
         prechecks = ""
         prefetched = ""
-        det_status = "failed"
+        det_status = "disabled" if resolved_mode == "ai_only" else "failed"
 
-    # ── Phase B: Optional AI Enrichment (isolated exception boundary) ──
+    # ── Phase B: AI Execution (budget-guarded, model-pinned, telemetry-recorded) ──
     raw_out: Optional[Dict[str, Any]] = None
+    ai_pass1_raw: Optional[Dict[str, Any]] = None
     ai_error: Optional[str] = None
-    try:
-        provider = ai_provider or OpenRouterProvider(completion_fn=chat_completion)
-        effort = _choose_reasoning_effort(case)
+    ai_status_detail = "failed"
+    raw_responses: List[Dict[str, Any]] = []
+    call_errors: List[str] = []
+    logical_requests = 0
+    http_requests = 0
+    retries_count = 0
+    timeouts_count = 0
+    case_input_tokens: Optional[int] = 0
+    case_output_tokens: Optional[int] = 0
+    case_est_cost_usd = 0.0
+    case_actual_cost_known = 0.0
+    case_unknown_cost_calls = 0
+    observed_model_version: Optional[str] = None
+    observed_provider_name: str = "unknown"
 
+    def _call_provider(
+        stage: str,
+        call_msgs: List[Dict[str, Any]],
+        *,
+        tools: Optional[List[Dict[str, Any]]],
+        effort: str,
+        response_format: Optional[Dict[str, Any]] = None,
+        deadline: float,
+    ) -> Dict[str, Any]:
+        nonlocal logical_requests, http_requests, retries_count
+        nonlocal case_input_tokens, case_output_tokens, case_est_cost_usd
+        nonlocal case_actual_cost_known, case_unknown_cost_calls
+        nonlocal observed_model_version, observed_provider_name
+
+        est_usd = 0.0
+        if budget_guard is not None:
+            est_usd = budget_guard.check_before_request(call_msgs, tools=tools)
+
+        logical_requests += 1
+        resp = provider.complete(
+            call_msgs,
+            tools=tools,
+            reasoning_effort=effort,
+            response_format=response_format,
+            deadline=deadline,
+        )
+        attempts_used = int(resp.get("_http_attempts", 1)) if isinstance(resp, dict) else 1
+        http_requests += attempts_used
+        if attempts_used > 1:
+            retries_count += attempts_used - 1
+
+        snap = _sanitize_raw_response(resp, active_model_id)
+        snap["stage"] = stage
+        if budget_guard is not None:
+            rec_u = budget_guard.record_response(resp if isinstance(resp, dict) else None, est_usd)
+            case_est_cost_usd += float(est_usd)
+            if rec_u["prompt_tokens"] is not None and case_input_tokens is not None:
+                case_input_tokens += int(rec_u["prompt_tokens"])
+            else:
+                case_input_tokens = None
+            if rec_u["completion_tokens"] is not None and case_output_tokens is not None:
+                case_output_tokens += int(rec_u["completion_tokens"])
+            else:
+                case_output_tokens = None
+            if rec_u["actual_cost_usd"] is not None:
+                case_actual_cost_known += float(rec_u["actual_cost_usd"])
+            else:
+                case_unknown_cost_calls += 1
+            snap["usage_recorded"] = rec_u
+        else:
+            usage_d = resp.get("usage") if isinstance(resp, dict) and isinstance(resp.get("usage"), dict) else None
+            p_tok = usage_d.get("prompt_tokens", usage_d.get("input_tokens")) if usage_d else None
+            c_tok = usage_d.get("completion_tokens", usage_d.get("output_tokens")) if usage_d else None
+            r_cost = usage_d.get("cost") if usage_d else None
+            if isinstance(p_tok, (int, float)) and not isinstance(p_tok, bool) and case_input_tokens is not None:
+                case_input_tokens += int(p_tok)
+            else:
+                case_input_tokens = None
+            if isinstance(c_tok, (int, float)) and not isinstance(c_tok, bool) and case_output_tokens is not None:
+                case_output_tokens += int(c_tok)
+            else:
+                case_output_tokens = None
+            if isinstance(r_cost, (int, float)) and not isinstance(r_cost, bool):
+                case_actual_cost_known += float(r_cost)
+            else:
+                case_unknown_cost_calls += 1
+
+        if isinstance(resp, dict):
+            if resp.get("model"):
+                observed_model_version = str(resp["model"])
+            elif resp.get("_requested_model") and not observed_model_version:
+                observed_model_version = str(resp["_requested_model"])
+        raw_responses.append(snap)
+        return resp
+
+    try:
+        if ai_provider is not None:
+            provider = ai_provider
+        else:
+            provider = OpenRouterProvider(
+                completion_fn=chat_completion,
+                model=active_model_id,
+                require_explicit_model=require_explicit_model,
+                max_retries=max_retries,
+            )
+        observed_provider_name = getattr(provider, "name", type(provider).__name__)
+        if getattr(provider, "model_id", None) and model_id is None:
+            active_model_id = str(provider.model_id)
+
+        effort = _choose_reasoning_effort(case)
+        sys_prompt = AI_ONLY_SYSTEM_PROMPT if resolved_mode == "ai_only" else SYSTEM_PROMPT
         messages: List[Dict[str, Any]] = [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": build_user_prompt(case, prechecks, prefetched)},
+            {"role": "system", "content": sys_prompt},
+            {
+                "role": "user",
+                "content": build_user_prompt(
+                    case,
+                    prechecks,
+                    prefetched,
+                    include_deterministic_hints=(resolved_mode == "hybrid"),
+                ),
+            },
         ]
 
         soft_deadline = t0 + SOFT_BUDGET_SECONDS
@@ -317,12 +571,14 @@ def review(
         for round_idx in range(MAX_TOOL_ROUNDS):
             elapsed = time.time() - t0
             if elapsed > SOFT_BUDGET_SECONDS:
+                timeouts_count += 1
                 raise TimeoutError("AI enrichment exceeded soft time budget")
             use_tools = None if round_idx == MAX_TOOL_ROUNDS - 1 else TOOL_SCHEMAS
-            resp = provider.complete(
+            resp = _call_provider(
+                f"pass1_round_{round_idx}",
                 messages,
                 tools=use_tools,
-                reasoning_effort=effort,
+                effort=effort,
                 deadline=soft_deadline,
             )
             choices = resp.get("choices") or []
@@ -369,10 +625,11 @@ def review(
                         "content": "Return ONLY a valid JSON object matching the schema. No markdown fences or extra prose.",
                     },
                 ]
-                repair_resp = provider.complete(
+                repair_resp = _call_provider(
+                    "json_repair",
                     repair_msgs,
                     tools=None,
-                    reasoning_effort="low",
+                    effort="low",
                     response_format={"type": "json_object"},
                     deadline=soft_deadline,
                 )
@@ -381,17 +638,20 @@ def review(
             else:
                 raise
 
+        ai_pass1_raw = dict(raw_out) if isinstance(raw_out, dict) else None
         remaining_after_p1 = 165.0 - (time.time() - t0)
         if remaining_after_p1 > 30.0 and raw_out.get("review_kind") not in ("could_not_review", "not_a_review"):
             try:
+                critic_sys = AI_ONLY_CRITIC_SYSTEM_PROMPT if resolved_mode == "ai_only" else CRITIC_SYSTEM_PROMPT
                 critic_msgs = [
-                    {"role": "system", "content": CRITIC_SYSTEM_PROMPT},
+                    {"role": "system", "content": critic_sys},
                     {"role": "user", "content": build_critic_prompt(case, raw_out, prechecks, prefetched)},
                 ]
-                c_resp = provider.complete(
+                c_resp = _call_provider(
+                    "pass2_critic",
                     critic_msgs,
                     tools=None,
-                    reasoning_effort="low",
+                    effort="low",
                     response_format={"type": "json_object"},
                     deadline=soft_deadline,
                 )
@@ -400,42 +660,77 @@ def review(
                     c_out = extract_json_object(c_text)
                     if isinstance(c_out, dict) and isinstance(c_out.get("findings"), list):
                         raw_out = c_out
-            except Exception:
-                pass
+            except BudgetExceededError as bexc:
+                call_errors.append(redact_secrets(f"pass2_critic_budget: {bexc}"))
+            except Exception as c_exc:
+                call_errors.append(redact_secrets(f"pass2_critic_error: {type(c_exc).__name__}: {c_exc}"))
+        ai_status_detail = "succeeded"
+    except BudgetExceededError as exc:
+        ai_error = redact_secrets(f"{type(exc).__name__}: {exc}")
+        ai_status_detail = "budget_exhausted"
+        call_errors.append(ai_error)
+    except TimeoutError as exc:
+        timeouts_count += 1
+        ai_error = redact_secrets(f"{type(exc).__name__}: {exc}")
+        ai_status_detail = "failed"
+        call_errors.append(ai_error)
     except Exception as exc:
-        ai_error = f"{type(exc).__name__}: {exc}"
+        msg_low = str(exc).lower()
+        if "timeout" in msg_low or "timed out" in msg_low:
+            timeouts_count += 1
+        ai_error = redact_secrets(f"{type(exc).__name__}: {exc}")
+        ai_status_detail = "failed"
+        call_errors.append(ai_error)
         _ = traceback.format_exc()
 
-    # ── Phase C: Resilient Output Assembly & Fault Preservation ──
+    # ── Phase C: Mode-Isolated Assembly, Audit Logging & Fault Preservation ──
+    ai_raw_findings = list(raw_out.get("findings") or []) if isinstance(raw_out, dict) else []
+    post_audit: Dict[str, Any] = {}
+
     if ai_error is None and raw_out is not None:
+        ai_stat = "could_not_review" if raw_out.get("review_kind") == "could_not_review" else "succeeded"
         meta = {
-            "partial_review": det_pipe is None,
+            "mode": resolved_mode,
+            "deterministic_enabled": det_enabled,
+            "ai_enabled": True,
+            "model_id": active_model_id,
+            "model_version": observed_model_version or active_model_id,
+            "prompt_version": PROMPT_VERSION,
+            "temperature": TEMPERATURE,
+            "partial_review": det_enabled and (det_pipe is None),
             "deterministic_status": det_status,
-            "ai_status": "could_not_review" if raw_out.get("review_kind") == "could_not_review" else "succeeded",
-            "rule_capabilities": get_rule_capabilities(),
-            "calculations_count": len(det_calcs),
+            "ai_status": ai_stat,
+            "rule_capabilities": get_rule_capabilities() if det_enabled else {},
+            "calculations_count": len(det_calcs) if det_enabled else 0,
         }
         if det_error:
             meta["deterministic_error"] = det_error
-        return postprocess_review(
+        final_out = postprocess_review(
             case,
             raw_out,
             tracker.handles_seen,
-            deterministic_findings=det_dicts,
+            deterministic_findings=det_dicts if resolved_mode == "hybrid" else None,
             extra_metadata=meta,
+            audit_out=post_audit,
+            disable_deterministic_overrides=(resolved_mode == "ai_only"),
         )
-
-    # AI enrichment failed! Preserve deterministic results whenever deterministic analysis surfaced findings or calcs.
-    if det_pipe is not None:
+    elif resolved_mode == "hybrid" and det_pipe is not None:
         det_out = dict(det_pipe["output"])
         has_det_substance = bool(det_out.get("findings")) or bool(det_calcs)
         if has_det_substance:
             meta = dict(det_out.get("metadata") or {})
             meta.update(
                 {
+                    "mode": "hybrid",
+                    "deterministic_enabled": True,
+                    "ai_enabled": True,
+                    "model_id": active_model_id,
+                    "model_version": observed_model_version or active_model_id,
+                    "prompt_version": PROMPT_VERSION,
+                    "temperature": TEMPERATURE,
                     "partial_review": True,
                     "deterministic_status": "succeeded",
-                    "ai_status": "failed",
+                    "ai_status": ai_status_detail,
                     "ai_error": ai_error,
                 }
             )
@@ -444,51 +739,138 @@ def review(
                 det_out["summary"] = (
                     f"{det_out.get('summary', '')} [Partial review: AI enrichment failed ({ai_error}); deterministic findings preserved.]"
                 ).strip()
-            return det_out
-
-        # Deterministic ran cleanly with zero triggered issues/calculations, while AI failed:
-        err_msg = f"Review could not be completed due to AI enrichment error ({ai_error}); deterministic checks found no triggered issues."
+            final_out = det_out
+        else:
+            err_msg = f"Review could not be completed due to AI enrichment error ({ai_error}); deterministic checks found no triggered issues."
+            if want_lang != "english":
+                tpl = _LOCALIZED_OFFLINE_TEMPLATES.get(want_lang)
+                err_msg = tpl["summary_clean"] if tpl else f"error ({want_lang})"
+            final_out = {
+                "review_kind": "could_not_review",
+                "language": want_lang,
+                "summary": _sanitise_law_marks(err_msg, tracker.handles_seen),
+                "handoff": None,
+                "metadata": {
+                    "mode": "hybrid",
+                    "deterministic_enabled": True,
+                    "ai_enabled": True,
+                    "model_id": active_model_id,
+                    "model_version": observed_model_version or active_model_id,
+                    "prompt_version": PROMPT_VERSION,
+                    "temperature": TEMPERATURE,
+                    "partial_review": True,
+                    "deterministic_status": "succeeded_no_findings",
+                    "ai_status": ai_status_detail,
+                    "ai_error": ai_error,
+                    "rule_capabilities": get_rule_capabilities(),
+                },
+            }
+    else:
+        # Either `ai_only` failed, OR both `hybrid` layers failed -> NEVER fall back to deterministic in `ai_only`!
+        reason_msg = (
+            f"AI-only review could not be completed ({ai_error})."
+            if resolved_mode == "ai_only"
+            else f"Review could not be completed: deterministic error ({det_error}) and AI error ({ai_error})."
+        )
         if want_lang != "english":
             tpl = _LOCALIZED_OFFLINE_TEMPLATES.get(want_lang)
-            err_msg = tpl["summary_clean"] if tpl else f"error ({want_lang})"
-        return {
+            reason_msg = tpl["summary_clean"] if tpl else f"error ({want_lang})"
+        final_out = {
             "review_kind": "could_not_review",
             "language": want_lang,
-            "summary": _sanitise_law_marks(err_msg, tracker.handles_seen),
+            "summary": _sanitise_law_marks(reason_msg, tracker.handles_seen),
             "handoff": None,
             "metadata": {
-                "partial_review": True,
-                "deterministic_status": "succeeded_no_findings",
-                "ai_status": "failed",
+                "mode": resolved_mode,
+                "deterministic_enabled": det_enabled,
+                "ai_enabled": True,
+                "model_id": active_model_id,
+                "model_version": observed_model_version or active_model_id,
+                "prompt_version": PROMPT_VERSION,
+                "temperature": TEMPERATURE,
+                "partial_review": False,
+                "deterministic_status": det_status,
+                "deterministic_error": det_error,
+                "ai_status": ai_status_detail,
                 "ai_error": ai_error,
-                "rule_capabilities": get_rule_capabilities(),
             },
         }
 
-    # Both deterministic and AI failed -> truthful failure response.
-    both_msg = f"Review could not be completed: deterministic error ({det_error}) and AI error ({ai_error})."
-    if want_lang != "english":
-        tpl = _LOCALIZED_OFFLINE_TEMPLATES.get(want_lang)
-        both_msg = tpl["summary_clean"] if tpl else f"error ({want_lang})"
-    return {
-        "review_kind": "could_not_review",
-        "language": want_lang,
-        "summary": _sanitise_law_marks(both_msg, set()),
-        "handoff": None,
-        "metadata": {
-            "partial_review": False,
-            "deterministic_status": "failed",
-            "deterministic_error": det_error,
-            "ai_status": "failed",
-            "ai_error": ai_error,
-        },
-    }
+    # Build explicit `lost_findings` trace (e.g. Pass-1 AI findings removed by critic, or failures/suppressions).
+    lost_findings: List[Dict[str, Any]] = []
+    if ai_error is not None and resolved_mode == "hybrid" and det_pipe is not None and not final_out.get("findings") and det_dicts:
+        for df in det_dicts:
+            lost_findings.append({"source": "deterministic", "stage": "failure_fallback", "problem": df.get("problem", "")[:140]})
+    if ai_pass1_raw and isinstance(raw_out, dict):
+        p1_f = ai_pass1_raw.get("findings") or []
+        p2_f = raw_out.get("findings") or []
+        p2_probs = {str(x.get("problem") or "")[:80] for x in p2_f if isinstance(x, dict)}
+        for pf in p1_f:
+            if isinstance(pf, dict) and str(pf.get("problem") or "")[:80] not in p2_probs:
+                lost_findings.append({"source": "ai", "stage": "pass2_critic_dropped", "problem": str(pf.get("problem") or "")[:140]})
+    for sup in post_audit.get("suppressed") or []:
+        if sup.get("reason") == "exceeded_max_findings":
+            lost_findings.append({"source": sup.get("source"), "stage": "postprocess_cap", "problem": sup.get("problem", "")})
+
+    if telemetry_out is not None:
+        telemetry_out.update(
+            {
+                "case_id": case.get("case_id"),
+                "mode": resolved_mode,
+                "model_id": active_model_id,
+                "model_version": observed_model_version or active_model_version_or_none(active_model_id),
+                "prompt_version": PROMPT_VERSION,
+                "provider": observed_provider_name,
+                "temperature": TEMPERATURE,
+                "input_tokens": case_input_tokens,
+                "output_tokens": case_output_tokens,
+                "total_tokens": (
+                    (case_input_tokens + case_output_tokens)
+                    if case_input_tokens is not None and case_output_tokens is not None
+                    else None
+                ),
+                "estimated_max_cost_usd": round(case_est_cost_usd, 6) if budget_guard is not None else None,
+                "actual_cost_usd": (
+                    round(case_actual_cost_known, 6) if case_unknown_cost_calls == 0 else None
+                ),
+                "actual_cost_status": "complete" if case_unknown_cost_calls == 0 else "unknown",
+                "latency_ms": round((time.perf_counter() - t_start_perf) * 1000.0, 2),
+                "logical_requests": logical_requests,
+                "http_requests": http_requests,
+                "errors": call_errors,
+                "retries": retries_count,
+                "timeouts": timeouts_count,
+                "raw_responses": raw_responses,
+                "deterministic_findings": list(det_dicts) if det_enabled else [],
+                "ai_findings": ai_raw_findings,
+                "merged_findings": list(final_out.get("findings") or []),
+                "suppressed": post_audit.get("suppressed") or [],
+                "duplicated": post_audit.get("duplicated") or [],
+                "conflicting": post_audit.get("conflicting") or [],
+                "lost_findings": lost_findings,
+                "deterministic_preserved_on_ai_failure": (
+                    bool(final_out.get("findings")) if (resolved_mode == "hybrid" and ai_error is not None and bool(det_dicts)) else None
+                ),
+                "ai_status": (final_out.get("metadata") or {}).get("ai_status"),
+                "deterministic_status": det_status,
+                "handles_seen": sorted(tracker.handles_seen),
+            }
+        )
+
+    return final_out
+
+
+def active_model_version_or_none(model_id: Optional[str]) -> Optional[str]:
+    return model_id
 
 
 __all__ = [
     "review",
     "run_deterministic_pipeline",
+    "VALID_REVIEW_MODES",
     "DEFAULT_MODEL",
+    "ModelConfigError",
+    "BudgetExceededError",
     "chat_completion",
     "NullAIProvider",
     "MockAIProvider",
