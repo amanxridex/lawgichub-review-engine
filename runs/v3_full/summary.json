@@ -1,0 +1,250 @@
+{
+ "cases": 30,
+ "fit": 30,
+ "seconds_max": 87.4,
+ "seconds_mean": 46.4,
+ "usd_total": 0.4235,
+ "usd_mean": 0.0141,
+ "rows": [
+  {
+   "case_id": "D01",
+   "seconds": 57.0,
+   "usd": 0.0007,
+   "lookups": 14,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D02",
+   "seconds": 51.5,
+   "usd": 0.0215,
+   "lookups": 9,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D03",
+   "seconds": 80.6,
+   "usd": 0.0159,
+   "lookups": 15,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D04",
+   "seconds": 80.6,
+   "usd": 0.0343,
+   "lookups": 10,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D05",
+   "seconds": 87.4,
+   "usd": 0.0121,
+   "lookups": 18,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D06",
+   "seconds": 50.9,
+   "usd": 0.0056,
+   "lookups": 11,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D07",
+   "seconds": 41.6,
+   "usd": 0.0,
+   "lookups": 8,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D08",
+   "seconds": 50.9,
+   "usd": 0.0,
+   "lookups": 14,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D09",
+   "seconds": 50.7,
+   "usd": 0.0207,
+   "lookups": 26,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D10",
+   "seconds": 19.5,
+   "usd": 0.0311,
+   "lookups": 4,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D11",
+   "seconds": 18.8,
+   "usd": 0.0,
+   "lookups": 5,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D12",
+   "seconds": 51.7,
+   "usd": 0.0323,
+   "lookups": 12,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D13",
+   "seconds": 42.7,
+   "usd": 0.0076,
+   "lookups": 16,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D14",
+   "seconds": 19.6,
+   "usd": 0.0,
+   "lookups": 0,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D15",
+   "seconds": 31.0,
+   "usd": 0.014,
+   "lookups": 4,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D16",
+   "seconds": 59.9,
+   "usd": 0.0149,
+   "lookups": 24,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D17",
+   "seconds": 41.0,
+   "usd": 0.0209,
+   "lookups": 6,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D18",
+   "seconds": 45.6,
+   "usd": 0.0244,
+   "lookups": 19,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D19",
+   "seconds": 48.5,
+   "usd": 0.017,
+   "lookups": 17,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D20",
+   "seconds": 42.8,
+   "usd": 0.0205,
+   "lookups": 12,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D21",
+   "seconds": 39.8,
+   "usd": 0.0205,
+   "lookups": 6,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D22",
+   "seconds": 43.1,
+   "usd": 0.0,
+   "lookups": 9,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D23",
+   "seconds": 49.2,
+   "usd": 0.0183,
+   "lookups": 8,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D24",
+   "seconds": 44.9,
+   "usd": 0.0,
+   "lookups": 11,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D25",
+   "seconds": 56.7,
+   "usd": 0.0,
+   "lookups": 39,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D26",
+   "seconds": 38.3,
+   "usd": 0.0086,
+   "lookups": 8,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D27",
+   "seconds": 54.0,
+   "usd": 0.0348,
+   "lookups": 17,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D28",
+   "seconds": 38.4,
+   "usd": 0.0068,
+   "lookups": 13,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D29",
+   "seconds": 41.9,
+   "usd": 0.0146,
+   "lookups": 14,
+   "fits": true,
+   "problems": []
+  },
+  {
+   "case_id": "D30",
+   "seconds": 12.6,
+   "usd": 0.0264,
+   "lookups": 4,
+   "fits": true,
+   "problems": []
+  }
+ ]
+}

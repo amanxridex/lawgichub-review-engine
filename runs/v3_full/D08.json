@@ -1,0 +1,201 @@
+{
+ "review_kind": "score",
+ "language": "english",
+ "verdict": "not_fit",
+ "summary": "The memorial presents a coherent constitutional and prison-rights case, but it is not ready for submission. The most serious defect is the jurisdiction statement: a petition before the Supreme Court is wrongly stated to be under Article 226, which is the High Court writ jurisdiction; the correct principal provision is Article 32 [sec:S-2fbed829b9]. There are also material errors concerning the applicability of CrPC section 436A, the effect of the provisos to BNSS section 479, the attribution of custodial safeguards to Nilabati Behera instead of D.K. Basu, and the description of A.D.M. Jabalpur. The factual narrative and reliefs are otherwise substantially developed, but the prayer contains an inadequately pleaded challenge to BNSS section 479(2).",
+ "answer": null,
+ "score": {
+  "value": 5,
+  "out_of": 10,
+  "basis": "The memorial earns credit for structure, issue-wise organisation, use of constitutional remedies, and generally relevant authorities on speedy trial, custodial death, solitary confinement and legal aid. It loses substantial marks because the jurisdiction statement contains a potentially fatal constitutional error, the memorial relies on an inapplicable CrPC provision for post-1 July 2024 proceedings, overstates the operation of BNSS section 479, misstates the ratio of A.D.M. Jabalpur, and confuses the authorities for arrest safeguards. After correcting those matters and tightening the reliefs, the memorial could reasonably move into the 7–8/10 range."
+ },
+ "side": {
+  "reviewed_for": "Petitioner",
+  "how": "from_document",
+  "other_side": "State of Suryavarta and other respondents",
+  "reason": "The document is expressly titled as a memorial on behalf of the petitioner and seeks relief for the petitioner and the prisoners represented by it."
+ },
+ "coverage": [
+  {
+   "document": "doc1",
+   "read": "full",
+   "pages_not_read": [],
+   "note": "The complete 26-page DOCX text was available and reviewed, including the index, jurisdiction statement, facts, arguments, authorities and prayer."
+  }
+ ],
+ "findings": [
+  {
+   "rank": 1,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "The Petitioner most respectfully approaches this Hon’ble Court under Article 226 of the Constitution of India",
+   "problem": "Article 226 confers writ jurisdiction on High Courts, not the Supreme Court. Since the document is filed before the Supreme Court for enforcement of fundamental rights, the pleaded jurisdiction is constitutionally wrong. This defect can result in an objection to maintainability or rejection of the petition in its present form. Article 32 expressly guarantees the right to move the Supreme Court for enforcement of Part III rights and empowers it to issue writs [sec:S-2fbed829b9].",
+   "why_it_matters": "Jurisdiction is foundational. The memorial currently invokes the wrong constitutional forum provision in its opening jurisdiction statement, despite later referring to Article 32.",
+   "fix": "Replace the sentence with: \"The Petitioner most respectfully approaches this Hon’ble Court under Article 32 of the Constitution of India, which guarantees the right to move the Supreme Court for enforcement of the fundamental rights conferred by Part III and empowers this Hon’ble Court to issue appropriate directions, orders and writs.\" Delete every reference to Article 226 from the jurisdiction statement unless a separate High Court proceeding is being discussed.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-2fbed829b9",
+     "use": "Article 32 provides the Supreme Court remedy for enforcement of fundamental rights and the power to issue writs."
+    },
+    {
+     "handle": "S-2e6a4cd329",
+     "use": "Article 226 expressly concerns the writ power of High Courts."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "Section 436A of the Code of Criminal Procedure, 1973 mandates that where a person has, during investigation, inquiry or trial",
+   "problem": "The proceedings concerning Raghav are post-1 July 2024. The memorial therefore needs to rely on BNSS section 479, not present CrPC section 436A as the governing statutory provision. The index also lists CrPC section 436A as an authority and the argument treats it as directly applicable. This creates a statutory-framework error in a central issue.",
+   "why_it_matters": "Reliance on the superseded procedural provision can undermine the detention argument and permit an objection that the memorial applies the wrong governing law. The applicable release threshold, exceptions and procedural duties must be pleaded under BNSS section 479.",
+   "fix": "Replace paragraphs [1.4]–[1.5] with a submission based exclusively on BNSS section 479: \"Section 479 of the BNSS governs the maximum period of detention for an undertrial in the present post-1 July 2024 proceedings. Raghav Tomar has been detained for more than one-half of the three-year maximum sentence and, being a first-time offender, more than one-third of that period. Subject to the statutory provisos and any legally established exclusion for delay attributable to him, the Court must consider his release under section 479.\" Remove CrPC section 436A from the index unless it is mentioned only as historical background.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-63153f5848",
+     "use": "BNSS section 479 governs undertrial detention limits, first-time offenders, exceptions and the Superintendent's duty."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "Under the first proviso to Section 479(1) BNSS, a first-time offender must be released on bond once he has undergone detention for one-fourth of the maximum period",
+   "problem": "The memorial states one-fourth, but the first proviso to BNSS section 479(1) refers to one-third. It also presents release as absolute without addressing the further provisos, including the court's power to order continued detention beyond one-half for recorded reasons and the statutory exclusion for delay caused by the accused. Section 479(2) also concerns multiple pending offences or cases [sec:S-63153f5848].",
+   "why_it_matters": "The numerical error is material: for a three-year maximum, one-third is twelve months, whereas one-fourth is nine months. The overstatement allows the respondents to argue that the petitioner has not fairly presented the statutory scheme.",
+   "fix": "Replace the sentence with: \"Under the first proviso to section 479(1) BNSS, a first-time offender is to be released on bond after detention extending to one-third of the maximum period, subject to the statutory provisos. For a three-year maximum, that threshold is twelve months. The petitioner's case should also address whether any delay is attributable to the accused and whether section 479(2) is factually attracted.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-63153f5848",
+     "use": "The full text fixes the threshold at one-third for a first-time offender and contains the relevant provisos and exceptions."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "2. Declare Section 479(2) of the Bharatiya Nagarik Suraksha Sanhita, 2023 unconstitutional and void",
+   "problem": "The facts identify only one criminal case against Raghav and do not establish that section 479(2), which concerns multiple offences or multiple pending cases, applies to him. The arguments also do not develop a constitutional challenge to that subsection. The prayer therefore seeks a broad declaration disconnected from the pleaded facts and submissions.",
+   "why_it_matters": "The Court may refuse the relief as unpleaded, unnecessary or academic. It also distracts from the stronger as-applied release claim under section 479(1).",
+   "fix": "Delete prayer 2. If the moot proposition expressly requires a constitutional challenge, insert a separate issue and plead concrete facts showing how section 479(2) operates against the petitioner, identify the constitutional standard, and explain why reading down would not suffice. Otherwise replace it with: \"Declare that the continued detention of Raghav Tomar is unlawful under section 479(1) BNSS and Articles 14 and 21, subject to the statutory provisos.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-63153f5848",
+     "use": "Section 479(2) applies where investigation, inquiry or trial in more than one offence or multiple cases is pending."
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "In Nilabati Behera v. State of Orissa, this Hon’ble Court laid down the requirements to be followed in every case of arrest and detention",
+   "problem": "The eleven arrest and detention safeguards commonly cited in custodial-violence litigation are associated with D.K. Basu, not Nilabati Behera. Nilabati Behera is principally relied upon for public-law compensation and the strict-liability principle in custodial death cases [cite:J-bdb7404d13]. D.K. Basu concerns custodial violence and arrest/detention safeguards [cite:J-29616923a4].",
+   "why_it_matters": "Misattributing the source of mandatory safeguards can materially reduce the memorial's credibility and gives the respondents an easy citation-based criticism.",
+   "fix": "Replace the paragraph with: \"In D.K. Basu v. State of West Bengal [unverified: In D.K. Basu v. State of West Bengal], this Hon’ble Court prescribed safeguards concerning arrest and detention and recognised the constitutional importance of preventing custodial violence. Those safeguards should not be mechanically described as the holding of Nilabati Behera, which is relied upon here principally for public-law compensation in custodial-death cases.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "J-29616923a4",
+     "use": "D.K. Basu addresses custodial violence, arrest and detention safeguards, and public-law remedies."
+    },
+    {
+     "handle": "J-bdb7404d13",
+     "use": "Nilabati Behera supports public-law compensation for custodial death."
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "Even during the Emergency, this Court in A.D.M. Jabalpur v. Shivakant Shukla held that the right to life and personal liberty under Article 21 can never be suspended",
+   "problem": "This reverses the majority holding in A.D.M. Jabalpur. The majority accepted that, during the Emergency and suspension of the relevant enforcement remedy, Article 21 could not be enforced in the manner asserted; the quoted proposition was associated with the dissenting position, not the majority ratio [unverified: J-15324f2f1].",
+   "why_it_matters": "The memorial relies on a constitutionally controversial precedent but states its holding incorrectly. This is a serious authority error in a fundamental-rights argument.",
+   "fix": "Replace with: \"A.D.M. Jabalpur cannot be cited as authority for the proposition that Article 21 could never be suspended; that proposition reflected the dissenting view. The petitioner instead submits, on the basis of the post-Emergency constitutional position and the ordinary operation of Articles 21 and 32, that prison authorities cannot suspend an undertrial's fundamental rights by executive fiat.\" Alternatively, delete the reference entirely if the moot does not require the Emergency precedent.",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 7,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "The magisterial inquiry under Section 196(2) BNSS must be completed by an independent Magistrate.",
+   "problem": "BNSS section 196(2) mandates an inquiry by the Magistrate within whose local jurisdiction the offence was committed when a person dies in police or other custody authorised by a Magistrate or Court. The text does not itself use the phrase \"independent Magistrate\" or prescribe a completion period [sec:S-29df07ffbc]. The memorial should distinguish the statutory requirement from the requested remedial direction. It is also too categorical to say that an inquiry entrusted to an SDM is automatically invalid without establishing the officer's legal status and powers in the moot facts.",
+   "why_it_matters": "The respondents can argue that the memorial has added requirements not found in the statute and has prematurely characterised the existing inquiry as legally void.",
+   "fix": "Replace the heading and paragraph [2.9] with: \"Section 196(2) BNSS requires an inquiry by the Magistrate having the specified local jurisdiction, in addition to the police inquiry. The Court should direct that the statutory inquiry be conducted or completed by a Magistrate who is institutionally independent of the jail administration, with participation of the deceased's relatives and a fixed reporting schedule. The petitioner does not rely merely on the label 'executive' but on the statutory jurisdiction, independence and adequacy of the inquiry actually conducted.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-29df07ffbc",
+     "use": "The full provision specifies the custody circumstances, the Magistrate's local jurisdiction, the additional nature of the inquiry and relative participation."
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "The State’s failure to set the release machinery in motion is itself unconstitutional.",
+   "problem": "The heading and related submissions treat the Superintendent's application under section 479(3) as automatically entitling Raghav to release. Section 479(3) requires the Superintendent to make an application, but the release decision remains governed by section 479(1), its provisos and section 479(2) [sec:S-63153f5848].",
+   "why_it_matters": "A procedural default by the Superintendent does not itself conclusively determine the bail outcome. The memorial should seek a mandatory application, immediate judicial consideration and release subject to the statutory scheme, rather than asserting automatic release solely from non-application.",
+   "fix": "Replace the heading with: \"The Superintendent's failure to initiate the statutory release process warrants immediate judicial directions.\" Replace the concluding submission with: \"The Superintendent's omission breached section 479(3) and deprived Raghav of timely consideration under section 479(1). This Court should direct an immediate application and decision on release in accordance with the statutory provisos.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-63153f5848",
+     "use": "Section 479(3) imposes the written-application duty, while subsection (1) and its provisos govern release."
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "In Satender Kumar Antil v. Central Bureau of Investigation this Hon’ble Court directed that undertrial prisoners who are unable to comply with bail conditions be identified",
+   "problem": "The proposition is broadly relevant, but the memorial should not present Satender Kumar Antil as eliminating the statutory discretion and provisos under BNSS section 479. The case is primarily useful for avoiding impossible bail conditions and ensuring meaningful consideration of release, while the present case must be analysed under the current BNSS text.",
+   "why_it_matters": "Overstating the precedent may make the argument appear to substitute a judicial guideline for the current statutory framework.",
+   "fix": "Replace the sentence with: \"Satender Kumar Antil requires courts and authorities to identify undertrials unable to comply with bail conditions and to consider workable release conditions, including personal bonds where appropriate. Those directions reinforce, but do not replace, the release framework now contained in section 479 BNSS.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "J-a54a5aee6f",
+     "use": "The judgment addresses undertrial release, unworkable bail conditions and personal bonds in the context of section 436A."
+    },
+    {
+     "handle": "S-63153f5848",
+     "use": "The current BNSS statutory framework must remain the primary basis for the post-2024 detention argument."
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "severity": "minor",
+   "document": "doc1",
+   "page": null,
+   "quote": "ISSUE I: CONTINUED DETENTION OF UNDERTRIAL PRISONERS IN THE DISTRICT JAIL, KESARIGARH BEYOND THE STATUTORY OUTER LIMIT VIOLATES ARTICLE 21 AND THE BHARATIYA NAGARIK SURAKSHA SANHITA, 2023.\t7",
+   "problem": "The table of contents assigns Issue I to page 7, while the next major section is shown as beginning at page 8 in the same contents structure. The pagination and section references should be checked against the final DOCX layout.",
+   "why_it_matters": "Incorrect contents pagination makes the memorial look unfinished and can impede navigation for the bench.",
+   "fix": "Update the table of contents automatically after final formatting and ensure that every heading, including [1.10A], [1.10B] and [3.6A]–[3.6B], has consistent pagination and numbering.",
+   "fix_type": "action",
+   "authorities": []
+  }
+ ],
+ "handoff": null
+}

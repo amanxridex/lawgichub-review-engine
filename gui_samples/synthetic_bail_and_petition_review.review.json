@@ -1,0 +1,216 @@
+{
+  "review_id": "rev_2fc9ac01bcd6",
+  "created_at_utc": "2026-12-04T14:13:36.114527+00:00",
+  "mode": "deterministic_only",
+  "overview": {
+    "review_kind": "full",
+    "verdict": "fit_with_changes",
+    "language": "english",
+    "summary": "Deterministic legal verification identified 2 issue(s) (1 critical, 1 important, 0 minor). Side posture: Bail/recall petition drafted for the accused petitioners.",
+    "answer": null,
+    "score": null,
+    "side": {
+      "reviewed_for": "Accused-Petitioners",
+      "how": "from_document",
+      "other_side": "State / Complainant",
+      "reason": "Bail/recall petition drafted for the accused petitioners."
+    },
+    "handoff": null,
+    "documents_uploaded": 1,
+    "documents_processed": 1,
+    "documents_skipped": 0,
+    "pages_read_count": 2,
+    "pages_unread_count": 0,
+    "processing_time_ms": 140.34,
+    "model_id": null,
+    "model_version": null,
+    "ai_status": "offline_skipped",
+    "ai_error": null,
+    "partial_review": false,
+    "validate_pass": true,
+    "validate_errors": []
+  },
+  "findings": [
+    {
+      "rank": 1,
+      "severity": "critical",
+      "document": "doc1",
+      "page": 2,
+      "quote": "14. The Petitioners declare on oath that neither of them has at any time filed an application for bail before this Court.",
+      "problem": "Internal contradiction in sworn declaration: this passage states no prior bail or warrant-cancellation application was ever filed, whereas an earlier passage in the same document references an earlier application ('3. On 07.07.2025, the Petitioners had filed an earlier application for bail before the Sessions Court, which w').",
+      "why_it_matters": "Litigants seeking bail must truthfully disclose previous bail/recall applications and their outcome; a declaration contradicted by the petition itself exposes the petitioner to summary dismissal and adverse suppression findings.",
+      "fix": "Amend the declaration to accurately disclose the particulars, date, court, and fate of the earlier bail/anticipatory bail application.",
+      "fix_type": "replace",
+      "authorities": [],
+      "provenance": "deterministic",
+      "document_name": "synthetic_bail_and_petition_review.pdf",
+      "evidence_refs": []
+    },
+    {
+      "rank": 2,
+      "severity": "important",
+      "document": "doc1",
+      "page": 1,
+      "quote": "6. All CCTV footage and WhatsApp records are certified under Section 65B of the Indian Evidence Act, 1872.",
+      "problem": "Reliance on repealed Section 65B of the Indian Evidence Act, 1872 in a proceeding commenced on 18.01.2025 (on/after 1 July 2024).",
+      "why_it_matters": "For proceedings instituted on or after 1 July 2024, the Bharatiya Sakshya Adhiniyam, 2023 applies; electronic record admissibility is governed by Section 63 BSA [sec:S-69311b2135].",
+      "fix": "Replace 'Section 65B of the Indian Evidence Act, 1872' with 'Section 63 of the Bharatiya Sakshya Adhiniyam, 2023 (BSA)'.",
+      "fix_type": "replace",
+      "authorities": [
+        {
+          "handle": "S-69311b2135",
+          "use": "BSA s.63(1)/(4) replaces IEA s.65B for post-01.07.2024 proceedings"
+        }
+      ],
+      "provenance": "deterministic",
+      "document_name": "synthetic_bail_and_petition_review.pdf",
+      "evidence_refs": [
+        {
+          "handle": "S-69311b2135",
+          "use": "BSA s.63(1)/(4) replaces IEA s.65B for post-01.07.2024 proceedings",
+          "label": "Bharatiya Sakshya Adhiniyam, 2023 section 63 — Admissibility of electronic records",
+          "kind": "statute",
+          "court": null,
+          "date": null,
+          "citations": null
+        }
+      ]
+    }
+  ],
+  "coverage_report": {
+    "documents": [
+      {
+        "upload_id": "upl_4de6964e6412",
+        "document": "doc1",
+        "filename": "synthetic_bail_and_petition_review.pdf",
+        "size_bytes": 1541,
+        "format": "pdf",
+        "parsing_status": "parsed",
+        "read": "full",
+        "pages_total": 2,
+        "pages_read": [
+          1,
+          2
+        ],
+        "pages_not_read": [],
+        "unread_reasons": [],
+        "note": "All readable pages read."
+      }
+    ],
+    "ocr_failures": [],
+    "documents_skipped": [],
+    "parsing_warnings": [],
+    "ocr_capability": "none_installed"
+  },
+  "telemetry": {
+    "mode": "deterministic_only",
+    "model_id": null,
+    "model_version": null,
+    "prompt_version": "r4.0",
+    "provider": "deterministic_python",
+    "logical_requests": 0,
+    "http_requests": 0,
+    "retries": 0,
+    "timeouts": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "estimated_max_cost_usd": 0.0,
+    "actual_cost_usd": 0.0,
+    "actual_cost_status": "not_applicable",
+    "unknown_usage_or_cost": false,
+    "latency_ms": 140.34,
+    "calculations_count": 1,
+    "handles_seen_count": 4,
+    "errors": [],
+    "budget_summary": null
+  },
+  "raw_output": {
+    "review_kind": "full",
+    "language": "english",
+    "verdict": "fit_with_changes",
+    "summary": "Deterministic legal verification identified 2 issue(s) (1 critical, 1 important, 0 minor). Side posture: Bail/recall petition drafted for the accused petitioners.",
+    "answer": null,
+    "score": null,
+    "side": {
+      "reviewed_for": "Accused-Petitioners",
+      "how": "from_document",
+      "other_side": "State / Complainant",
+      "reason": "Bail/recall petition drafted for the accused petitioners."
+    },
+    "coverage": [
+      {
+        "document": "doc1",
+        "read": "full",
+        "pages_not_read": [],
+        "note": "All readable pages read."
+      }
+    ],
+    "findings": [
+      {
+        "rank": 1,
+        "severity": "critical",
+        "document": "doc1",
+        "page": 2,
+        "quote": "14. The Petitioners declare on oath that neither of them has at any time filed an application for bail before this Court.",
+        "problem": "Internal contradiction in sworn declaration: this passage states no prior bail or warrant-cancellation application was ever filed, whereas an earlier passage in the same document references an earlier application ('3. On 07.07.2025, the Petitioners had filed an earlier application for bail before the Sessions Court, which w').",
+        "why_it_matters": "Litigants seeking bail must truthfully disclose previous bail/recall applications and their outcome; a declaration contradicted by the petition itself exposes the petitioner to summary dismissal and adverse suppression findings.",
+        "fix": "Amend the declaration to accurately disclose the particulars, date, court, and fate of the earlier bail/anticipatory bail application.",
+        "fix_type": "replace",
+        "authorities": [],
+        "provenance": "deterministic"
+      },
+      {
+        "rank": 2,
+        "severity": "important",
+        "document": "doc1",
+        "page": 1,
+        "quote": "6. All CCTV footage and WhatsApp records are certified under Section 65B of the Indian Evidence Act, 1872.",
+        "problem": "Reliance on repealed Section 65B of the Indian Evidence Act, 1872 in a proceeding commenced on 18.01.2025 (on/after 1 July 2024).",
+        "why_it_matters": "For proceedings instituted on or after 1 July 2024, the Bharatiya Sakshya Adhiniyam, 2023 applies; electronic record admissibility is governed by Section 63 BSA [sec:S-69311b2135].",
+        "fix": "Replace 'Section 65B of the Indian Evidence Act, 1872' with 'Section 63 of the Bharatiya Sakshya Adhiniyam, 2023 (BSA)'.",
+        "fix_type": "replace",
+        "authorities": [
+          {
+            "handle": "S-69311b2135",
+            "use": "BSA s.63(1)/(4) replaces IEA s.65B for post-01.07.2024 proceedings"
+          }
+        ],
+        "provenance": "deterministic"
+      }
+    ],
+    "handoff": null,
+    "metadata": {
+      "mode": "deterministic_only",
+      "deterministic_enabled": true,
+      "ai_enabled": false,
+      "partial_review": false,
+      "deterministic_status": "succeeded",
+      "ai_status": "offline_skipped",
+      "prompt_version": "r4.0",
+      "temperature": 0.0,
+      "rule_capabilities": {
+        "IT_275_1_A": "implemented_and_tested",
+        "IT_275_1_C": "implemented_and_tested",
+        "IT_249_2_B": "implemented_and_tested",
+        "LIM_ART_116_B": "implemented_and_tested",
+        "LIM_ART_116_A": "implemented_and_tested",
+        "BNSS_262_1": "implemented_and_tested",
+        "NI_138_142": "implemented_and_tested",
+        "ARB_34_3": "implemented_and_tested",
+        "CPA_69": "metadata_only",
+        "CGST_107": "metadata_only",
+        "CPC_O8_R1": "metadata_only"
+      },
+      "calculations_count": 1,
+      "coverage_detail": [
+        {
+          "document": "doc1",
+          "read": "full",
+          "pages_not_read": [],
+          "note": "All readable pages read."
+        }
+      ]
+    }
+  }
+}

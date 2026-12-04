@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.pyc
+*.zip
+*.sqlite
+.env
+.env.*
+*.key
+*.pem
+
+# Kit materials (kept confidential per BRIEF.md)
+BRIEF.md
+FORMAT.md
+STARTER_KIT_README.md
+SCORING.md
+cases/
+example/
+data/
+trial_kit/
+
+# Scratch / intermediate runs & reports (keep only historical v3_full and offline sample artifacts)
+runs/*
+!runs/v3_full/
+!runs/r4_offline_sample/
+HYDROGEN_AUDIT_REPORT.md
+HYDROGEN_TEST_REPORT.md
+OPENROUTER_TEST_REPORT.md

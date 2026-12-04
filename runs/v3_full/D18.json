@@ -1,0 +1,171 @@
+{
+ "review_kind": "full",
+ "language": "english",
+ "verdict": "not_fit",
+ "summary": "The draft identifies several arguable grounds against the interim injunction, but it is not ready for filing. The most serious defect is the unexplained delay of nearly three years after the appellate judgment dated 21.08.2023, with the certified-copy application made only on 02.07.2026. Article 227 relief is discretionary and may be refused for delay and laches. The draft also relies on the overruled proposition in Surya Dev Rai regarding certiorari against civil-court orders, invokes the wrong electronic-evidence statute for proceedings commenced in 2022, contains a material inconsistency in the date of the trial-court order, and does not expressly seek stay of that trial-court order in the interim prayer. The factual merits may support a focused supervisory challenge, but the petition must first be corrected and the delay specifically explained and condonation/appropriate relief sought.",
+ "answer": null,
+ "score": null,
+ "side": {
+  "reviewed_for": "Petitioners 1 to 3",
+  "how": "from_document",
+  "other_side": "Respondent",
+  "reason": "The document is expressly drafted as a writ petition filed by the persons described as Petitioners and challenges orders adverse to them."
+ },
+ "coverage": [
+  {
+   "document": "doc1",
+   "read": "full",
+   "pages_not_read": [],
+   "note": "The supplied text of the draft was reviewed in full. The index refers to Annexures A and C to F and a Vakalatnama, but the supplied text contains only the petition, verification, affidavit and list of authorities; the actual annexure contents were not supplied for verification."
+  }
+ ],
+ "findings": [
+  {
+   "rank": 1,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "02.07.2026 | The Petitioners apply for a certified copy of the appellate judgment.",
+   "problem": "The petition challenges a judgment dated 21.08.2023 but states that the certified copy was applied for only on 02.07.2026 and the petition was filed in November 2026. This leaves an unexplained delay of approximately three years. Article 227 relief is discretionary, and delay and laches can independently lead to dismissal even where an arguable error is shown. The draft does not plead when the Petitioners first obtained knowledge of the judgment, why they waited until 2026, whether the injunction continued to cause prejudice during the period, or any basis for condoning the delay. [sec:S-81037c08a5] [cite:J-93ec7d93ca]",
+   "why_it_matters": "The petition may be rejected at the threshold on delay and laches before the Court examines the alleged evidentiary and jurisdictional errors. The statement that a certified copy was applied for in 2026 does not itself explain the delay from 2023 or postpone the accrual of the grievance.",
+   "fix": "Add a complete, date-wise explanation from 21.08.2023 until filing, plead the date and manner of knowledge, explain any continuing or intervening circumstances, and include an express prayer for condonation of delay or for appropriate relief against delay and laches. If no legally sufficient explanation exists, reassess whether filing under Article 227 is viable.",
+   "fix_type": "insert_after",
+   "authorities": [
+    {
+     "handle": "S-81037c08a5",
+     "use": "Article 227 confers discretionary supervisory jurisdiction over subordinate courts."
+    },
+    {
+     "handle": "J-93ec7d93ca",
+     "use": "Delay and laches are relevant grounds for refusing writ relief."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "They are perverse, patently illegal, founded on inadmissible material and blind to material on record, which leaves the Petitioners no option but to approach this Court.",
+   "problem": "The draft relies on Surya Dev Rai for the proposition that subordinate civil-court orders are amenable to a writ of certiorari under Article 226 and Article 227. That proposition has been overruled insofar as civil-court orders are concerned. Article 227 is distinct from Article 226 and does not involve issuance of a writ of certiorari. [cite:J-9910d06638] [cite:J-9787d08163]",
+   "why_it_matters": "Prayer (A)'s request for a 'Writ of Certiorari' and paragraph 19's reliance on Surya Dev Rai create a serious jurisdictional and precedential defect. The High Court may treat the petition as misconceived or require substantial amendment.",
+   "fix": "Delete the reference to a writ of certiorari and delete Surya Dev Rai from paragraph 19 and the list of authorities. Recast the challenge solely as a petition invoking the High Court's supervisory jurisdiction under Article 227, and plead the recognised limits for interference with a subordinate court's interlocutory order, including patent perversity, jurisdictional error or failure to apply settled principles.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "J-9910d06638",
+     "use": "The Supreme Court states that Article 227 does not involve issuance of a writ of certiorari and distinguishes the jurisdiction from Article 226."
+    },
+    {
+     "handle": "J-9787d08163",
+     "use": "The Supreme Court recognises that the contrary proposition in Surya Dev Rai was overruled."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "A certificate under Section 63 of the Bharatiya Sakshya Adhiniyam, 2023 is a condition precedent to admitting them",
+   "problem": "The photographs were allegedly taken and filed in proceedings arising from a 2022 suit. The applicable electronic-record provision for that proceeding is Section 65B of the Indian Evidence Act, 1872, not Section 63 of the Bharatiya Sakshya Adhiniyam, 2023. Section 65B contains the conditions and certificate requirements applicable to computer output, while the BSA commenced operation only from 01.07.2024. The draft therefore uses the wrong statute and incorrectly presents the BSA provision as governing the 2022 proceeding. [sec:S-16c4732703] [sec:S-69311b2135] [cite:J-cf6594a64e]",
+   "why_it_matters": "The central electronic-evidence ground may be dismissed as legally misstated. Further, the proposition must be framed carefully: the certificate rule concerns secondary computer output where the original device is not produced, and the precise evidentiary posture of the photographs must be pleaded from the record.",
+   "fix": "Replace every reference in Ground L and the related submissions to Section 63 of the Bharatiya Sakshya Adhiniyam, 2023 with Section 65B of the Indian Evidence Act, 1872. State that the suit and interim proceedings commenced before 01.07.2024, identify the prints as computer output/secondary electronic evidence if that is factually correct, and plead that no Section 65B certificate was filed or subsequently produced. Do not describe the prints as automatically inadmissible without addressing whether the original device or original electronic record was produced.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-16c4732703",
+     "use": "Section 65B of the Indian Evidence Act, 1872 sets out the conditions and certificate requirements for electronic computer output."
+    },
+    {
+     "handle": "S-69311b2135",
+     "use": "Section 63 of the BSA is the corresponding later provision and is not the provision identified for the 2022 proceeding."
+    },
+    {
+     "handle": "J-cf6594a64e",
+     "use": "The Supreme Court discusses the certificate requirement under Section 65B(4)."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "12.10.2022 | The trial court partly allows Exhibit 5 and restrains further construction.",
+   "problem": "The list of dates gives the trial-court order as 12.10.2022, but paragraph 13 states that the order was passed on 14.10.2022. This is a material inconsistency in the chronology of the impugned proceedings. It affects the identification of the order challenged, the calculation of the time taken to present the appeal, and the accuracy of the prayer and jurisdictional narrative.",
+   "why_it_matters": "The Respondent can use the inconsistency to question the reliability of the petition and the Court may be unable to determine which order is sought to be quashed or stayed.",
+   "fix": "Verify the certified trial-court order and use one date consistently in the synopsis, list of dates, paragraphs 13, 19, 20, 22 and 26, the prayer, annexure description and any delay calculation. If there were two separate orders, identify both and explain their legal relationship.",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 5,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "That until this Petition is decided, the operation of the judgment dated 21.08.2023 (Annexure A) be stayed;",
+   "problem": "The interim prayer seeks stay only of the appellate judgment, although the operative restraint originated in the trial-court order below Exhibit 5. A stay of the appellate judgment alone may not expressly suspend the trial-court injunction. The substantive prayer also seeks to set aside both orders, but the interim prayer does not clearly seek stay of both.",
+   "why_it_matters": "The Petitioners may obtain an order that does not actually permit the proposed repairs or suspend the operative restraint, leaving them exposed to contempt or further proceedings if work is undertaken.",
+   "fix": "Replace prayer (C) with: 'That pending the hearing and final disposal of this Petition, the operation and implementation of the order dated [verified date] passed below Exhibit 5 in Regular Civil Suit No. 41/2022/B and the judgment dated 21.08.2023 in Miscellaneous Civil Appeal No. 9/2023 be stayed.' Add a separate, precise alternative prayer regulating only specified emergency repairs under a Court-appointed Commissioner.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-66e727b671",
+     "use": "Order XXXIX contains the statutory framework for temporary injunctions and interlocutory orders."
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "The appellate judgment was passed in an appeal under Section 104 and Order XLIII Rule 1(r) of the Code, and Section 104(2) bars any further appeal from it.",
+   "problem": "The statement is broadly correct as to the statutory bar on a further appeal from an order passed in appeal under Section 104, but the draft uses that proposition to suggest that Article 227 is automatically available. The absence of a further statutory appeal does not eliminate the discretionary and limited nature of supervisory review. The petition must distinguish a prohibited second appeal from a permissible but exceptional Article 227 challenge.",
+   "why_it_matters": "Without that distinction, the petition risks appearing to use Article 227 as a substitute for a second appeal and to invite reappreciation of photographs, possession and competing factual versions.",
+   "fix": "Rewrite paragraph 19 to state that Section 104(2) excludes a further appeal from the appellate order, but that the present petition invokes Article 227 only on pleaded jurisdictional error, patent perversity, failure to apply mandatory principles or failure to decide material grounds, and not as a rehearing on facts.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-aecde2c3fa",
+     "use": "Section 104(2) provides that no appeal lies from an order passed in appeal under that section."
+    },
+    {
+     "handle": "J-1e231d9d7e",
+     "use": "Article 227 jurisdiction is discretionary and is not an ordinary appellate jurisdiction."
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "and on the authority of Petitioners 2 and 3, and knowing the facts of the case",
+   "problem": "The verification and affidavit use a broad statement that Petitioner No. 1 acts on the authority of Petitioners 2 and 3 and then combine personal facts, matters taken from the record and legal submissions. Pleading verification and affidavits should identify which statements are within personal knowledge and which are based on information or the record, with the source stated where appropriate. [sec:S-81ca4a9ee9]",
+   "why_it_matters": "An imprecise verification can invite an objection to the maintainability or evidentiary value of the petition, particularly because Petitioner No. 1 cannot personally verify all facts concerning the other Petitioners or the contents of court records.",
+   "fix": "Use a paragraph-wise verification distinguishing facts personally known to Petitioner No. 1, facts derived from identified court records, and legal submissions made on advice. Attach written authorisations or affidavits of Petitioners 2 and 3 if Petitioner No. 1 is to affirm on their behalf, and state the source of every record-based assertion.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-81ca4a9ee9",
+     "use": "Order VI Rule 15 requires verification and an affidavit supporting pleadings, with the verification structure distinguishing the relevant categories."
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "1. | Synopsis and List of Dates | A - D",
+   "problem": "The index lists Annexures A, C, D, E, F and the Vakalatnama, but the supplied document text does not contain those annexure contents and also jumps from Annexure A to Annexure C. If the filing bundle does not separately include the identified documents, the petition is incomplete and the Court cannot verify the factual assertions or the grounds based on the lower-court record.",
+   "why_it_matters": "The petition relies heavily on the appellate judgment, plaint, injunction application, written statement and appeal memorandum. Without legible, correctly paginated annexures, the Court may decline to examine the alleged errors or direct removal of filing defects.",
+   "fix": "Prepare a complete filing set containing every listed annexure, including Annexure B if it is intentionally omitted or renumber all annexures consecutively. Ensure that the index page numbers match the actual compiled bundle, the certified orders are legible, and every paragraph referring to a particular paragraph or ground of an annexure corresponds to the annexure pagination.",
+   "fix_type": "action",
+   "authorities": []
+  }
+ ],
+ "handoff": null
+}

@@ -1,0 +1,109 @@
+{
+ "review_kind": "full",
+ "language": "english",
+ "verdict": "fit_with_changes",
+ "summary": "Clause 2.6 captures the intended pre-appointment eligibility requirements and correctly distinguishes the historical PGV qualification from the continuing obligations under Clause 6.1. However, it contains material drafting ambiguities concerning the timing of document submission, the training-room capacity requirement, unilateral Policy changes, and the consequences of non-compliance. The alphabetical order of subclauses should also be corrected.",
+ "answer": null,
+ "score": null,
+ "side": {
+  "reviewed_for": "the Company",
+  "how": "assumed",
+  "other_side": "the Applicant/Stockist",
+  "reason": "The clause is framed as a set of eligibility conditions imposed by the Company on the Applicant and Stockist, and repeatedly gives the Company approval and Policy-related control. The review is therefore treated as being for the Company, while identifying drafting points that may also be challenged by the Applicant/Stockist."
+ },
+ "coverage": [
+  {
+   "document": "doc1",
+   "read": "full",
+   "pages_not_read": [],
+   "note": "The pasted clause was fully readable."
+  }
+ ],
+ "findings": [
+  {
+   "rank": 1,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "Before this Agreement is approved and signed, the Applicant shall meet the eligibility conditions set out below",
+   "problem": "The opening sentence makes every condition a requirement to be satisfied before approval and signing, but subclause (d) states that the documents are furnished 'on approval'. This creates a direct timing inconsistency. The Applicant may argue that documents under subclause (d) are not required before approval, while the Company may argue that all eligibility conditions must already have been met. That uncertainty can make rejection or termination decisions vulnerable to challenge.",
+   "why_it_matters": "The clause does not clearly identify which conditions must be satisfied before approval, which documents may be submitted after conditional approval, and whether failure to submit documents after approval automatically prevents appointment or permits termination.",
+   "fix": "Replace the opening sentence with: \"As a condition precedent to the Company's approval and appointment of the Applicant, the Applicant shall satisfy paragraphs (a), (b), (c), (e) and (f). The documents and confirmations listed in paragraph (d) shall be furnished before the commencement of operations and, where expressly required by the Company, before final approval. Approval may be conditional and shall not take effect until all applicable documents and confirmations have been received and accepted by the Company.\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 2,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "confirmation that the training room can seat at least 50 to 100 persons",
+   "problem": "The phrase 'at least 50 to 100 persons' is internally ambiguous. It could mean a minimum capacity of 50 persons, a required range of 50 to 100 persons, or a minimum capacity of 100 persons. A condition with no objectively determinable threshold is difficult to enforce.",
+   "why_it_matters": "The Stockist could dispute rejection or non-compliance on the basis that the required capacity was never clearly specified. This may also undermine consistent treatment of applicants.",
+   "fix": "Replace with the intended objective threshold, for example: \"confirmation that the training room has seating capacity for at least 100 persons\". If the intended minimum is 50 persons, replace it with \"at least 50 persons\".",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 3,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "or any equivalent rank that the Company may lawfully notify in its Policies",
+   "problem": "The clause permits the Company to recognise an equivalent rank through Policies but does not specify how a Policy becomes effective, whether the change applies prospectively or retrospectively, or whether the Company must give prior notice. The phrase 'lawfully notify' does not itself establish a notice mechanism or protect the Applicant from retrospective disqualification.",
+   "why_it_matters": "An Applicant may challenge the eligibility decision if the relevant Policy was changed after the application, communicated inadequately, or applied retrospectively. The Company also risks inconsistent administration of the rank requirement.",
+   "fix": "Replace with: \"the Primary Applicant holds the Silver Crest rank or an equivalent rank expressly identified in a written Policy notified by the Company before the date of application. No amendment to the qualifying rank shall apply retrospectively to an application already submitted.\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 4,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "the Stockist is in compliance with the Agreement and with every Policy",
+   "problem": "This is an absolute and potentially circular eligibility condition. At the time of application, the Applicant may not yet be bound by the Agreement, and 'every Policy' is undefined, unlimited, and capable of including Policies not supplied to the Applicant or issued after the application. The clause also does not identify the date or method by which compliance is assessed.",
+   "why_it_matters": "The Company may face allegations that it rejected an application on the basis of undisclosed, retrospectively applied, or irrelevant Policies. The Stockist may also argue that the condition is too uncertain to operate as a valid eligibility standard.",
+   "fix": "Replace with: \"as at the date of application and at all times before appointment, the Stockist complies with the provisions of this Agreement that are applicable to applicants and with the Policies identified in Schedule [●], as amended prospectively by written notice to the Applicant. No Policy shall apply to determine eligibility unless it has been made available to the Applicant before the relevant compliance date.\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 5,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "no malpractice, and no conduct damaging the Company’s reputation, is found against the Stockist.",
+   "problem": "The provision does not define 'malpractice' or 'conduct damaging the Company's reputation', identify whether the conduct must be established by a final finding, or state the procedure and evidence threshold for the Company's decision. It also does not explain whether conduct of the Primary Applicant, directors, partners, employees, or distributors is attributed to the Stockist.",
+   "why_it_matters": "The Company may be accused of exercising an unrestricted and subjective discretion, while the Stockist may challenge a rejection based on an unsubstantiated allegation or conduct of an unrelated person.",
+   "fix": "Replace with: \"neither the Stockist nor, where relevant, its partners, directors, principal officers or the Primary Applicant has, during the preceding [three] years, been found by a competent authority or by the Company after giving a reasonable opportunity to respond, to have engaged in fraud, misrepresentation, unlawful sales practices, regulatory non-compliance, or other conduct reasonably likely to cause material reputational harm to the Company.\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 6,
+   "severity": "minor",
+   "document": "doc1",
+   "page": null,
+   "quote": "(f)\tthe Stockist is in compliance with the Agreement and with every Policy; and\n(e)\tno malpractice",
+   "problem": "The subclauses are out of alphabetical order: paragraph (f) appears before paragraph (e). This can create cross-reference and interpretation errors, particularly if later clauses refer to paragraph (e) or (f).",
+   "why_it_matters": "The issue is unlikely by itself to invalidate the clause, but it reduces precision and may cause avoidable disputes about cross-references.",
+   "fix": "Reorder the final paragraphs so that paragraph (e) appears before paragraph (f), and remove the semicolon and conjunction from the former paragraph (f) if it becomes the final paragraph.",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 7,
+   "severity": "minor",
+   "document": "doc1",
+   "page": null,
+   "quote": "the Stockist has an office, owned or taken on rent, for the business, with a carpet area of not less than 600 square feet",
+   "problem": "The clause does not specify whether the 600-square-foot measurement must be supported by a particular document, whether common areas are excluded, or whether the office must be exclusively used for the Stockist business. 'Carpet area' may also be disputed if the measurement method is not stated.",
+   "why_it_matters": "The Company may have difficulty consistently verifying premises eligibility and defending a decision based on a disputed area measurement.",
+   "fix": "Replace with: \"the Stockist has lawful possession of premises used principally for the business, with a carpet area of at least 600 square feet, measured in accordance with the applicable premises measurement standard and supported by the lease deed, ownership document or other evidence reasonably acceptable to the Company.\"",
+   "fix_type": "replace",
+   "authorities": []
+  }
+ ],
+ "handoff": null
+}

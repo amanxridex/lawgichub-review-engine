@@ -1,0 +1,202 @@
+{
+ "review_kind": "full",
+ "language": "english",
+ "verdict": "fit_with_changes",
+ "summary": "Reviewed strictly for Ganga Yamuna Bank Ltd. The written statement contains several exploitable weaknesses: broad and evasive denials, failure to answer material allegations, an overbroad assertion that death automatically requires deletion, an unsupported minor-status defence, and defective verification. The Bank should file a focused reply, press for specific admissions and document production, rely on the defendants’ conditional mortgage-sale statement, and seek appropriate orders regarding deceased parties and the alleged stamp defect.",
+ "answer": null,
+ "score": null,
+ "side": {
+  "reviewed_for": "Ganga Yamuna Bank Ltd.",
+  "how": "stated",
+  "other_side": "Defendants Nos. 9 and 10",
+  "reason": "The review-again request expressly identifies Ganga Yamuna Bank Ltd. as the side to be reviewed for. Every finding is therefore framed from the Bank’s perspective and against the written statement filed by Defendants Nos. 9 and 10."
+ },
+ "coverage": [
+  {
+   "document": "doc1",
+   "read": "full",
+   "pages_not_read": [],
+   "note": "All 8 pages were readable and reviewed, including the index, written statement, verification, list of documents, death certificate and cover page."
+  }
+ ],
+ "findings": [
+  {
+   "rank": 1,
+   "severity": "important",
+   "document": "doc1",
+   "page": 4,
+   "quote": "Paras 19 to 21 are denied, including the claim that these Defendants are jointly and severally liable",
+   "problem": "This is a broad denial without identifying which factual allegations, documents, execution facts, security facts or liability components are disputed. Under Order VIII Rules 3 and 4 CPC [sec:S-f0f1c896a8], a denial must deal specifically with the substance of each allegation. Although the DRT is not bound by the CPC and follows its own procedure under section 22 of the Recovery of Debts and Bankruptcy Act [sec:S-2a09cc46ae], this pleading remains vulnerable to an objection that it does not properly join issue with the Bank’s case.",
+   "why_it_matters": "The Bank can argue that the defendants have not effectively traversed the material facts supporting liability, security and the amount claimed. Allegations not specifically denied may be treated as admitted under Order VIII Rule 5 CPC, subject to the Tribunal’s procedural discretion. The present wording also makes it easier for the defendants to introduce a different factual case later, causing delay and requiring additional evidence.",
+   "fix": "In the Bank’s reply, identify each material allegation in paragraphs 19 to 21, state the specific denial or admission attributable to Defendants Nos. 9 and 10, and request that they be directed to file a clarified pleading or be restricted to the case pleaded.",
+   "fix_type": "action",
+   "authorities": [
+    {
+     "handle": "S-f0f1c896a8",
+     "use": "Order VIII Rules 3 and 4 require specific, non-evasive denials."
+    },
+    {
+     "handle": "S-2a09cc46ae",
+     "use": "Section 22 confirms that DRT procedure is guided by natural justice and is not mechanically bound by the CPC."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "severity": "important",
+   "document": "doc1",
+   "page": 3,
+   "quote": "Paras 1 to 3 do not concern these Defendants and need no reply.",
+   "problem": "The defendants have not stated which allegations are admitted, denied, or not within their knowledge. A statement that paragraphs do not concern them is not necessarily a specific denial of factual allegations concerning the loan, parties, constitution, sanction, default or cause of action. Under Order VIII Rule 5 CPC [sec:S-f0f1c896a8], allegations not specifically denied or stated to be not admitted may be treated as admitted, subject to the DRT’s procedural discretion.",
+   "why_it_matters": "The Bank may use the omission to contend that material foundational facts were not effectively traversed and should be treated as admitted, subject to the Tribunal’s discretion. If the Tribunal permits the defendants to clarify later, the Bank may face delay and additional pleadings.",
+   "fix": "In the Bank’s reply, identify the exact allegations in paragraphs 1 to 3 that remain unanswered and state that the defendants must make a specific admission, denial, or non-admission with reasons. Seek an order that they cannot rely on a new factual case beyond the written statement.",
+   "fix_type": "action",
+   "authorities": [
+    {
+     "handle": "S-f0f1c896a8",
+     "use": "Order VIII Rule 5 addresses the consequence of allegations not specifically denied."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "severity": "important",
+   "document": "doc1",
+   "page": 3,
+   "quote": "The existence and contents of the Memorandum of Entry recording deposit of title deeds dated 22.09.2004, and of any sanction letter or Loan Agreement, is likewise disputed",
+   "problem": "The defendants dispute the existence and contents of several documents but do not identify whether they dispute execution, custody, authenticity, stamp duty, contents, or legal effect. The pleading also does not explain how the defendants can deny documents merely because they say they were not parties to them. This is an imprecise document objection rather than a complete defence to a claim based on mortgage, security or derivative liability.",
+   "why_it_matters": "The Bank can be forced into unnecessary proof unless it clearly establishes the chain of documents, the capacity in which Defendants Nos. 9 and 10 are proceeded against, and the legal basis for enforcing the security against their interests. The vague denial should not be allowed to obscure the actual issues for evidence.",
+   "fix": "In the Bank’s reply, plead separately that the documents are relied upon for the identified transaction and security, state the capacity and legal basis on which each defendant is proceeded against, and require the defendants to specify whether they challenge execution, authenticity, stamp duty, contents, or enforceability. File or identify the complete relied-upon documents and certified account evidence as applicable.",
+   "fix_type": "action",
+   "authorities": [
+    {
+     "handle": "S-f0f1c896a8",
+     "use": "Order VIII Rules 3 and 4 require specific and non-evasive responses to factual allegations."
+    },
+    {
+     "handle": "S-44ad7bccf9",
+     "use": "Section 19(3) requires the bank’s application to be accompanied by true copies of documents relied upon, and section 19 recognises certified banker’s-book entries as documents."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "severity": "important",
+   "document": "doc1",
+   "page": 2,
+   "quote": "Defendant Nos. 9 & 10 were minors, aged 16 years and 11 years respectively, when the said loan was taken",
+   "problem": "The minor-status assertion is unsupported by birth certificates, school records, identity documents, guardianship material, or a precise factual basis for the alleged ages. It also does not distinguish between personal contractual liability, liability as an owner or mortgagor, liability through a representative, or enforcement against a secured property. Section 11 of the Contract Act [sec:S-8f4f16d7b9] addresses competency to contract, but the effect of minority depends on the actual transaction and capacity relied upon.",
+   "why_it_matters": "If the Tribunal accepts the assertion without testing the dates and legal capacity in which the defendants are proceeded against, the Bank may lose its claim against them or face an unnecessary preliminary issue. Conversely, if the Bank proves that the claim is based on security or another legally distinct capacity, the minor-status defence may not dispose of the proceedings.",
+   "fix": "Demand strict proof of each defendant’s date of birth and the precise document or act said to create liability. In the Bank’s reply, plead separately whether liability is contractual, guarantee-based, mortgage-based, representative, or otherwise, and explain why the alleged minority does or does not affect that particular liability.",
+   "fix_type": "action",
+   "authorities": [
+    {
+     "handle": "S-8f4f16d7b9",
+     "use": "Section 11 of the Contract Act concerns competency to contract and must be applied to the actual capacity and transaction pleaded."
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "severity": "important",
+   "document": "doc1",
+   "page": 2,
+   "quote": "Both are therefore liable to be deleted from the array of parties.",
+   "problem": "The statement treats the death of Defendant Nos. 6 and 4 as automatically requiring deletion. Where the right to proceed survives, death does not itself end the proceeding; the applicable course is to record the death and determine whether legal representatives or another representative of the estate must be brought on record. Order XXII Rules 1 to 5 CPC [sec:S-ee893c21f0] provide the relevant framework, subject to the DRT’s procedure under section 22 of the Recovery of Debts and Bankruptcy Act [sec:S-2a09cc46ae].",
+   "why_it_matters": "If the Bank merely accepts deletion, it may lose the ability to obtain an effective recovery order against the deceased defendant’s estate or may create an avoidable objection at the execution stage. The death of Defendant No. 4 occurred on 08.02.2025 during the proceedings, so the Bank should address substitution or representation promptly.",
+   "fix": "File an application recording the deaths, opposing automatic deletion, seeking substitution or representation of the deceased estates where the claim survives, and placing on record the relevant death information. Plead that any liability is enforceable only to the extent permitted against the estate or legally represented interest.",
+   "fix_type": "action",
+   "authorities": [
+    {
+     "handle": "S-ee893c21f0",
+     "use": "Order XXII Rules 1 to 5 address survival of proceedings, substitution of legal representatives and determination of representative status."
+    },
+    {
+     "handle": "S-2a09cc46ae",
+     "use": "Section 22 governs the DRT’s procedural powers and confirms that the Tribunal is not mechanically bound by the CPC."
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "severity": "important",
+   "document": "doc1",
+   "page": 3,
+   "quote": "the loan agreements are insufficiently stamped and are therefore inadmissible in evidence",
+   "problem": "The objection does not identify the instrument, the alleged stamp deficiency, the applicable instrument category, or the amount of duty said to be deficient. Under section 35 of the Indian Stamp Act [sec:S-ab878a0c57], an insufficiently stamped instrument may face an admissibility objection, but the consequences and cure depend on the instrument and the statutory procedure; the objection is not established merely by assertion.",
+   "why_it_matters": "If the Bank does not address the objection, the defendants may seek exclusion of the principal contractual documents and delay proof of the debt. If the Bank produces the original documents and takes the statutory course for adjudication, impounding or payment of duty and penalty where applicable, the objection may be neutralised.",
+   "fix": "For each relied-upon instrument, state the applicable stamp position, produce the original or legally admissible copy, and seek endorsement, adjudication or payment of the legally recoverable duty and penalty if the Tribunal finds any deficiency. Do not rely only on a general assertion that the documents are admissible.",
+   "fix_type": "action",
+   "authorities": [
+    {
+     "handle": "S-ab878a0c57",
+     "use": "Section 35 of the Indian Stamp Act governs the evidentiary consequence of an insufficiently stamped instrument."
+    },
+    {
+     "handle": "S-638a145e23",
+     "use": "Section 33 provides for examination and impounding where an instrument appears not to be duly stamped."
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "severity": "important",
+   "document": "doc1",
+   "page": 3,
+   "quote": "Paras 7 to 11 are specifically denied in so far as they suggest that any document mentioned there has anything to do with these Defendants",
+   "problem": "This denial does not answer the substantive allegations about the documents, properties, transactions, execution, possession, security or liability. It denies relevance to the defendants without stating whether the documents are admitted, denied as to execution, denied as to contents, or not within their knowledge.",
+   "why_it_matters": "The Bank can contend that the defendants have failed to place the actual disputed issues before the Tribunal and should not be permitted to raise a new objection during evidence. The present pleading also gives the defendants room to shift between a no-contract, no-property and no-document case.",
+   "fix": "In the Bank’s reply, prepare a paragraph-wise table identifying each allegation in paragraphs 7 to 11, the document relied upon, the defendant’s pleaded response, and the evidence required. Seek a direction requiring the defendants to state their precise objections and produce documents relied upon in their defence.",
+   "fix_type": "action",
+   "authorities": [
+    {
+     "handle": "S-f0f1c896a8",
+     "use": "Order VIII Rules 3 and 4 require a defendant to answer the substance of each allegation."
+    },
+    {
+     "handle": "S-44ad7bccf9",
+     "use": "Section 19(5) requires a defendant’s written statement to be accompanied by original documents or true copies relied upon, subject to leave of the Tribunal."
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "severity": "important",
+   "document": "doc1",
+   "page": 4,
+   "quote": "these Defendants will not object to an order for its sale for recovery of the Applicant Bank's dues",
+   "problem": "This conditional statement is materially inconsistent with the earlier assertion that the properties have no connection with the defendants and that they have no liability. It records that the defendants’ names appear in the Khatauni and that, if the mortgage is valid, they do not oppose sale subject to surplus. The wording is conditional and should not be treated as an unconditional admission without a Tribunal order.",
+   "why_it_matters": "The Bank may use the statement as an admission of the defendants’ recorded interest and as support for security enforcement, but failure to clarify it may allow the defendants to withdraw into a purely non-liability position. The Bank also must prove the mortgage, title, extent of each interest and the amount due before sale can be ordered.",
+   "fix": "In the Bank’s reply, expressly rely on the defendants’ statement as an admission of their recorded interest and as a conditional concession regarding sale, while pleading that the concession does not limit the Bank’s rights. Seek an issue or order recording the admission, subject to proof of the mortgage and the Bank’s dues.",
+   "fix_type": "action",
+   "authorities": [
+    {
+     "handle": "S-44ad7bccf9",
+     "use": "Section 19(5B) provides a statutory consequence where a defendant admits the whole or part of the debt; the present property statement should therefore be distinguished from an admission of the debt amount."
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "severity": "important",
+   "document": "doc1",
+   "page": 5,
+   "quote": "the contents of the above written statement are true to my knowledge, behalf and information, which I believe to be true.",
+   "problem": "The verification does not identify, by numbered paragraphs, which statements are based on personal knowledge and which are based on information believed to be true. It also contains the defective phrase “true to my knowledge, behalf and information”. Order VI Rule 15 CPC [sec:S-81ca4a9ee9] requires paragraph-wise specification of knowledge and belief. More importantly for a DRT pleading, section 19(10A) requires an affidavit verifying the facts, pleadings, documents and documentary evidence, and section 19(10B) prevents reliance on unverified facts or pleadings [sec:S-44ad7bccf9].",
+   "why_it_matters": "The Bank can object to the defendants relying on factual assertions that are not properly verified, particularly the alleged ages, absence of signatures, addresses, deaths, mortgage position and alleged stamp deficiency. The objection may not automatically terminate the defence, but it can limit the evidentiary use of the pleading and require correction.",
+   "fix": "Apply for an order requiring a compliant verification and affidavit under section 19(10A), identifying the paragraphs verified from personal knowledge and those verified on information and belief, and requiring the source of information to be stated where appropriate.",
+   "fix_type": "action",
+   "authorities": [
+    {
+     "handle": "S-81ca4a9ee9",
+     "use": "Order VI Rule 15 requires verification at the foot of the pleading with a paragraph-wise distinction between knowledge and belief."
+    },
+    {
+     "handle": "S-44ad7bccf9",
+     "use": "Section 19(10A) requires an affidavit verifying DRT pleadings and section 19(10B) restricts reliance on facts not verified in that manner."
+    }
+   ]
+  }
+ ],
+ "handoff": null
+}

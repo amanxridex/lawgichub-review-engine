@@ -1,0 +1,42 @@
+{
+ "review_kind": "direct_answer",
+ "language": "english",
+ "verdict": "fit_with_changes",
+ "summary": "The RTI application is broadly suitable to paste after ensuring that the application is submitted through the applicable payment and filing process. Paragraph 2(e) should be corrected because the RTI Act provides access to existing records and does not generally require the PIO to create an explanation, identify responsibility, or form a fresh opinion where no such record exists. The statement explaining the reason for seeking information is permissible under the RTI Act, although it is not necessary.",
+ "answer": "Not quite as-is. Replace paragraph 2(e) before pasting. The remaining application is broadly suitable. The reason for seeking information may be retained because an RTI applicant is not required to provide a reason, but providing one is not prohibited.",
+ "score": null,
+ "side": {
+  "reviewed_for": "Applicant Ganesh K. Hegde",
+  "how": "from_document",
+  "other_side": "Karnataka Housing Board / PIO",
+  "reason": "The application is made by Ganesh K. Hegde as an individual citizen and owner seeking records from the Karnataka Housing Board."
+ },
+ "coverage": [
+  {
+   "document": "doc1",
+   "read": "full",
+   "pages_not_read": [],
+   "note": "The complete readable draft was reviewed."
+  }
+ ],
+ "findings": [
+  {
+   "rank": 1,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "(e) If any of the above records are not available with KHB, kindly explain why the records were not maintained and name the officer responsible for their loss.",
+   "problem": "This asks the PIO to create an explanation and identify responsibility, rather than provide an existing record. The RTI right concerns information and records held by or under the control of the public authority; the authority is not generally required to create an answer, conduct an inquiry, or give a fresh opinion merely because the applicant asks for one. The Supreme Court has explained that RTI provides access to existing information held by or under the control of a public authority, including records and documents, rather than an entitlement to newly created explanations [cite:J-544dc248ea]. If retained, this part may be rejected or answered only to the extent an existing record contains the requested information.",
+   "why_it_matters": "The PIO may treat paragraph 2(e) as non-record-based and decline that part, reducing the usefulness of the application and potentially causing an avoidable dispute about the scope of the RTI request.",
+   "fix": "Replace paragraph 2(e) with: \"(e) If any of the above records are not available with KHB, kindly provide the record-retention/destruction order, register entry, file note, inspection report, or any other existing record showing the non-availability, destruction, transfer or weeding-out of those records, including the relevant date and recorded authority, if available.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "J-544dc248ea",
+     "use": "The Supreme Court explains that RTI concerns existing information, records and documents held by or under the control of a public authority, not a general obligation to create new explanations."
+    }
+   ]
+  }
+ ],
+ "handoff": null
+}

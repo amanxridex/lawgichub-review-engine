@@ -1,0 +1,75 @@
+{
+  "review_kind": "full",
+  "language": "english",
+  "verdict": "fit_with_changes",
+  "summary": "Deterministic legal verification identified 1 issue(s) (1 critical, 0 important, 0 minor). Side posture: Request did not specify the client; review assumes the perspective of the drafting/protected party based on document framing.",
+  "answer": null,
+  "score": null,
+  "side": {
+    "reviewed_for": "Granting / Drafting Party",
+    "how": "assumed",
+    "other_side": "the opposing party",
+    "reason": "Request did not specify the client; review assumes the perspective of the drafting/protected party based on document framing."
+  },
+  "coverage": [
+    {
+      "document": "doc1",
+      "read": "full",
+      "pages_not_read": [],
+      "note": "All readable pages read."
+    }
+  ],
+  "findings": [
+    {
+      "rank": 1,
+      "severity": "critical",
+      "document": "doc1",
+      "page": null,
+      "quote": "1. The Lessor lets out the premises for a term of 11 months commencing from 01 March 2024 to 30 April 2025.",
+      "problem": "Lease term labels the tenancy as 11 months, but its stated dates run from 01.03.2024 to 30.04.2025 (14 months / 426 days, exceeding 1 year), while claiming registration is not required.",
+      "why_it_matters": "Under Section 17(1)(d) of the Registration Act, 1908 [sec:S-0969deb24e] and Section 107 TPA, a lease for a term exceeding one year must be registered; if left unregistered, Section 49 [sec:S-717e296e15] bars it from affecting the property or being received in evidence.",
+      "fix": "Align the end date so the term does not exceed 11 months (or 1 year), or execute and register the lease deed on appropriate stamp duty.",
+      "fix_type": "replace",
+      "authorities": [
+        {
+          "handle": "S-0969deb24e",
+          "use": "Registration Act s.17(1)(d): leases exceeding one year require compulsory registration."
+        },
+        {
+          "handle": "S-717e296e15",
+          "use": "Registration Act s.49: unregistered compulsorily registrable lease cannot affect immovable property or be received as evidence."
+        },
+        {
+          "handle": "S-45fe6de000",
+          "use": "Transfer of Property Act s.107: lease >1 year can only be made by a registered instrument."
+        }
+      ],
+      "provenance": "deterministic"
+    }
+  ],
+  "handoff": null,
+  "metadata": {
+    "mode": "deterministic_only",
+    "deterministic_enabled": true,
+    "ai_enabled": false,
+    "partial_review": false,
+    "deterministic_status": "succeeded",
+    "ai_status": "offline_skipped",
+    "prompt_version": "r4.0",
+    "temperature": 0.0,
+    "rule_capabilities": {
+      "IT_275_1_A": "implemented_and_tested",
+      "IT_275_1_C": "implemented_and_tested",
+      "IT_249_2_B": "implemented_and_tested",
+      "LIM_ART_116_B": "implemented_and_tested",
+      "LIM_ART_116_A": "implemented_and_tested",
+      "BNSS_262_1": "implemented_and_tested",
+      "NI_138_142": "implemented_and_tested",
+      "ARB_34_3": "implemented_and_tested",
+      "CPA_69": "metadata_only",
+      "CGST_107": "metadata_only",
+      "CPC_O8_R1": "metadata_only"
+    },
+    "calculations_count": 0
+  }
+}

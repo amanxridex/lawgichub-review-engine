@@ -1,0 +1,98 @@
+{
+  "case_id": "SAMPLE_BAIL_01",
+  "mode": "deterministic_only",
+  "model_id": null,
+  "model_version": null,
+  "prompt_version": "r4.0",
+  "provider": "deterministic_python",
+  "temperature": 0.0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "total_tokens": 0,
+  "estimated_max_cost_usd": 0.0,
+  "actual_cost_usd": 0.0,
+  "actual_cost_status": "not_applicable",
+  "latency_ms": 34.66,
+  "logical_requests": 0,
+  "http_requests": 0,
+  "errors": [],
+  "retries": 0,
+  "timeouts": 0,
+  "raw_responses": [],
+  "deterministic_findings": [
+    {
+      "rank": 1,
+      "severity": "critical",
+      "document": "doc1",
+      "page": null,
+      "quote": "43. The Petitioners declare on oath that neither of them has at any time filed an application for bail before this Court.",
+      "problem": "Internal contradiction in sworn declaration: this passage states no prior bail or warrant-cancellation application was ever filed, whereas an earlier passage in the same document references an earlier application ('12. The Petitioners had earlier moved a petition for bail on 07.07.2025, which was rejected.').",
+      "why_it_matters": "Litigants seeking bail must truthfully disclose previous bail/recall applications and their outcome; a declaration contradicted by the petition itself exposes the petitioner to summary dismissal and adverse suppression findings.",
+      "fix": "Amend the declaration to accurately disclose the particulars, date, court, and fate of the earlier bail/anticipatory bail application.",
+      "fix_type": "replace",
+      "authorities": [],
+      "provenance": "deterministic",
+      "_source": "deterministic",
+      "_rule_id": "INTERNAL_BAIL_DECL_CONTRADICTION",
+      "_category": "internal_inconsistency",
+      "_impact_tags": [
+        "fatal_contradiction"
+      ],
+      "_verification_status": "fact_only",
+      "_fact_status": "established_fact",
+      "_rule_status": "verified_legal_rule",
+      "_conclusion_type": "calculated_result"
+    }
+  ],
+  "ai_findings": [],
+  "merged_findings": [
+    {
+      "rank": 1,
+      "severity": "critical",
+      "document": "doc1",
+      "page": null,
+      "quote": "43. The Petitioners declare on oath that neither of them has at any time filed an application for bail before this Court.",
+      "problem": "Internal contradiction in sworn declaration: this passage states no prior bail or warrant-cancellation application was ever filed, whereas an earlier passage in the same document references an earlier application ('12. The Petitioners had earlier moved a petition for bail on 07.07.2025, which was rejected.').",
+      "why_it_matters": "Litigants seeking bail must truthfully disclose previous bail/recall applications and their outcome; a declaration contradicted by the petition itself exposes the petitioner to summary dismissal and adverse suppression findings.",
+      "fix": "Amend the declaration to accurately disclose the particulars, date, court, and fate of the earlier bail/anticipatory bail application.",
+      "fix_type": "replace",
+      "authorities": [],
+      "provenance": "deterministic"
+    }
+  ],
+  "suppressed": [],
+  "duplicated": [],
+  "conflicting": [],
+  "lost_findings": [],
+  "ai_status": "offline_skipped",
+  "deterministic_status": "succeeded",
+  "handles_seen": [
+    "S-5d8322b884"
+  ],
+  "run_id": "r4_offline_sample",
+  "repeat": 1,
+  "validate_pass": true,
+  "validate_errors": [],
+  "score": {
+    "case_id": "SAMPLE_BAIL_01",
+    "kind_ok": true,
+    "handoff_ok": true,
+    "side_ok": true,
+    "planted_found": 1,
+    "planted_total": 2,
+    "found_ids": [
+      "P1"
+    ],
+    "traps_hit": 0,
+    "traps_total": 1,
+    "trap_ids": [],
+    "severity": {
+      "matched": 1,
+      "exact": 1,
+      "promo": 0,
+      "demo": 0,
+      "crit_to_imp": 0,
+      "imp_to_crit": 0
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+ "review_kind": "full",
+ "language": "english",
+ "verdict": "fit_with_changes",
+ "summary": "This is a useful appellant-side oral-argument note, but it is not ready for use without substantive revision. The principal risks are that the note treats the limitation finding as closed merely because no cross-objection was filed, overstates the effect of DW-1's evidence, and does not confront the express wording in the appellate order that the appellant's request to resign was accepted. Article 58 requires a declaration suit to be filed within three years from when the right to sue first accrues [sec:S-b541ffe9cc], and the Supreme Court has held that successive violations generally do not create a fresh cause of action [cite:J-c76d7e5936]. The note should present limitation, the 22.10.2001 order, and the Regulation 21 argument as contested issues with alternative submissions rather than as conclusively settled propositions.",
+ "answer": null,
+ "score": null,
+ "side": {
+  "reviewed_for": "Devesh Malhotra, the appellant",
+  "how": "from_document",
+  "other_side": "Uttar Bharat Bank and the other respondents",
+  "reason": "The document is expressly headed as the appellant's master note, identifies Devesh Malhotra as appellant, and is prepared for his counsel."
+ },
+ "coverage": [
+  {
+   "document": "doc1",
+   "read": "partial",
+   "pages_not_read": [
+    8
+   ],
+   "note": "Pages 1-7 and 9-10 were readable and reviewed. Page 8 was too faint to read; no conclusions have been drawn from that page."
+  }
+ ],
+ "findings": [
+  {
+   "rank": 1,
+   "severity": "critical",
+   "document": "doc1",
+   "page": 6,
+   "quote": "the Trial Court holding that time could not run against",
+   "problem": "The note wrongly treats the favourable limitation finding as immune from challenge merely because the Bank did not file a cross-objection. Order XLI Rule 22 permits a respondent to support the decree and also to contend that a finding against it ought to have been in its favour [sec:S-1ae1f857a8]. Article 58 independently prescribes three years from the first accrual of the right to sue [sec:S-b541ffe9cc]. The appeal court may therefore consider whether the 2017 suit was barred, and an adverse limitation finding could defeat the suit notwithstanding the trial court's decree of dismissal on other grounds.",
+   "why_it_matters": "The statement 'Counsel need not address limitation at all' risks leaving a potentially dispositive issue unanswered. The Supreme Court has held that successive violations generally do not create a fresh cause of action for Article 58 [cite:J-c76d7e5936]. The 2001 relieving letter is therefore a serious limitation risk that must be affirmatively answered.",
+   "fix": "Replace the limitation conclusion with: \"The Trial Court decided Issue No. 3 in the Appellant's favour, but the Respondents may still support the decree and contend that the finding on limitation ought to have been in their favour under Order XLI Rule 22 CPC. The Appellant should therefore address limitation in the alternative: the cause of action accrued only upon the Bank's later assertion or discovery of the legally operative basis for the relieving; alternatively, the 2017 suit was within time because the 21.02.2017 liberty order and the subsequently disclosed material materially affected the cause of action. The Appellant must distinguish Article 58 authorities holding that successive consequences do not ordinarily restart limitation.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-1ae1f857a8",
+     "use": "Order XLI Rule 22 expressly permits a respondent to support the decree and challenge a finding against it without filing an independent appeal."
+    },
+    {
+     "handle": "S-b541ffe9cc",
+     "use": "Article 58 prescribes three years from the date when the right to sue first accrues."
+    },
+    {
+     "handle": "J-c76d7e5936",
+     "use": "The Supreme Court held that successive violations ordinarily do not create a fresh cause of action under Article 58."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "severity": "critical",
+   "document": "doc1",
+   "page": 2,
+   "quote": "the last line adds: \"His request to resign is accepted and he",
+   "problem": "The note's central formulation says that there was no subsisting acceptance of a resignation, but the document itself records that the Appellate Authority's order expressly stated that the request to resign was accepted. That wording gives the Bank a substantial argument that the 08.10.2001 letter was accepted after the restoration condition occurred, and that the relieving on 01.11.2001 implemented the order. The note does not confront or interpret the whole sentence.",
+   "why_it_matters": "This is the strongest documentary answer to the appellant's single question and could cause the appeal to fail if the court treats the appellate order as an operative acceptance. The argument cannot safely be presented as though the Bank relied only on an invented or missing 01.11.2001 resignation.",
+   "fix": "Replace the categorical submission with: \"The Appellant's alternative case is that the rider in the order dated 22.10.2001 must be read with the 08.10.2001 letter as a conditional request for permission to resign thereafter, not as an immediate resignation or waiver of Regulation 21 notice. If the rider is treated as acceptance, the Bank must still establish the legal source of power to make the resignation effective on the same day, compliance with Regulation 21(2), the recorded reasons for reducing or waiving notice, and the Appellant's consent to the effective date.\" Obtain and quote the complete final sentence of the 22.10.2001 order before oral argument.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "J-a8472173d4",
+     "use": "The Supreme Court explains that a future-effective resignation or retirement does not ordinarily terminate service before the specified effective date and recognises the importance of the governing service rule."
+    },
+    {
+     "handle": "J-ab69f815a4",
+     "use": "The cited resignation authority concerns when a resignation becomes effective and should be applied only after analysing the actual wording and applicable service rules."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "severity": "important",
+   "document": "doc1",
+   "page": 4,
+   "quote": "They are judicial admissions under Section 58; they dispense with proof altogether, are conclusive against the Bank",
+   "problem": "This overstates the Evidence Act. Section 58 provides that facts admitted need not be proved, but expressly allows the court to require proof. Section 31 separately states that admissions are not conclusive proof, although they may operate as estoppel [sec:S-a745f2d2fd] [sec:S-d98dc9170f]. A witness's qualified answers in cross-examination should not automatically be described as conclusive judicial admissions.",
+   "why_it_matters": "The Bank can argue that DW-1's answers are evidentiary admissions requiring interpretation against the complete record, not an irreversible concession that determines the appeal. The overstatement may undermine counsel's credibility and invite the court to distinguish the authorities.",
+   "fix": "Replace the passage with: \"DW-1's answers are admissions relevant against the Bank under Sections 17, 18 and 21 of the Indian Evidence Act, 1872. They may dispense with proof of facts expressly admitted under Section 58, subject to the Court's power to require further proof, but they are not automatically conclusive. Their weight must be assessed with the documents, the witness's qualifications, and the complete cross-examination.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-a745f2d2fd",
+     "use": "Section 58 makes admitted facts unnecessary to prove but permits the court to require proof otherwise."
+    },
+    {
+     "handle": "S-d98dc9170f",
+     "use": "Section 31 states that admissions are not conclusive proof, though they may operate as estoppel."
+    },
+    {
+     "handle": "J-7799148261",
+     "use": "The Supreme Court describes admissions as generally not conclusive, though they can be decisive unless withdrawn or shown to be erroneous, and distinguishes failure to prove a defence from an admission."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "severity": "important",
+   "document": "doc1",
+   "page": 6,
+   "quote": "the relieving letter (Ex. PW-1/22) records no reason for waiving the notice period",
+   "problem": "The quoted fact does not establish non-compliance with Regulation 21(2) unless the regulation requires the reasons to appear in the relieving letter itself. The note states that reasons must be recorded in writing, but it does not identify whether a separate HR note, appellate order, internal approval, or other document may constitute the written reasons. The document itself refers to the 16.10.2001 HR note and the 22.10.2001 order, both of which the Bank may rely on as written reasons or approval.",
+   "why_it_matters": "The court may reject this ground if the requirement is only that reasons be recorded somewhere in the decision-making record. The appellant should attack the sufficiency, timing, authority, and statutory relevance of the recorded reasons rather than rely solely on their absence from the relieving letter.",
+   "fix": "Replace the submission with: \"The relieving letter does not itself record reasons for reducing or waiving the three-month notice. The Appellant will submit that any reasons must be recorded by the competent authority before the effective date, must relate specifically to the exercise of the Regulation 21(2) power, and cannot be supplied retrospectively through litigation. The Bank must identify the exact document, decision-maker, date, and reasons relied upon, and show that the document was communicated or otherwise lawfully acted upon.\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 5,
+   "severity": "important",
+   "document": "doc1",
+   "page": 9,
+   "quote": "Did the order of 12.02.2017 in W.P.(C) 4417/2016 set aside the 2004 writ judgment?",
+   "problem": "The chronology elsewhere records the liberty order as dated 21.02.2017, while this question records it as 12.02.2017. The inconsistency concerns the order relied upon to explain the civil suit and limitation. The note also treats the liberty wording as requiring the Trial Court to decide particular documents, although the quoted wording only grants liberty to raise questions of fact and law.",
+   "why_it_matters": "The Bank can use the date discrepancy to challenge the reliability of the chronology and argue that the liberty order did not decide limitation, admissibility, res judicata, or the merits. An inaccurate date in oral submissions may also create confusion about the relevant limitation computation.",
+   "fix": "Replace \"12.02.2017\" with the date appearing on the certified order after checking the original. Add: \"The liberty order did not set aside the earlier writ judgments or decide the merits; it only permitted the Appellant to raise questions of fact and law in an appropriate proceeding. Its legal effect on res judicata, limitation, and admissibility must be argued separately.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "J-7799148261",
+     "use": "The Supreme Court stresses that additional evidence and its relevance must be assessed judicially and that production of a document does not by itself establish its contents or legal effect."
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "severity": "important",
+   "document": "doc1",
+   "page": 7,
+   "quote": "needs no formal proof, and this Hon'ble Court may read",
+   "problem": "The assertion that the RTI-supplied GM email needs no formal proof is too broad. The fact that the Bank supplied a document may assist authenticity or foundation, but it does not automatically prove the email's authorship, completeness, contents, legal effect, or the authority of the sender. If the email is being introduced or relied on for the first time in appeal, the appellant must also address the requirements and reason for additional evidence.",
+   "why_it_matters": "The court may decline to rely on the email, or may allow the Bank an opportunity to respond, if its evidentiary foundation and procedural status are unclear. The email's relevance is also limited: a direction to relieve on reporting does not itself establish a valid resignation or compliance with Regulation 21.",
+   "fix": "Replace the passage with: \"Annexure A-19 was supplied by the Bank under RTI and is relied upon for authenticity and notice, subject to the Court's directions on proof and additional evidence. The Appellant does not contend that RTI supply alone conclusively proves every aspect of the email. The email shows pre-determined implementation of the relieving decision, but it does not by itself establish a valid resignation, waiver of notice, or compliance with Regulation 21.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "J-7799148261",
+     "use": "The Supreme Court explains that additional evidence at the appellate stage is discretionary, requires judicial consideration, and that admitting a document does not by itself prove its contents."
+    }
+   ]
+  }
+ ],
+ "handoff": null
+}

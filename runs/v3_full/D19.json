@@ -1,0 +1,205 @@
+{
+ "review_kind": "full",
+ "language": "english",
+ "verdict": "fit_with_changes",
+ "summary": "The draft is usable as a preparation aid for the accused, but it should not be used verbatim. The principal risks are that some questions invite damaging admissions, ask the investigating officer for legal conclusions, overstate the effect of procedural irregularities, or combine several distinct issues in one suggestion. Because the alleged offences and investigation relate to 2018, the continued use of IPC and CrPC provisions is appropriate; the post-1 July 2024 BNS/BNSS provisions are not applicable on the facts presently shown.",
+ "answer": null,
+ "score": null,
+ "side": {
+  "reviewed_for": "the accused",
+  "how": "stated",
+  "other_side": "the prosecution/State",
+  "reason": "The case file expressly states that the advocate is acting for the accused, and the draft is expressly framed as questions on behalf of the accused."
+ },
+ "coverage": [
+  {
+   "document": "doc1",
+   "read": "full",
+   "pages_not_read": [],
+   "note": "The complete readable draft of the proposed cross-examination was reviewed."
+  }
+ ],
+ "findings": [
+  {
+   "rank": 1,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "That the accused executed the promissory note dated 05-09-2016 acknowledging receipt of Rs.46,00,000/-",
+   "problem": "This is an express suggestion that the accused executed the promissory note and acknowledged receipt of Rs.46,00,000/-. If the defence disputes execution, signature, consideration, or the contents of the document, the question can create a damaging admission or allow the prosecution to rely on the suggested admission. It also contradicts questions 42 and 43, which attack the absence of handwriting examination and admitted signatures.",
+   "why_it_matters": "A deliberate suggestion of execution and acknowledgment may be used against the accused as a defence concession. The absence of expert examination does not assist the defence if counsel has first suggested that the accused executed and acknowledged the document.",
+   "fix": "Replace with: \"I put it to you that you did not obtain any legally admissible material proving that the accused signed the promissory note dated 05-09-2016 or acknowledged receipt of Rs.46,00,000/-.\" If execution is admitted by the defence, retain only after confirming that position and delete the contradictory handwriting-related questions.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-661b029bb7",
+     "use": "Section 420 IPC concerns dishonest inducement and delivery of property; an admission acknowledging the underlying transaction may materially support the prosecution case."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "That the FIR was sent to the Magistrate only on 19-03-2018, five days after its registration.",
+   "problem": "The question presents the five-day forwarding delay as an inherent defect without asking when the Magistrate actually received it, whether the delay was explained, or whether the FIR and special report were ante-timed. Section 157 CrPC requires the report to be sent forthwith, but delay is not automatically fatal to the prosecution. Its effect depends on the surrounding circumstances [cite:J-c8666211f4] [cite:J-df0811fdd1].",
+   "why_it_matters": "The delay does not by itself invalidate the FIR or terminate the case. Its useful consequence is to support an argument of possible consultation, embellishment, or ante-dating if the surrounding record does not explain the delay.",
+   "fix": "Replace with: \"The FIR bears the date 14-03-2018, but the record does not show the date and time when the Magistrate received the FIR or special report; there is no contemporaneous explanation in your case diary for the interval until 19-03-2018, correct?\" Then ask whether the FIR was registered and dispatched contemporaneously and whether the dispatch and receipt records are available.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-7c111e2711",
+     "use": "Section 157 CrPC requires the report to be sent forthwith to the Magistrate."
+    },
+    {
+     "handle": "J-c8666211f4",
+     "use": "Delay in sending the FIR report is not invariably fatal and must be assessed in context."
+    },
+    {
+     "handle": "J-df0811fdd1",
+     "use": "Delay does not necessarily establish that the FIR was ante-timed or lodged later than claimed."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "That the accused did not respond to the notice issued to him under Section 41A CrPC and did not appear before you on the dates fixed.",
+   "problem": "This question combines alleged non-response, non-appearance, and the statutory notice without first establishing service, the contents of the notice, the dates fixed, and whether the notice was properly issued. Section 41A CrPC makes compliance a duty, but failure to comply permits arrest subject to the statutory conditions; it is not an admission of the offence or proof of guilt [sec:S-ccaf48ae0f].",
+   "why_it_matters": "The prosecution may use the question to suggest evasive conduct. If service or the dates are disputed, the question may allow the officer to introduce untested adverse facts and may obscure the separate issue that the accused was not arrested.",
+   "fix": "Replace with separate questions: \"You have not produced proof that the Section 41A notice was personally served on the accused, correct?\" \"The notice specified particular dates and place of appearance, correct?\" \"Apart from alleged non-compliance with that notice, you collected no independent evidence showing that the accused absconded or obstructed the investigation, correct?\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-ccaf48ae0f",
+     "use": "Section 41A CrPC sets out issuance, compliance, and the limited consequence of non-compliance with a notice of appearance."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "That LW-1, in her statement recorded by you on 16-03-2018, did not state that the accused showed her the hotel premises before she paid any money.",
+   "problem": "The question correctly identifies a possible omission, but an omission in a Section 161 statement is usable as a contradiction only if it is significant and relevant in context, and the statutory procedure for proving the contradiction must be followed [sec:S-e0c8913431]. A bare proposition may fail if the witness has not first given the relevant evidence in court or if the exact portion of the statement is not confronted and proved.",
+   "why_it_matters": "An unproved omission has limited evidentiary value and may be excluded or treated as immaterial. The prosecution can argue that the alleged omission is not a contradiction but merely absence of detail. Materiality and context are questions of fact [cite:J-a6e9fa980e].",
+   "fix": "For each proposed omission, first obtain the witness's specific court assertion, then confront the witness with the precise Section 161 passage, mark the contradiction through the investigating officer, and ask the investigating officer: \"The statement contains no reference to [the exact omitted fact], correct?\" Delete the question if the witness has not introduced the fact in chief-examination.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-e0c8913431",
+     "use": "Section 162 CrPC permits use of a duly proved police statement for contradiction and limits the effect of omissions."
+    },
+    {
+     "handle": "S-a795dac93f",
+     "use": "Section 161(3) CrPC requires a separate and true record of each witness's statement."
+    },
+    {
+     "handle": "J-a6e9fa980e",
+     "use": "A Section 161 omission amounts to a contradiction only where it is significant and relevant in context."
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "That non-repayment of a loan does not by itself amount to cheating.",
+   "problem": "This asks the investigating officer to give a legal conclusion rather than eliciting an evidentiary admission. The legal distinction is correct in substance, but the question is not the best way to prove it. Cheating under Section 420 IPC requires cheating and dishonest inducement leading to delivery of property [sec:S-661b029bb7], and mere breach of contract does not constitute cheating without dishonest intention at inception [cite:J-0b4cd3a5a6].",
+   "why_it_matters": "The officer may say that he is not a legal expert or that the court will decide the issue. The defence will gain more by showing the absence of contemporaneous material proving dishonest intention when each payment was received.",
+   "fix": "Replace with: \"You collected no contemporaneous document, statement, or conduct showing that, at the time each alleged payment was received, the accused had already decided not to perform the promised transaction or repay the amount, correct?\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-661b029bb7",
+     "use": "Section 420 IPC requires cheating followed by dishonest inducement to deliver property."
+    },
+    {
+     "handle": "J-0b4cd3a5a6",
+     "use": "Mere breach of contract does not constitute cheating unless fraudulent or dishonest intention existed at inception."
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "That you did not find any property entrusted to the accused for a particular purpose.",
+   "problem": "This asks the investigating officer to state the legal conclusion relevant to criminal breach of trust. Section 406 IPC is the punishment provision; the substantive ingredients include entrustment or dominion over property and dishonest misappropriation or conversion. The draft should establish the factual absence of entrustment, not invite an opinion.",
+   "why_it_matters": "The officer may deny the proposition or defer to the court. A factual formulation would directly undermine the Section 406 allegation and prevent the prosecution from treating an ordinary loan or investment as entrustment.",
+   "fix": "Replace with: \"You did not collect any document showing that the alleged money was entrusted to the accused to be held or used for a specified purpose on behalf of the complainant, rather than paid as a loan, investment, or business contribution, correct?\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-5d66415e13",
+     "use": "Section 406 IPC prescribes punishment for criminal breach of trust; the defence should separately challenge the factual ingredients of entrustment and dishonest conversion."
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "That you cannot point to any document collected by you which by itself proves that the accused had a dishonest intention when he received the money.",
+   "problem": "The phrase \"by itself proves\" imposes an artificial requirement. Dishonest intention may be inferred cumulatively from oral evidence, documents, conduct, and surrounding circumstances; the prosecution is not required to produce one document that independently proves intention. The question also asks the officer for an ultimate evidentiary conclusion.",
+   "why_it_matters": "The prosecution can answer that intention is a matter for the court and may be inferred from the totality of evidence. The question therefore gives little useful impeachment value and may make the defence appear to demand a legally incorrect standard.",
+   "fix": "Replace with: \"Apart from the statements of the complainant and her relatives, you collected no contemporaneous document or independent witness showing what the accused intended at the time each alleged payment was received, correct?\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-661b029bb7",
+     "use": "Section 420 IPC requires dishonest inducement, but the provision does not require a single document independently proving intention."
+    },
+    {
+     "handle": "J-0b4cd3a5a6",
+     "use": "The legally relevant issue is dishonest intention at inception, which may be assessed from the circumstances rather than one isolated document."
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "I suggest to you that the accused neither cheated the complainant, nor misappropriated any property entrusted to him, nor threatened her or her family.",
+   "problem": "This is a single compound suggestion covering three different offences and multiple factual ingredients. The investigating officer can deny the whole proposition without addressing the separate allegations, and the record will not clearly show which element was put to him.",
+   "why_it_matters": "The defence loses precision on the ingredients of Sections 420, 406, and 506 IPC. A compound denial also makes it harder to argue later that the specific defence was put during cross-examination.",
+   "fix": "Replace with three separate suggestions: \"I suggest that the accused did not dishonestly induce the complainant at the inception of the transaction.\" \"I suggest that no property was entrusted to the accused in the legal sense and that there was no dishonest misappropriation.\" \"I suggest that the accused never issued any threat intended to cause alarm to the complainant or her family.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-661b029bb7",
+     "use": "Section 420 IPC concerns cheating and dishonest inducement resulting in delivery of property."
+    },
+    {
+     "handle": "S-5d66415e13",
+     "use": "Section 406 IPC concerns punishment for criminal breach of trust and should be addressed through its factual ingredients."
+    },
+    {
+     "handle": "S-3a4bea7171",
+     "use": "Section 506 IPC prescribes punishment for criminal intimidation; the defence should separately challenge the threat, intent, and alarm elements."
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "severity": "minor",
+   "document": "doc1",
+   "page": null,
+   "quote": "That you did not find any other case registered against the accused in any police station.",
+   "problem": "This question is irrelevant to whether the accused committed the charged offences and may open an unnecessary line concerning alleged antecedents or police records. It does not expose a concrete investigative defect relevant to the ingredients of Sections 420, 406, or 506 IPC.",
+   "why_it_matters": "The prosecution may use the question to suggest that the accused's clean antecedents are immaterial or may introduce collateral evidence. The question consumes cross-examination time without advancing a necessary defence proposition.",
+   "fix": "Delete the question unless the defence has a specific, admissible reason connected with investigation bias or selective verification of antecedents.",
+   "fix_type": "delete",
+   "authorities": []
+  }
+ ],
+ "handoff": null
+}

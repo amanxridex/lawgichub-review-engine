@@ -1,0 +1,141 @@
+{
+ "review_kind": "full",
+ "language": "english",
+ "verdict": "not_fit",
+ "summary": "This draft is not ready for signature. It contains a likely void post-termination non-compete, contradictory and incomplete intellectual-property transfer language, an uncapped indemnity that overrides the liability cap, and no adequate data-processing, security, breach-notification or exit obligations. The proposed IP transfer should be rewritten as a properly documented assignment/licence complying with the Copyright Act, 1957 [sec:S-14c69a0330]. The post-termination restraint is vulnerable under section 27 of the Indian Contract Act, 1872 [sec:S-4530801663]. The acceptance, payment, support, termination and dispute mechanisms should be completed and aligned in each executed SOW.",
+ "answer": null,
+ "score": null,
+ "side": {
+  "reviewed_for": "Orbitlane Studio / Ishaan Mehra",
+  "how": "assumed",
+  "other_side": "The Client",
+  "reason": "The document is framed as a protective MSA for the Service Provider, repeatedly identifies Orbitlane as the developer, and expressly seeks protection for the provider's business."
+ },
+ "coverage": [
+  {
+   "document": "doc1",
+   "read": "full",
+   "pages_not_read": [],
+   "note": "The pasted MSA, signature blocks, Annexure A, Annexure B and concluding text were reviewed."
+  }
+ ],
+ "findings": [
+  {
+   "rank": 1,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "All Deliverables created under this MSA shall be deemed \"work made for hire\" for the Client, and all rights in them shall vest in the Client from the moment of creation.",
+   "problem": "The US-style expression \"work made for hire\" does not itself transfer Indian copyright to the Client. Under the Copyright Act, 1957, the author is generally the first owner subject to statutory exceptions [sec:S-5ad5256297]. A copyright assignment must be written and signed and identify the work, rights, duration, territory and consideration [sec:S-14c69a0330]. Clause 10.1 does not provide those particulars and also conflicts with Clause 10.2, which says rights remain with the Developer until payment.",
+   "why_it_matters": "The Client may dispute Orbitlane's ownership and the parties may disagree about whether rights transferred before payment. Orbitlane may also unintentionally give away reusable code, tools, templates or project know-how.",
+   "fix": "Replace Clauses 10.1 and 10.2 with: \"Subject to full payment of all amounts due for the relevant SOW, Orbitlane assigns to the Client, by this written agreement, the copyright in the specifically identified custom Deliverables listed in that SOW, for the full term of copyright, throughout the world, including the rights of reproduction, adaptation, communication to the public, distribution and commercial exploitation. The consideration for this assignment is included in the fees stated in the SOW. No rights transfer before full payment. Background IP, generic tools, libraries, frameworks, templates, know-how and reusable code remain Orbitlane's property and are licensed only as stated in Clause 10.3.\" Add a Deliverables/IP schedule to every SOW.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-5ad5256297",
+     "use": "Section 17 identifies the author as the first owner of copyright subject to statutory exceptions."
+    },
+    {
+     "handle": "S-14c69a0330",
+     "use": "Section 19 requires a signed written assignment identifying the work, rights, duration, territory and consideration."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "During the term of this MSA and for a period of twelve (12) months after its termination or completion, the Client shall not engage, directly or indirectly, any other developer, agency or freelancer",
+   "problem": "Clause 16.1 is a broad restraint preventing the Client from using competing developers both during and for 12 months after termination. The post-termination restraint is prima facie void under section 27 of the Indian Contract Act, 1872 [sec:S-4530801663], except for the narrow goodwill-sale exception, which is not applicable on these facts. The clause may therefore fail when Orbitlane most needs to enforce it.",
+   "why_it_matters": "A court may refuse to enforce the post-termination restriction, leaving Orbitlane without the intended exclusivity protection and creating an avoidable challenge to the agreement.",
+   "fix": "Replace Clause 16.1 with: \"The Client may engage other service providers at any time. During an active SOW, the Client shall not knowingly appoint another provider to perform the same expressly identified Deliverables in a manner that prevents Orbitlane from performing that SOW, unless the parties agree otherwise in writing. Nothing in this Agreement restricts the Client's lawful business, trade or profession after termination.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-4530801663",
+     "use": "Section 27 declares agreements restraining lawful profession, trade or business void, subject to the stated goodwill exception."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "Notwithstanding anything contained in Clause 14, the Developer shall fully indemnify and hold harmless the Client, its directors, employees and customers against any and all claims, losses, damages, penalties and costs of any nature",
+   "problem": "Clause 15.2 creates an unlimited, wide-ranging indemnity in favour of the Client and expressly overrides Clause 14.4's project-level liability cap. It covers any claim connected with the Deliverables or services, without fault, exclusions, control-of-defence procedure, causation requirement or carve-outs for Client materials, third-party services, misuse or unauthorised modifications.",
+   "why_it_matters": "Orbitlane could face uncapped exposure for regulatory penalties, customer claims, data incidents or third-party conduct even where Orbitlane was not at fault. The advertised liability cap is ineffective for this entire category of claims.",
+   "fix": "Replace Clause 15.2 with: \"Orbitlane shall indemnify the Client only against a third-party claim that a custom Deliverable, as supplied by Orbitlane and used in accordance with this Agreement, infringes an Indian copyright, subject to the liability cap in Clause 14.4 and excluding claims arising from Client materials, Client instructions, third-party components, open-source software, alterations not made by Orbitlane or combinations not supplied by Orbitlane. The Client shall promptly notify Orbitlane, allow Orbitlane to control the defence and provide reasonable cooperation. Orbitlane may procure a licence, modify or replace the affected item, or refund the fees attributable to it. No settlement admitting liability or imposing obligations on Orbitlane may be made without Orbitlane's written consent.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-4d0824c546",
+     "use": "Section 73 provides the statutory framework for compensation for loss caused by breach and excludes remote and indirect loss."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "Some projects depend on outside providers such as hosting companies, cloud platforms, payment processors, SMS and email services, app stores and domain registrars.",
+   "problem": "The agreement contains no data-processing schedule, allocation of Data Fiduciary/Data Processor roles, security standards, breach-notification timeline, permitted processing purposes, subprocessors, deletion/return obligation or audit/cooperation mechanism. Where personal data is processed on behalf of a client, the Data Fiduciary remains responsible for processing by its Data Processor and must use a valid contract, security safeguards, breach intimation and deletion controls under section 8 of the Digital Personal Data Protection Act, 2023 [sec:S-8a3396254d].",
+   "why_it_matters": "Orbitlane may be unable to demonstrate contractual controls over personal data and may face contractual claims, incident-response disputes and statutory exposure following a breach or failure to delete data.",
+   "fix": "Insert after Clause 13: \"Where Orbitlane processes personal data on the Client's behalf, the Client remains the Data Fiduciary and Orbitlane acts as Data Processor, except to the extent Orbitlane independently determines the purpose and means of processing. Orbitlane shall process personal data only on documented instructions, maintain reasonable technical and organisational safeguards, restrict access to authorised personnel, notify the Client without undue delay and in any event within 24 hours after becoming aware of a suspected personal-data breach, assist with legally required responses, use subprocessors only under equivalent written obligations, and return or securely delete personal data at termination unless retention is legally required. The parties shall execute the data-processing schedule in the SOW.\"",
+   "fix_type": "insert_after",
+   "authorities": [
+    {
+     "handle": "S-8a3396254d",
+     "use": "Section 8 requires responsibility for processing by a Data Processor, a valid contract, security safeguards, breach intimation and deletion controls."
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "The Client will check each delivered item within [5] working days of receiving it.",
+   "problem": "The clause creates a review period but does not state what happens if the Client does not respond. It also does not provide a clear acceptance/rejection procedure, maximum correction cycles, or a deemed-acceptance rule. Consequently, the Client may delay acceptance indefinitely and postpone the final payment and handover trigger.",
+   "why_it_matters": "Orbitlane may complete and deliver work but remain exposed to open-ended objections and delayed payment, particularly because Clause 9.6 conditions source-code handover on completion and payment.",
+   "fix": "Replace Clauses 9.2 to 9.4 with: \"The Client shall test each Deliverable within five (5) working days after delivery and shall either accept it in writing or provide one consolidated written rejection notice identifying reproducible non-conformities against the SOW. If the Client does not provide such notice within that period, the Deliverable shall be deemed accepted. Orbitlane shall correct verified non-conformities within a reasonable period, after which the Client shall retest within three (3) working days. A request that does not identify a deviation from the SOW is a change request and is chargeable.\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 6,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "Orbitlane may show the Client's name, logo and non-confidential screenshots of the project in its portfolio, unless the Client objects in writing.",
+   "problem": "The portfolio right is an opt-out right and may disclose the Client's identity, branding or screenshots before the Client has assessed confidentiality, trade-secret, customer-consent or regulatory concerns. The clause does not require prior approval or anonymisation.",
+   "why_it_matters": "Orbitlane may breach a client's confidentiality or publicity restrictions and expose itself to takedown demands, loss of trust or claims involving third-party content shown in screenshots.",
+   "fix": "Replace with: \"Orbitlane shall not use the Client's name, logo, marks, screenshots, case study or other project material publicly without the Client's prior written approval for each proposed use. Any approved screenshot must exclude personal data, credentials, confidential information and third-party content for which consent has not been obtained.\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 7,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "During the same period, neither party will directly hire or solicit any employee of the other party who worked on the project.",
+   "problem": "The clause imposes a 12-month post-termination employee non-solicitation restriction without defining solicitation, excluding general advertisements or recruitment agencies, or limiting it to employees actually introduced through the project. Its breadth creates enforceability and operational disputes and may be attacked as a post-termination restraint under section 27 of the Indian Contract Act, 1872 [sec:S-4530801663].",
+   "why_it_matters": "Orbitlane may be unable to enforce the clause, while an ordinary job application or general recruitment campaign could generate a dispute or alleged breach.",
+   "fix": "Replace with: \"For twelve (12) months after the relevant SOW ends, neither party shall knowingly and directly solicit for employment an employee of the other party who was materially involved in that SOW, except in response to a general public advertisement, an unsolicited approach by the individual, or recruitment not targeted at the other party's personnel. This clause does not restrict lawful employment or the individual's choice of work.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-4530801663",
+     "use": "Section 27 is the statutory restraint-of-trade benchmark relevant to a broad post-termination non-solicitation restriction."
+    }
+   ]
+  }
+ ],
+ "handoff": {
+  "wanted": "rewrite",
+  "note": "The request asks for the agreement to be tightened and legally protective. After this review, prepare a revised provider-protective MSA with a clean IP schedule, data-processing schedule, acceptance procedure, payment and late-interest mechanics, termination consequences, compliant in-term exclusivity wording, and aligned SOW terms."
+ }
+}

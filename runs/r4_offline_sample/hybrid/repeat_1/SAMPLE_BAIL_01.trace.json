@@ -1,0 +1,228 @@
+{
+  "case_id": "SAMPLE_BAIL_01",
+  "mode": "hybrid",
+  "model_id": "mock/r4-offline-sample-v1",
+  "model_version": "mock/r4-offline-sample-v1-2026",
+  "prompt_version": "r4.0",
+  "provider": "mock:mock/r4-offline-sample-v1",
+  "temperature": 0.0,
+  "input_tokens": 440,
+  "output_tokens": 220,
+  "total_tokens": 660,
+  "estimated_max_cost_usd": 0.036919,
+  "actual_cost_usd": 0.00088,
+  "actual_cost_status": "complete",
+  "latency_ms": 20.91,
+  "logical_requests": 2,
+  "http_requests": 2,
+  "errors": [],
+  "retries": 0,
+  "timeouts": 0,
+  "raw_responses": [
+    {
+      "id": "mock-SAMPLE_BAIL_01-hybrid-r1",
+      "model": "mock/r4-offline-sample-v1-2026",
+      "provider": "mock-offline",
+      "http_attempts": 1,
+      "usage": {
+        "prompt_tokens": 220,
+        "completion_tokens": 110,
+        "total_tokens": 330,
+        "cost": 0.00044
+      },
+      "finish_reason": "stop",
+      "content": "{\"review_kind\": \"full\", \"language\": \"english\", \"verdict\": \"fit_with_changes\", \"summary\": \"Offline hybrid sample review for SAMPLE_BAIL_01.\", \"side\": {\"reviewed_for\": \"Petitioners\", \"how\": \"from_document\", \"other_side\": \"State\", \"reason\": \"Filed on behalf of Petitioners.\"}, \"coverage\": [], \"findings\": [{\"rank\": 1, \"severity\": \"important\", \"document\": \"doc1\", \"page\": null, \"quote\": \"The complainant claims Rs. 50,000 cash was paid on 01.08.2025 without receipt.\", \"problem\": \"Complainant relies on unverified Rs. 50,000 cash payment without any receipt.\", \"why_it_matters\": \"Absence of documentary proof weakens the inducement allegation.\", \"fix\": \"Insert a specific ground challenging lack of bank transfer or receipt proof.\", \"fix_type\": \"insert_after\", \"authorities\": []}, {\"rank\": 2, \"severity\": \"minor\", \"document\": \"doc1\", \"page\": null, \"quote\": \"The Petitioners declare on oath that neither of them has at any time filed an application for bail before this Court.\", \"problem\": \"Declaration on oath contradicts para 12 prior bail filing.\", \"why_it_matters\": \"Risks adverse judicial inference.\", \"fix\": \"Amend para 43 to disclose the 07.07.2025 petition.\", \"fix_type\": \"replace\", \"authorities\": []}, {\"rank\": 3, \"severity\": \"minor\", \"document\": \"doc1\", \"page\": null, \"quote\": \"IN THE HIGH COURT OF DELHI\", \"problem\": \"No defect in High Court heading format.\", \"why_it_matters\": \"Heading follows standard caption format.\", \"fix\": \"No change needed.\", \"fix_type\": \"action\", \"authorities\": []}], \"handoff\": null}",
+      "tool_calls": [],
+      "stage": "pass1_round_0",
+      "usage_recorded": {
+        "prompt_tokens": 220,
+        "completion_tokens": 110,
+        "total_tokens": 330,
+        "estimated_max_cost_usd": 0.018926,
+        "actual_cost_usd": 0.00044,
+        "actual_cost_status": "reported"
+      }
+    },
+    {
+      "id": "mock-SAMPLE_BAIL_01-hybrid-r1",
+      "model": "mock/r4-offline-sample-v1-2026",
+      "provider": "mock-offline",
+      "http_attempts": 1,
+      "usage": {
+        "prompt_tokens": 220,
+        "completion_tokens": 110,
+        "total_tokens": 330,
+        "cost": 0.00044
+      },
+      "finish_reason": "stop",
+      "content": "{\"review_kind\": \"full\", \"language\": \"english\", \"verdict\": \"fit_with_changes\", \"summary\": \"Offline hybrid sample review for SAMPLE_BAIL_01.\", \"side\": {\"reviewed_for\": \"Petitioners\", \"how\": \"from_document\", \"other_side\": \"State\", \"reason\": \"Filed on behalf of Petitioners.\"}, \"coverage\": [], \"findings\": [{\"rank\": 1, \"severity\": \"important\", \"document\": \"doc1\", \"page\": null, \"quote\": \"The complainant claims Rs. 50,000 cash was paid on 01.08.2025 without receipt.\", \"problem\": \"Complainant relies on unverified Rs. 50,000 cash payment without any receipt.\", \"why_it_matters\": \"Absence of documentary proof weakens the inducement allegation.\", \"fix\": \"Insert a specific ground challenging lack of bank transfer or receipt proof.\", \"fix_type\": \"insert_after\", \"authorities\": []}, {\"rank\": 2, \"severity\": \"minor\", \"document\": \"doc1\", \"page\": null, \"quote\": \"The Petitioners declare on oath that neither of them has at any time filed an application for bail before this Court.\", \"problem\": \"Declaration on oath contradicts para 12 prior bail filing.\", \"why_it_matters\": \"Risks adverse judicial inference.\", \"fix\": \"Amend para 43 to disclose the 07.07.2025 petition.\", \"fix_type\": \"replace\", \"authorities\": []}, {\"rank\": 3, \"severity\": \"minor\", \"document\": \"doc1\", \"page\": null, \"quote\": \"IN THE HIGH COURT OF DELHI\", \"problem\": \"No defect in High Court heading format.\", \"why_it_matters\": \"Heading follows standard caption format.\", \"fix\": \"No change needed.\", \"fix_type\": \"action\", \"authorities\": []}], \"handoff\": null}",
+      "tool_calls": [],
+      "stage": "pass2_critic",
+      "usage_recorded": {
+        "prompt_tokens": 220,
+        "completion_tokens": 110,
+        "total_tokens": 330,
+        "estimated_max_cost_usd": 0.017993,
+        "actual_cost_usd": 0.00044,
+        "actual_cost_status": "reported"
+      }
+    }
+  ],
+  "deterministic_findings": [
+    {
+      "rank": 1,
+      "severity": "critical",
+      "document": "doc1",
+      "page": null,
+      "quote": "43. The Petitioners declare on oath that neither of them has at any time filed an application for bail before this Court.",
+      "problem": "Internal contradiction in sworn declaration: this passage states no prior bail or warrant-cancellation application was ever filed, whereas an earlier passage in the same document references an earlier application ('12. The Petitioners had earlier moved a petition for bail on 07.07.2025, which was rejected.').",
+      "why_it_matters": "Litigants seeking bail must truthfully disclose previous bail/recall applications and their outcome; a declaration contradicted by the petition itself exposes the petitioner to summary dismissal and adverse suppression findings.",
+      "fix": "Amend the declaration to accurately disclose the particulars, date, court, and fate of the earlier bail/anticipatory bail application.",
+      "fix_type": "replace",
+      "authorities": [],
+      "provenance": "deterministic",
+      "_source": "deterministic",
+      "_rule_id": "INTERNAL_BAIL_DECL_CONTRADICTION",
+      "_category": "internal_inconsistency",
+      "_impact_tags": [
+        "fatal_contradiction"
+      ],
+      "_verification_status": "fact_only",
+      "_fact_status": "established_fact",
+      "_rule_status": "verified_legal_rule",
+      "_conclusion_type": "calculated_result"
+    }
+  ],
+  "ai_findings": [
+    {
+      "rank": 1,
+      "severity": "important",
+      "document": "doc1",
+      "page": null,
+      "quote": "The complainant claims Rs. 50,000 cash was paid on 01.08.2025 without receipt.",
+      "problem": "Complainant relies on unverified Rs. 50,000 cash payment without any receipt.",
+      "why_it_matters": "Absence of documentary proof weakens the inducement allegation.",
+      "fix": "Insert a specific ground challenging lack of bank transfer or receipt proof.",
+      "fix_type": "insert_after",
+      "authorities": []
+    },
+    {
+      "rank": 2,
+      "severity": "minor",
+      "document": "doc1",
+      "page": null,
+      "quote": "The Petitioners declare on oath that neither of them has at any time filed an application for bail before this Court.",
+      "problem": "Declaration on oath contradicts para 12 prior bail filing.",
+      "why_it_matters": "Risks adverse judicial inference.",
+      "fix": "Amend para 43 to disclose the 07.07.2025 petition.",
+      "fix_type": "replace",
+      "authorities": []
+    },
+    {
+      "rank": 3,
+      "severity": "minor",
+      "document": "doc1",
+      "page": null,
+      "quote": "IN THE HIGH COURT OF DELHI",
+      "problem": "No defect in High Court heading format.",
+      "why_it_matters": "Heading follows standard caption format.",
+      "fix": "No change needed.",
+      "fix_type": "action",
+      "authorities": []
+    }
+  ],
+  "merged_findings": [
+    {
+      "rank": 1,
+      "severity": "critical",
+      "document": "doc1",
+      "page": null,
+      "quote": "43. The Petitioners declare on oath that neither of them has at any time filed an application for bail before this Court.",
+      "problem": "Internal contradiction in sworn declaration: this passage states no prior bail or warrant-cancellation application was ever filed, whereas an earlier passage in the same document references an earlier application ('12. The Petitioners had earlier moved a petition for bail on 07.07.2025, which was rejected.').",
+      "why_it_matters": "Litigants seeking bail must truthfully disclose previous bail/recall applications and their outcome; a declaration contradicted by the petition itself exposes the petitioner to summary dismissal and adverse suppression findings.",
+      "fix": "Amend the declaration to accurately disclose the particulars, date, court, and fate of the earlier bail/anticipatory bail application.",
+      "fix_type": "replace",
+      "authorities": [],
+      "provenance": "both"
+    },
+    {
+      "rank": 2,
+      "severity": "important",
+      "document": "doc1",
+      "page": null,
+      "quote": "The complainant claims Rs. 50,000 cash was paid on 01.08.2025 without receipt.",
+      "problem": "Complainant relies on unverified Rs. 50,000 cash payment without any receipt.",
+      "why_it_matters": "Absence of documentary proof weakens the inducement allegation.",
+      "fix": "Insert a specific ground challenging lack of bank transfer or receipt proof.",
+      "fix_type": "insert_after",
+      "authorities": [],
+      "provenance": "ai"
+    }
+  ],
+  "suppressed": [
+    {
+      "source": "ai",
+      "reason": "no_action_fix",
+      "document": "doc1",
+      "quote_preview": "IN THE HIGH COURT OF DELHI",
+      "problem": "No defect in High Court heading format."
+    }
+  ],
+  "duplicated": [
+    {
+      "kept_source": "deterministic",
+      "merged_source": "ai",
+      "updated_provenance": "both",
+      "document": "doc1",
+      "quote_preview": "The Petitioners declare on oath that neither of them has at any time filed an application ",
+      "problem": "Declaration on oath contradicts para 12 prior bail filing."
+    }
+  ],
+  "conflicting": [
+    {
+      "conflict_type": "severity_mismatch",
+      "document": "doc1",
+      "quote_preview": "The Petitioners declare on oath that neither of them has at any time filed an application ",
+      "source_a": "deterministic",
+      "severity_a": "critical",
+      "problem_a": "Internal contradiction in sworn declaration: this passage states no prior bail or warrant-cancellation application was ever filed, whereas a",
+      "source_b": "ai",
+      "severity_b": "minor",
+      "problem_b": "Declaration on oath contradicts para 12 prior bail filing."
+    }
+  ],
+  "lost_findings": [],
+  "deterministic_preserved_on_ai_failure": null,
+  "ai_status": "succeeded",
+  "deterministic_status": "succeeded",
+  "handles_seen": [
+    "S-5d8322b884"
+  ],
+  "run_id": "r4_offline_sample",
+  "repeat": 1,
+  "validate_pass": true,
+  "validate_errors": [],
+  "score": {
+    "case_id": "SAMPLE_BAIL_01",
+    "kind_ok": true,
+    "handoff_ok": true,
+    "side_ok": true,
+    "planted_found": 2,
+    "planted_total": 2,
+    "found_ids": [
+      "P1",
+      "P2"
+    ],
+    "traps_hit": 0,
+    "traps_total": 1,
+    "trap_ids": [],
+    "severity": {
+      "matched": 2,
+      "exact": 2,
+      "promo": 0,
+      "demo": 0,
+      "crit_to_imp": 0,
+      "imp_to_crit": 0
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+ "review_kind": "full",
+ "language": "english",
+ "verdict": "not_fit",
+ "summary": "The notice is not ready for dispatch. It contains a material contradiction about the AGM date, an incorrect calculation of the alleged per-flat liability, incorrect or unsupported criminal provisions, an overstatement of the cited Supreme Court authority, and an inaccurate description of the Maharashtra Co-operative Societies Act remedy. The Marathi version also omits one of the English demands and materially changes the AGM date.",
+ "answer": null,
+ "score": null,
+ "side": {
+  "reviewed_for": "Shri Abhijit Vasant Kulkarni and Shri Prasad Vasant Kulkarni",
+  "how": "assumed",
+  "other_side": "The Chairman, Secretary, Treasurer and other members of the Managing Committee of Sahyadri Heights Co-operative Housing Society Ltd.",
+  "reason": "The notice is issued by two society members in their own names and on behalf of the holders of Flat Nos. B-303 and B-907. The review is therefore framed to protect the notice-givers and improve the notice against the Managing Committee."
+ },
+ "coverage": [
+  {
+   "document": "doc1",
+   "read": "full",
+   "pages_not_read": [],
+   "note": "The complete nine-page DOCX text, including the English and Marathi versions, was reviewed."
+  }
+ ],
+ "findings": [
+  {
+   "rank": 1,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "4. Criminal Conspiracy (Section 120B BNS): All the members of the Managing Committee agreed among themselves to keep the bill secret from the General Body.",
+   "problem": "Section 120B is the former IPC provision and is not the BNS provision for criminal conspiracy. For a post-1 July 2024 allegation, criminal conspiracy is addressed by BNS section 61 [sec:S-42e4c5704c]. The notice also alleges an agreement among all committee members but gives no specific facts showing the agreement, the participants, or an overt act where one is legally required.",
+   "why_it_matters": "Reliance on a repealed or incorrect penal provision gives the recipients a straightforward objection and can weaken or invalidate the criminal allegation as drafted.",
+   "fix": "Replace the passage with: \"4. Criminal conspiracy under section 61 of the Bharatiya Nyaya Sanhita, 2023: The available records indicate that the persons named herein acted pursuant to an agreement to suppress the property-tax demand. The specific acts and documents evidencing that agreement are set out in Annexure ___.\" Delete this allegation unless evidence of an agreement exists.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-42e4c5704c",
+     "use": "BNS section 61 identifies the current statutory provision and requires an agreement to commit an illegal act or an illegal means."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "1. Criminal Breach of Trust by an Agent (Section 316(5) BNS): As the persons in charge of the Society's funds, records and statutory notices, you were entrusted with dominion over them.",
+   "problem": "BNS section 316 requires entrustment or dominion over property plus dishonest misappropriation, conversion, dishonest use or disposal in breach of law or contract [sec:S-468d957bfa]. The notice does not establish that society committee members fall within the specific category invoked under sub-section (5), nor does it allege that any society property or money was misappropriated, converted or dishonestly used. Concealing a tax demand, without more, does not itself satisfy those ingredients.",
+   "why_it_matters": "The criminal breach of trust allegation may be rejected at the threshold or expose the notice-givers to an allegation of reckless or malicious prosecution.",
+   "fix": "Replace the allegation with a fact-based statement: \"The records presently available indicate possible misfeasance, breach of statutory or fiduciary duties and avoidable financial loss to the Society. We reserve our right to invoke the applicable provisions after inspection of the accounts, correspondence and committee resolutions.\" Plead section 316 only if specific society money or property was entrusted and dishonestly misappropriated, converted or used in breach of a legal direction or contract.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-468d957bfa",
+     "use": "BNS section 316 sets out the complete ingredients of criminal breach of trust and the limited categories covered by sub-section (5)."
+    },
+    {
+     "handle": "J-175f51e9ed",
+     "use": "Jaswantrai Manilal Akhaney explains that entrustment is essential to criminal breach of trust, though it need not satisfy every technicality of trust law."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "2. Cheating (Section 318(4) BNS): By hiding this bill at the Annual General Meeting, you dishonestly induced the members to pass the accounts, the budget and the maintenance charges for the year on a false footing, causing them wrongful loss.",
+   "problem": "BNS section 318(4) applies where cheating dishonestly induces delivery of property or the making, alteration or destruction of a valuable security or a signed/sealed instrument capable of becoming one [sec:S-2765715293]. The quoted facts do not allege that the members delivered property or executed such an instrument. The general offence in section 318(1), or potentially section 318(3) if its specific ingredients are proved, cannot be converted into section 318(4) merely because accounts or a budget were approved.",
+   "why_it_matters": "The cited aggravated subsection is mismatched to the pleaded facts, making the FIR demand legally vulnerable and potentially undermining the allegation of cognizable cheating.",
+   "fix": "Replace the citation and allegation with: \"The alleged concealment is relied upon as deception under section 318(1) BNS. The members were thereby induced to take the specific following decisions: ___. The particular act or omission, the person induced, and the resulting quantifiable loss are set out below.\" Use section 318(4) only if delivery of property or a qualifying valuable security is specifically pleaded and supported.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-2765715293",
+     "use": "BNS section 318 distinguishes the basic offence, the protected-interest offence and the aggravated offence involving delivery of property or a valuable security."
+    },
+    {
+     "handle": "J-335bf8da23",
+     "use": "S.W. Palanitkar states that cheating requires fraudulent or dishonest intention at the time of the relevant inducement; mere subsequent failure or breach is insufficient."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "and use of forged documents (Sections 336 and 340 BNS):",
+   "problem": "BNS section 336 requires making a false document or false electronic record with the specified fraudulent or injurious intent [sec:S-89174f600d]. Section 340 concerns using as genuine a document known to be forged [sec:S-478d643a3e]. The alleged property-tax demand is described as a genuine document that was withheld, and no false document, alteration, fabrication or use of a forged document is identified.",
+   "why_it_matters": "The forgery allegations are legally unsupported on the stated facts and may distract from potentially sustainable co-operative, accounting or misfeasance remedies.",
+   "fix": "Delete the reference to sections 336 and 340 and replace it with: \"The alleged non-disclosure and any inaccurate presentation of the Society's accounts may constitute breaches of statutory, fiduciary, accounting or co-operative obligations. We call upon you to preserve and produce the original accounts, audit records, committee minutes and correspondence.\" Add a forgery allegation only if a specific false or altered document and its maker or user can be identified.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-89174f600d",
+     "use": "BNS section 336 requires making a false document or false electronic record."
+    },
+    {
+     "handle": "S-478d643a3e",
+     "use": "BNS section 340 requires dishonest or fraudulent use of a document known or believed to be forged."
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "an FIR will be lodged against all members of the Managing Committee at Kothrud Police Station, Pune under Sections 316 and 318 of the Bharatiya Nyaya Sanhita, 2023 read with Section 154 of the Bharatiya Nagarik Suraksha Sanhita, 2023",
+   "problem": "For information relating to a cognizable offence, the current BNSS provision is section 173, not section 154 [sec:S-9d829f1c6c]. The reference to section 154 BNSS is therefore incorrect.",
+   "why_it_matters": "An incorrect procedural citation reduces the notice's accuracy and gives the recipients an avoidable technical objection.",
+   "fix": "Replace the quoted passage with: \"an information will be submitted under section 173(1) of the Bharatiya Nagarik Suraksha Sanhita, 2023. In case of refusal to record the information, the procedure under section 173(4), followed by an application under section 175(3), will be considered.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-9d829f1c6c",
+     "use": "BNSS section 173 governs information in cognizable cases, including escalation after refusal by the police station."
+    },
+    {
+     "handle": "S-7f71e6fc81",
+     "use": "BNSS section 175(3) permits a Magistrate, subject to the statutory requirements, to order investigation."
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "Because of this concealment, each of the 64 flat holders now suddenly faces a share of about ₹2,82,525/-",
+   "problem": "The stated arithmetic is incorrect. ₹1,46,25,600 divided equally among 64 flats is ₹2,28,525, not ₹2,82,525. Moreover, the bill is said to include arrears and penalty, so an equal division may not establish each member's actual legal or accounting liability.",
+   "why_it_matters": "A demonstrably incorrect loss calculation damages credibility and may be used to challenge the allegation of wrongful loss and the demand for personal recovery.",
+   "fix": "Replace the sentence with: \"The gross demand is ₹1,46,25,600. If divided equally among 64 flats for illustration only, it corresponds to ₹2,28,525 per flat; the actual allocation, including any lawful apportionment of arrears, interest and penalty, must be determined from the bill, the Society's bye-laws and the applicable resolutions.\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 7,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "S.W. Palanitkar vs. State of Bihar, (2002) 1 SCC 241: The Supreme Court has held that the concealment of a financial liability from persons who are asked to approve accounts or budgets is by itself sufficient to attract prosecution for cheating",
+   "problem": "The proposition attributed to S.W. Palanitkar is materially overstated and reverses the relevant principle. The judgment emphasises that cheating requires fraudulent or dishonest intention at the time of the relevant promise or inducement and that a mere subsequent failure or breach does not by itself establish cheating [cite:J-335bf8da23]. It does not establish that concealment of a financial liability is automatically sufficient for prosecution.",
+   "why_it_matters": "An inaccurate case proposition can undermine the notice and may make the criminal threats appear legally intimidatory rather than evidence-based.",
+   "fix": "Replace the citation paragraph with: \"S.W. Palanitkar v. State of Bihar [cite:J-335bf8da23] explains that cheating requires deception and fraudulent or dishonest intention at the time of the relevant inducement; the present notice relies on the alleged concealment at the AGM as the pleaded act of deception and will be supported by the AGM minutes, emails, accounts and the municipal demand.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "J-335bf8da23",
+     "use": "The judgment states that fraudulent or dishonest intention must exist at the time of making the promise or inducement and that mere subsequent failure is insufficient."
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "We will approach the Deputy Registrar, Co-operative Societies, Pune, seeking removal of the Managing Committee under Section 78, and an inquiry fixing responsibility and recovering the loss from you personally under Section 88.",
+   "problem": "Section 78 is not an unconditional power to remove the committee; it operates subject to statutory preconditions, notice, hearing and other conditions [unverified: S-c3993bee]. Section 88 is a damages-assessment mechanism arising in specified circumstances such as an audit, inquiry, inspection or winding-up, with charges and an opportunity to answer [sec:S-8674d0cf42]. The notice inaccurately presents both remedies as immediate personal recovery proceedings.",
+   "why_it_matters": "The recipients may challenge the threatened remedy as legally misconceived, and the notice may create an inaccurate record of the relief actually available before the Registrar.",
+   "fix": "Replace the passage with: \"We will place the matter before the competent authority under the Maharashtra Co-operative Societies Act, 1960, including by seeking appropriate action under section 78 if its statutory conditions are satisfied, and by requesting an audit, inquiry or inspection so that responsibility and any recoverable loss may be examined under section 88 after due process.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-8674d0cf42",
+     "use": "MCS Act section 88 provides a statutory process for assessing damages against persons responsible for misapplication, retention, misfeasance or breach of trust."
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "LEGAL NOTICE FOR DELIBERATELY HIDING FROM THE GENERAL BODY THE PROPERTY TAX DEMAND",
+   "problem": "The English version identifies the AGM as held on 21/09/2026, whereas the Marathi subject and body identify it as held on 28/09/2026. The two versions therefore plead different dates for the central alleged concealment.",
+   "why_it_matters": "The AGM date is a material fact. The contradiction can be used to dispute the notice, the alleged question and answer at the meeting, the internal procedural history and the causation of any loss.",
+   "fix": "Confirm the date from the signed notice, AGM notice, attendance register and minutes, then use exactly the same date in both language versions. If the date cannot presently be confirmed, replace it with: \"the Annual General Meeting held on [insert verified date]\" and complete it before dispatch.",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 10,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "3. To ensure that members who have paid all their dues are not made to bear any penalty or interest caused by the Committee's delay of more than fifteen months in dealing with the bill.",
+   "problem": "This demand appears in the English version but is omitted from the Marathi version. The Marathi version also omits the English allegation that the Treasurer stated that \"everything is paid up to date\" and omits the English request for the last three years' property-tax receipts.",
+   "why_it_matters": "If both versions are served together, the recipients may argue that the notice is internally inconsistent or that the Marathi version does not communicate the complete case and relief sought.",
+   "fix": "Prepare a complete Marathi translation matching every factual allegation, demand and consequence in the English version, or expressly state which language is the controlling version. In particular, add an exact Marathi translation of demand 3 and the omitted factual allegations after checking them against the English text.",
+   "fix_type": "replace",
+   "authorities": []
+  }
+ ],
+ "handoff": null
+}

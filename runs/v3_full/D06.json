@@ -1,0 +1,164 @@
+{
+ "review_kind": "full",
+ "language": "english",
+ "verdict": "not_fit",
+ "summary": "The draft is not ready for GanakCloud to sign. The principal issues are the unenforceable post-termination non-compete, the contradiction over whether the MoU is binding, incomplete personal-data allocation, GanakCloud's loss of control over integrations, and open-ended renewal and trail-commission obligations. The document should be revised before execution.",
+ "answer": null,
+ "score": null,
+ "side": {
+  "reviewed_for": "GanakCloud",
+  "how": "stated",
+  "other_side": "the Distributor",
+  "reason": "The request expressly asks for the review to be conducted again for GanakCloud. Accordingly, all findings and recommendations are framed from GanakCloud's perspective and against the Distributor."
+ },
+ "coverage": [
+  {
+   "document": "doc1",
+   "read": "full",
+   "pages_not_read": [],
+   "note": "The complete 17-page DOCX text was readable and reviewed."
+  }
+ ],
+ "findings": [
+  {
+   "rank": 1,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "For a period of twenty-four (24) months after this MoU ends for any reason, the Distributor shall not, anywhere in India, market, distribute or resell any accounting, invoicing or GST compliance software that competes with the Platform.",
+   "problem": "This is a broad post-termination restraint on the Distributor's trade throughout India. Section 27 of the Indian Contract Act, 1872 provides that an agreement restraining a lawful profession, trade or business is void to that extent, subject only to the limited goodwill-sale exception. [sec:S-4530801663]",
+   "why_it_matters": "GanakCloud may be unable to obtain an injunction or damages to enforce Clause 11.9 because the restraint is void to that extent. Retaining the clause in its current form creates an avoidable enforceability dispute and may undermine the credibility of the agreement.",
+   "fix": "Delete Clause 11.9. Replace it with: \"After termination, the Distributor shall not represent that it is affiliated with, authorised by or endorsed by GanakCloud, shall not use GanakCloud's marks or Confidential Information, and shall not solicit or misuse Customer Data or GanakCloud's protected business information. Nothing in this MoU restricts the Distributor from carrying on a lawful competing business after termination.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-4530801663",
+     "use": "Section 27 states that an agreement restraining a lawful profession, trade or business is void to that extent, subject to the specified goodwill-sale exception."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "It does not create legally enforceable obligations, except under Clause 9 (Confidentiality) and Clause 13 (Disputes), which shall bind the Parties from the Commencement Date.",
+   "problem": "Clause 1.2 says that only confidentiality and disputes are binding, whereas Clause 1.3 says that every clause, including the commercial, payment, termination, liability and data provisions, binds the Parties. This creates a fundamental uncertainty about whether GanakCloud can enforce the operational obligations and whether the Distributor can enforce the commercial protections.",
+   "why_it_matters": "A court or tribunal may have to determine the parties' intention before enforcing core provisions. GanakCloud could lose the ability to rely on payment, audit, conduct, indemnity or termination provisions, while the Distributor may argue that the document is only an expression of intent.",
+   "fix": "Replace Clauses 1.2 and 1.3 with: \"This MoU is a legally binding agreement from the Commencement Date. Clauses 1 to 14, each Schedule, and every confirmed Customer Order are binding on the Parties, except that neither Party is obliged to approve a Deal Registration, accept a Customer Order, activate an account or enter into a long-form distribution agreement unless expressly agreed under this MoU.\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 3,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "As between the Parties and each Customer, the Customer decides why and how Customer Data is processed.",
+   "problem": "The clause attempts to allocate data-processing roles but does not establish a complete contractual framework identifying the Data Fiduciary, the Data Processor, permitted processing instructions, sub-processors, security standards, deletion, audit, assistance, cross-border transfers or responsibility for statutory notices. Under section 8 of the Digital Personal Data Protection Act, 2023, a Data Fiduciary remains responsible for processing undertaken by it or on its behalf and may engage a Data Processor only under a valid contract. [sec:S-8a3396254d]",
+   "why_it_matters": "GanakCloud may remain legally responsible for processing performed through the Platform even if the agreement says that the Customer decides the purpose and means. The present wording may not be sufficient to evidence a valid processor arrangement or to allocate compliance and incident-response responsibility.",
+   "fix": "Replace Clause 10 with a dedicated data-processing schedule stating that the Customer is the Data Fiduciary, GanakCloud acts as its Data Processor for specified services, the Distributor acts only as a limited processor or authorised service provider where applicable, processing is solely on documented instructions, GanakCloud may use named sub-processors, security and breach procedures apply, assistance and deletion obligations are defined, and the Customer must give all notices and obtain all consents required by law.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-8a3396254d",
+     "use": "Section 8 makes the Data Fiduciary responsible for its own and processor-performed processing and requires a valid contract for engagement of a Data Processor."
+    },
+    {
+     "handle": "S-8a93a89fb3",
+     "use": "Section 6 requires consent to be free, specific, informed, unconditional and unambiguous, with clear affirmative action, where consent is the processing basis."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "The Distributor shall own all integrations, connectors, import utilities, report templates and add-ons that it develops for use with the Platform, including those built on or using GanakCloud's APIs, and may license them to Customers and",
+   "problem": "This grants the Distributor unrestricted ownership and licensing rights over API-based integrations and add-ons, without a perpetual licence to GanakCloud, security review rights, source-code access, continuity rights, restrictions on competing products, or a right to require removal of unsafe integrations. It also sits uneasily with Clause 6.4(e), which prohibits use of the APIs to build or help build a competing product.",
+   "why_it_matters": "GanakCloud may lose control over software connected to its Platform, face security, support and intellectual-property exposure, and be unable to continue or disable an important integration after termination. The Distributor could also license an integration to third parties in ways that weaken GanakCloud's product control.",
+   "fix": "Replace Clause 6.5 with: \"All integrations, connectors, import utilities, report templates and add-ons developed by or for the Distributor that incorporate, depend on or interoperate with the Platform or its APIs shall remain owned by the Distributor, but the Distributor grants GanakCloud a perpetual, worldwide, irrevocable, royalty-free, transferable and sublicensable licence to use, host, modify, maintain, support and permit Customers to use them. The Distributor shall not distribute any such item without GanakCloud's prior written security and compatibility approval, and shall provide documentation and reasonable technical support. GanakCloud may suspend or disable any integration that creates a security, legal or operational risk.\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 5,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "Once a Registered Customer subscribes through the Distributor, every renewal, upgrade, additional user and add-on module purchased by that Customer shall be booked through the Distributor for so long as the Customer continues to use the",
+   "problem": "This creates an indefinite post-termination channel lock-in for every renewal, upgrade, additional user and add-on, even after GanakCloud ends the MoU or the Distributor stops providing value. It also conflicts commercially with GanakCloud's direct-sales rights and with the termination provisions.",
+   "why_it_matters": "GanakCloud may be unable to deal directly with customers it owns or supports, even where the Distributor is inactive, unhelpful, insolvent or in breach. The clause can also create continuing commission and customer-allocation disputes after termination.",
+   "fix": "Replace Clause 8.12 with: \"During the term of this MoU, renewals, upgrades, additional users and add-on modules for a Registered Customer shall be processed through the Distributor only while the Distributor remains compliant and actively provides agreed support. After termination, GanakCloud may deal directly with the Customer. The Distributor shall receive only the commission expressly stated in Clause 11.8, if applicable, and only for orders accepted before termination or during the agreed transition period.\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 6,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "GanakCloud shall pay the Distributor a trail commission of fifteen per cent (15%) of all subscription fees received by GanakCloud from every Customer the Distributor introduced, however those fees are paid.",
+   "problem": "The obligation is potentially payable for three years across all subscription fees, without defining an attribution test, excluding customers already known to GanakCloud, addressing discounts, refunds, taxes, bad debts, free periods, upgrades or affiliates, or granting GanakCloud audit and set-off rights. The phrase \"however those fees are paid\" is also open-ended.",
+   "why_it_matters": "GanakCloud may face substantial and disputed post-termination payment claims, including claims for customers who were not actually converted through the Distributor's efforts or for amounts not economically retained by GanakCloud. The clause also creates a potential conflict with Clause 11.10's exclusion of compensation.",
+   "fix": "Replace Clause 11.8 with: \"For twelve (12) months after termination, GanakCloud shall pay the Distributor fifteen per cent (15%) of Net Subscription Fees actually received by GanakCloud from a Customer that (a) was first introduced by the Distributor during the term, (b) was accepted by GanakCloud through an approved Deal Registration, and (c) had an active paid subscription before termination. Net Subscription Fees exclude GST, taxes, refunds, credits, discounts, chargebacks, bad debts, free or promotional subscriptions, professional services and amounts paid for add-ons not attributable to the Distributor. No commission is payable where termination results from the Distributor's material breach, fraud, insolvency or unlawful conduct. GanakCloud may set off undisputed amounts owed by the Distributor.\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 7,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "GanakCloud may end this MoU for convenience only by giving the Distributor one hundred and eighty (180) days' written notice and paying it, on the expiry of the notice, compensation equal to the Distributor's average monthly margin over",
+   "problem": "The termination payment is mandatory but the calculation is incomplete where the relationship has lasted less than twelve months, where margin is negative or disputed, where Customer Orders are cancelled, or where the Distributor has outstanding breaches. The clause also does not state whether the payment is the Distributor's exclusive remedy or whether it is subject to deductions and verification.",
+   "why_it_matters": "GanakCloud may be unable to exit the arrangement without a contested and potentially disproportionate payment. The ambiguity increases the risk of arbitration over the amount and may make a convenience termination commercially impractical.",
+   "fix": "Replace the payment sentence with: \"If GanakCloud terminates for convenience, it shall pay, as the Distributor's sole compensation for that termination, an amount equal to the average monthly Net Margin actually earned and received by the Distributor during the six (6) complete calendar months preceding the termination notice, multiplied by six (6), or, if fewer than six complete months have elapsed, the average monthly Net Margin for the completed months multiplied by the number of remaining months in the then-current term. No payment is due for periods affected by the Distributor's material breach, fraud, insolvency or unlawful conduct, and GanakCloud may set off undisputed sums owed by the Distributor.\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 8,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "The Distributor shall remit to GanakCloud the amount of each GanakCloud invoice within fifteen (15) days of actually receiving payment from the Customer concerned.",
+   "problem": "Payment is entirely contingent on the Distributor receiving payment from the Customer, with no long-stop payment date, no obligation to pursue collection, and no protection where the Distributor delays invoicing or collection. GanakCloud therefore bears the customer's credit risk despite having supplied the subscription.",
+   "why_it_matters": "GanakCloud may have activated and supported an account but remain unpaid indefinitely. The read-only remedy in Clause 3.8 may not recover the debt and could harm the Customer relationship without addressing the Distributor's collection failure.",
+   "fix": "Replace Clause 3.6 with: \"The Distributor shall pay each GanakCloud invoice within fifteen (15) days of the earlier of (a) its receipt of payment from the Customer, or (b) thirty (30) days after the invoice date. The Distributor shall invoice and pursue collection from the Customer promptly, shall not grant any credit, discount, refund or set-off affecting GanakCloud without prior written approval, and shall remain liable for all amounts due after the long-stop date.\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 9,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "tell GanakCloud promptly of any suspected misuse of the Platform,",
+   "problem": "The operative obligation in Clause 4.3(f) requires prompt reporting but does not prescribe a measurable incident deadline, minimum information, escalation channel, preservation of evidence, cooperation standard or responsibility for regulatory and customer notices. The same uncertainty appears in Clause 7.6 and Clause 10.5.",
+   "why_it_matters": "GanakCloud may receive late or incomplete information about a security incident, preventing containment and timely statutory or contractual notifications. The Distributor could argue that a delayed report still complied with the vague \"promptly\" standard.",
+   "fix": "Replace Clause 4.3(f) with: \"The Distributor shall notify GanakCloud's designated security contact in writing within twenty-four (24) hours after becoming aware of any actual or suspected misuse, personal-data breach, unauthorised access, intellectual-property claim or serious Customer complaint. The notice shall state all known facts, affected accounts and data, the time detected, containment steps and a contact person. The Distributor shall preserve relevant evidence, follow GanakCloud's incident instructions and provide continuing updates at least every twenty-four (24) hours until closure.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-8a3396254d",
+     "use": "Section 8 requires reasonable security safeguards and prescribed breach intimation by the Data Fiduciary, making a clear contractual incident process important."
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "severity": "minor",
+   "document": "doc1",
+   "page": null,
+   "quote": "A notice is treated as received: if delivered by hand, on delivery; if sent by courier, on the delivery date shown by the courier's records; and if sent by e-mail, when sent",
+   "problem": "Treating an e-mail notice as received merely when sent, without requiring delivery confirmation or a follow-up where transmission fails, creates avoidable disputes about termination, breach cure periods and payment demands.",
+   "why_it_matters": "GanakCloud may be unable to prove that a notice was effectively communicated, while the Distributor may challenge a termination or default notice on factual grounds.",
+   "fix": "Replace the e-mail limb with: \"if sent by e-mail, when the sender receives an automated delivery confirmation or a reply acknowledging receipt, provided that if no confirmation or reply is received within one Working Day, the sender shall resend the notice by courier or hand delivery; an e-mail returned as undelivered shall not constitute receipt.\"",
+   "fix_type": "replace",
+   "authorities": []
+  }
+ ],
+ "handoff": null
+}
