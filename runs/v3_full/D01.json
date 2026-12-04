@@ -1,0 +1,224 @@
+{
+ "review_kind": "full",
+ "language": "english",
+ "verdict": "not_fit",
+ "summary": "The petition is not ready for filing in its present form. It contains a serious inconsistency regarding the date of issuance of the non-bailable warrant, incorrect or outdated statutory references, an overbroad statement of the right to bail, an incomplete and internally inconsistent index, defects in the supporting affidavit, and a materially inaccurate disclosure regarding an earlier bail application. The Section 188 IPC cognizance objection may be substantial, but it must be pleaded carefully after verifying the complaint, cognizance order and applicable transitional provisions. The petition should be redrafted before filing.",
+ "answer": null,
+ "score": null,
+ "side": {
+  "reviewed_for": "Accused-Petitioners Ramashray Mahto and Pankaj Kumar Mahto",
+  "how": "assumed",
+  "other_side": "State of Bihar and complainant Shivnandan Mahto",
+  "reason": "The document is a joint bail and warrant-cancellation petition filed by the persons described as accused-petitioners. The review is therefore framed to protect their bail, procedural and maintainability interests."
+ },
+ "coverage": [
+  {
+   "document": "doc1",
+   "read": "full",
+   "pages_not_read": [],
+   "note": "The complete uploaded DOCX text was reviewed, including the petition, verification, affidavit and annexure list. The document metadata states 21 pages and no unread pages."
+  }
+ ],
+ "findings": [
+  {
+   "rank": 1,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "The Petitioners declare on oath that neither of them has at any time filed an application for bail, or for cancellation of the warrant, in this Complaint Case",
+   "problem": "This declaration is contradicted by paragraph 32, which states that the Petitioners had earlier moved a petition for bail and exemption on 07.07.2025, rejected on 22.07.2025. Even if the earlier application was filed through previous counsel or was not technically a warrant-cancellation application, the present declaration is too broad.",
+   "why_it_matters": "An inaccurate disclosure about previous bail proceedings is a material suppression and may be treated as a fatal credibility defect, resulting in rejection of the present bail application and possible adverse orders. The affidavit must candidly disclose the earlier application and its result.",
+   "fix": "Replace paragraph 43 with: \"The Petitioners disclose that an earlier petition for bail and exemption was filed on 07.07.2025 and was rejected on 22.07.2025 for want of personal appearance. No other bail or warrant-cancellation application in Complaint Case No. 318(C)/2024 is known to be pending before this Court or any other Court. The present petition is based on the subsequent issuance of the warrant, the Petitioners' voluntary appearance and the medical circumstances now placed on record.\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 2,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "Cancelling the warrant. Once the Petitioners have appeared of their own accord, and on such conditions as the Court may impose, the warrant may be cancelled under Section 70(2) of the Code of Criminal Procedure",
+   "problem": "The petition invokes Section 70(2) CrPC even though it states that the complaint was filed in August 2024, cognizance was taken in February 2025 and the present application is in 2026. For a proceeding commenced after the BNSS came into force, the corresponding provision is Section 72(2) BNSS [sec:S-03481752f3]. The incorrect citation can undermine the statutory basis of the principal prayer.",
+   "why_it_matters": "The Court should not be asked to decide a current procedural application on a repealed procedural provision unless the saving clause demonstrably applies. Reliance on the wrong or repealed provision may result in the warrant-cancellation prayer being rejected or the application being treated as legally defective.",
+   "fix": "Replace the quoted sentence with: \"Once the Petitioners have appeared before the issuing Court, the warrant may be cancelled by that Court under Section 72(2) of the Bharatiya Nagarik Suraksha Sanhita, 2023, subject to such terms as the Court may consider appropriate.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-03481752f3",
+     "use": "Section 72(2) BNSS is the current provision concerning cancellation and duration of a warrant."
+    },
+    {
+     "handle": "S-364e1d0158",
+     "use": "Section 531 BNSS contains the repeal and savings framework and must be considered before relying on CrPC provisions."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "This Complaint is by a private person. The point is kept for the proper forum and is mentioned here only to show how thin the prosecution is.",
+   "problem": "The Section 195 objection is potentially substantial but is pleaded ambiguously and with the wrong procedural citation for the stated post-01.07.2024 proceeding. The petition cites Section 195(1)(a)(i) CrPC [sec:S-b443cf29e2], while BNSS contains Section 215 [sec:S-8d54d853cf]. However, Section 215 is framed by reference to offences under the BNS, whereas the petition alleges Section 188 IPC. The petition must identify the precise transitional provision and explain whether the IPC offence remains governed by the former Section 195 or whether the corresponding BNSS provision applies. It should also plead the bar as a cognizance and maintainability objection, not merely as evidence that the prosecution is \"thin\".",
+   "why_it_matters": "If the statutory bar applies, cognizance of the Section 188 charge may be legally barred and the charge may be non-maintainable on the present complaint. If the wrong provision is cited or the objection is not properly framed, the Court may reject an otherwise arguable maintainability challenge.",
+   "fix": "Replace the quoted passage with a structured ground: \"The Petitioners specifically challenge cognizance of the charge under Section 188 IPC. The complaint is by a private individual and the record presently does not disclose a written complaint by the public servant concerned or by a public servant administratively subordinate to him. The Court is requested to determine, with reference to the applicable transitional provision, whether the statutory bar under Section 195(1)(a)(i) CrPC or the corresponding provision applicable to the present proceeding is attracted. If the bar applies, the Section 188 charge is not maintainable on the present complaint.\" Do not state the objection as conclusive until the complaint and cognizance order are verified.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-b443cf29e2",
+     "use": "Section 195(1)(a)(i) CrPC bars cognizance of IPC offences punishable under Sections 172 to 188 except on the prescribed written complaint."
+    },
+    {
+     "handle": "S-8d54d853cf",
+     "use": "Section 215 BNSS is the corresponding statutory provision for specified BNS offences and must be considered in the transitional analysis."
+    },
+    {
+     "handle": "J-b9bd36e189",
+     "use": "The judgment recognises the statutory bar relating to cognizance of an offence under Section 188 IPC."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "Cancel the non-bailable warrant issued against the Petitioners on 13.10.2026 under the order dated 16.09.2026",
+   "problem": "The petition gives three different dates for the warrant: paragraph 2 says it was issued on 03.10.2026, the chronology also says 03.10.2026, and the prayer says 13.10.2026. This creates uncertainty about the exact order and process being challenged. The statutory basis for cancellation is the warrant-duration provision in Section 72(2) BNSS [sec:S-03481752f3], which requires the petition to identify the warrant accurately.",
+   "why_it_matters": "A warrant-cancellation and bail application must identify the impugned warrant and the order under which it was issued without contradiction. The Court may treat the prayer as defective, require clarification or refuse to pass an effective order until the correct warrant date is established.",
+   "fix": "Confirm the certified warrant and order sheet, then use one date consistently throughout the petition, index, affidavit and prayer. If the correct date is 03.10.2026, replace the prayer with: \"(b) Cancel the non-bailable warrant issued against the Petitioners on 03.10.2026 pursuant to the order dated 16.09.2026 in Complaint Case No. 318(C)/2024.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-03481752f3",
+     "use": "Section 72(2) BNSS provides that a warrant remains in force until cancelled by the issuing Court or executed."
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "the offences are correctly charged under the Indian Penal Code, while the present proceeding, having been instituted after 01.07.2024, is governed by the Bharatiya Nagarik Suraksha Sanhita",
+   "problem": "This proposition is stated too conclusorily and is not reconciled with the BNSS repeal-and-savings provision. Section 531 BNSS [sec:S-364e1d0158] preserves pending proceedings existing immediately before commencement under CrPC, but the document says the complaint was instituted after commencement. The petition must clearly distinguish the substantive law applicable to the alleged occurrence on 12.05.2024 from the procedural law applicable to a complaint instituted on 09.08.2024, and must explain why the complaint can continue with IPC sections while BNSS procedure is used.",
+   "why_it_matters": "An unexplained IPC/BNSS transition issue may be raised by the complainant or the Court, particularly because the cognizance order is dated 21.02.2025. A wrong code or unexplained transitional position can affect cognizance, the classification of offences and the maintainability of the proceeding.",
+   "fix": "Replace the sentence with a fact-specific paragraph: \"The alleged occurrence is dated 12.05.2024 and the substantive offences are therefore pleaded under the law applicable to that occurrence. The complaint was instituted on 09.08.2024, after commencement of the BNSS. The Petitioners rely on the BNSS provisions governing the present procedural application, subject to the repeal-and-savings provision in Section 531 BNSS and the Court's determination of the applicable transitional law.\" Add a separate submission addressing the precise legal basis for continuing the IPC charges.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-364e1d0158",
+     "use": "Section 531 BNSS governs repeal of CrPC and the treatment of pending proceedings and prior procedural acts."
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "Under Section 188 of the Indian Penal Code the punishment is simple imprisonment up to one month, or fine up to two hundred rupees, or both; and if the disobedience causes danger to human life",
+   "problem": "The punishment description is incomplete. Section 188 IPC provides, in the aggravated alternative, imprisonment up to six months or fine up to one thousand rupees or both, not merely the one-month/two-hundred-rupee formulation. The omission may not change bailability, but it is an inaccurate statement of the offence provision.",
+   "why_it_matters": "An incorrect punishment statement weakens the legal-accuracy portion of a bail petition and may affect the Court's assessment of the alleged offence.",
+   "fix": "Replace the passage with: \"Section 188 IPC provides punishment of simple imprisonment up to one month, or fine up to two hundred rupees, or both, where the specified obstruction, annoyance, injury or risk is caused; and imprisonment of either description up to six months, or fine up to one thousand rupees, or both, where the disobedience causes or tends to cause danger to human life, health or safety, or causes or tends to cause a riot or affray.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-3a9449dc2e",
+     "use": "The full text of Section 188 IPC contains both punishment alternatives and the statutory explanation."
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "Since the offences are bailable, the Petitioners have a right to bail under Section 478 BNSS the moment they appear and offer bail.",
+   "problem": "The statement is too absolute and omits Section 478(2) BNSS. The provision generally requires release of a person accused of a bailable offence who appears and is prepared to give bail, but it permits refusal on a subsequent occasion where the person failed to comply with attendance conditions of a bond or bail bond [sec:S-a7993cf52a]. The petition itself alleges previous absences and a warrant, so the statutory qualification must be addressed rather than asserting an unconditional right.",
+   "why_it_matters": "The Court may rely on the prior absence and warrant to invoke Section 478(2). An overstatement may make the petition appear legally careless and may leave the prosecution's strongest objection unanswered.",
+   "fix": "Replace the sentence with: \"Although the offences are bailable, the Petitioners acknowledge the qualification in Section 478(2) BNSS concerning prior non-compliance with attendance conditions. They submit that no bail bond was previously accepted and breached in this case, that the earlier application was rejected for want of personal appearance, and that they are now voluntarily appearing and undertaking strict future compliance.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-a7993cf52a",
+     "use": "Section 478(1) provides for release in bailable cases, while Section 478(2) contains the qualification concerning breach of attendance conditions."
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "the accused persons have taken cognizance of the notice dated 18.11.2024 sent by this Court",
+   "problem": "The sentence incorrectly states that the accused took cognizance. Cognizance is taken by the Court, not by accused persons. The sentence is also grammatically incomplete and creates uncertainty about whether notice, appearance, show-cause and cognizance occurred in the stated sequence.",
+   "why_it_matters": "The paragraph is relied upon to explain procedural history and the alleged compliance with the opportunity-of-hearing requirement. An incorrect description of who took cognizance may undermine the credibility of the procedural narrative.",
+   "fix": "Replace paragraph 16 with: \"The Petitioners received the notice dated 18.11.2024 issued by this Court, appeared through counsel and filed their show cause on 04.12.2024. The Petitioners' case is that their submissions were considered before this Court passed the cognizance order dated 21.02.2025. The certified copies of the notice, show cause and cognizance order are relied upon for this purpose.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-0edd906b48",
+     "use": "Section 223 BNSS identifies the Magistrate as the authority taking cognizance and contains the opportunity-of-hearing proviso."
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "INDEX\nSl. | Description of document | Pages\n1 | Index | 1-2",
+   "problem": "The index is materially incomplete and internally inconsistent. It omits several annexures later relied upon, including Annexures 1, 4, 5, 7, 8, 9, 10, 11 and 12; it lists the petition as pages 3-25 although the uploaded document metadata states 21 pages; and it lists annexures on pages 29-41 that are not reflected in the supplied document text. A defective index can cause annexures to be treated as missing or improperly filed.",
+   "why_it_matters": "The petition relies on the warrant, order sheets, medical records, cognizance order and other documents for its central grounds. If the index and pagination do not match the filed set, the Court may not consider those documents or may direct re-filing.",
+   "fix": "Prepare a fresh index only after pagination of the final PDF. List every document in filing order, including the petition, affidavit and Annexures 1 to 12, and ensure that every page range exactly matches the final compiled paper-book. Remove references to pages that do not exist.",
+   "fix_type": "action",
+   "authorities": []
+  },
+  {
+   "rank": 10,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "I am Petitioner No. 2 in the Joint Petition, and because my father, Petitioner No. 1, is old and ill, I am competent to swear this affidavit for both Petitioners.",
+   "problem": "The affidavit does not establish a lawful basis for Petitioner No. 2 to depose to every fact for Petitioner No. 1, particularly the medical history, personal knowledge, residence, prior proceedings and assertions made in the petition. The signature blocks then incorrectly provide for signatures of both petitioners even though the affidavit is sworn in the first person by Petitioner No. 2. This creates a defective verification and evidentiary foundation.",
+   "why_it_matters": "The Court may disregard facts not shown to be within the deponent's personal knowledge or may require a fresh affidavit. The defect is particularly serious for medical assertions and the explanation for Petitioner No. 1's non-appearance.",
+   "fix": "Use one of two consistent formats: either obtain a separate affidavit from each Petitioner for facts within his personal knowledge, or have Petitioner No. 2 swear only to facts based on records and information, expressly identifying the source. Delete Petitioner No. 1's signature from an affidavit sworn solely by Petitioner No. 2 and retain only the deponent's signature, identification and attestation. Replace paragraph 2 with: \"I have read the Joint Petition. The facts concerning my own circumstances are true to my personal knowledge; the facts concerning Petitioner No. 1 are based on the medical and official records annexed to the petition and information received from him, which I believe to be true.\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 11,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "Once Petitioner No. 1 is on bail, excuse his personal attendance on routine dates under Section 228 BNSS",
+   "problem": "Section 228 BNSS permits a Magistrate to dispense with personal attendance where the Magistrate issues a summons and may later require personal attendance [sec:S-4b2bcb6c55]. The prayer is broadly appropriate, but it does not state whether summons were issued, whether the case is being proceeded with as a summons case, or that the exemption is subject to the Court's power to require attendance. It also seeks audio-video execution of bond without identifying the applicable court rules or a legally available mechanism.",
+   "why_it_matters": "The Court may refuse or narrow the exemption if the statutory preconditions are not pleaded. The request for execution by audio-video means may be rejected if unsupported by the applicable procedural rules or a specific court direction.",
+   "fix": "Replace prayer (e) with: \"After admitting Petitioner No. 1 to bail, and subject to the Court's power to require his personal attendance whenever necessary, dispense with his personal attendance on routine dates under Section 228 BNSS and permit appearance through counsel, in view of his age and documented medical condition.\" Delete prayer (f) unless counsel confirms a specific applicable rule or obtains a direction from the Court.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-4b2bcb6c55",
+     "use": "Section 228 BNSS permits dispensation of personal attendance but preserves the Magistrate's power to require attendance later."
+    }
+   ]
+  },
+  {
+   "rank": 12,
+   "severity": "minor",
+   "document": "doc1",
+   "page": null,
+   "quote": "Within months of their father’s death the two brothers divided the ancestral house and the agricultural land between themselves by mutual agreement",
+   "problem": "The petition relies heavily on a family partition allegedly made in 1988 but does not state whether the arrangement was oral, recorded in writing, followed by mutation, or otherwise legally evidenced. If there is a written instrument creating or declaring rights in immovable property, registration and admissibility issues may arise. The petition should avoid making a definitive title submission in a bail application unless the supporting documents are identified.",
+   "why_it_matters": "The complainant may argue that the alleged partition is legally ineffective or unsupported. Overdeveloping disputed title facts can distract from the limited bail issue and expose the petitioners to unnecessary admissions.",
+   "fix": "Replace the sentence with: \"The Petitioners' case is that the two brothers separated their possession and enjoyment of the family properties in or about 1988 pursuant to a family arrangement, the exact nature and legal effect of which are matters pending in Partition Suit No. 112 of 2023. The Petitioners rely at this stage only on the separate revenue entries and rent receipts to show their bona fide claim and absence of flight risk or criminal intent.\"",
+   "fix_type": "replace",
+   "authorities": []
+  }
+ ],
+ "handoff": {
+  "wanted": "rewrite",
+  "note": "The request expressly asks for a corrected redraft of the bail petition. After the exact warrant date, certified order-sheet sequence, applicable IPC/BNSS transition position, Section 188 cognizance objection, and annexure pagination are confirmed, the petition should be redrafted and reformatted as a clean filing-ready document."
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "review_kind": "client_risks",
+ "language": "english",
+ "verdict": "not_fit",
+ "summary": "The written statement contains a serious legal risk in its assertion that children born from a void union have no rights whatsoever. Children of a void marriage are treated as legitimate for succession to the property of their parents, although their rights do not extend to property of other relatives [sec:S-7e410b1302]. The pleading also relies on documents without showing that they were listed or filed, contains an overbroad ownership assertion inconsistent with the pleaded one-third title structure, gives insufficient particulars for allegations of concealment and misleading official records, and uses a defective generic verification. It should be amended before being relied upon at trial.",
+ "answer": null,
+ "score": null,
+ "side": {
+  "reviewed_for": "S. Elangovan, the 1st Defendant",
+  "how": "from_document",
+  "other_side": "Plaintiffs S. Vignesh and S. Saravana Kumar",
+  "reason": "The document is expressly titled as the written statement filed by the 1st Defendant and is signed and verified by S. Elangovan."
+ },
+ "coverage": [
+  {
+   "document": "doc1",
+   "read": "full",
+   "pages_not_read": [],
+   "note": "All seven pages of the uploaded PDF were readable and reviewed."
+  }
+ ],
+ "findings": [
+  {
+   "rank": 1,
+   "severity": "critical",
+   "document": "doc1",
+   "page": 2,
+   "quote": "Even assuming the plaintiffs were born to Shanmugam, they would at best be illegitimate children of a void union and can claim no right whatsoever in the suit properties.",
+   "problem": "This is legally overbroad and directly exposes the defence to an adverse finding. Section 16 of the Hindu Marriage Act treats children of a void marriage as legitimate, and the Supreme Court has held that they may succeed to the property of their parents, though not to the property of other relatives [sec:S-7e410b1302] [cite:J-fa8ef151cf]. Because the suit properties are pleaded to include properties purchased in Shanmugam's name, the assertion of 'no right whatsoever' can defeat the defence even if the denial of marriage is not accepted.",
+   "why_it_matters": "The court may reject this legal defence and hold that the plaintiffs can claim rights in Shanmugam's own property if paternity is proved. The pleading also fails to distinguish between Shanmugam's self-acquired property, ancestral or coparcenary property, and property belonging to the 1st Defendant or other relatives.",
+   "fix": "Replace the quoted sentence with: \"Even assuming, without admitting, that the plaintiffs were born to Shanmugam, their rights, if any, must be determined in accordance with Section 16 of the Hindu Marriage Act, 1955. They cannot claim any right in property belonging to persons other than their parents. The 1st Defendant specifically denies that the suit properties, or any part thereof, were the exclusive property of Shanmugam or form part of his inheritable estate, and denies the plaintiffs' claimed extent of share.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-7e410b1302",
+     "use": "Section 16 confers legitimacy on children of void or voidable marriages and limits the exclusion to property of persons other than the parents."
+    },
+    {
+     "handle": "J-fa8ef151cf",
+     "use": "The Supreme Court explains that such children may succeed to the property of their parents but not to property of other relations."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "severity": "important",
+   "document": "doc1",
+   "page": 3,
+   "quote": "In fact Valli herself filed O.S.No.418 of 2014 on the file of the District Munsif Court, Avinashi against one Kalaiselvi and others for a bare injunction, and in her plaint and in her deposition in that suit she has described herself as",
+   "problem": "The defence relies on the plaint and deposition in another suit but does not identify them as documents relied upon or state whether certified copies are filed. A defendant relying on documents in support of the defence must list and produce them with the written statement, or state whose possession or power they are in [sec:S-f0f1c896a8].",
+   "why_it_matters": "If the documents are not properly disclosed and produced, the court may refuse to receive them in evidence without leave. The central factual defence regarding Valli's marital status may therefore be left unsupported.",
+   "fix": "Add the plaint, deposition, relevant orders and certified copies to the document list and file them with the written statement. If any document is unavailable, replace this passage with: \"The 1st Defendant relies on the pleadings and deposition in O.S.No.418 of 2014, which are presently in the custody of [state the person or court]. The 1st Defendant seeks leave to produce certified copies upon receipt.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-f0f1c896a8",
+     "use": "Order VIII Rule 1A requires documents relied upon by the defendant to be listed and produced, subject to the court's leave."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "severity": "important",
+   "document": "doc1",
+   "page": 4,
+   "quote": "The averments in para 9 of the plaint about real estate dealings and purchase and sale of lands are denied, and the plaintiffs must strictly prove them.",
+   "problem": "This is a general and potentially evasive denial of multiple factual allegations. Order VIII Rules 3 and 5 require the defendant to deal specifically with each allegation; allegations not specifically denied or denied by necessary implication may be treated as admitted [sec:S-f0f1c896a8].",
+   "why_it_matters": "The plaintiffs may argue that particular allegations concerning specific transactions, benami ownership, income and title were not effectively denied. That can narrow the factual dispute and weaken the 1st Defendant's ability to contest the plaintiffs' claimed share.",
+   "fix": "Replace the quoted passage with a transaction-wise denial identifying each challenged transaction, property, date, document and alleged owner. For example: \"The allegation in paragraph 9 that Shanmugam purchased or held the properties described as [identify items] in the names of Valli, the 1st Defendant or Kamalam as benami is specifically denied. The consideration for Item No.1 was paid and the title was acquired under the three sale deeds dated [dates], under which each named purchaser acquired an undivided one-third share. No particular transaction is admitted unless expressly stated in this written statement.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-f0f1c896a8",
+     "use": "Order VIII Rules 3, 4 and 5 require specific, non-evasive denials and provide consequences for allegations not specifically denied."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "severity": "important",
+   "document": "doc1",
+   "page": 6,
+   "quote": "He alone is in exclusive possession and enjoyment of all the suit properties as owner.",
+   "problem": "This assertion is materially broader than the earlier pleaded title position that Item No.1 was purchased under three sale deeds in the names of Shanmugam, the 1st Defendant and Kamalam, each allegedly holding one-third. It also states ownership of all suit properties without separately identifying the title position for Items 1, 2 and 3.",
+   "why_it_matters": "The plaintiffs can use the sentence as an admission that the 1st Defendant claims exclusive ownership of every suit property, contradicting the defence that Item No.1 was jointly owned and potentially undermining the denial of the plaintiffs' claim through Shanmugam. It may also support a claim for accounts, mesne profits or alleged wrongful exclusion.",
+   "fix": "Replace the quoted sentence with: \"The 1st Defendant is presently in actual possession and management of the suit properties, but denies that such possession by itself establishes exclusive title. The title and extent of share in each item are governed by the respective sale deeds and subsequent title documents. In particular, the 1st Defendant denies that Shanmugam held Item No.1 exclusively and reiterates that the three purchasers each held an undivided one-third share.\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 5,
+   "severity": "important",
+   "document": "doc1",
+   "page": 5,
+   "quote": "Valli, hiding the existence of that family card and misleading the revenue officials, obtained a separate ration card in her name showing Shanmugam as a member. The birth certificate, the school records and the driving licence of the 2nd",
+   "problem": "These are allegations of concealment, misleading public officials and procurement of records by deception, but no document, date, official, application, act of concealment or particulars of falsity are identified. Fraud, misrepresentation and similar allegations must be pleaded with necessary particulars, including dates and items where required [unverified: S-81ca28ca9ee8].",
+   "why_it_matters": "The allegations may be treated as vague, scandalous or unsupported and may be struck out or disregarded unless material particulars and supporting evidence are provided. If no evidence is produced, they can also damage the credibility of the 1st Defendant and be attacked as an abuse or improper use of pleadings.",
+   "fix": "Either delete the allegations or replace them with particulars: \"The 1st Defendant relies on the ration card bearing No. [number], issued on [date] by [authority], which records [exact particulars]. The 1st Defendant alleges that the entry showing Shanmugam as a member of Valli's ration card is incorrect because [specific factual basis]. The 1st Defendant will produce the relevant certified records and reserves the right to seek appropriate relief regarding their evidentiary value.\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 6,
+   "severity": "important",
+   "document": "doc1",
+   "page": 6,
+   "quote": "I, S. Elangovan, the 1st Defendant herein, state that what is set out above is true and correct to the best of my knowledge",
+   "problem": "The verification is generic and does not identify which numbered paragraphs are verified from personal knowledge and which are based on information received and believed to be true. It also does not disclose the source of information for matters such as earlier litigation, official records and alleged conduct of third parties. Order VI Rule 15 requires this paragraph-wise distinction [unverified: S-81ca28ca9ee8].",
+   "why_it_matters": "The court may require a proper verification and supporting affidavit, and the defendant may face difficulty relying on statements that are not within his personal knowledge. The defect is curable but should be corrected before the pleading is acted upon.",
+   "fix": "Replace the verification with: \"I, S. Elangovan, the 1st Defendant, verify that paragraphs 1 to [identify paragraphs] are true to my personal knowledge; paragraphs [identify paragraphs] are based on records and information received from [source], which I believe to be true; and the legal submissions are based on advice received and believed to be correct. Verified at Tiruppur on 3 November 2026.\" File the supporting affidavit required by Order VI Rule 15(4), if not already filed.",
+   "fix_type": "replace",
+   "authorities": []
+  }
+ ],
+ "handoff": null
+}

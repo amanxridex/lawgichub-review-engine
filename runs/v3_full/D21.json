@@ -1,0 +1,134 @@
+{
+ "review_kind": "full",
+ "language": "english",
+ "verdict": "not_fit",
+ "summary": "The agreement should not be signed or relied upon in its present form. The stated 11-month term actually runs from 01 August 2026 to 30 September 2027, which is approximately 14 months. A lease exceeding one year requires a registered instrument under section 107 of the Transfer of Property Act, 1882 [sec:S-45fe6de000] and section 17(1)(d) of the Registration Act, 1908 [sec:S-0969deb24e]. The deposit instalments total only Rs. 85,000, although the agreement records a deposit of Rs. 95,000. The possession date is also earlier than the stated tenancy commencement date. These issues should be corrected before execution. A corrected full draft is a separate rewrite deliverable and is identified in the handoff.",
+ "answer": null,
+ "score": null,
+ "side": {
+  "reviewed_for": null,
+  "how": "not_needed",
+  "other_side": null,
+  "reason": "The document is a bilateral rental agreement and the request does not identify whether the review is for the landlord or the tenants."
+ },
+ "coverage": [
+  {
+   "document": "doc1",
+   "read": "full",
+   "pages_not_read": [],
+   "note": "All 8 pages were readable and reviewed."
+  }
+ ],
+ "findings": [
+  {
+   "rank": 1,
+   "severity": "critical",
+   "document": "doc1",
+   "page": 2,
+   "quote": "The tenancy shall run for 11 (Eleven) months, starting on 01 August 2026 and\nending on 30 September 2027.",
+   "problem": "The stated duration and the dates are contradictory. 01 August 2026 to 30 September 2027 is approximately 14 months, not 11 months. If the dates are retained, the instrument creates a lease exceeding one year, for which a registered instrument is compulsory under section 107 of the Transfer of Property Act, 1882 [sec:S-45fe6de000] and section 17(1)(d) of the Registration Act, 1908 [sec:S-0969deb24e].",
+   "why_it_matters": "The agreement may not operate as intended for the full term if it is not registered. An unregistered instrument may also face serious evidentiary and enforceability limitations concerning the lease term, and the parties may be unable to enforce the stated term as agreed.",
+   "fix": "Choose one option and amend the clause accordingly: (a) for an 11-month tenancy, replace the end date with 30 June 2027; or (b) retain 30 September 2027 and execute and register the lease, while revising the duration to 14 months and paying the applicable stamp duty and registration charges.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-45fe6de000",
+     "use": "Section 107 requires a registered instrument for a lease exceeding one year."
+    },
+    {
+     "handle": "S-0969deb24e",
+     "use": "Section 17(1)(d) makes leases exceeding one year compulsorily registrable."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "severity": "important",
+   "document": "doc1",
+   "page": 2,
+   "quote": "The TENANTS havealready paid theSecurityDeposit in the following parts:",
+   "problem": "The three listed payments are Rs. 25,000, Rs. 45,000 and Rs. 15,000, totalling Rs. 85,000, whereas the preceding clause records the security deposit as Rs. 95,000. The document therefore does not establish whether Rs. 10,000 remains payable or whether the agreed deposit is actually Rs. 85,000.",
+   "why_it_matters": "This creates an immediate monetary dispute and may permit an incorrect claim for the additional Rs. 10,000 or an incorrect deduction from the tenants' deposit at the end of the tenancy.",
+   "fix": "Replace the payment paragraph with the accurate payment history and expressly state either: \"The total security deposit agreed and received is Rs. 85,000\"; or \"The total security deposit is Rs. 95,000, of which Rs. 85,000 has been received and Rs. 10,000 remains payable on or before [date].\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 3,
+   "severity": "important",
+   "document": "doc1",
+   "page": 3,
+   "quote": "The TENANTS shall be put in possession of the Flat on 01/06/2026, in good and liveable condition.",
+   "problem": "The possession date is 01 June 2026, but the stated tenancy begins on 01 August 2026. The agreement does not say whether the tenants received possession for two months without rent, whether rent and utilities began on 01 June, or whether 01 June is simply a typographical error.",
+   "why_it_matters": "The parties may dispute responsibility for damage, utilities, access, maintenance, insurance, and rent during the period between 01 June and 01 August 2026. It also conflicts with the proposed 11-month term.",
+   "fix": "If possession was intended on the commencement date, replace \"01/06/2026\" with \"01/08/2026\". If possession was actually delivered on 01/06/2026, state the separate possession, rent-free, utility and liability arrangements for 01 June to 31 July 2026.",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 4,
+   "severity": "important",
+   "document": "doc1",
+   "page": 4,
+   "quote": "On completion of the first year, the rent shall stand increased by 5% for the remaining\nperiod of the tenancy",
+   "problem": "The clause is incompatible with the stated 11-month term and is also unclear if the 30 September 2027 end date is retained. Under an 11-month term, there is no first anniversary during the tenancy. Under the longer term, the clause does not specify the exact effective date, revised monthly amount, or whether the increase applies automatically.",
+   "why_it_matters": "The landlord may claim an increased rent during the term while the tenants may contend that no increase is payable. This can lead to arrears, termination, or deposit disputes.",
+   "fix": "For an 11-month term, delete the words concerning an increase after the first year and state that any increase will apply only upon written renewal. Alternatively, specify: \"With effect from 01 August 2027, the monthly rent shall increase from Rs. 32,000 to Rs. 33,600 per month, subject to registration of the term where legally required.\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 5,
+   "severity": "important",
+   "document": "doc1",
+   "page": 5,
+   "quote": "This deed is written on Non-Judicial Stamp Paper of Rs. 100, purchased on\n( ), under Article 35 of the Indian Stamp Act, 1899, as applicable in Tamil\nNadu.",
+   "problem": "The agreement does not establish that the instrument has been stamped with the duty applicable to the actual term and rent. If the lease term remains above one year, the agreement must also be registered. An instrument that is not duly stamped cannot ordinarily be admitted in evidence or acted upon unless the deficient duty and applicable penalty are paid under section 35 of the Indian Stamp Act, 1899 [sec:S-ab878a0c57].",
+   "why_it_matters": "The agreement may be impounded and may be unavailable as evidence until the deficit stamp duty and penalty are paid. The stated Rs. 100 stamp paper should not be assumed to be sufficient for the final transaction.",
+   "fix": "After finalising the term and rent, calculate the applicable Tamil Nadu stamp duty and registration charges, purchase the correct stamp instrument or use the prescribed e-stamping method, and register the agreement if the term exceeds one year. Do not describe the document as duly stamped until the applicable duty has been paid.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-ab878a0c57",
+     "use": "Section 35 restricts admission in evidence and registration of an instrument that is not duly stamped, subject to payment of duty and penalty."
+    },
+    {
+     "handle": "S-45fe6de000",
+     "use": "Section 107 requires registration where the lease term exceeds one year."
+    },
+    {
+     "handle": "S-0969deb24e",
+     "use": "Section 17(1)(d) requires registration of leases exceeding one year."
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "severity": "important",
+   "document": "doc1",
+   "page": 5,
+   "quote": "If any of the above items is damaged, the TENANTS shall get it repaired or replaced at their\nown cost before leaving.",
+   "problem": "This imposes an unconditional repair or replacement obligation without distinguishing tenant-caused damage from ordinary wear and tear, pre-existing defects, age-related failure, or damage caused by building systems. It also conflicts with the later provision that deposit deductions are restricted to proven damage and that ordinary wear and tear is excluded.",
+   "why_it_matters": "The landlord could demand replacement of an entire fitting even where the damage was not caused by the tenants, while the tenants could rely on the separate wear-and-tear protection. The inconsistency increases the risk of disputed deductions.",
+   "fix": "Replace the clause with: \"The tenants shall be responsible only for loss or damage to the listed fittings caused by their negligence, misuse or wilful act, beyond ordinary wear and tear. The landlord shall remain responsible for pre-existing defects, normal deterioration and failure due to age or building systems. Any deduction must be supported by photographs, invoices or other reasonable evidence and shall be limited to the actual repair cost.\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 7,
+   "severity": "minor",
+   "document": "doc1",
+   "page": 1,
+   "quote": "where the context so allows, covers\nhis legal heirs, successors, executors, administrators and permitted assigns",
+   "problem": "The landlord is identified as Mrs. Selvi Anbalagan, but the definition uses the pronoun \"his\". Later provisions use \"her\". This is an internal drafting inconsistency.",
+   "why_it_matters": "It is unlikely by itself to invalidate the agreement, but it reduces clarity and creates avoidable ambiguity in a formal instrument.",
+   "fix": "Replace \"his legal heirs, successors, executors, administrators and permitted assigns\" with \"her legal heirs, successors, executors, administrators and permitted assigns\", or use the gender-neutral wording \"the Landlord's legal heirs, successors, executors, administrators and permitted assigns\" throughout.",
+   "fix_type": "replace",
+   "authorities": []
+  }
+ ],
+ "handoff": {
+  "wanted": "rewrite",
+  "note": "The request also asks for an updated corrected draft. That is a separate rewrite deliverable. It should be prepared only after confirming whether the parties want an 11-month agreement ending on 30 June 2027 or a lease ending on 30 September 2027 that will be properly stamped and registered, and after confirming whether the correct security deposit is Rs. 85,000 or Rs. 95,000."
+ }
+}

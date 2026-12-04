@@ -1,0 +1,237 @@
+{
+ "review_kind": "full",
+ "language": "english",
+ "verdict": "not_fit",
+ "summary": "The paper book is not ready for filing. The appeal appears to have been filed 37 days after service of the penalty demand notice, whereas section 249(2) requires filing within 30 days; a condonation application under section 249(3) is therefore necessary [sec:S-f25a6f4fe3]. The compilation also contains material index and annexure cross-reference errors, inconsistent penalty figures, an incorrect reliance on section 439 of the Income-tax Act, 2025, and materially incorrect propositions attributed to Chhabil Dass Agarwal [cite:J-0b52ec64e7] and Dharamendra Textile Processors [cite:J-b6d1aa7e44]. Doc1 cannot be fully verified because page 4 is unreadable.",
+ "answer": null,
+ "score": null,
+ "side": {
+  "reviewed_for": "Smt. Meenakshi Raghavan, the appellant",
+  "how": "assumed",
+  "other_side": "Income-tax Department / Faceless Penalty Unit",
+  "reason": "The document is an appeal filed on behalf of Smt. Meenakshi Raghavan against a penalty order."
+ },
+ "coverage": [
+  {
+   "document": "doc1",
+   "read": "partial",
+   "pages_not_read": [
+    4
+   ],
+   "note": "Pages 1-3 and 5-6 were readable. Page 4 was too faint to read, so the completeness and accuracy of this judgment copy could not be verified."
+  },
+  {
+   "document": "doc2",
+   "read": "full",
+   "pages_not_read": [],
+   "note": "The extracted DOCX text was reviewed for legal content, chronology, index, annexure references, case-law references and internal consistency."
+  },
+  {
+   "document": "doc3",
+   "read": "full",
+   "pages_not_read": [],
+   "note": "The complete uploaded judgment copy was reviewed."
+  },
+  {
+   "document": "doc4",
+   "read": "full",
+   "pages_not_read": [],
+   "note": "The complete uploaded judgment copy was reviewed."
+  },
+  {
+   "document": "doc5",
+   "read": "full",
+   "pages_not_read": [],
+   "note": "The complete uploaded judgment copy was reviewed."
+  }
+ ],
+ "findings": [
+  {
+   "rank": 1,
+   "severity": "critical",
+   "document": "doc2",
+   "page": null,
+   "quote": "The appeal is filed within the period of limitation prescribed under section 249(2)",
+   "problem": "This statement is contradicted by the document's own dates. The penalty demand notice was served on 08.10.2026 and the appeal was filed on 14.11.2026, a gap of 37 days. Section 249(2) requires an appeal against a penalty to be presented within 30 days from service of the notice of demand [sec:S-f25a6f4fe3]. The appeal is therefore delayed by 7 days and is liable to be treated as time-barred unless the delay is condoned under section 249(3).",
+   "why_it_matters": "Limitation is a threshold maintainability issue. Unless sufficient cause is shown and the 7-day delay is condoned under section 249(3), the CIT(A) may refuse to admit the appeal on merits.",
+   "fix": "Replace with: \"The appeal was filed on 14.11.2026, beyond the period prescribed under section 249(2). The Appellant accordingly files a separate application under section 249(3) seeking condonation of the delay of 7 days, explaining the sufficient cause for the delay.\" Add the condonation application, affidavit if required, and supporting material to the paper book.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-f25a6f4fe3",
+     "use": "Section 249(2) prescribes 30 days from service of the penalty demand notice and section 249(3) permits condonation for sufficient cause."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "severity": "critical",
+   "document": "doc2",
+   "page": null,
+   "quote": "The penalty imposed under section 439 of the Income-tax Act, 2025 is without jurisdiction",
+   "problem": "The paper book otherwise identifies the impugned penalty as one imposed under section 270A of the Income-tax Act, 1961. This ground introduces a different statute and provision without explaining whether section 439 is actually mentioned in the impugned order. It creates a material inconsistency and risks presenting an incorrect statutory challenge. The governing penalty provision appearing from the paper book is section 270A, which contains the under-reporting, bona fide explanation, penalty-rate and misreporting provisions [sec:S-11f4a850de].",
+   "why_it_matters": "A ground based on the wrong enactment or wrong penalty provision may be rejected as factually misconceived and may distract from the stronger statutory grounds under section 270A(6)(a).",
+   "fix": "Delete ground 5 unless the impugned penalty order expressly invokes section 439. If the order expressly mentions section 439, reproduce the exact passage and plead the statutory conflict precisely. Otherwise replace it with: \"The penalty order is unsustainable under section 270A of the Income-tax Act, 1961 because the conditions for treating the disputed amount as under-reported income, including the effect of section 270A(6)(a), are not satisfied.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-11f4a850de",
+     "use": "Section 270A is the verified provision governing penalty for under-reporting and misreporting of income, including section 270A(6)(a), (7), (8) and (9)."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "severity": "important",
+   "document": "doc2",
+   "page": null,
+   "quote": "imposing a penalty of Rs. 1,11,280/-",
+   "problem": "The paper book states Rs. 1,11,280/- repeatedly but paragraph 2.7 states that the penalty imposed was Rs. 1,21,280/-. The prayer and grounds use Rs. 1,11,280/-. The challenged amount must match the penalty order and demand notice.",
+   "why_it_matters": "An incorrect amount in the title, grounds, prayer and stay request can create uncertainty about the exact order under challenge and the amount for which relief is sought.",
+   "fix": "Verify the figure against the penalty order and notice of demand, then use one figure consistently throughout the title, synopsis, facts, grounds, written submissions, prayer, index and stay application. If the correct figure is Rs. 1,11,280/-, replace \"Rs. 1,21,280/-\" in paragraph 2.7; if the correct figure is Rs. 1,21,280/-, replace all occurrences of Rs. 1,11,280/- accordingly.",
+   "fix_type": "action",
+   "authorities": []
+  },
+  {
+   "rank": 4,
+   "severity": "important",
+   "document": "doc2",
+   "page": null,
+   "quote": "A-3 | Reply of the Appellant dated 21.04.2026 | 33-36",
+   "problem": "The contents page places the reply at pages 28-31, while the list of annexures places it at pages 33-36. The same list places the penalty order at pages 28-32, although the contents page places it at pages 32-36. The annexure pagination is therefore internally inconsistent.",
+   "why_it_matters": "Incorrect pagination can prevent the CIT(A) from locating the evidence relied upon and undermines the reliability of the paper book.",
+   "fix": "Recompile the paper book in its final page order and regenerate the contents and annexure list from that final PDF. Ensure that A-2, A-3, A-4 and A-5 have identical descriptions and page ranges everywhere.",
+   "fix_type": "action",
+   "authorities": []
+  },
+  {
+   "rank": 5,
+   "severity": "important",
+   "document": "doc2",
+   "page": null,
+   "quote": "2. The learned Faceless Penalty Unit erred in not considering",
+   "problem": "The reply dated 21.04.2026 is identified elsewhere as Annexure A-3, not A-5. A-5 is the notice of demand under section 156. This is a direct cross-reference error in a substantive ground.",
+   "why_it_matters": "The ground presently directs the appellate authority to the wrong document and may make the key explanation and supporting documents difficult to locate.",
+   "fix": "Replace \"(Annexure A-5)\" with \"(Annexure A-3)\". Also confirm that every reference to the penalty order, reply and demand notice uses A-4, A-3 and A-5 respectively.",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 6,
+   "severity": "important",
+   "document": "doc2",
+   "page": null,
+   "quote": "Commissioner of Income Tax v. Chhabil Dass Agarwal (2013), the Hon’ble Supreme Court held that where the addition rests on a debatable question of law and the assessee has disclosed all particulars, penalty cannot be imposed",
+   "problem": "This is not the ratio of Chhabil Dass Agarwal. The decision concerns the rule that a writ petition ordinarily should not be entertained where an efficacious statutory appellate remedy exists; it does not decide that penalty cannot be imposed on a debatable addition [cite:J-0b52ec64e7].",
+   "why_it_matters": "The incorrect proposition materially weakens the credibility of the written submissions and gives the Department an obvious ground to seek deletion of the citation.",
+   "fix": "Delete this citation from paragraph 4.4 and replace it with authorities that actually address section 270A(6)(a), bona fide claims, disclosure of material facts and penalty on disputed legal claims. Do not describe Chhabil Dass Agarwal as a penalty-on-debatable-addition authority.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "J-0b52ec64e7",
+     "use": "The judgment concerns exhaustion of an effective statutory remedy before invoking writ jurisdiction, not the merits of penalty on a debatable addition."
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "severity": "important",
+   "document": "doc2",
+   "page": null,
+   "quote": "mens rea is an essential ingredient for the imposition of penalty under the Income-tax Act",
+   "problem": "The proposition attributed to Dilip N. Shroff is followed immediately by reliance on Dharamendra Textile Processors as having affirmed it. Dharamendra Textile Processors expressly held that mens rea is not an essential element for imposing a civil penalty and rejected the contrary reasoning in Dilip N. Shroff [cite:J-b6d1aa7e44]. The uploaded CL-2 copy itself states that Dilip Shroff was not correctly decided on this point.",
+   "why_it_matters": "The present pleading may be treated as relying on overruled law. For section 270A, the stronger argument is the statutory exclusion in section 270A(6)(a), full disclosure, bona fide explanation and absence of misreporting—not a requirement to prove mens rea [sec:S-11f4a850de].",
+   "fix": "Delete the sentences asserting that mens rea is essential and delete or substantially qualify the reliance on Dilip N. Shroff. Replace paragraph 4.5 with: \"Penalty under section 270A is governed by the statutory conditions in section 270A, including the exclusion in section 270A(6)(a). The Appellant relies on full disclosure, the bona fide explanation supported by documents, and the absence of any misrepresentation or suppression falling within section 270A(9).\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "J-b6d1aa7e44",
+     "use": "The Supreme Court held that mens rea is not an essential element of a civil penalty and rejected the contrary reasoning in Dilip N. Shroff."
+    },
+    {
+     "handle": "S-11f4a850de",
+     "use": "Section 270A(6)(a) excludes income supported by a bona fide explanation and disclosure of all material facts; section 270A(9) identifies misreporting cases."
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "severity": "important",
+   "document": "doc2",
+   "page": null,
+   "quote": "CL-2 | Union of India v. Dharamendra Textile Processors | Supreme Court, 2008 | Mens rea essential for penalty (affirming Dilip N. Shroff)",
+   "problem": "The case-law index states the opposite of the Supreme Court's holding. Dharamendra Textile Processors held that mens rea is not essential for civil penalties and rejected the relevant reasoning in Dilip N. Shroff [cite:J-b6d1aa7e44].",
+   "why_it_matters": "The index itself misstates the authority and may cause the appellate authority to disregard the entire case-law compilation.",
+   "fix": "Replace the proposition with: \"Mens rea is not an essential element of a civil penalty; penalty liability depends on the governing statutory scheme. The decision rejected the contrary reasoning in Dilip N. Shroff.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "J-b6d1aa7e44",
+     "use": "The judgment expressly holds that mens rea is not essential for civil penalty and states that Dilip N. Shroff was not correctly decided on the relevant point."
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "severity": "important",
+   "document": "doc2",
+   "page": null,
+   "quote": "As held by the Hon’ble Supreme Court in Income Tax Officer v. M.K. Mohammed Kunhi (1968) (CL-4), an appellate authority has the incidental power to grant stay of recovery of penalty",
+   "problem": "M.K. Mohammed Kunhi concerned the incidental power of the Income-tax Appellate Tribunal under its appellate jurisdiction, particularly in the context of section 254, and not a general holding that the CIT(A) has the same stay power. The judgment states that the Tribunal has power to grant stay as incidental to its appellate jurisdiction [cite:J-69653ff064]. The paper book must identify the correct statutory route for stay before the CIT(A), including any application under section 220(6), rather than overstating this precedent.",
+   "why_it_matters": "An incorrectly framed stay prayer may be rejected or treated as seeking relief from an authority without jurisdiction.",
+   "fix": "Recast the prayer and supporting paragraph after confirming the current statutory and administrative mechanism applicable to a pending CIT(A) appeal. Do not state that M.K. Mohammed Kunhi conclusively grants a general stay power to the CIT(A); cite it only for the Tribunal's incidental appellate power, if relevant.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "J-69653ff064",
+     "use": "The judgment recognises an incidental power of the Appellate Tribunal to stay recovery pending appeal and does not establish the proposition as stated for the CIT(A)."
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "severity": "important",
+   "document": "doc2",
+   "page": null,
+   "quote": "CL-5 | Dilip N. Shroff v. Joint Commissioner of Income Tax | Supreme Court, 2007 | Mens rea essential for penalty | Copy to be added",
+   "problem": "The stated proposition is legally unsafe because the relevant reasoning in Dilip N. Shroff was rejected in Dharamendra Textile Processors [cite:J-b6d1aa7e44].",
+   "why_it_matters": "The case-law index presents an overruled proposition as current law and may undermine the credibility of the submissions and authorities relied upon.",
+   "fix": "Delete the proposition that mens rea is essential and remove reliance on Dilip N. Shroff on that point, or qualify the entry to state that the relevant mens rea reasoning was rejected in Dharamendra Textile Processors. Update the case-law index and page ranges after final compilation.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "J-b6d1aa7e44",
+     "use": "The later Supreme Court decision rejected the relevant mens rea reasoning attributed to Dilip N. Shroff."
+    }
+   ]
+  },
+  {
+   "rank": 11,
+   "severity": "important",
+   "document": "doc2",
+   "page": null,
+   "quote": "Case Law Compilation (CL-1 to CL-5) | 52-80",
+   "problem": "The uploaded DOCX text contains only the paper-book narrative and does not contain the annexure or case-law pages it indexes. The index therefore does not presently correspond to the supplied paper-book contents.",
+   "why_it_matters": "A paper book cannot reliably rely on annexures and authorities that are not actually appended in the filed compilation. The CIT(A) may be unable to verify the factual and legal materials relied upon.",
+   "fix": "Create the final compiled PDF containing the appeal papers, all annexures and complete case-law copies in the indexed order. Recalculate every page number from the final PDF and perform a final page-by-page hyperlink or physical cross-reference check.",
+   "fix_type": "action",
+   "authorities": []
+  },
+  {
+   "rank": 12,
+   "severity": "important",
+   "document": "doc2",
+   "page": null,
+   "quote": "The question whether exemption under section 54F is available in full where the new house is purchased in the joint names",
+   "problem": "The written submissions assert that several High Courts have decided the issue in favour of the assessee, but no such supporting High Court judgments are included in the five supplied documents or identified in the case-law index. The only authorities supplied concern penalty, writ remedy, sales-tax penalty and Tribunal stay. The factual and legal proposition under section 54F is therefore unsupported in the present compilation [unverified: S-e6a160dc5].",
+   "why_it_matters": "The core merits argument depends on the joint-name and source-of-funds issue. Without the actual authorities and relevant extracts, the CIT(A) is left with an unsupported assertion.",
+   "fix": "Add the complete, relevant High Court judgments actually relied upon, with accurate case names, citations, propositions and page ranges. Also explain why the statutory language requiring the assessee to purchase one residential house is satisfied on the pleaded facts, while separately addressing the assessment finding that joint registration limits the exemption [unverified: S-e6a160dc5].",
+   "fix_type": "action",
+   "authorities": []
+  }
+ ],
+ "handoff": {
+  "wanted": "rewrite",
+  "note": "Prepare a corrected and fully recompiled paper book after incorporating the limitation-condonation application, corrected statutory grounds, consistent penalty amount, corrected index and annexure pagination, accurate case-law propositions, and complete copies of every authority retained in the compilation. Page 4 of doc1 must be replaced with a legible copy before relying on the complete judgment."
+ }
+}

@@ -1,0 +1,265 @@
+{
+ "review_kind": "law_only",
+ "language": "english",
+ "verdict": "not_fit",
+ "summary": "The application is not ready for filing in its present form. The principal defect is that the application is dated 16.11.2026, whereas copies were allegedly supplied on 29.08.2026; the 60-day period under Section 262(1) BNSS therefore expired around 28.10.2026. The application is prima facie about 19 days late, and no legally supported condonation basis is pleaded. Several propositions concerning discharge, defence material, preliminary inquiry, criminal intimidation, electronic evidence, and the continued use of CrPC/Indian Evidence Act provisions are also materially inaccurate. The cited authorities Prafulla Kumar Samal [cite:J-82baa3e786], Dilawar Balu Kurane [cite:J-6dfb0ef582], Sajjan Kumar [cite:J-814fcbcad0], Onkar Nath Mishra [cite:J-294ffd7c8f], Rupan Deol Bajaj [cite:J-43165bacdd], Manik Taneja [cite:J-26040cfc24], Arjun Panditrao Khotkar [unverified: J-cf6594a64], Arnesh Kumar [cite:J-da009e4f0d], and Pepsi Foods [cite:J-2eb00ff2d6] should be retained only after their propositions are narrowed to what they actually decide.",
+ "answer": null,
+ "score": null,
+ "side": {
+  "reviewed_for": "Karan Sehgal, the accused/applicant",
+  "how": "from_document",
+  "other_side": "State (Govt. of NCT of Delhi) and the complainant",
+  "reason": "The document is an application filed on behalf of the accused seeking discharge from the FIR."
+ },
+ "coverage": [
+  {
+   "document": "doc1",
+   "read": "full",
+   "pages_not_read": [],
+   "note": "The complete supplied DOCX text was reviewed. The document metadata states 26 pages, but the index describes material through page 37; pagination should be reconciled separately."
+  }
+ ],
+ "findings": [
+  {
+   "rank": 1,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "this application for discharge is filed within the period of sixty days prescribed by Section 262(1) BNSS.",
+   "problem": "This assertion is contradicted by the dates pleaded. Copies were supplied on 29.08.2026 and the application is dated 16.11.2026. Section 262(1) BNSS permits the discharge application within 60 days from supply of copies [sec:S-ef786616ff]. The period expired approximately on 28.10.2026, making the application approximately 19 days late. Section 262 contains no express general condonation proviso; the application therefore faces a threshold objection to maintainability.",
+   "why_it_matters": "The prosecution can seek rejection of the discharge application as time-barred before the merits are considered.",
+   "fix": "Replace the sentence with: \"Copies of the documents were supplied on 29.08.2026. The present application is being filed on 16.11.2026 and is beyond the period specified in Section 262(1) BNSS. The Applicant consequently seeks acceptance of the application only if this Hon'ble Court holds that the period is directory or otherwise permits the delay for the reasons separately pleaded below.\" Add a specific delay explanation, a prayer for acceptance of delay, and supporting authority; do not describe the application as within time.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-ef786616ff",
+     "use": "Section 262(1) fixes the 60-day period from supply of copies under Section 230."
+    },
+    {
+     "handle": "S-9d774dbe0b",
+     "use": "Section 230 identifies the documents whose supply starts the relevant period."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "The certificate under Section 65B of the Indian Evidence Act, 1872 for the CCTV recording will be furnished",
+   "problem": "The incident, investigation, police report, and proposed proceedings are all in 2026. The Indian Evidence Act, 1872 was repealed for proceedings governed by the new evidence law from 1 July 2024. The relevant provision is Section 63 BSA, which contains the certificate requirements [sec:S-69311b2135]. Arjun Panditrao [unverified: J-cf6594a64] correctly states the earlier Section 65B rule but does not justify citing the repealed provision for this 2026 proceeding.",
+   "why_it_matters": "The application identifies the wrong statutory certificate and may invite an objection to the form and legal basis of the electronic-record request, potentially impairing reliance on the CCTV material.",
+   "fix": "Replace the sentence with: \"The electronic recording shall be produced with the certificate required under Section 63(4) of the Bharatiya Sakshya Adhiniyam, 2023, from the person in charge of the relevant computer or device or the management of the relevant activities, as applicable.\" In paragraph 30, refer to Section 63 BSA and explain that Arjun Panditrao is relied upon only for the corresponding principle under the predecessor provision.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-69311b2135",
+     "use": "Section 63 BSA governs admissibility and certification of electronic records in the new statutory regime."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "In her statement recorded under Section 164 of the Code of Criminal Procedure, 1973 before the learned Magistrate on 03.06.2026",
+   "problem": "Section 164 CrPC was repealed from 1 July 2024. For a Magistrate-recorded statement in a 2026 proceeding, the corresponding provision is Section 183 BNSS, not Section 164 CrPC. The statement may exist, but the statutory citation in the application is obsolete.",
+   "why_it_matters": "Reliance on a repealed procedural provision may cause the court to question the legal description and status of the Magistrate-recorded statement and can undermine a material part of the application.",
+   "fix": "Replace \"Section 164 of the Code of Criminal Procedure, 1973\" with \"Section 183 of the Bharatiya Nagarik Suraksha Sanhita, 2023\" throughout the application, subject to confirming the actual provision recorded on the Magistrate's statement.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-8e7b57fcab",
+     "use": "The retrieved Section 164 CrPC text records that the provision is repealed from 1 July 2024; the corresponding 2026 provision must be used instead."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "In State of Gujarat vs. Dilipsinh Kishorsinh Rao, 2023 INSC 894, the Hon'ble Supreme Court has held that at the stage of discharge the trial court is bound to examine the defence of the accused and the documents produced by him",
+   "problem": "The cited judgment states substantially the opposite rule. State of Gujarat v. Dilipsinh Kishorsinh Rao [cite:J-920727ba98] holds that the court ordinarily examines the prosecution's charge-sheet material, that the accused has no general right to produce defence material at the charge stage, and that the defence is not to be weighed. The document therefore relies on a materially reversed proposition.",
+   "why_it_matters": "The court may reject the application's central request to rely on the accused's CCTV and society register as defence material at the discharge stage.",
+   "fix": "Replace paragraphs 14 and 15 with: \"At the stage of discharge, the Court ordinarily examines the police report and documents forwarded under Section 193 BNSS. Material produced by the accused cannot ordinarily be used to conduct a defence-based mini-trial, although material already forming part of the prosecution record, or material that conclusively demonstrates a patent defect, may be addressed in accordance with law.\" Delete the assertion that the court is bound to examine the accused's documents.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "J-920727ba98",
+     "use": "The judgment explains the prosecution-material standard and limits consideration of defence documents at discharge."
+    },
+    {
+     "handle": "S-ef786616ff",
+     "use": "Section 262(2) directs consideration of the police report and documents sent under Section 193."
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "the power of discharge under Section 250 BNSS is to be exercised by the Magistrate whenever the charge is found to be groundless",
+   "problem": "Section 250 BNSS is not the provision invoked for this police-report discharge application before the Magistrate. The pleaded procedure is Section 262 BNSS, whose text specifically governs discharge after supply of the police report and documents [sec:S-ef786616ff]. The application therefore states the wrong statutory provision in a statement of governing law.",
+   "why_it_matters": "The incorrect provision undermines the legal framework and may create confusion about the applicable stage and statutory test.",
+   "fix": "Replace \"Section 250 BNSS\" with \"Section 262 BNSS\" and revise the sentence to: \"The power under Section 262(2) BNSS is to be exercised where, after considering the police report and documents sent under Section 193 BNSS and hearing both sides, the Magistrate considers the charge to be groundless.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-ef786616ff",
+     "use": "Section 262(2) is the applicable Magistrate discharge provision on the pleaded facts."
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "In Lalita Kumari vs. Government of Uttar Pradesh & Ors., (2014) 2 SCC 1, a Constitution Bench of the Hon'ble Supreme Court held that before registering an FIR in any dispute between neighbours or family members, the police must hold a",
+   "problem": "This is not what Lalita Kumari holds. Lalita Kumari [cite:J-9d086ff561] states that registration is mandatory where the information discloses a cognizable offence; preliminary inquiry is permissible only in limited categories to ascertain whether a cognizable offence is disclosed, and the judgment does not create a mandatory preliminary inquiry for every neighbour or family dispute. The later statement that absence of such inquiry vitiates the FIR is therefore unsupported.",
+   "why_it_matters": "This ground cannot by itself invalidate the FIR or the investigation and may distract from any stronger merits argument.",
+   "fix": "Replace paragraphs 25 and 26 with: \"Lalita Kumari does not mandate a preliminary inquiry in every neighbour dispute. The Applicant relies on the surrounding circumstances only to challenge the credibility and context of the allegations, and not as an independent ground that the FIR is void for want of a preliminary inquiry.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "J-9d086ff561",
+     "use": "The judgment states the mandatory-registration rule and the limited scope of preliminary inquiry."
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "do not convey a threat of any specific injury to the person, reputation or property of the complainant",
+   "problem": "Section 351(1) BNS does not require a threat of a specific or detailed injury. It covers a threat by any means with any injury to person, reputation, property, or the person or reputation of an interested person, coupled with the required intent [sec:S-a8e2c23665]. The application converts absence of specificity into a categorical legal failure. Also, actual alarm is not stated as a separate statutory requirement; the statutory requirement is intent to cause alarm. Manik Taneja [cite:J-26040cfc24] supports examining intention, but not the proposition that lack of a specific injury automatically defeats the charge.",
+   "why_it_matters": "The court may find that the alleged words, viewed in context with the complainant's statement, are sufficient to create at least a prima facie case and grave suspicion.",
+   "fix": "Replace paragraphs 22, 24A and 24B with: \"The prosecution must still establish, prima facie, a threat of injury of the kind contemplated by Section 351(1) BNS and an intention to cause alarm or to compel an act or omission. The words attributed to the Applicant are vague and are not linked in the prosecution material to any identifiable injury, intended alarm, or compelled act. The Applicant relies on the surrounding context to submit that the requisite intention is not disclosed, without asserting that a threat must always specify the precise injury or that actual alarm is an independent statutory ingredient.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-a8e2c23665",
+     "use": "Section 351(1) sets out the elements of criminal intimidation and does not prescribe the word 'specific' before injury."
+    },
+    {
+     "handle": "J-26040cfc24",
+     "use": "The judgment emphasizes intention to cause alarm in determining criminal intimidation."
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "the Court must treat the charge-sheet with circumspection and should ordinarily discharge the accused where the offences are punishable with less than seven years' imprisonment",
+   "problem": "Arnesh Kumar [cite:J-da009e4f0d] concerns necessity of arrest, recording reasons, notice, and judicial scrutiny of detention under the former CrPC provisions. It does not hold that an accused who was not arrested or who joined investigation should ordinarily be discharged. The application improperly converts an arrest safeguard into a discharge rule.",
+   "why_it_matters": "The proposition is legally unsustainable and may weaken the otherwise relevant point that non-arrest and cooperation do not establish guilt or innocence.",
+   "fix": "Replace paragraph 31 with: \"The Applicant's non-arrest and compliance with the notice under Section 35(3) BNSS demonstrate cooperation during investigation. They do not by themselves determine discharge, but they are relevant to show that custodial interrogation was not considered necessary and that the Applicant did not evade investigation.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "J-da009e4f0d",
+     "use": "Arnesh Kumar addresses arrest necessity and notice safeguards, not automatic discharge."
+    },
+    {
+     "handle": "S-e55126734b",
+     "use": "Section 35(3) BNSS governs notice where arrest is not required under the statutory conditions."
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "under Section 181 BNSS they may be used at the trial only for the limited purpose of contradicting the witness",
+   "problem": "The proposition is broadly accurate, but the application then treats omissions and later improvements as if they can independently establish discharge at the pre-charge stage. Section 181 BNSS regulates use of police statements at inquiry or trial and provides that an omission becomes a contradiction only where it is significant and relevant in context [sec:S-7907cc0c31]. The application must not conduct a credibility assessment or conclusively determine whether the omission is a contradiction at discharge.",
+   "why_it_matters": "The court may hold that the alleged improvements require cross-examination and cannot eliminate grave suspicion at the charge stage.",
+   "fix": "Replace the final sentence of paragraph 36E and paragraph 36F with: \"The omissions are relied upon only to submit that, even taking the prosecution material at face value and without deciding credibility, the statutory ingredients are not disclosed. Whether any omission amounts to a contradiction under Section 181 BNSS is a matter for the trial after the witness is examined.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-7907cc0c31",
+     "use": "Section 181 limits use of police statements and treats significant omissions as a contextual question of contradiction."
+    },
+    {
+     "handle": "S-ef786616ff",
+     "use": "Section 262(2) requires the court to decide whether the charge is groundless on the police report and documents, not to conduct a full credibility trial."
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "direct the managing committee of Shivalik Greens to produce before this Court, at this stage itself, the original CCTV recording",
+   "problem": "Section 94 BNSS permits a summons to produce a document or electronic record where production is necessary or desirable for an investigation, inquiry, trial, or other proceeding [sec:S-a07e9359c8]. Section 168 BSA also permits a judge to order production, but the material must still be relevant and duly proved [sec:S-15b36c9161]. The application does not explain how a defence-produced CCTV recording, not forwarded with the police report, can be used to obtain a merits discharge under Section 262, particularly when the Supreme Court cautions against a defence-led mini-trial at this stage.",
+   "why_it_matters": "The court may refuse the production prayer or decline to consider the footage for discharge, leaving the application unsupported by the material on which it principally relies.",
+   "fix": "Replace prayer clause (a) with: \"Issue such summons or production direction under Section 94 BNSS and Section 168 BSA as this Hon'ble Court considers legally permissible, limited to preservation and production of the original CCTV record and society register, without requesting the Court to conduct a defence evidentiary assessment at the discharge stage. The Applicant reserves reliance on the material at the appropriate stage and seeks leave to place it on record in accordance with law.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-a07e9359c8",
+     "use": "Section 94 provides the statutory power to summon or require production of documents and electronic records."
+    },
+    {
+     "handle": "S-15b36c9161",
+     "use": "Section 168 BSA permits production orders but requires relevance and proof safeguards."
+    },
+    {
+     "handle": "J-920727ba98",
+     "use": "The judgment limits defence-led examination of material at the charge/discharge stage."
+    }
+   ]
+  },
+  {
+   "rank": 11,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "In State of Madhya Pradesh vs. Mohanlal Soni, (2000) 6 SCC 338, the Hon'ble Supreme Court held that an accused is entitled to produce his own documents at the stage of charge",
+   "problem": "The cited decision does not establish a general entitlement to introduce any defence documents at the charge stage. It involved documents collected during investigation and produced by the prosecution or already brought into the record, in circumstances where an earlier procedural direction had become final. The broad proposition is also inconsistent with the later formulation in State of Gujarat v. Dilipsinh Kishorsinh Rao [cite:J-920727ba98].",
+   "why_it_matters": "The CCTV and register request is built on an overbroad authority and may be rejected as an attempt to introduce untested defence evidence.",
+   "fix": "Replace paragraph 15 with: \"State of Madhya Pradesh v. Mohanlal Soni [cite:J-9b934749ec] concerned material collected during investigation and available through the prosecution record. It should not be cited as conferring an unrestricted right to introduce independent defence documents at the stage of charge.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "J-9b934749ec",
+     "use": "The judgment concerns documents collected during investigation and available through the prosecution record."
+    },
+    {
+     "handle": "J-920727ba98",
+     "use": "The later judgment explains that the accused has no general right to produce defence material at charge."
+    }
+   ]
+  },
+  {
+   "rank": 12,
+   "severity": "minor",
+   "document": "doc1",
+   "page": null,
+   "quote": "INDEX\nS. No. | Particulars | Pages\n1. | Synopsis and List of Dates | 1–4",
+   "problem": "The index states that the application ends at page 37, while the uploaded document metadata states 26 pages. The index also lists Annexures A-1 to A-4, but the body supplied contains only a list of documents and no corresponding annexure text. This is a filing-set consistency defect, not a merits issue.",
+   "why_it_matters": "Incorrect pagination or missing annexures can result in an incomplete filing set and difficulty in identifying the documents relied upon under Section 230/193 BNSS.",
+   "fix": "Reconcile the index with the final PDF pagination, attach and label Annexures A-1 to A-4 if they are intended to be filed, and update the list of documents and page references accordingly.",
+   "fix_type": "action",
+   "authorities": [
+    {
+     "handle": "S-75aea767c9",
+     "use": "Section 193(6) requires the police report and relied-upon documents to be forwarded in an indexed form."
+    },
+    {
+     "handle": "S-9d774dbe0b",
+     "use": "Section 230 identifies the documents to be supplied to the accused."
+    }
+   ]
+  }
+ ],
+ "handoff": null
+}

@@ -1,0 +1,156 @@
+{
+ "review_kind": "full",
+ "language": "english",
+ "verdict": "not_fit",
+ "summary": "The agreement is commercially favourable to Kesriya in several respects, especially payment protection, suspension rights, broad extensions of time, liability limitation and title retention. However, it should not be signed in its present form. The arbitration appointment mechanism is legally defective, the incorporated schedules and payment-security terms are incomplete, the GST provisions conflict, and the performance guarantee creates potentially very large uncapped exposure for Kesriya. The O&M and commissioning obligations also contain material internal inconsistencies.",
+ "answer": "No. It is not ready for Kesriya to sign as presently drafted. The principal corrections are to replace the unilateral arbitrator appointment clause, attach and finalise every schedule and security term, resolve the GST wording, narrow and cap the performance guarantee, and reconcile the O&M and commissioning obligations.",
+ "score": null,
+ "side": {
+  "reviewed_for": "Kesriya Sungrid Infra Private Limited (KSIPL)",
+  "how": "stated",
+  "other_side": "Bhawani Agro Processors",
+  "reason": "The request states that Kesriya Sungrid is the user's company, and the agreement identifies KSIPL as the Contractor."
+ },
+ "coverage": [
+  {
+   "document": "doc1",
+   "read": "full",
+   "pages_not_read": [],
+   "note": "The submitted DOCX text was reviewed in full. No unread pages were identified."
+  }
+ ],
+ "findings": [
+  {
+   "rank": 1,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "The arbitral tribunal shall consist of a sole arbitrator, who shall be nominated by the Managing Director of KSIPL",
+   "problem": "This gives KSIPL's Managing Director the unilateral power to nominate the sole arbitrator. A person connected with one party may be ineligible under section 12(5) of the Arbitration and Conciliation Act, 1996 [sec:S-9f5be86308], and the appointment procedure is vulnerable to challenge for lack of independence and impartiality. The Supreme Court has also examined the invalidity of unilateral appointment mechanisms in TRF Ltd. [cite:J-d9c7cba407] and Perkins Eastman Architects [cite:J-2774558e1a].",
+   "why_it_matters": "BAP may challenge the appointment, seek appointment of an independent arbitrator through the court, or challenge the tribunal's composition and any resulting award. This can delay or derail the arbitration and cause additional cost for KSIPL.",
+   "fix": "Replace the sentence with: \"The Dispute shall be referred to a sole independent and impartial arbitrator appointed by mutual written agreement of the Parties within thirty (30) days after a request for arbitration. If the Parties do not agree within that period, either Party may apply under section 11 of the Arbitration and Conciliation Act, 1996 for appointment by the competent court.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-9f5be86308",
+     "use": "Section 12(5) restricts appointment of persons falling within the Seventh Schedule and preserves only a subsequent express written waiver after the dispute arises."
+    },
+    {
+     "handle": "J-d9c7cba407",
+     "use": "The Supreme Court considered the effect of section 12(5) on a Managing Director's power to appoint an arbitrator."
+    },
+    {
+     "handle": "J-2774558e1a",
+     "use": "The Supreme Court considered unilateral appointment of a sole arbitrator and the requirement of independence."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "The form, amount, validity and release conditions of the security shall be settled by the Parties before execution.",
+   "problem": "A key payment-security term is left for future agreement even though the document is described as a final agreement and contains a stated signing date. The submitted text also does not contain Schedule 4, the Work Order, the Techno-Commercial Offer or Annexures I to X, although the agreement makes them part of the contract. Terms that are not certain or capable of being made certain may be void for uncertainty under section 29 of the Indian Contract Act, 1872 [sec:S-2cb5370d3a].",
+   "why_it_matters": "Kesriya may be unable to enforce the promised security, and the scope, milestones, exclusions, technical obligations and payment conditions may be disputed. This can undermine recovery of the 20% advance and later instalments.",
+   "fix": "Before signing, attach and initial every incorporated document and replace the quoted sentence with: \"Before execution, the Owner shall deliver an irrevocable, unconditional and revolving bank guarantee in favour of KSIPL for ₹[amount], valid until [date], with invocation permitted on five (5) business days' written notice of an undisputed payment default. The security shall be released only after full payment of all amounts due to KSIPL.\" Insert the final amount, bank, validity period and release conditions.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-2cb5370d3a",
+     "use": "Section 29 provides that agreements whose meaning is not certain or capable of being made certain are void for uncertainty."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "For every kWh of shortfall below the guaranteed generation in any Operating Year, KSIPL shall pay the Owner compensation at the rate of ₹4.10 per kWh",
+   "problem": "The performance guarantee imposes ₹4.10 per kWh compensation for a generation guarantee of 1,650 kWh per kW of DC capacity, but provides no measurement exclusions, irradiation baseline, grid-outage exclusions, curtailment exclusions, testing methodology, notice procedure, mitigation duty or aggregate cap. It is also expressly excluded from the Article 15 liability cap. At 1.86 MW DC, the annual guaranteed generation is 3,069,000 kWh, and a complete shortfall could produce compensation of approximately ₹1,25,82,900 for one year, with exposure repeated for ten years.",
+   "why_it_matters": "This creates potentially very large and uncapped contractual exposure for Kesriya, despite the background stating that no energy guarantee is given unless a detailed signed schedule fixes the measurement and remedy. The compensation may also be treated as stipulated compensation or a penalty subject to reasonable compensation principles under section 74 of the Indian Contract Act, 1872 [sec:S-3dbc1fb708], but litigation over that issue would itself be costly and uncertain.",
+   "fix": "Replace Article 9.5 with: \"KSIPL gives no generation guarantee unless the Parties execute Schedule [X] before commencement of the Works. If executed, the guarantee shall apply only after excluding grid outage, DISCOM curtailment, transmission restriction, force majeure, irradiation below the agreed reference level, soiling caused by the Owner's failure to clean, owner-caused outage, changes ordered by the Owner, defective operation or maintenance, and events outside KSIPL's reasonable control. The Owner must give written notice with supporting meter and irradiation data within thirty (30) days after the relevant Operating Year and allow KSIPL to verify the calculation. KSIPL's sole liability for an established shortfall shall be capped at ₹[amount] in any Operating Year and ₹[aggregate amount] for the entire Agreement, and shall remain within the Article 15 Liability Limit.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-3dbc1fb708",
+     "use": "Section 74 limits recovery of stipulated compensation or penalty to reasonable compensation not exceeding the named amount."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "The Contract Price shall be inclusive of GST and all other statutory levies",
+   "problem": "Clause 5.1 says the ₹6,42,80,000 Contract Price is inclusive of GST, while Clause 7.1 says the Contract Price is exclusive of GST and taxes are payable in addition. These provisions directly conflict and the order-of-precedence provisions do not clearly resolve the conflict because both are in the main Agreement.",
+   "why_it_matters": "BAP may refuse to pay GST in addition to the stated price, while KSIPL may invoice it separately. This creates an immediate dispute over the total contract value and can affect cash flow, tax collection and project margin.",
+   "fix": "Choose one position and use it consistently. For a contractor-protective version, replace Clause 5.1 with: \"The Contract Price is ₹6,42,80,000 exclusive of GST. GST and any change in GST or other statutory levy shall be charged in addition at the applicable rate against a valid tax invoice.\" Delete or conform Clause 7.1 and Schedule 4 accordingly.",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 5,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "KSIPL shall also operate and maintain the Plant for a period of twenty-five (25) years or for the useful life of the Plant, whichever is longer.",
+   "problem": "The background appears to impose a 25-year or longer O&M obligation, but the next paragraph states that O&M will be covered only by a separate contract at prices to be settled later. The document does not clearly state that the first sentence is non-binding or that no O&M obligation exists without a separate signed O&M agreement.",
+   "why_it_matters": "BAP could argue that Kesriya has already undertaken a long-term O&M obligation without a defined price, scope, staffing level, availability guarantee, spare-parts responsibility, insurance allocation or termination right. This can create an open-ended service obligation and commercial loss.",
+   "fix": "Replace Background D and E with: \"KSIPL shall have no obligation to operate or maintain the Plant under this Agreement. Any O&M services shall be provided only under a separate written O&M agreement signed by both Parties, which shall specify the term, price, scope, availability standards, exclusions, spare parts, insurance, taxes, termination rights and liability cap. Until that agreement is signed, all O&M and site-security responsibilities remain with the Owner.\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 6,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "KSIPL shall be solely responsible for commissioning of the Plant and its synchronisation with the grid on or before the Scheduled Commissioning Date",
+   "problem": "This is an absolute deadline and responsibility, while other clauses make commissioning dependent on Owner inputs, DISCOM and authority approvals, grid availability, payment, Site access and events beyond KSIPL's control. The phrase that the entire work must conform to the PPA and be completed to the satisfaction of authorities also risks imposing obligations not priced or defined in the EPC scope.",
+   "why_it_matters": "BAP may allege contractor delay or non-performance even where commissioning is delayed by the Owner, DISCOM, transmission system, approvals or other third parties. The inconsistency can undermine KSIPL's extension-of-time and no-liquidated-damages protections.",
+   "fix": "Replace the quoted sentence with: \"KSIPL shall be responsible for commissioning and synchronisation only to the extent included in the agreed EPC scope and only after the Owner has timely performed all Owner obligations and the relevant DISCOM, grid and authority approvals and facilities are available. The Scheduled Commissioning Date shall automatically extend for delay caused by any Owner, DISCOM, grid, authority, Force Majeure or other event not within KSIPL's reasonable control, and KSIPL shall not be responsible for any PPA obligation outside the agreed EPC scope.\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 7,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "The Memorandum of Understanding signed between the Owner and M/s Kesriya Sungrid Infra Private Limited (\"KSIPL\")",
+   "problem": "Article 16 gives precedence to an MoU and supplementary PPA documents, although the submitted agreement does not identify or attach the MoU, does not identify the SPV referred to in the PPA provisions, and elsewhere states that third-party arrangements do not add to KSIPL's obligations unless incorporated by a signed amendment.",
+   "why_it_matters": "BAP may rely on an undisclosed MoU, PPA or supplementary document to assert additional scope, penalties or performance duties. This conflicts with Article 1.2 and creates avoidable interpretation disputes.",
+   "fix": "Replace Article 16 with: \"Only this Agreement, its attached schedules, the final signed BOQ/BOM, drawings and written variations signed by both Parties shall form the contract. The PPA, any MoU and any third-party document shall not impose any obligation, penalty, performance requirement or liability on KSIPL unless the relevant term is expressly reproduced in a written amendment signed by both Parties.\" Delete the references to the MoU, SPV and supplementary PPA documents unless they are specifically identified and attached.",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 8,
+   "severity": "minor",
+   "document": "doc1",
+   "page": null,
+   "quote": "the Scheduled Commissioning Date is 30 April 2027",
+   "problem": "The agreement is dated 25 November 2026, but the submitted document is being reviewed on 21 November 2026. The signing date is therefore four days in the future. The date itself is not unlawful, but signing or accepting invoices before actual execution could create uncertainty about when the Agreement, Start Date, payment obligations and extension rights became effective.",
+   "why_it_matters": "If work, advance payment or procurement begins before the stated execution date, BAP may dispute whether the contractual protections existed at that time. It may also create inconsistency between the actual signing date and the document date.",
+   "fix": "Insert the actual date on which both Parties sign. If the Parties intend the Agreement to become effective before signing, replace the date wording with: \"This Agreement is executed on [actual execution date] and shall take effect from [agreed effective date], provided that no Works obligation arises before receipt of the Advance and completion of the Owner's preconditions.\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 9,
+   "severity": "minor",
+   "document": "doc1",
+   "page": null,
+   "quote": "This Agreement is signed in two originals, one for each Party.",
+   "problem": "The closing portion contains contact details but no clear signature lines, names, designations, signatures, dates or witness details for either Party. The agreement also says it is signed through authorised representatives, while the identity and authority of the KSIPL signatory are not recorded.",
+   "why_it_matters": "This can create evidentiary and authority disputes about whether the company validly authorised the execution and whether both Parties accepted the final schedules and variations.",
+   "fix": "Insert signature blocks stating: \"For KESRIYA SUNGRID INFRA PRIVATE LIMITED: Signature: ______; Name: ______; Designation: ______; Authority/Board authorisation dated: ______; Date: ______.\" and \"For BHAWANI AGRO PROCESSORS: Signature of Proprietor: ______; Name: Ramniwas Godara; Date: ______.\" Add two witness blocks with names, addresses and signatures, and have both Parties initial every attached schedule.",
+   "fix_type": "insert_after",
+   "authorities": []
+  }
+ ],
+ "handoff": null
+}

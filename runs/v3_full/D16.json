@@ -1,0 +1,215 @@
+{
+ "review_kind": "full",
+ "language": "english",
+ "verdict": "fit_with_changes",
+ "summary": "The objections have a coherent core, particularly the challenge to the prolonged and unconditional stay, but they should not be filed in the present form. The principal risks are an apparently incorrect interest calculation, conflicting decree and suit particulars between the IA and objections, an overbroad challenge to Order XXI Rule 26 without properly addressing Section 151 CPC, incomplete paragraph-wise denial of the supporting affidavit, and reliance on several High Court orders without annexing or accurately reproducing their operative findings. The objections should be revised to seek rejection of the IA under Order XXI Rule 26 while expressly requesting that any independent power under Section 151 CPC be exercised only on strict terms securing principal, interest and costs.",
+ "answer": null,
+ "score": null,
+ "side": {
+  "reviewed_for": "Nilanjana Textile Mills Private Limited, the Decree Holder/Respondent",
+  "how": "from_document",
+  "other_side": "Orvista Retail Ventures Limited, the Judgment Debtor/Applicant",
+  "reason": "Document doc2 is expressly titled as objections filed by the Decree Holder and is drafted against the Judgment Debtor's stay application."
+ },
+ "coverage": [
+  {
+   "document": "doc1",
+   "read": "full",
+   "pages_not_read": [],
+   "note": "The four-page PDF containing the Judgment Debtor's stay application and affidavit was reviewed in full."
+  },
+  {
+   "document": "doc2",
+   "read": "full",
+   "pages_not_read": [],
+   "note": "The ten-page DOCX containing the Decree Holder's objections and affidavit was reviewed in full."
+  }
+ ],
+ "findings": [
+  {
+   "rank": 1,
+   "severity": "important",
+   "document": "doc2",
+   "page": null,
+   "quote": "The interest alone, computed up to the date of deposit,",
+   "problem": "On the figures pleaded, this calculation appears materially wrong. Principal of Rs.6,42,18,500 at 12% per annum from 14.03.2025 to 04.11.2026 is approximately Rs.12.67 lakh? More precisely, it is approximately Rs.1.27 crore, depending on the decree's day-count convention, not Rs.46,23,732. The stated figure corresponds to a substantially shorter period. The error gives the Judgment Debtor a credible basis to attack the objections and may cause the Court to distrust the Decree Holder's computation.",
+   "why_it_matters": "The objections rely on this figure to say that the drafts cover principal only and leave a quantified interest shortfall. An incorrect quantified demand weakens the prayer for continued execution and may result in an order requiring a fresh computation.",
+   "fix": "Replace the sentence with: \"As per the decree, interest at 12% per annum is payable on Rs.6,42,18,500 from 14.03.2025 until payment, together with costs. Calculated up to 04.11.2026 on the basis of [state the exact day-count and calculation], the interest is Rs.[correct amount], subject to final verification by the executing Court. The three demand drafts cover only the principal and do not cover accrued interest and costs.\" Attach a date-wise calculation sheet and identify whether the decree provides simple or compound interest and how part-payment is to be appropriated.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-7c2d13cce3",
+     "use": "Order XXI Rule 1 requires the mode and appropriation of payment towards principal, interest or costs to be stated accurately."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "severity": "important",
+   "document": "doc2",
+   "page": null,
+   "quote": "The Judgment Debtor cannot reopen the deposit condition or the grounds already put before the Hon'ble High Court as if those rounds had never been fought.",
+   "problem": "The objections do not distinguish between a finally adjudicated issue, an interlocutory condition, and a fresh stay request based on a later event—the alleged deposit of demand drafts on 04.11.2026. The cited res judicata authorities do not justify treating every later stay application as barred. Satyadhyan Ghosal itself recognises that an interlocutory order may be challenged in an appeal from the final order [cite:J-fbb85378d1]. Bhanu Kumar Jain supports res judicata between stages only where the issue has attained finality [cite:J-c8a343f984].",
+   "why_it_matters": "The Court may reject the Decree Holder's res judicata submission as overstated, while still accepting the substantive argument that the earlier conditional stay lapsed. Overreliance on an inapplicable finality argument can distract from the stronger merits-based case.",
+   "fix": "Replace the res judicata argument with: \"The earlier orders are binding to the extent that they expressly required deposit as a condition of interim protection and the Judgment Debtor admittedly failed to comply within the stipulated period. The present application is a fresh request and must therefore be assessed on its own merits; however, no subsequent deposit automatically revives the expired conditional stay or entitles the Judgment Debtor to an indefinite stay.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "J-fbb85378d1",
+     "use": "Explains the limited operation of res judicata between stages and the treatment of interlocutory orders."
+    },
+    {
+     "handle": "J-c8a343f984",
+     "use": "Explains that res judicata and issue estoppel apply between stages only where the issue has attained finality."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "severity": "important",
+   "document": "doc2",
+   "page": null,
+   "quote": "Invoking O.XXI R.26 CPC is wholly untenable is not maintainable in law and the I.A. fails on that ground alone.",
+   "problem": "The sentence is grammatically defective and legally overbroad. The objection under Order XXI Rule 26 should be tied to the statutory preconditions and the actual execution record, rather than asserted without identifying why that rule is unavailable. The IA also invokes Section 151 CPC, whose text preserves the Court's inherent power to prevent abuse and secure the ends of justice [sec:S-2acefddc78]. The Court may therefore reject Rule 26 as the procedural basis but still consider a limited stay under Section 151.",
+   "why_it_matters": "A submission that the IA fails entirely may be rejected because the Court can examine the Section 151 prayer independently. The present wording also does not address whether Order XLI Rule 5(2) is available if an appealable decree and the appeal period are still relevant; that provision requires substantial loss, absence of unreasonable delay and security [unverified: S-1ae1f857a].",
+   "fix": "Replace with: \"Order XXI Rule 26 is not attracted on the execution record because the statutory conditions for a stay under that provision are not established. The prayer under Section 151 CPC must nevertheless be considered, if at all, only on proof of substantial prejudice and upon conditions securing the Decree Holder for the entire decretal amount, accrued interest and costs.\" Verify the precise text and applicability of Rule 26 against the certified statute before filing.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-2acefddc78",
+     "use": "Section 151 preserves inherent powers to make orders necessary for the ends of justice or to prevent abuse."
+    },
+    {
+     "handle": "S-1ae1f857a8",
+     "use": "Order XLI Rule 5 sets out the statutory stay requirements, including substantial loss, promptness and security."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "severity": "important",
+   "document": "doc2",
+   "page": null,
+   "quote": "Paragraphs 9 to 11 of the same order of 23.09.2026 are of greater weight still.",
+   "problem": "The objections rely extensively on the alleged orders in W.P. Nos. 18832/2026, 22109/2026 and 22874/2026, including specific paragraph numbers, but those orders are not included in the documents reviewed. The assertions about bounced cheques, broken promises, the High Court's prima facie view and a direction to take execution to its end cannot safely be presented without the certified orders and exact wording.",
+   "why_it_matters": "If the orders contain qualifications, are orders in different proceedings, or do not contain the asserted findings, the Decree Holder may be accused of selective or inaccurate quotation. The Court may also decline to rely on submissions about an order that is not on record.",
+   "fix": "Annex certified or authenticated copies of each relied-on order and rewrite the paragraphs by quoting the exact operative portions. Add: \"The Decree Holder relies on the enclosed certified copy of the order dated 23.09.2026, particularly paragraphs [x] and [y], whose exact effect is [state accurately].\" Do not attribute an adverse finding to the High Court unless the order expressly records it.",
+   "fix_type": "action",
+   "authorities": [
+    {
+     "handle": "J-0483f178d1",
+     "use": "Supports the need to prevent execution from being delayed by repeated or spurious objections, but does not substitute for placing the actual High Court orders on record."
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "severity": "important",
+   "document": "doc2",
+   "page": null,
+   "quote": "The filling of the present I.A. on the strength of that deposit is opposed for the reasons given in the preliminary objections.",
+   "problem": "The objections do not accurately analyse the legal effect of the three demand drafts. A deposit into the executing Court is a recognised mode of payment under Order XXI Rule 1 [sec:S-7c2d13cce3], although the conditional language may prevent it from being treated as unconditional satisfaction. The correct position is not that the drafts have no legal significance; it is that they do not automatically discharge the decree, revive the lapsed stay, or justify an indefinite restraint on execution.",
+   "why_it_matters": "An absolute assertion that the deposit is legally irrelevant may lead the Court to direct adjustment of the principal and require only security for the balance. The Decree Holder should preserve its position on encashment, appropriation, interest and restitution rather than seek an unsustainable declaration.",
+   "fix": "Replace with: \"The demand drafts, even after realisation, do not by themselves amount to complete satisfaction because they are expressly tendered subject to the result of Com. Misc. No. 7/2026 and do not cover accrued interest and costs. Without prejudice, the Decree Holder is willing to have any realised amount appropriated strictly in accordance with Order XXI Rule 1, while execution for the balance and protective measures continue.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-7c2d13cce3",
+     "use": "Order XXI Rule 1 recognises deposit into the executing Court and requires accurate identification of the suit, execution case and appropriation."
+    },
+    {
+     "handle": "J-48ea852ada",
+     "use": "The search result records the principle that a deposit must be unconditional and available to the decree-holder to constitute payment under Order XXI Rule 1; use only after checking the complete judgment and its applicability."
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "severity": "important",
+   "document": "doc2",
+   "page": null,
+   "quote": "reply to the affidavit, paragraph by paragraph",
+   "problem": "The reply stops at paragraph 8 of the Judgment Debtor's affidavit, while the affidavit contains paragraphs 9, 10 and 11. Those paragraphs contain material assertions: willingness to furnish a bank guarantee, filing of Section 47 objections, and alleged bona fides and irreparable hardship. A general denial earlier in the objections may not safely substitute for a specific reply, particularly in a commercial proceeding where specific denials are required under Order VIII Rules 3 and 5 [sec:S-f0f1c896a8].",
+   "why_it_matters": "The Court may treat unaddressed factual assertions as admitted or at least regard the reply as incomplete. The omission is especially risky because paragraphs 9 and 10 offer the Judgment Debtor an alternative security and jurisdiction-based case.",
+   "fix": "Insert separate replies: \"Paragraph 9: The alleged willingness to furnish a bank guarantee is noted. Any interim protection must, at minimum, require an unconditional, irrevocable and enforceable bank guarantee for the entire outstanding decretal amount, accrued interest and costs, with renewal until final disposal.\" \"Paragraph 10: Filing of Section 47 objections is admitted only to the extent borne out by the record. The objections do not operate as a stay and must be decided in accordance with Section 47 CPC.\" \"Paragraph 11: The allegations of bona fides and irreparable loss are denied for want of particulars; the Judgment Debtor must establish them by evidence.\"",
+   "fix_type": "insert_after",
+   "authorities": [
+    {
+     "handle": "S-f0f1c896a8",
+     "use": "Order VIII Rules 3 and 5 require specific denials and provide consequences for allegations not specifically denied."
+    },
+    {
+     "handle": "S-29bdbc7362",
+     "use": "Section 47 assigns execution, discharge and satisfaction questions to the executing Court but does not itself create an automatic stay."
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "severity": "important",
+   "document": "doc2",
+   "page": null,
+   "quote": "the judgment and decree dated 20.01.2026 in Com. O.S. No. 233/2025 stands and is executable",
+   "problem": "The decree particulars conflict with doc1, which identifies the decree as dated 22.01.2026 in Com. O.S. No. 233/2024. The conflict affects the identity of the decree under execution, the calculation of interest, the limitation history and the authenticity of the pleadings.",
+   "why_it_matters": "A wrong suit number or decree date in objections to execution is a serious credibility and record-consistency problem. It may also allow the Judgment Debtor to argue that the Decree Holder has not clearly identified the decree it seeks to execute.",
+   "fix": "Verify the certified decree and execution petition, then replace every reference in doc2 and doc1 with one consistent description: \"judgment and decree dated [correct date] in Com. O.S. No. [correct number/year].\" Add a short clarification if the execution record itself contains a clerical discrepancy.",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 8,
+   "severity": "important",
+   "document": "doc2",
+   "page": null,
+   "quote": "I.A. No. 4 dated 05.11.2026 moved by the Judgment Debtor",
+   "problem": "Doc1 bears the date 04.11.2026 and carries a filing stamp showing receipt on 04 NOV 2026, whereas doc2 describes the IA as dated 05.11.2026. The objections also refer to the drafts as handed in on 04.11.2026. The filing date and date of the application should be reconciled.",
+   "why_it_matters": "An incorrect date can affect whether the application preceded or followed deposit, the chronology of alleged compliance, and the Court's assessment of delay and bona fides.",
+   "fix": "Check the court filing stamp, IA index and certified copy. Use one date consistently. If the IA was signed on one date and filed on another, plead both accurately: \"signed on [date] and presented/received on [date].\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 9,
+   "severity": "important",
+   "document": "doc2",
+   "page": null,
+   "quote": "The plea founded on an arbitration clause in an agreement of 2021, and the reliance on Section 47 CPC, are not admitted and the Judgment Debtor must prove them.",
+   "problem": "The response is too conclusory. A plea that the decree is a nullity for inherent lack of jurisdiction cannot be answered merely by saying that the Judgment Debtor must prove it. Section 47 expressly requires the executing Court to determine questions relating to execution, discharge or satisfaction [sec:S-29bdbc7362]. A decree that is truly passed without inherent jurisdiction may be challenged at the execution stage [cite:J-cc8329d420], although the mere existence of an arbitration clause does not automatically establish that the civil court lacked jurisdiction, particularly if no timely Section 8 application or other procedural objection was pursued.",
+   "why_it_matters": "The present wording may appear to evade the jurisdiction issue and may prompt the Court to direct a focused inquiry before proceeding with coercive execution.",
+   "fix": "Replace with: \"The existence, applicability and legal effect of the alleged Distribution Agreement and arbitration clause are denied. The Judgment Debtor must establish the agreement, its applicability to the decretal claim, and the procedural basis on which the civil court allegedly lacked jurisdiction. Without prejudice, the Decree Holder submits that the pending Section 47 objections do not operate as a stay and that execution may continue subject to such protective direction as the Court considers necessary. The Judgment Debtor cannot convert an unproved contractual arbitration plea into an automatic nullity of the decree.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-29bdbc7362",
+     "use": "Section 47 gives the executing Court jurisdiction over execution, discharge and satisfaction questions."
+    },
+    {
+     "handle": "J-cc8329d420",
+     "use": "A decree passed by a court lacking inherent jurisdiction may be challenged even at execution or in collateral proceedings."
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "severity": "important",
+   "document": "doc2",
+   "page": null,
+   "quote": "The I.A. seeks once more what has already been considered and refused at earlier stages.",
+   "problem": "The pleading does not identify precisely which relief was refused, by which court, in which application, and whether the present application is based on a changed circumstance—the alleged lodging of 100% of the principal. The assertion therefore reads as a bare abuse-of-process allegation.",
+   "why_it_matters": "The Court may regard the submission as argumentative rather than evidentiary. A properly framed abuse-of-process case should rely on the exact orders and distinguish the earlier conditional relief from the present post-deposit request.",
+   "fix": "Replace with a precise chronology in a table stating: application/order number, date, relief sought, condition imposed, compliance or default, subsequent appellate order, and the changed circumstance now relied upon. Conclude: \"The later tender of principal does not cure the earlier default or justify the indefinite stay now sought; at most, it is a circumstance relevant to the terms of any limited protective order.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "J-0483f178d1",
+     "use": "Supports prompt and active control of execution proceedings and resistance to attempts that unnecessarily delay enforcement."
+    },
+    {
+     "handle": "J-448ba990e0",
+     "use": "Supports imposing appropriate security and conditions when execution is postponed, rather than treating stay as an automatic entitlement."
+    }
+   ]
+  }
+ ],
+ "handoff": null
+}

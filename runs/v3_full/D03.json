@@ -1,0 +1,238 @@
+{
+ "review_kind": "full",
+ "language": "english",
+ "verdict": "not_fit",
+ "summary": "The draft is not ready for filing in its present form. The underlying incident may support a consumer complaint, particularly for refund and compensation, but maintainability against OP-1 and OP-2 is vulnerable because the complainant did not place the order, the son made the payment, OP-2 denies that the shipment originated through its platform, and the draft does not adequately establish that either OP-1 or OP-2 sold the goods, provided a consumer service, or committed the pleaded unfair trade practice. The complaint also contains material contradictions with the legal notice regarding the incident date, notice date, amount paid, OP-2's corporate name and the relief amount. The prayer seeking an FIR must be deleted from the consumer complaint and pursued separately under the applicable criminal procedure. The District Commission is the correct level of forum on the stated consideration value because section 34 concerns the value of goods or services paid as consideration, not the aggregate compensation claimed [sec:S-22d723954a]. The complaint should be substantially corrected before filing.",
+ "answer": "On the present drafting, I would not advise filing it unchanged. The complaint is potentially maintainable, but its success is uncertain unless the payment evidence, delivery records, packaging evidence, call records, NCH material and proof connecting OP-1/OP-2 to the consignor are properly produced. The strongest immediate relief is refund of ₹1,149, reasonable compensation and costs against the party or parties shown to have collected the payment or supplied the delivery service. The claims for ₹5,00,000 compensation, ₹1,50,000 punitive damages, seller disclosure and joint-and-several liability require substantially stronger pleading and evidence. A corrected version could be made materially stronger, but no pleading can responsibly be guaranteed to score 10 out of 10.",
+ "score": null,
+ "side": {
+  "reviewed_for": "the complainant, Kotapati Venkata Ramana Rao",
+  "how": "from_document",
+  "other_side": "RapidRoute Logistics Private Limited, ShopKart Internet Private Limited/Services Private Limited and the alleged GLOWNIX seller",
+  "reason": "The complaint and legal notice are drafted in the complainant's name and seek relief against the named opposite parties."
+ },
+ "coverage": [
+  {
+   "document": "doc1",
+   "read": "full",
+   "pages_not_read": [],
+   "note": "The complete readable DOCX text, including the complaint, verification and supporting affidavit, was reviewed."
+  },
+  {
+   "document": "doc2",
+   "read": "full",
+   "pages_not_read": [],
+   "note": "The complete readable DOCX text of the legal notice was reviewed."
+  }
+ ],
+ "findings": [
+  {
+   "rank": 1,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "The Complainant had never placed any order on the ShopKart platform or anywhere else for any such product.",
+   "problem": "This admission creates a serious maintainability and merits vulnerability. The draft does not clearly plead which service the complainant personally hired or availed, or why payment by his son made the complainant the consumer. OP-2 can argue that there was no transaction with the complainant and no ShopKart order, which may result in dismissal against OP-2 and possibly OP-1 unless the case is framed around the delivery/payment service actually provided and the alleged representation at delivery.",
+   "why_it_matters": "The complaint cannot rely only on the fact that an unsolicited parcel was addressed to the complainant. It must establish a legally cognisable consumer transaction, beneficiary status or an unfair trade practice directed at the complainant. Without that pleading and evidence, the complaint may be held non-maintainable against one or more opposite parties.",
+   "fix": "Plead in the alternative that OP-1 provided and completed a paid COD delivery/payment-collection service at the complainant's premises; that the complainant was the intended recipient and person induced to part with consideration; that his son paid as his authorised family representative; and that the complaint is also filed under section 35(1)(a)(ii) for the unfair trade practice in relation to the delivered goods/service. Add the son as a co-complainant or obtain and file his affidavit and payment evidence. Do not state that the complainant bought the goods through ShopKart unless documentary evidence proves it.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-c5ede4fbb9",
+     "use": "Defines consumer, buyer, user and beneficiary of services."
+    },
+    {
+     "handle": "S-3b7f97a67c",
+     "use": "Provides who may file a complaint concerning goods, services and unfair trade practice."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "direct the Station House Officer, Arundelpet Police Station, Guntur, to register an FIR against OP-3 and the delivery associate for cheating and to investigate the matter;",
+   "problem": "A District Consumer Commission should not be asked to direct registration of an FIR or conduct a criminal investigation as a consumer relief. Section 39 lists consumer remedies such as refund, compensation, punitive damages, discontinuance of unfair trade practice and costs, and does not provide for directing police investigation [sec:S-25c38000fa]. Retaining this prayer creates a jurisdictional and maintainability objection to that relief.",
+   "why_it_matters": "The FIR prayer may be rejected as beyond the Commission's consumer jurisdiction and may distract from or prejudice the maintainable consumer claims. The criminal remedy must be pursued separately before the police or competent Magistrate under the applicable criminal procedure.",
+   "fix": "Delete prayer (e) entirely from the consumer complaint. Add only a factual statement that a cyber-crime or police report was lodged, without asking the Commission to supervise the investigation. Pursue the criminal remedy separately under the applicable criminal procedure.",
+   "fix_type": "delete",
+   "authorities": [
+    {
+     "handle": "S-25c38000fa",
+     "use": "Lists the principal consumer reliefs available from the District Commission."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "is the seller whose trade name “GLOWNIX” and address appear",
+   "problem": "OP-3 is not identified as a legal person, proprietor, partnership firm or company, and the notice in doc2 was returned with the endorsement “No such addressee”. The draft therefore does not presently identify a party capable of being properly served or bound by an order.",
+   "why_it_matters": "The Commission may be unable to effect service, adjudicate liability or enforce recovery against an unidentified seller. The complaint may proceed against identifiable opposite parties, but relief against OP-3 may become ineffective unless the seller is identified and impleaded.",
+   "fix": "Do not describe OP-3 as a known seller. Plead that the consignor/seller is presently unidentified and seek production or summons of the consignor, booking, payment and delivery records from OP-1 and OP-2. After identification, seek amendment and implead the correct person or entity.",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 4,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "The total claim in this complaint, including the refund of ₹1,149/-, compensation of ₹5,00,000/-, punitive damages of ₹1,50,000/- and costs of ₹12,000/-, amounts to ₹6,63,149/-",
+   "problem": "The jurisdiction paragraph is legally inaccurate. Section 34(1) uses the value of goods or services paid as consideration, not the total of refund, compensation, punitive damages and costs [sec:S-22d723954a]. The draft's reference to a ₹20,00,000 limit is outdated or unsupported. The District Commission nevertheless appears to be the correct level because the stated consideration is ₹1,149.",
+   "why_it_matters": "An incorrect jurisdictional statement can cause a filing objection and undermine the pleading, even though it is unlikely to defeat the complaint on the stated consideration value.",
+   "fix": "Replace paragraph 17 with: “The value of the goods/services paid as consideration is ₹1,149/-. Accordingly, this complaint falls within the pecuniary jurisdiction of the District Commission under section 34(1) of the Consumer Protection Act, 2019 [sec:S-22d723954a]. The compensation, punitive damages, interest and costs are consequential reliefs claimed in the complaint and are not the basis for calculating the value of the goods/services paid as consideration.”",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-22d723954a",
+     "use": "States the pecuniary and territorial jurisdiction tests under section 34."
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "The outer packaging carries the ShopKart logo, the ShopKart tape and a printed sticker “Delivered by RapidRoute for ShopKart”.",
+   "problem": "This proves, at most, an appearance of association. It does not by itself prove that OP-2 authorised the shipment, supplied the goods, controlled the consignor, received the money or provided the service. The draft converts packaging into a conclusion of legal liability despite OP-2's written denial.",
+   "why_it_matters": "OP-2 can contend that the branding was counterfeit or misused by an unknown fraudster. Without platform records, packaging provenance, payment-routing evidence or admissions, joint and several liability may fail against OP-2.",
+   "fix": "Recast the allegation as an evidentiary inference. Add particulars of the branding, airway bill, SMS sender ID, delivery message, QR/payment recipient and customer-care communications. Seek production of records showing whether the packaging, seller, delivery instruction or payment channel was connected with OP-2. Do not state that OP-2 permitted use of its branding unless evidence supports it.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-c5ede4fbb9",
+     "use": "Provides relevant statutory concepts concerning e-commerce, services and deficiency."
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "The Complainant claims compensation of ₹5,00,000/- on the following basis",
+   "problem": "The compensation claim is not tied to specific proved monetary loss, medical injury, documented expenditure or a reasoned assessment of inconvenience. Section 39 permits compensation for loss or injury due to negligence and punitive damages in appropriate circumstances, but a large amount is not automatic merely because the consumer is a senior citizen [sec:S-25c38000fa].",
+   "why_it_matters": "An exaggerated claim may appear speculative and reduce the prospect of receiving reasonable compensation. The Commission may award only proved or reasonably assessed compensation and costs.",
+   "fix": "Separate refund, documented expenses, reasonable compensation and punitive damages. Attach supporting records and either reduce the figure to a reasoned amount or provide a schedule explaining its calculation.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-25c38000fa",
+     "use": "Sets out compensation, punitive damages and costs as available statutory reliefs."
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "direct OP-1 and OP-2 to disclose to the Complainant and to this Hon’ble Commission the name, address, GSTIN and contact details of the consignor / seller",
+   "problem": "Disclosure is not expressly listed as an independent final relief in section 39, although relevant records may be sought during proceedings [sec:S-25c38000fa]. The prayer does not identify the procedural mechanism, precise records or basis for compelling OP-2, which denies involvement, to disclose a third party's details.",
+   "why_it_matters": "The prayer may be opposed as a discovery request disguised as final relief and may fail if the respondents do not possess the information.",
+   "fix": "Convert it into an interim/application-based request for preservation and production of specified records, including booking data, consignor KYC, pickup location, delivery-associate identity, device logs, QR/UPI beneficiary details, SMS records and tracking/GPS data. Retain final prayers for refund and compensation against the party proved responsible.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-25c38000fa",
+     "use": "Identifies the principal final reliefs available from the District Commission."
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "On 16.08.2026, at about 6:30 PM",
+   "problem": "The legal notice gives a different incident date, 14.08.2026, and amount, ₹1,194/-. The complaint gives 16.08.2026 and ₹1,149/-. The notice is dated 20-09-2026, while the complaint pleads 21.09.2026 as the notice date. These contradictions affect the identity of the transaction, amount of refund, evidence and cause-of-action pleading.",
+   "why_it_matters": "The opposite parties can allege that the complaint concerns a different parcel or is an afterthought. The amount contradiction directly affects the refund prayer and credibility.",
+   "fix": "Reconcile every date and amount against the original UPI statement, delivery SMS, airway-bill tracking, NCH docket, postal receipt and signed legal notice. Use one consistent set of particulars throughout the complaint, annexures and prayer.",
+   "fix_type": "action",
+   "authorities": []
+  },
+  {
+   "rank": 9,
+   "severity": "important",
+   "document": "doc2",
+   "page": null,
+   "quote": "ShopKart Internet Services Private Limited",
+   "problem": "The legal notice names a different corporate entity from the complaint, which names “SHOPKART INTERNET PRIVATE LIMITED”. A company-name mismatch can cause the notice to be treated as addressed to a different legal person and can complicate service, admissions and impleadment.",
+   "why_it_matters": "The notice's evidentiary value is weakened if the addressee is not the same legal entity sued in the complaint.",
+   "fix": "Verify the exact corporate name, registered office, CIN and authorised grievance-officer details. Use the identical legal name in the cause title, notice, postal receipt, e-mail, annexures and prayer. If the names refer to the same entity, plead and prove that fact; otherwise correct the cause title and serve the correct entity.",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 10,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "I, Kotapati Venkata Ramana Rao, the Complainant above named, do hereby verify that the contents of paragraphs 1 to 24",
+   "problem": "The complaint contains paragraphs 24A to 27, including the monetary basis, prayer, interim prayer, declaration, list of dates, witnesses and documents, but verification covers only paragraphs 1 to 24. It also does not distinguish personal knowledge from information supplied by the son or legal submissions.",
+   "why_it_matters": "Important factual assertions remain formally unverified, creating a procedural objection and weakening proof of payment, delivery and calls.",
+   "fix": "Replace the verification with one covering all factual paragraphs and distinguishing personal knowledge, information received from the son and legal submissions. Add a separate affidavit by the son. Correct “I know with the facts of the case” to “I am acquainted with the facts of the case.”",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 11,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "The contents of the parcel did not carry the name and address of the manufacturer or packer, the date of manufacture, the MRP or the net quantity",
+   "problem": "The draft asserts that these omissions automatically constitute an unfair trade practice without identifying the applicable packaging law, product category or evidence that each declaration was mandatory for these items.",
+   "why_it_matters": "An unsupported statutory conclusion may be attacked as vague and may distract from stronger allegations concerning unauthorised COD collection, false representation and deficient service.",
+   "fix": "Describe precisely what was absent from each item and packaging, preserve and photograph the original packaging, and identify the specific applicable provision after confirming the product category. Until then, plead the omission as evidence of deficient or deceptive supply rather than conclusively calling it an unfair trade practice.",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 12,
+   "severity": "minor",
+   "document": "doc1",
+   "page": null,
+   "quote": "18. Fee: As the value of the goods paid as consideration does not exceed ₹5,00,000/-, no fee is payable",
+   "problem": "The draft states a fee conclusion by reference to a ₹5,00,000 threshold without identifying the applicable fee notification or schedule. Section 35(2) requires the prescribed fee to accompany a complaint [sec:S-3b7f97a67c].",
+   "why_it_matters": "Non-payment or underpayment of the prescribed filing fee can result in a registry objection or delay.",
+   "fix": "Replace the paragraph with: “The prescribed filing fee, if any, shall be paid in the manner and amount applicable on the date of filing under the relevant rules and fee schedule.” Confirm the current Andhra Pradesh filing requirement before filing.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-3b7f97a67c",
+     "use": "Requires the prescribed fee to accompany the consumer complaint."
+    }
+   ]
+  },
+  {
+   "rank": 13,
+   "severity": "minor",
+   "document": "doc1",
+   "page": null,
+   "quote": "The Complainant declares that he has not filed any other complaint or proceeding",
+   "problem": "The declaration is too broad because the same document records a police-station approach, cyber-crime report and NCH grievance. The cyber-crime report is not included in the stated exception.",
+   "why_it_matters": "An opposite party may allege that the declaration is inaccurate or that parallel proceedings were concealed.",
+   "fix": "Replace it with: “No other consumer complaint or civil proceeding seeking the same relief has been filed. The complainant has, however, lodged the National Consumer Helpline grievance, the cyber-crime portal report and approached the police station, as disclosed in this complaint; none has adjudicated the consumer claims pleaded herein.”",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 14,
+   "severity": "minor",
+   "document": "doc2",
+   "page": null,
+   "quote": "collection of COD amount of ₹1,194/- for a parcel never ordered",
+   "problem": "The notice amount conflicts with the complaint's repeated amount of ₹1,149/-. The notice also demands ₹2,00,000 compensation and ₹5,000 notice cost, whereas the complaint claims ₹5,00,000 compensation, ₹1,50,000 punitive damages and ₹12,000 costs without explaining the change.",
+   "why_it_matters": "The respondents can use the inconsistent demand to challenge the underlying transaction and the reasonableness of the later claim.",
+   "fix": "Correct the notice if it has not been dispatched. If already dispatched, plead an explanation supported by the original UPI and delivery records, and explain why the compensation and cost figures were revised. Include a clear schedule separating refund, compensation, punitive damages and costs.",
+   "fix_type": "action",
+   "authorities": []
+  }
+ ],
+ "handoff": null
+}

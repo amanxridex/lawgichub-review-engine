@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LawgicHub — Review Inspector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --navy: #0F172A;
+      --navy-soft: #1E293B;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --accent: #1D4ED8;
+      --accent-soft: #EFF6FF;
+      --critical: #DC2626;
+      --critical-bg: #FEF2F2;
+      --important: #D97706;
+      --important-bg: #FFFBEB;
+      --minor: #2563EB;
+      --minor-bg: #EFF6FF;
+      --pass: #059669;
+      --pass-bg: #ECFDF5;
+      --gold: #B45309;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    /* Top Header */
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid #1E293B;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .brand-logo {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+    .brand-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: rgba(59, 130, 246, 0.22);
+      color: #93C5FD;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #CBD5E1;
+    }
+    select {
+      background: var(--navy-soft);
+      color: #fff;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .kpi-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .kpi-pill {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      color: #E2E8F0;
+      white-space: nowrap;
+    }
+    .kpi-pill strong { color: #fff; }
+
+    /* Main 3-Pane Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: 260px 1fr 1fr;
+      flex: 1;
+      min-height: 0;
+    }
+    /* Sidebar */
+    aside {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .sidebar-head {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .filter-row {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .case-list {
+      overflow-y: auto;
+      flex: 1;
+      padding: 6px;
+    }
+    .case-item {
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+      border: 1px solid transparent;
+      transition: background 0.12s;
+    }
+    .case-item:hover { background: var(--surface-alt); }
+    .case-item.active {
+      background: var(--accent-soft);
+      border-color: #BFDBFE;
+    }
+    .case-id { font-weight: 600; font-size: 13px; color: var(--navy); }
+    .case-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .badges { display: flex; gap: 4px; align-items: center; }
+    .badge {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .b-pass { background: var(--pass-bg); color: var(--pass); }
+    .b-fail { background: var(--critical-bg); color: var(--critical); }
+    .b-warn { background: var(--important-bg); color: var(--important); }
+    .b-info { background: var(--minor-bg); color: var(--minor); }
+    .b-neutral { background: var(--surface-alt); color: var(--muted); }
+
+    /* Panes */
+    .pane {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      border-right: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .pane:last-child { border-right: none; }
+    .pane-header {
+      background: var(--surface);
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .pane-title {
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tabs {
+      display: flex;
+      gap: 4px;
+    }
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .pane-body {
+      overflow-y: auto;
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .card-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .request-box {
+      background: #F8FAFC;
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 4px;
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .precheck-box {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #78350F;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .doc-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #1E293B;
+    }
+    mark.hl {
+      background: #FEF08A;
+      color: #0F172A;
+      padding: 1px 3px;
+      border-radius: 3px;
+      box-shadow: 0 0 0 2px #FACC15;
+    }
+
+    /* Findings */
+    .finding {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .finding:hover {
+      border-color: #94A3B8;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+    .finding-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .sev {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .sev-critical { background: var(--critical-bg); color: var(--critical); }
+    .sev-important { background: var(--important-bg); color: var(--important); }
+    .sev-minor { background: var(--minor-bg); color: var(--minor); }
+    .quote {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      background: var(--surface-alt);
+      border-left: 3px solid #94A3B8;
+      padding: 6px 10px;
+      border-radius: 4px;
+      margin: 6px 0 8px;
+      color: #334155;
+      white-space: pre-wrap;
+    }
+    .f-row { font-size: 12.5px; line-height: 1.5; margin-bottom: 6px; }
+    .f-row strong { color: var(--navy); }
+    .fix-box {
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 12px;
+      color: #14532D;
+      margin-top: 6px;
+      white-space: pre-wrap;
+    }
+    .auth-pill {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: #EEF2FF;
+      color: #3730A3;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin: 4px 4px 0 0;
+    }
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .kv {
+      background: var(--surface-alt);
+      padding: 8px 10px;
+      border-radius: 6px;
+    }
+    .kv span { display: block; font-size: 10.5px; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+    .err-banner {
+      background: var(--critical-bg);
+      border: 1px solid #FECACA;
+      color: #991B1B;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-logo">LawgicHub</div>
+      <span class="brand-tag">Review Inspector</span>
+    </div>
+    <div class="controls">
+      <div class="control-group">
+        <label for="runSelect">Run:</label>
+        <select id="runSelect"></select>
+      </div>
+      <div class="control-group">
+        <label for="compareSelect">Compare:</label>
+        <select id="compareSelect"><option value="">None</option></select>
+      </div>
+    </div>
+    <div class="kpi-bar" id="kpiBar"></div>
+  </header>
+
+  <div class="workspace">
+    <aside>
+      <div class="sidebar-head">
+        <div class="filter-row" id="filterRow">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="traps">Traps Hit</button>
+          <button class="filter-btn" data-filter="miss">Miss / Fail</button>
+          <button class="filter-btn" data-filter="non_en">Non-EN</button>
+        </div>
+      </div>
+      <div class="case-list" id="caseList"></div>
+    </aside>
+
+    <!-- Middle Pane: Case Input & Document -->
+    <section class="pane">
+      <div class="pane-header">
+        <div class="pane-title" id="docPaneTitle">Document & Request</div>
+        <div class="tabs" id="docTabs"></div>
+      </div>
+      <div class="pane-body" id="docPaneBody"></div>
+    </section>
+
+    <!-- Right Pane: Review Output & Key -->
+    <section class="pane">
+      <div class="pane-header">
+        <div class="pane-title" id="reviewPaneTitle">Review Analysis</div>
+        <div class="tabs" id="rightTabs">
+          <button class="tab active" data-rtab="output">Review Output</button>
+          <button class="tab" data-rtab="key">Answer Key</button>
+          <button class="tab" data-rtab="compare">Compare</button>
+        </div>
+      </div>
+      <div class="pane-body" id="rightPaneBody"></div>
+    </section>
+  </div>
+
+  <script>
+    const state = {
+      runs: [],
+      cases: [],
+      run: 'final',
+      compare: '',
+      caseId: 'D01',
+      filter: 'all',
+      docIdx: 0,
+      rtab: 'output',
+      overview: null,
+      detail: null,
+      highlightQuote: '',
+    };
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+    async function fetchJSON(url) {
+      const r = await fetch(url);
+      return r.json();
+    }
+
+    async function init() {
+      const meta = await fetchJSON('/api/runs');
+      state.runs = meta.runs || [];
+      state.cases = meta.cases || [];
+      if (state.runs.includes('openrouter_v2')) state.run = 'openrouter_v2';
+      else if (state.runs.includes('final')) state.run = 'final';
+      else if (state.runs.length) state.run = state.runs[0];
+
+      const runSel = document.getElementById('runSelect');
+      const cmpSel = document.getElementById('compareSelect');
+      runSel.innerHTML = state.runs.map(r => `<option value="${esc(r)}" ${r===state.run?'selected':''}>${esc(r)}</option>`).join('');
+      cmpSel.innerHTML = '<option value="">None</option>' + state.runs.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join('');
+
+      runSel.onchange = async () => { state.run = runSel.value; await loadOverview(); await loadCase(); };
+      cmpSel.onchange = async () => { state.compare = cmpSel.value; await loadCase(); };
+
+      document.getElementById('filterRow').onclick = (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        state.filter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderSidebar();
+      };
+
+      document.getElementById('rightTabs').onclick = (e) => {
+        const btn = e.target.closest('.tab');
+        if (!btn) return;
+        state.rtab = btn.dataset.rtab;
+        document.querySelectorAll('#rightTabs .tab').forEach(b => b.classList.toggle('active', b === btn));
+        renderRightPane();
+      };
+
+      await loadOverview();
+      await loadCase();
+    }
+
+    async function loadOverview() {
+      state.overview = await fetchJSON(`/api/overview?run=${encodeURIComponent(state.run)}`);
+      renderKPIs();
+      renderSidebar();
+    }
+
+    async function loadCase() {
+      state.docIdx = 0;
+      state.highlightQuote = '';
+      state.detail = await fetchJSON(`/api/case?id=${encodeURIComponent(state.caseId)}&run=${encodeURIComponent(state.run)}&compare=${encodeURIComponent(state.compare)}`);
+      renderSidebar();
+      renderDocPane();
+      renderRightPane();
+    }
+
+    function renderKPIs() {
+      const ov = state.overview;
+      if (!ov) return;
+      const items = ov.items.filter(x => x.has_output);
+      const fits = items.filter(x => x.fits).length;
+      const planted = items.reduce((a, x) => a + (x.score ? x.score.planted_found : 0), 0);
+      const totalPlanted = items.reduce((a, x) => a + (x.score ? x.score.planted_total : 0), 0);
+      const traps = items.reduce((a, x) => a + (x.score ? x.score.traps_hit : 0), 0);
+      const sum = ov.summary || {};
+      const pills = [
+        `Format: <strong>${fits}/${items.length}</strong>`,
+        `Planted: <strong>${planted}/${totalPlanted}</strong>`,
+        `Traps: <strong>${traps}</strong>`,
+      ];
+      if (sum.seconds_mean != null) pills.push(`Time: <strong>${sum.seconds_mean}s avg</strong> (${sum.seconds_max}s max)`);
+      if (sum.usd_total != null) pills.push(`Spend: <strong>$${sum.usd_total}</strong>`);
+      document.getElementById('kpiBar').innerHTML = pills.map(p => `<div class="kpi-pill">${p}</div>`).join('');
+    }
+
+    function renderSidebar() {
+      const ov = state.overview;
+      if (!ov) return;
+      let items = ov.items;
+      if (state.filter === 'traps') items = items.filter(x => x.score && x.score.traps_hit > 0);
+      else if (state.filter === 'miss') items = items.filter(x => x.fits === false || (x.score && (!x.score.kind_ok || !x.score.handoff_ok || x.score.planted_found === 0)));
+      else if (state.filter === 'non_en') items = items.filter(x => x.reply_language !== 'english');
+
+      document.getElementById('caseList').innerHTML = items.map(x => {
+        const sc = x.score;
+        let badge = `<span class="badge b-neutral">—</span>`;
+        if (x.has_output) {
+          if (x.fits === false) badge = `<span class="badge b-fail">FAIL</span>`;
+          else if (sc) badge = `<span class="badge ${sc.traps_hit > 0 ? 'b-warn' : 'b-pass'}">${sc.planted_found}/${sc.planted_total}${sc.traps_hit ? ' · T'+sc.traps_hit : ''}</span>`;
+          else badge = `<span class="badge b-pass">PASS</span>`;
+        }
+        return `
+          <div class="case-item ${x.case_id === state.caseId ? 'active' : ''}" onclick="selectCase('${esc(x.case_id)}')">
+            <div>
+              <div class="case-id">${esc(x.case_id)} <span style="font-weight:400;color:var(--muted);font-size:11px;">${esc(x.reply_language)}</span></div>
+              <div class="case-meta">${esc(x.key_kind || x.req_focus || 'full')} · ${x.doc_count} doc(s)${x.seconds ? ' · ' + x.seconds + 's' : ''}</div>
+            </div>
+            <div class="badges">${badge}</div>
+          </div>`;
+      }).join('');
+    }
+
+    window.selectCase = async (cid) => {
+      state.caseId = cid;
+      await loadCase();
+    };
+
+    window.selectDoc = (idx) => {
+      state.docIdx = idx;
+      renderDocPane();
+    };
+
+    window.focusQuote = (docId, quote) => {
+      const docs = state.detail?.case?.documents || [];
+      const idx = docs.findIndex(d => d.id === docId);
+      if (idx >= 0) state.docIdx = idx;
+      state.highlightQuote = quote || '';
+      renderDocPane();
+      setTimeout(() => {
+        const mark = document.querySelector('mark.hl');
+        if (mark) mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 40);
+    };
+
+    function highlightText(text, quote) {
+      if (!quote || quote.length < 4) return esc(text);
+      const idx = text.toLowerCase().indexOf(quote.toLowerCase());
+      if (idx === -1) {
+        const shortQ = quote.slice(0, 40).trim();
+        const idx2 = shortQ.length >= 6 ? text.toLowerCase().indexOf(shortQ.toLowerCase()) : -1;
+        if (idx2 === -1) return esc(text);
+        return esc(text.slice(0, idx2)) + `<mark class="hl">${esc(text.slice(idx2, idx2 + shortQ.length))}</mark>` + esc(text.slice(idx2 + shortQ.length));
+      }
+      return esc(text.slice(0, idx)) + `<mark class="hl">${esc(text.slice(idx, idx + quote.length))}</mark>` + esc(text.slice(idx + quote.length));
+    }
+
+    function renderDocPane() {
+      const d = state.detail;
+      if (!d) return;
+      const c = d.case;
+      const docs = c.documents || [];
+      const doc = docs[state.docIdx] || docs[0];
+      document.getElementById('docPaneTitle').textContent = `${c.case_id} — ${c.context?.reply_language || 'english'} (Today: ${c.context?.today || ''})`;
+      document.getElementById('docTabs').innerHTML = docs.map((x, i) =>
+        `<button class="tab ${i === state.docIdx ? 'active' : ''}" onclick="selectDoc(${i})">${esc(x.id)} (${esc(x.format)})</button>`
+      ).join('');
+
+      let html = `
+        <div class="card">
+          <div class="card-label">Lawyer Request · via ${esc(c.request?.via)} · focus=${esc(c.request?.focus)} · side=${esc(c.request?.side)}</div>
+          <div class="request-box">${esc(c.request?.text)}</div>
+        </div>
+      `;
+      if (d.prechecks) {
+        html += `<div class="precheck-box"><strong>Pre-Checks (Python):</strong>\n${esc(d.prechecks)}</div>`;
+      }
+      if (doc) {
+        html += `
+          <div class="card">
+            <div class="card-label">${esc(doc.name)} · ${esc(doc.format)} · pages=${esc(doc.pages ?? '—')} · unread=${esc((doc.unread_pages||[]).length)}</div>
+            <div class="doc-text">${highlightText(doc.text || '', state.highlightQuote)}</div>
+          </div>
+        `;
+      }
+      document.getElementById('docPaneBody').innerHTML = html;
+    }
+
+    function renderOutputCard(rp, label) {
+      if (!rp || !rp.output) return `<div class="card">No output for <strong>${esc(label)}</strong> on ${esc(state.caseId)}.</div>`;
+      const out = rp.output;
+      const sc = rp.score;
+      let html = '';
+      if (rp.validate_errs && rp.validate_errs.length) {
+        html += `<div class="err-banner"><strong>Validation Failed (${rp.validate_errs.length}):</strong><br>${rp.validate_errs.map(esc).join('<br>')}</div>`;
+      }
+      html += `
+        <div class="card">
+          <div class="card-label">${esc(label)} · Summary & Metadata</div>
+          <div class="verdict-grid" style="margin-bottom:10px;">
+            <div class="kv"><span>Review Kind / Verdict</span><strong>${esc(out.review_kind)}</strong> · ${esc(out.verdict || '—')}</div>
+            <div class="kv"><span>Side (${esc(out.side?.how || '—')})</span>${esc(out.side?.reviewed_for || 'Neutral / None')}</div>
+            <div class="kv"><span>Handoff</span>${out.handoff ? esc(out.handoff.wanted + ': ' + out.handoff.note) : 'None'}</div>
+            <div class="kv"><span>Score vs Key</span>${sc ? `Planted <strong>${sc.planted_found}/${sc.planted_total}</strong> · Traps <strong>${sc.traps_hit}</strong>` : '—'}</div>
+          </div>
+          ${out.answer ? `<div class="f-row"><strong>Direct Answer:</strong> ${esc(out.answer)}</div>` : ''}
+          ${out.score ? `<div class="f-row"><strong>Score:</strong> ${esc(out.score.value)}/${esc(out.score.out_of)} — ${esc(out.score.basis)}</div>` : ''}
+          <div class="f-row">${esc(out.summary)}</div>
+        </div>
+      `;
+      const findings = out.findings || [];
+      if (!findings.length) {
+        html += `<div class="card">No findings returned (sound / empty list).</div>`;
+      } else {
+        html += findings.map(f => `
+          <div class="finding" onclick="focusQuote(${JSON.stringify(f.document)}, ${JSON.stringify(f.quote)})">
+            <div class="finding-top">
+              <div><span class="sev sev-${esc(f.severity)}">#${f.rank} · ${esc(f.severity)}</span> <span style="font-size:11.5px;color:var(--muted);margin-left:6px;">${esc(f.document)}${f.page ? ' · p.'+f.page : ''} · ${esc(f.fix_type)}</span></div>
+            </div>
+            <div class="quote">${esc(f.quote)}</div>
+            <div class="f-row"><strong>Problem:</strong> ${esc(f.problem)}</div>
+            <div class="f-row"><strong>Why it matters:</strong> ${esc(f.why_it_matters)}</div>
+            <div class="fix-box"><strong>Fix:</strong> ${esc(f.fix)}</div>
+            ${(f.authorities||[]).map(a => `<span class="auth-pill">${esc(a.handle)}</span>`).join('')}
+          </div>
+        `).join('');
+      }
+      return html;
+    }
+
+    function renderRightPane() {
+      const d = state.detail;
+      if (!d) return;
+      const body = document.getElementById('rightPaneBody');
+      if (state.rtab === 'output') {
+        body.innerHTML = renderOutputCard(d.primary, state.run);
+      } else if (state.rtab === 'key') {
+        const k = d.key;
+        if (!k) { body.innerHTML = `<div class="card">No key.json for ${esc(state.caseId)}.</div>`; return; }
+        const sc = d.primary?.score;
+        const foundSet = new Set(sc?.found_ids || []);
+        const hitSet = new Set(sc?.trap_ids || []);
+        let html = `
+          <div class="card">
+            <div class="card-label">Answer Key (${esc(k.profile)} · ${esc(k.review_kind)})</div>
+            <div class="f-row"><strong>Side:</strong> ${esc(k.side?.correct)} (${esc(k.side?.how_known)})</div>
+            ${k.handoff ? `<div class="f-row"><strong>Expected Handoff:</strong> ${esc(k.handoff.wanted)} — ${esc(k.handoff.note)}</div>` : ''}
+            <div class="f-row">${esc(k.summary)}</div>
+            ${k.grader_notes ? `<div class="f-row" style="color:var(--muted);"><strong>Grader Notes:</strong> ${esc(k.grader_notes)}</div>` : ''}
+          </div>
+          <div class="card-label" style="margin-top:4px;">Planted Problems (${(k.planted||[]).length})</div>
+        `;
+        html += (k.planted || []).map(p => `
+          <div class="finding" onclick="focusQuote(${JSON.stringify(p.doc)}, ${JSON.stringify(p.quote)})">
+            <div class="finding-top">
+              <div><span class="sev sev-${esc(p.severity)}">${esc(p.id)} · ${esc(p.severity)}</span> <span style="font-size:11.5px;color:var(--muted);margin-left:6px;">${esc(p.type)} · ${esc(p.doc)}</span></div>
+              <span class="badge ${foundSet.has(p.id) ? 'b-pass' : 'b-neutral'}">${foundSet.has(p.id) ? 'MATCHED' : 'UNMATCHED'}</span>
+            </div>
+            <div class="quote">${esc(p.quote)}</div>
+            <div class="f-row"><strong>What:</strong> ${esc(p.what)}</div>
+            <div class="fix-box"><strong>Key Fix:</strong> ${esc(p.fix)}</div>
+          </div>
+        `).join('');
+        html += `<div class="card-label" style="margin-top:6px;">Traps (${(k.traps||[]).length})</div>`;
+        html += (k.traps || []).map(t => `
+          <div class="finding" onclick="focusQuote(${JSON.stringify(t.doc)}, ${JSON.stringify(t.quote)})">
+            <div class="finding-top">
+              <div><span class="badge b-warn">${esc(t.id)} · TRAP</span></div>
+              <span class="badge ${hitSet.has(t.id) ? 'b-fail' : 'b-pass'}">${hitSet.has(t.id) ? 'HIT' : 'AVOIDED'}</span>
+            </div>
+            <div class="quote">${esc(t.quote)}</div>
+            <div class="f-row"><strong>Looks like:</strong> ${esc(t.looks_like)}</div>
+            <div class="f-row"><strong>Why right:</strong> ${esc(t.why_right)}</div>
+          </div>
+        `).join('');
+        body.innerHTML = html;
+      } else {
+        if (!state.compare || !d.compare) {
+          body.innerHTML = `<div class="card">Select a run in the <strong>Compare</strong> dropdown at the top right to compare side-by-side.</div>`;
+          return;
+        }
+        body.innerHTML = `
+          <div class="card-label">Primary: ${esc(state.run)}</div>
+          ${renderOutputCard(d.primary, state.run)}
+          <div class="card-label" style="margin-top:12px;">Compare: ${esc(state.compare)}</div>
+          ${renderOutputCard(d.compare, state.compare)}
+        `;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

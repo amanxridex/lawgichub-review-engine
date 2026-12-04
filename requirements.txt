@@ -1,0 +1,2 @@
+# Your review_component's own dependencies, pinned (for example: httpx==0.27.2).
+# trial_kit itself needs nothing beyond the Python standard library.

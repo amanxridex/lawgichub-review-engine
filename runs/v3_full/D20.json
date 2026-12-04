@@ -1,0 +1,127 @@
+{
+ "review_kind": "full",
+ "language": "english",
+ "verdict": "not_fit",
+ "summary": "This draft is not ready for filing. The two principal defects are that Hanamkonda jurisdiction is presently pleaded only on the husband's residence, which is not an independent ground under Section 19 of the Hindu Marriage Act [sec:S-6c04f6b797], and the desertion ground is premature because the alleged separation began on 18 August 2025 but the petition is stated to be of 2026. Section 13(1)(ib) requires continuous desertion for at least two years immediately preceding presentation [sec:S-dd68fa2483]. The draft also contains a material address inconsistency, an unparticularised cruelty conclusion, and an imprecise electronic-evidence pleading.",
+ "answer": null,
+ "score": null,
+ "side": {
+  "reviewed_for": "Gaddam Sai Charan, the petitioner-husband",
+  "how": "from_document",
+  "other_side": "Gaddam Harika, the respondent-wife",
+  "reason": "The document is a petition presented by Gaddam Sai Charan as petitioner and seeks divorce against Gaddam Harika."
+ },
+ "coverage": [
+  {
+   "document": "doc1",
+   "read": "full",
+   "pages_not_read": [],
+   "note": "The complete readable draft petition, prayer and verification were reviewed."
+  }
+ ],
+ "findings": [
+  {
+   "rank": 1,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "Jurisdiction lies with this Hon'ble Court under Section 19 of the Act because the Petitioner resides within its territorial limits on the date of presentation of this petition.",
+   "problem": "This pleads the husband's residence as the sole basis for jurisdiction. Section 19 permits presentation where the marriage was solemnised, where the respondent resides, or where the parties last resided together; the petitioner's residence alone is available only in the limited circumstances in Section 19(iv), which are not pleaded here. The special residence clause in Section 19(iiia) applies where the wife is the petitioner, not where the husband is the petitioner [sec:S-6c04f6b797]. On the pleaded facts, the identified connecting places are Karimnagar, Khammam and Hyderabad, not Hanamkonda. The petition may therefore be returned or dismissed for want of territorial jurisdiction.",
+   "why_it_matters": "A petition filed before a court lacking territorial jurisdiction cannot proceed on the merits unless a valid jurisdictional connection is pleaded and established.",
+   "fix": "Replace paragraph 2 with a jurisdiction pleading based on a legally available connection, for example: \"The marriage was solemnised at Karimnagar and the parties last resided together at Flat 12B, Lake View Towers, Kondapur, Hyderabad. The Respondent presently resides at Khammam. This petition is presented before the competent Family Court having territorial jurisdiction under Section 19 of the Hindu Marriage Act, 1955.\" If Hanamkonda is to be retained, plead and establish an additional statutory basis actually available under Section 19; the Petitioner's residence alone is insufficient.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-6c04f6b797",
+     "use": "Section 19 exhaustively identifies the territorial venues for a Hindu Marriage Act petition and does not generally permit a husband to sue merely at his own residence."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "On 18 August 2025, after a quarrel, the Respondent left the matrimonial home",
+   "problem": "The petition is identified as an O.P. of 2026, but the alleged desertion commenced only on 18 August 2025. Section 13(1)(ib) requires desertion for a continuous period of not less than two years immediately preceding presentation of the petition [sec:S-dd68fa2483]. The two-year period would expire on 18 August 2027, so the desertion ground is premature for a 2026 filing.",
+   "why_it_matters": "The desertion ground is presently unavailable and can be rejected even if the other ingredients of desertion are proved. The later events pleaded in October and December 2025 do not complete the statutory two-year period.",
+   "fix": "Delete Section 13(1)(ib) from the title, pleadings and prayer for a 2026 filing, unless the petition is presented on or after 18 August 2027. Alternatively, defer filing on desertion until the statutory period is complete and update the facts as at the actual presentation date.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-dd68fa2483",
+     "use": "Section 13(1)(ib) expressly requires continuous desertion for not less than two years immediately preceding presentation of the petition."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "D/o Gaddam Venkateshwarlu, aged about 28 years, residing at Flat",
+   "problem": "The cause title states that the respondent resides at the petitioner's Hanamkonda address, whereas paragraph 2 states that she presently lives with her parents at Khammam. This inconsistency affects service, the respondent's pleaded residence, and the jurisdiction analysis under Section 19 [sec:S-6c04f6b797].",
+   "why_it_matters": "The respondent may challenge the pleading as factually unreliable and may dispute service or territorial jurisdiction. The court also needs a usable address for issuing notice.",
+   "fix": "Replace the respondent's cause-title address with her complete present address at Khammam, if known. If the Hanamkonda address is retained for service, state expressly that it is an alternate or last-known address and separately plead her present residence and the factual basis for jurisdiction.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-6c04f6b797",
+     "use": "Section 19 makes the respondent's residence at the time of presentation one of the relevant jurisdictional facts."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "Her conduct was not a stray quarrel but a continuing course of behaviour that made normal married life impossible.",
+   "problem": "This is a conclusion rather than a particularised factual pleading. It does not identify the acts said to make cohabitation impossible, their dates, frequency, context, or the precise mental injury alleged. The later references to accusations and office calls should be integrated into a chronological cruelty case rather than left as broad conclusions.",
+   "why_it_matters": "The court assesses cruelty from proved facts and their cumulative effect, not from the petitioner's bare legal conclusion. Overbroad language also creates cross-examination and credibility risks.",
+   "fix": "Replace the conclusion with a chronological statement of the specific acts, for example: \"Between [month/year] and [month/year], on [dates], at [places], the Respondent [set out exact conduct]. On [date], she contacted [office manager/name] and stated [exact words], in the presence of [witness]. These acts caused [specific consequence].\" Use only facts that can be proved.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-dd68fa2483",
+     "use": "Section 13(1)(ia) requires the pleaded conduct to establish treatment with cruelty, rather than merely asserting that the marriage became impossible."
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "The Petitioner has preserved the CCTV footage, audio recordings, messages",
+   "problem": "The electronic-evidence pleading is too indefinite and does not reflect the statutory requirement that the certificate accompany the electronic record each time it is submitted for admission. Section 63(4) of the Bharatiya Sakshya Adhiniyam, 2023 requires a certificate identifying the record, describing its production, giving device particulars and addressing the statutory conditions [sec:S-69311b2135].",
+   "why_it_matters": "The respondent may object to admissibility or authenticity of the CCTV, audio and message evidence, particularly where the source devices, extraction method and certificate are not identified.",
+   "fix": "Replace the sentence with: \"The Petitioner will rely on the CCTV footage, audio recordings and electronic messages identified in the pleadings. At each instance when an electronic record is tendered, it will be accompanied by the certificate required under Section 63(4) of the Bharatiya Sakshya Adhiniyam, 2023, identifying the record, the device or system from which it was produced, the manner of production and the matters required by Section 63(2). The Petitioner will also preserve the source devices and original files for production as directed by the Court.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-69311b2135",
+     "use": "Section 63 sets out the admissibility conditions and the certificate particulars for electronic records."
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "severity": "minor",
+   "document": "doc1",
+   "page": null,
+   "quote": "I, Gaddam Sai Charan, the Petitioner, verify that the contents of paragraphs 1 to 17 above are true and correct to my knowledge and belief, and that nothing material has been concealed.",
+   "problem": "The verification does not distinguish which statements are within the petitioner's personal knowledge and which are based on information or belief, nor does it identify the source of information or belief. The prescribed verification approach for pleadings requires that distinction; the returned CPC material identifies this requirement under Order VI Rule 15 [sec:S-81ca4a9ee9].",
+   "why_it_matters": "A non-specific verification can invite an objection to the pleading and weakens accountability for allegations based on statements of relatives, elders, CCTV operators or other witnesses.",
+   "fix": "Replace the verification with: \"I, Gaddam Sai Charan, the Petitioner, verify that paragraphs [identify paragraphs] are true to my personal knowledge, paragraphs [identify paragraphs] are based on records and information received from [source], which I believe to be true, and the legal submissions are based on advice received and believed to be correct. No material fact has been concealed.\" Add the required supporting affidavit in the form prescribed by the applicable Family Court rules.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-81ca4a9ee9",
+     "use": "The CPC Order VI material identifies the requirement to distinguish personal knowledge from information or belief in verification and to support pleadings by affidavit."
+    }
+   ]
+  }
+ ],
+ "handoff": null
+}

@@ -1,0 +1,172 @@
+{
+ "review_kind": "full",
+ "language": "english",
+ "verdict": "not_fit",
+ "summary": "The draft is not ready for filing. The principal risks are an inadequately pleaded territorial jurisdiction, serious undervaluation despite stating a share value of approximately ₹14,40,000/-, a limitation-dangerous statement that the cause of action first arose in 1996 and 2005, possible statutory-company-law forum issues, an overstatement of the legal effect of the succession certificate, and the absence of verification at the foot of the plaint. The annexure numbering is also internally inconsistent.",
+ "answer": null,
+ "score": null,
+ "side": {
+  "reviewed_for": "Plaintiffs, namely Ms. Meenakshi Bhatia and Mr. Rohan Bhatia",
+  "how": "from_document",
+  "other_side": "Defendants, including Sutlej Polytex Ltd., the alleged purchasers, the Registrar and Share Transfer Agent, and the Investor Education and Protection Fund Authority",
+  "reason": "The document is a plaint filed by the two named plaintiffs seeking declarations, injunctions, and transmission of shares."
+ },
+ "coverage": [
+  {
+   "document": "doc1",
+   "read": "full",
+   "pages_not_read": [],
+   "note": "The complete supplied draft was reviewed, including the index, memo of parties, plaint, prayers, and both affidavits."
+  }
+ ],
+ "findings": [
+  {
+   "rank": 1,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "That this Hon'ble Court has territorial jurisdiction to try this suit, as both the Plaintiffs reside within the jurisdiction of this Hon'ble Court and the succession certificate was granted by a court at Saket.",
+   "problem": "The pleaded jurisdictional facts do not, by themselves, establish that the South-East District Court has territorial jurisdiction. Plaintiff residence alone is not a basis under CPC section 20, and the grant of a succession certificate at Saket does not automatically make the later share-transmission dispute a cause of action arising there. The company and the Registrar are shown at Kolkata, while Defendants 2 and 3 are shown at Pitampura, outside the stated South-East District jurisdiction. This exposes the plaint to an objection regarding territorial jurisdiction and possible return of the plaint.",
+   "why_it_matters": "The suit may be filed in the wrong territorial forum, causing return of the plaint, delay, and potentially adverse limitation consequences if the filing date is lost.",
+   "fix": "Replace paragraph 12 with a fact-specific jurisdiction pleading identifying the precise act or refusal that occurred within South-East Delhi, including the place of receipt or processing of the relevant request if factually correct. If no such fact exists, file before the competent forum or plead the legally available leave and jurisdictional basis against the non-resident defendants.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-d83a49d337",
+     "use": "CPC section 20 identifies defendant residence, business, or the place where the cause of action wholly or partly arose as the relevant territorial bases."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "That the suit is valued for the purposes of court fee and jurisdiction at ₹200/- for the relief of declaration, ₹130/- for the relief of permanent injunction and ₹130/- for the relief of mandatory injunction",
+   "problem": "The plaint itself values the shares at approximately ₹14,40,000/- but values the substantive reliefs at an aggregate of only ₹460/-. The declaration is accompanied by consequential relief concerning identifiable shares with a stated market value. The present valuation appears arbitrary and risks an objection for undervaluation and deficient court fee, as well as a challenge to pecuniary jurisdiction.",
+   "why_it_matters": "The court may require correction of valuation and payment of deficit court fee; failure to cure the defect can prevent the plaint from proceeding and may result in rejection or return under the applicable procedural law.",
+   "fix": "Recalculate the valuation of the declaration with consequential relief and the injunction reliefs under the applicable Delhi court-fee and valuation provisions, state the resulting valuation for court fee and jurisdiction, and insert the exact court fee paid after computation.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-21ebcabbb1",
+     "use": "Court Fees Act section 7 provides the valuation framework applicable to the reliefs claimed; the valuation must correspond to the subject matter and consequential relief claimed."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "That the cause of action first arose in 1996, when the shares were allotted to late Shri Harish Chander Bhatia, and again in 2005, when Defendants No. 2 and 3 claim to have bought them.",
+   "problem": "This pleading expressly places the first accrual of the declaration claim in 1996 and again in 2005, although the suit is proposed in October 2026. For an ordinary declaration, the limitation period is three years from when the right to sue first accrues. The paragraph therefore creates a limitation admission on the face of the plaint, even though the operative disputes appear to concern the later objection and refusal to transmit.",
+   "why_it_matters": "The defendants may seek rejection of the plaint as time-barred, and the court may treat the plaintiffs' own pleaded dates as starting points for limitation. A plaint showing on its face that the declaration claim accrued more than three years before filing may be rejected under Order VII Rule 11(d) unless a legally sustainable later accrual is pleaded.",
+   "fix": "Delete the references to allotment in 1996 and the alleged purchase in 2005 as standalone accrual dates. Plead the precise date on which the plaintiffs first learned of the adverse claim, the date and contents of the 2021 objection if relied upon, and the dates of the company's and Registrar's refusals. Explain why the declaratory right first accrued within limitation and do not plead continuing cause of action as a substitute for limitation.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-b541ffe9cc",
+     "use": "Limitation Act Article 58 prescribes three years for a suit seeking any other declaration, running from when the right to sue first accrues."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "(c) pass a decree of mandatory injunction directing Defendant No. 5 to transfer the said shares from the Investor Education and Protection Fund to the demat account of the Plaintiffs within such time as this Hon'ble Court may fix;",
+   "problem": "The principal relief seeks an order concerning registration or transmission of securities and rectification of the shareholding position. For a public company, refusal to register transfer or transmission is addressed by the statutory Tribunal appeal mechanism, and the civil-court exclusion provision may apply to matters that the Tribunal is empowered to determine. The plaint does not address this forum issue or explain why the civil court can grant the requested transmission order.",
+   "why_it_matters": "The suit or the injunction relief may be held non-maintainable for want of jurisdiction, or the plaintiffs may lose time by pursuing the wrong remedy. The draft also does not identify the date of refusal for calculating the statutory appeal period.",
+   "fix": "Obtain and plead the exact date and nature of the company's refusal or non-registration, determine whether the statutory Tribunal remedy is applicable, and file the appropriate appeal or rectification proceeding within the applicable period. If a civil title action is retained, amend the plaint to explain its precise scope and why the requested relief is not one reserved for the Tribunal.",
+   "fix_type": "action",
+   "authorities": [
+    {
+     "handle": "S-e53e832fa3",
+     "use": "Companies Act section 58 provides the appeal mechanism against refusal by a public company to register transfer or transmission and empowers the Tribunal to direct registration or rectification."
+    },
+    {
+     "handle": "S-a797330375",
+     "use": "Companies Act section 430 excludes civil-court jurisdiction over matters that the Tribunal or Appellate Tribunal is empowered to determine and restricts injunctions concerning such statutory action."
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "The said succession certificate conclusively establishes that the Plaintiffs are the absolute owners of the shares, and no person can now dispute their title.",
+   "problem": "This overstates the legal effect of a succession certificate. A succession certificate does not conclusively adjudicate ownership or bar a rival claimant from contesting title. It primarily facilitates collection or realization of debts and securities, and decisions under the relevant part of the Succession Act do not bar a title suit between the parties.",
+   "why_it_matters": "The statement may be attacked as a material legal mischaracterisation and may undermine the plaintiffs' credibility. It also fails to plead the independent basis on which the plaintiffs claim ownership against the alleged purchasers.",
+   "fix": "Replace the quoted sentence with: \"The succession certificate authorises the Plaintiffs, subject to adjudication of competing claims, to collect or realise the securities. It does not by itself conclusively adjudicate title; the Plaintiffs rely on the intestate succession facts, the share records, the original certificates, the dividend history, and Ms. Ritu Bhatia's legally effective release or consent, as applicable.\" Plead and annex the actual certificate rather than only the order if available.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-c1e4861d3f",
+     "use": "Indian Succession Act section 387 states that a decision under the relevant part does not bar trial of the same right in a suit or other proceeding between the parties."
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "That on the basis of the said no-objection, the Ld. Civil Judge, South-East District, Saket Courts, by order dated 14.07.2026 granted a succession certificate to the Plaintiffs",
+   "problem": "The draft treats the sister's no-objection as sufficient to make the two plaintiffs absolute owners, but does not plead whether Ms. Ritu Bhatia executed a legally effective release, assignment, relinquishment, or other transfer of her share in the securities. A bare no-objection may support the transmission request but may not by itself establish transfer of her substantive entitlement.",
+   "why_it_matters": "Ms. Ritu Bhatia may remain a necessary or proper party, or the defendants may argue that the plaintiffs claim only part of the estate. The court may decline the absolute-ownership declaration unless the sister's legal interest and disposition of it are properly proved.",
+   "fix": "State the exact legal character of the no-objection, plead whether Ms. Ritu Bhatia has any surviving interest, join her as a party if necessary, and annex the executed release, relinquishment, consent terms, or other legally operative document relied upon. Amend the prayer if the evidence supports only transmission or collection rather than absolute ownership.",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 7,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "directing Defendant No. 5 to transfer the said shares from the Investor Education and Protection Fund",
+   "problem": "The draft seeks a direct mandatory order against the Investor Education and Protection Fund Authority without pleading that the statutory claim procedure has been followed or that the prescribed documents and supporting corporate records have been submitted. Transfer from the Fund is subject to the statutory procedure and documentary requirements; a civil decree cannot simply bypass those requirements.",
+   "why_it_matters": "The relief may be refused as premature or incapable of execution, even if the plaintiffs establish entitlement. The Authority may also contend that the company and claimants must first complete the prescribed process.",
+   "fix": "Plead the dates and details of the statutory claim made to the company and the Authority, annex acknowledgements and all prescribed documents, and reformulate the prayer to require processing and transfer in accordance with the applicable statutory procedure, subject to adjudication of the rival claim.",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "S-2e26a2cb3b",
+     "use": "Companies Act section 124(6) provides for transfer of shares relating to dividends unclaimed for seven consecutive years or more to the Investor Education and Protection Fund; any claim for return or transfer must comply with the applicable statutory and prescribed procedure."
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "PLAINTIFFS\n\nThrough\n\n[Advocate's name]\nAdvocate, Saket Courts, New Delhi",
+   "problem": "The draft proceeds directly from the prayer and advocate block to the affidavits; there is no verification at the foot of the plaint. The affidavits that follow do not replace the required verification of the pleading itself. The plaint also does not distinguish which paragraphs are verified from personal knowledge and which are based on information or legal advice.",
+   "why_it_matters": "The defendants can raise a procedural objection and the court may require the plaint to be properly verified and supported before proceeding.",
+   "fix": "Insert immediately after the plaint signature block and before the first affidavit: \"VERIFICATION: Verified at New Delhi on this ___ day of October 2026 that paragraphs ___ to ___ are true to my personal knowledge, paragraphs ___ to ___ are based on information received and believed to be true, and paragraphs ___ to ___ contain submissions based on legal advice believed to be correct. Nothing material has been concealed.\\n\\nPlaintiff No. 1 / Plaintiff No. 2\". Ensure the verifying plaintiff signs and dates it, and retain the supporting affidavit separately.",
+   "fix_type": "insert_after",
+   "authorities": [
+    {
+     "handle": "S-81ca4a9ee9",
+     "use": "CPC Order VI Rule 15 requires every pleading to be verified at its foot, with the verifier identifying matters of personal knowledge and matters based on information believed to be true, and requires an affidavit in support."
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "severity": "minor",
+   "document": "doc1",
+   "page": null,
+   "quote": "| Annexure P-4: Order dated 14.07.2026 granting",
+   "problem": "The index identifies the succession-certificate order as Annexure P-4, but paragraph 4 identifies the same order as Annexure P-6. Annexure P-6 is not otherwise consistently identified, while the index separately lists P-5 as the share certificates and dividend warrants.",
+   "why_it_matters": "The inconsistency can cause service, admission, and evidentiary confusion and may lead the defendants to argue that the relied-upon order is not properly filed or identified.",
+   "fix": "Replace \"Annexure P-6\" in paragraph 4 with \"Annexure P-4\", or renumber the index and every cross-reference consistently before filing.",
+   "fix_type": "replace",
+   "authorities": []
+  }
+ ],
+ "handoff": null
+}

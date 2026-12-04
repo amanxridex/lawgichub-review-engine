@@ -1,0 +1,174 @@
+{
+ "review_kind": "full",
+ "language": "english",
+ "verdict": "not_fit",
+ "summary": "This draft is not ready to send in its present form. Its central legal foundation—the alleged National Sports Governance Act, 2025, the National Sports Board, and sections 9, 10, 12, 13 and 14—could not be verified as an enacted Indian statute or statutory authority. The draft also incorrectly states that more than three weeks have passed since 4 November 2026, misstates the Supreme Court decision cited, and describes potentially reportable allegations concerning minors without expressly requesting immediate reporting and child-protection action. Reframe the letter as a representation seeking action under the applicable sports-governance framework, safeguarding policies, municipal rules and criminal-law obligations, unless an authenticated copy of the alleged Act and Rules is available.",
+ "answer": null,
+ "score": null,
+ "side": {
+  "reviewed_for": "Mahesh R. Joshi, the complainant and parent",
+  "how": "assumed",
+  "other_side": "NAFI, KSAA, DDAA, the Academy and the named office-bearers",
+  "reason": "The document is written in the first person by Mr. Mahesh R. Joshi, identifies him as the complainant and parent, and seeks action against the sports bodies, Academy and named officials."
+ },
+ "coverage": [
+  {
+   "document": "doc1",
+   "read": "full",
+   "pages_not_read": [],
+   "note": "The complete seven-page DOCX text was available and reviewed."
+  }
+ ],
+ "findings": [
+  {
+   "rank": 1,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "REPRESENTATION AND ESCALATION COMPLAINT UNDER THE NATIONAL SPORTS GOVERNANCE ACT, 2025 (SECTIONS 9, 10, 12, 13 AND 14)",
+   "problem": "The alleged National Sports Governance Act, 2025 and the cited sections could not be verified as an enacted Indian statute in the statutory search. The document also assumes the existence of a statutory National Sports Board and statutory powers to inquire, issue directions, suspend recognition and disqualify office-bearers. If the Act, sections or Board do not exist, the representation is legally misdirected and the requested statutory relief may be rejected at the threshold.",
+   "why_it_matters": "The entire jurisdictional basis of the complaint and nearly every substantive prayer depends on this unverified legislation. A false statutory citation can undermine credibility and cause the receiving authority to treat the complaint as legally misconceived. The claimed Act and provisions must therefore be treated as [unverified: National Sports Governance Act, 2025, sections 9, 10, 12, 13 and 14].",
+   "fix": "Replace the heading with: \"REPRESENTATION SEEKING INDEPENDENT SAFEGUARDING, ETHICS AND ADMINISTRATIVE ACTION AGAINST NAFI, KSAA, DDAA AND THE AQUA STARS SWIMMING ACADEMY\". Delete all references to the alleged Act, National Sports Board and statutory powers unless an authenticated Gazette copy and the complete Rules are available. Address the representation to the competent Ministry/Department, the recognised national federation, the relevant safeguarding or ethics authority, the municipal authority and the police authorities, each for the relief within its jurisdiction.",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 2,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "The coach's conduct towards minor girls continues: My daughter has not herself been targeted.",
+   "problem": "The paragraph reports alleged touching of minor girls and late-night messages to a 14-year-old asking her not to tell her parents, but the draft does not expressly seek immediate reporting to the police or Special Juvenile Police Unit, preservation of evidence, or protection of the children. Under the Protection of Children from Sexual Offences Act, 2012, sections 19 and 21, any person who has knowledge or reasonable apprehension that an offence under the Act has been committed has a mandatory duty to report it to the Special Juvenile Police Unit or local police; failure to report is punishable under section 21. The fact that the complainant's own daughter was not targeted does not remove the need to act on knowledge or reasonable apprehension concerning another child.",
+   "why_it_matters": "Routing the matter only through sports bodies may delay the mandatory reporting and child-protection process, and failure by a person subject to the statutory duty to report may itself attract punishment under section 21. It also fails to seek immediate safeguards against possible continuing contact with minors.",
+   "fix": "Add after this paragraph: \"In view of the information concerning minor children, I request that the competent police authority/Special Juvenile Police Unit immediately assess and register the information in accordance with applicable child-protection law, preserve the relevant WhatsApp, CCTV, attendance and payment records, and ensure that no child is interviewed in the presence of the persons complained against. I am separately forwarding this information to the jurisdictional police authority and request the recipients to do the same.\" Do not delay police reporting while awaiting an internal sports inquiry.",
+   "fix_type": "insert_after",
+   "authorities": []
+  },
+  {
+   "rank": 3,
+   "severity": "critical",
+   "document": "doc1",
+   "page": null,
+   "quote": "The Hon'ble Supreme Court in Board of Control for Cricket in India vs. Netaji Cricket Club, (2005) 4 SCC 741, has held that sports federations are \"State\" under Article 12 of the Constitution of India",
+   "problem": "This is a materially incorrect statement of the cited decision. The decision held that, having regard to BCCI's monopoly and extensive control over cricket, it was bound to act fairly and in good faith and could not act arbitrarily, whimsically or capriciously; it did not hold generally that sports federations are \"State\" under Article 12. The cited case is Board of Control for Cricket, India v. Netaji Cricket Club [cite:J-e34c0b93dd].",
+   "why_it_matters": "The incorrect constitutional proposition gives the recipients a straightforward basis to challenge the legal accuracy of the representation and may wrongly imply that a writ or direct constitutional remedy automatically lies against every sports federation.",
+   "fix": "Replace the paragraph with: \"In Board of Control for Cricket, India v. Netaji Cricket Club [cite:J-e34c0b93dd], the Supreme Court held that, having regard to the control exercised by the sports body, it must act fairly, reasonably and in good faith and must not act arbitrarily. I rely on that principle only to request a fair, documented and independent handling of this complaint; I do not assert that every sports federation is 'State' under Article 12.\"",
+   "fix_type": "replace",
+   "authorities": [
+    {
+     "handle": "J-e34c0b93dd",
+     "use": "The judgment supports the proposition that a sports body exercising extensive control over its sport must act fairly, reasonably and in good faith; it does not support the stated blanket Article 12 proposition."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "Despite the passage of more than three weeks since dispatch on 4 November 2026 and my follow-up email of 8 November 2026",
+   "problem": "The letter is dated 19 November 2026. Only 15 days elapsed from 4 November to 19 November, and only 11 days elapsed from 8 November to 19 November. The statement \"more than three weeks\" is factually wrong.",
+   "why_it_matters": "The inaccurate calculation weakens the credibility of the complaint and gives NAFI or KSAA an easy response that the escalation was premature. It also obscures the real and stronger point: there was no acknowledgement or interim safeguarding response despite the allegations involving minors.",
+   "fix": "Replace with: \"Despite the passage of 15 days since dispatch of my complaint on 4 November 2026, and 11 days since my follow-up email of 8 November 2026, neither NAFI nor KSAA has sent a written acknowledgement or communicated any interim safeguarding measure.\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 5,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "The documents sent with my complaint of 4 November 2026 establish the following violations beyond doubt:",
+   "problem": "The complaint appears to rely partly on statements made by other parents and observations not attributed to identified witnesses. At this preliminary stage, saying that the documents establish violations \"beyond doubt\" overstates the evidentiary position and may be portrayed as defamatory or reckless, especially where criminal or sexual misconduct is alleged.",
+   "why_it_matters": "The recipients may dismiss the representation as prejudged, while the named individuals may allege reputational harm. The proper request is an impartial inquiry based on a prima facie concern, with evidence preserved and witnesses protected.",
+   "fix": "Replace with: \"The material presently available discloses prima facie concerns requiring immediate safeguarding measures and an independent fact-finding inquiry, including the following matters:\" Also identify, in confidential annexures rather than the circulated body, the source, date and manner of each material allegation and mark unverified statements as information requiring investigation.",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 6,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "At the District Aquatics Championship 2026, swimmers from other clubs were entered under the DDAA name instead of their own clubs, and the Academy's swimmers were given the best lanes in the heats.",
+   "problem": "This alleges manipulation of entries and preferential lane allocation but does not state the event dates, the applicable competition rule, the affected swimmers, the objective basis for saying the lanes were preferential, or the specific record proving the alleged irregularity. The assertion is presently conclusory.",
+   "why_it_matters": "Without particulars, an inquiry authority cannot test the allegation, and the named officials may argue that the complaint is speculative. The allegation may also be irrelevant to the safeguarding complaint unless linked to a concrete conflict or decision-making advantage.",
+   "fix": "Add the championship dates, venue, event numbers, the relevant federation or meet rule, the names or identifiers of affected entries, the actual lane allocations, and a schedule comparing the official entry list with the meet results. Replace the present sentence with a neutral request for verification if the records are incomplete.",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 7,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "Commercial use of a public pool without authority: The Academy collects coaching fees of about Rs. 4,800 per month per trainee",
+   "problem": "The alleged expiry of a municipal licence may support municipal administrative action, but the sports recipients are not necessarily the licensing authority and cannot automatically direct the Academy to stop using the pool. The draft also states that payments were made partly in cash and to a personal UPI account without clearly distinguishing documented payment evidence from inference or identifying the licence condition allegedly breached.",
+   "why_it_matters": "The prayer may be rejected as beyond the recipients' jurisdiction, and the complaint may appear to conflate municipal licensing, tax/accounting issues and sports-governance issues.",
+   "fix": "Address the licensing and continued use allegation directly to the Hubballi-Dharwad Municipal Corporation and attach the RTI reply and licence terms. In this representation, ask NAFI and KSAA only to verify whether the Academy is authorised under their affiliation or safeguarding rules and to refer the municipal-use issue to the competent municipal authority. State the payment allegation as: \"The enclosed payment records require verification of the recipient, dates and accounting treatment\" rather than asserting an accounting violation as established.",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 8,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "direct NAFI and KSAA to post independent Safe Sport observers at the Gokul Road Municipal Swimming Pool",
+   "problem": "The draft does not identify any rule, affiliation instrument or existing Safe Sport policy that empowers NAFI or KSAA to appoint observers, create a grievance channel or impose a no-retaliation direction. Because the alleged Act and Rules are unverified, the requested relief is framed as a statutory command without an identified source of power.",
+   "why_it_matters": "An overbroad prayer may be rejected even if the underlying safeguarding concern is genuine. The immediate protective request should be framed as interim administrative action within the recipients' actual control.",
+   "fix": "Replace with: \"Pending an independent inquiry, I request NAFI and KSAA, to the extent within their rules and administrative powers, to ensure that the coach has no unsupervised contact with minor trainees, appoint a safeguarding contact of a gender appropriate to the circumstances, preserve CCTV and electronic records, prohibit retaliation, and inform parents of a confidential reporting route. If these measures are outside your powers, please refer the request immediately to the competent authority and state the reason in writing.\"",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 9,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "Copy to (for information and necessary action):\n3. The President / Secretary-General / Ethics Officer,\nNational Aquatics Federation of India (NAFI)",
+   "problem": "The document does not establish that NAFI, KSAA or DDAA are recognised bodies, that the named offices exist under those exact names, or that the Ministry/Department has supervisory jurisdiction over each of them. It also does not provide complete service addresses or identify the applicable federation safeguarding, ethics, affiliation or disciplinary rules.",
+   "why_it_matters": "The complaint may not reach the competent decision-maker, and the requested action may be delayed by jurisdictional objections. The unverified institutional names also compound the problem created by the unverified Act.",
+   "fix": "Before dispatch, confirm each organisation's legal name, recognised status, registered office, governing rules, designated safeguarding/ethics officer and official email. Add a short jurisdiction paragraph explaining the connection of each recipient to the Academy, DDAA, KSAA and the municipal pool. If any name is a placeholder, replace it with the authenticated name.",
+   "fix_type": "action",
+   "authorities": []
+  },
+  {
+   "rank": 10,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "5. All parents of trainees of Aqua Stars Swimming Academy,",
+   "problem": "Circulating the complaint to all parents may disclose allegations concerning identifiable minors, personal contact details, WhatsApp material, payment information and accusations against named individuals to persons who are not necessary recipients. It may also compromise confidentiality and the integrity of a child-protection inquiry.",
+   "why_it_matters": "Uncontrolled circulation can expose children and parents to retaliation, identify alleged victims, create privacy and reputational risks, and prejudice witness statements. It is especially unsuitable where the complaint itself requests a confidential grievance channel.",
+   "fix": "Delete this copy recipient. Send only a separate, anonymised safeguarding notice to parents if necessary, containing no names, screenshots, allegations about particular children or personal data. Provide evidence and identities only to the police, competent safeguarding officer and inquiry authority on a confidential basis.",
+   "fix_type": "delete",
+   "authorities": []
+  },
+  {
+   "rank": 11,
+   "severity": "important",
+   "document": "doc1",
+   "page": null,
+   "quote": "This representation is made without prejudice to the police complaint and the municipal proceedings pending at Hubballi.",
+   "problem": "The draft refers to a police complaint and municipal proceedings but does not clearly state whether an FIR, non-cognisable report, petition or acknowledgement exists, or what municipal proceeding is pending. It also does not state whether the same allegations have already been investigated or whether any interim order exists.",
+   "why_it_matters": "The recipients may treat the matter as duplicative or may fail to coordinate with the police and municipal authorities. Accurate procedural status is important when requesting parallel interim action.",
+   "fix": "Replace with: \"This representation is without prejudice to my petition/complaint dated 27 October 2026 submitted to Vidyanagar Police Station, acknowledgement number [insert number], and to my communication dated [insert date] to the Hubballi-Dharwad Municipal Corporation, acknowledgement number [insert number]. No finding or order has, to my knowledge, been passed in those proceedings as of 19 November 2026.\" Insert the correct details or delete the reference if no proceeding is actually pending.",
+   "fix_type": "replace",
+   "authorities": []
+  },
+  {
+   "rank": 12,
+   "severity": "minor",
+   "document": "doc1",
+   "page": null,
+   "quote": "1. The Chairperson and Members, National Sports Board,\nthrough the Department of Sports",
+   "problem": "The addressee is internally unclear: a statutory or organisational body is addressed \"through\" a Ministry department, while the second addressee is the Secretary of that department. If the National Sports Board cannot be verified, the current format may result in misdelivery.",
+   "why_it_matters": "An unclear addressee can delay registration and makes it difficult to prove that the competent authority received the complaint.",
+   "fix": "Use separate authenticated addressees with complete official postal and email details. If no National Sports Board exists, delete that addressee and address the letter to the verified Secretary/competent officer of the Department of Sports, with copies to the verified federation and safeguarding authority.",
+   "fix_type": "replace",
+   "authorities": []
+  }
+ ],
+ "handoff": null
+}
