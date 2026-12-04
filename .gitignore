@@ -3,6 +3,10 @@ __pycache__/
 *.pyc
 *.zip
 *.sqlite
+.env
+.env.*
+*.key
+*.pem
 
 # Kit materials (kept confidential per BRIEF.md)
 BRIEF.md

@@ -111,6 +111,66 @@ def _find_pdf_page(text: str, nq: str) -> Optional[int]:
     return None
 
 
+_PAGE_REF_RE = re.compile(r"\b(pages?\s+)(\d+)\b", re.IGNORECASE)
+_TOKEN_ID_RE = re.compile(r"\b\d+(?:[./-]\d+)+\b|\b\d{4,}\b")
+_QUOTED_WORD_RE = re.compile(r"['\"]([A-Za-z]{4,})['\"]")
+
+
+def _extract_clause_identifiers(text: str) -> set[str]:
+    ids = {m.group(0).lower() for m in _TOKEN_ID_RE.finditer(text or "")}
+    # Expand composite refs like 1617/2013 or 24.06.2013 with the leading 4+ digit segment.
+    for tok in list(ids):
+        for seg in re.split(r"[./-]", tok):
+            if len(seg) >= 4:
+                ids.add(seg)
+    for m in _QUOTED_WORD_RE.finditer(text or ""):
+        ids.add(m.group(1).lower())
+    return ids
+
+
+def _reconcile_summary_page_refs(summary: str, findings: List[Dict[str, Any]]) -> str:
+    """Correct provably mismatched PDF page numbers in prose summary against verified finding pages."""
+    if not summary or not findings or "page" not in summary.lower():
+        return summary
+    finding_index: List[Tuple[int, set[str]]] = []
+    for f in findings:
+        p = f.get("page")
+        if isinstance(p, int) and p >= 1:
+            toks = _extract_clause_identifiers(f"{f.get('quote') or ''} {f.get('problem') or ''}")
+            if toks:
+                finding_index.append((p, toks))
+    if not finding_index:
+        return summary
+
+    def _replace(match: re.Match[str]) -> str:
+        prefix, num_str = match.group(1), match.group(2)
+        try:
+            stated_page = int(num_str)
+        except ValueError:
+            return match.group(0)
+        # Split clause safely on semicolons, newlines, or sentence-ending periods (never inside dates/abbreviations like 24.06.2013 or Sec.).
+        left_chunk = summary[:match.start()]
+        right_chunk = summary[match.end():]
+        sep_left = [m.end() for m in re.finditer(r"(?:;\s*|\n+|(?<!\d)\.(?!\d)(?=\s|$))", left_chunk)]
+        start = sep_left[-1] if sep_left else 0
+        sep_right = re.search(r"(?:;|\n+|(?<!\d)\.(?!\d)(?=\s|$))", right_chunk)
+        end = match.end() + (sep_right.start() if sep_right else len(right_chunk))
+        clause = summary[start:end]
+        clause_ids = _extract_clause_identifiers(clause)
+        if not clause_ids:
+            return match.group(0)
+        matched_pages: set[int] = set()
+        for f_page, f_toks in finding_index:
+            if clause_ids & f_toks:
+                matched_pages.add(f_page)
+        if stated_page in matched_pages or len(matched_pages) != 1:
+            return match.group(0)
+        verified_page = next(iter(matched_pages))
+        return f"{prefix}{verified_page}"
+
+    return _PAGE_REF_RE.sub(_replace, summary)
+
+
 def _repair_quote(doc_text: str, quote: str) -> Optional[str]:
     """Ensure quote is 4-250 chars, free of page markers, and verbatim in doc_text."""
     if not isinstance(quote, str):
@@ -193,6 +253,11 @@ def _sanitise_all_text(out: Dict[str, Any], handles_seen: Set[str]) -> None:
             for a in f.get("authorities") or []:
                 if isinstance(a, dict) and isinstance(a.get("use"), str):
                     a["use"] = _sanitise_law_marks(a["use"], handles_seen)
+    meta_sec = (out.get("metadata") or {}).get("section_analysis") if isinstance(out.get("metadata"), dict) else None
+    if isinstance(meta_sec, dict):
+        for sk, sv in list(meta_sec.items()):
+            if isinstance(sv, str):
+                meta_sec[sk] = _sanitise_law_marks(sv, handles_seen)
 
 
 def _build_coverage(case: Dict[str, Any], raw_cov: Any) -> List[Dict[str, Any]]:
@@ -702,6 +767,10 @@ def postprocess_review(
                     + f" Page number could not be verified on readable pages for: {', '.join(items[:3])}."
                 ).strip()
 
+    # Reconcile any free-text PDF page mentions in `summary` against verified finding pages.
+    if summary and public_findings and any(d.get("format") == "pdf" for d in docs.values()):
+        summary = _reconcile_summary_page_refs(summary, public_findings)
+
     # Keep verdict aligned with verified findings and extraction/review completeness.
     any_non_full_cov = any(c.get("read") != "full" for c in coverage)
     meta = dict(extra_metadata or {})
@@ -713,6 +782,29 @@ def postprocess_review(
         verdict = "fit_with_changes"
     if any_non_full_cov:
         meta["partial_review"] = True
+
+    # Preserve structured legal ratio / section analysis inside metadata without altering validate() findings[] contract.
+    raw_sec = raw_out.get("section_analysis") if isinstance(raw_out, dict) else None
+    if isinstance(raw_sec, dict):
+        allowed_sec_keys = (
+            "jurisdiction_and_maintainability",
+            "limitation",
+            "procedural_compliance",
+            "statutory_provisions",
+            "legal_review_and_compliance",
+            "risk_assessment",
+        )
+        cleaned_sec: Dict[str, str] = {}
+        is_pdf_bundle = any(d.get("format") == "pdf" for d in docs.values())
+        for sk in allowed_sec_keys:
+            sv = raw_sec.get(sk)
+            if isinstance(sv, str) and sv.strip():
+                sv_clean = sv.strip()[:1800]
+                if is_pdf_bundle and public_findings:
+                    sv_clean = _reconcile_summary_page_refs(sv_clean, public_findings)
+                cleaned_sec[sk] = sv_clean
+        if cleaned_sec:
+            meta["section_analysis"] = cleaned_sec
 
     out: Dict[str, Any] = {
         "review_kind": kind,

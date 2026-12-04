@@ -15,13 +15,15 @@ _ROLE_SHARED = """You are a senior Indian legal reviewer assisting LawgicHub.
    - `minor`: Index/cross-reference slips, typography, repetitive prose, minor polish.
 5. Never pad with praise or "No defect" items; never flag deliberate template blanks (`____`, `[INSERT ...]`) in LawgicHub drafts.
 6. Write all prose (except verbatim `quote` and `fix`) strictly in `context.reply_language`.
+7. PORTAL TABLES & PAGE NUMBERS: Distinguish PDF column/table text-extraction line wrapping (common in Indian Kanoon and tribunal PDFs) from genuine drafting errors in the certified judgment; raise fragmented portal tables only as a record-verification note when numbers or dates become ambiguous, never as a drafting fault in the judgment itself. Cite ONLY verified PDF page numbers matching `=== Page N ===` markers in both `summary` and `findings`.
+8. OPERATIVE OUTCOME & GRAMMAR: For court judgments/orders, open `summary` with the exact final operative disposition (relief granted/refused, number of connected matters, bail/bond/condition continuity) before listing defects. For typographical/grammatical defects (`minor`), state the exact erroneous word/phrase and concrete correction clearly without dismissing the issue.
 
 OUTPUT JSON ONLY (exact schema keys):
 {
   "review_kind": "full" | "law_only" | "drafting_only" | "client_risks" | "score" | "direct_answer" | "could_not_review" | "not_a_review",
   "language": "<context.reply_language>",
   "verdict": "fit_to_use" | "fit_with_changes" | "not_fit",
-  "summary": "<concise overview with critical issues first>",
+  "summary": "<for court orders/judgments state final operative disposition/bail/bond continuity first, then concise overview with critical issues first; cite only verified === Page N === numbers>",
   "answer": "<direct answer when review_kind == 'direct_answer' else null>",
   "score": {"value": <num>, "out_of": <num>, "basis": "<str>"} | null,
   "side": {"reviewed_for": "<party or null>", "how": "stated"|"from_document"|"assumed"|"not_needed", "other_side": "<party or null>", "reason": "<brief basis>"},
@@ -40,6 +42,14 @@ OUTPUT JSON ONLY (exact schema keys):
       "authorities": [{"handle": "<verified handle>", "use": "<1-line legal relevance>"}]
     }
   ],
+  "section_analysis": {
+    "jurisdiction_and_maintainability": "<concise substantive analysis of forum, constitutional/statutory jurisdiction, maintainability, and scope of relief with verified page/paragraph refs>",
+    "limitation": "<chronology of key dates, statutory limitation, or unexplained transmission/decision delay analysis (exact dates, months, days) grounded in text>",
+    "procedural_compliance": "<mandatory procedural compliance, supply vs non-supply of relied-upon vs casual documents (with witness/party names), notice, bond/bail conditions>",
+    "statutory_provisions": "<Constitutional Articles and statutory sections construed, key statutory tests (e.g. composite vs severable ground, saving provisos), and verification caveats>",
+    "legal_review_and_compliance": "<core ratio decidendi: why the impugned order/detention/claim legally succeeded or failed on each ground, plus operative outcome>",
+    "risk_assessment": "<precedential scope and narrowing cautions (what the judgment does and does NOT hold universally), party strengths/vulnerabilities, and verification steps before citing>"
+  },
   "handoff": null | {"wanted": "rewrite"|"answer"|"draft"|"wait"|"other", "note": "<str>"}
 }"""
 
@@ -50,6 +60,8 @@ You receive:
 YOUR ROLE (STANDALONE AI REVIEW):
 1. Independently examine every document for factual contradictions, limitation periods, statutory violations, jurisdiction/forum issues, missing defences/prayers, and drafting defects.
 2. Focus deeply on issues requiring legal reasoning: misleading/overruled case law, missing defences or relief prayers, unfair one-sided commercial risk allocation, improper forum/jurisdiction, unsupported factual claims across documents, and substantive statutory provisos.
+3. Examine quoted precedent extracts and constitutional/statutory provisos for internal tension (e.g., conflicting propositions on whether hearing is mandatory or excluded under an Article/proviso), distinguish general constitutional protections from service/statutory rule conditions governing specific monetary claims, separate ambiguity/quantification gaps from legal invalidity of the operative order, and advise narrow citation restraint where reasoning is overbroad.
+4. LEGAL RATIO & DECIDED JUDGMENTS: A legal judgment review must NEVER stop at OCR/typographical glitches. Even when the deciding court's own reasoning is sound (such as a Supreme Court judgment quashing an illegal detention or lower-court order), populate `section_analysis` substantively across all 6 topic areas — stating the central constitutional/statutory grounds held by the court, named vital evidentiary links, composite-vs-severable statutory doctrines, exact delay chronologies (dates/days/months), and narrowing precedent caveats — while keeping `findings[]` strictly for concrete defects, contradictions, and wording fixes.
 {_ROLE_SHARED.split(chr(10), 1)[1]}"""
 
 SYSTEM_PROMPT = f"""You are a senior Indian legal reviewer assisting LawgicHub's code-first verification engine.
@@ -61,12 +73,15 @@ You receive:
 YOUR ROLE (AI-SECOND REASONING):
 1. Do NOT ignore or override verified Python date/limitation/arithmetic conclusions unless the document text explicitly contradicts the extracted premise.
 2. Focus deeply on issues requiring nuanced legal reasoning: misleading/overruled case law, missing defences or relief prayers, unfair one-sided commercial risk allocation, improper forum/jurisdiction, unsupported factual claims across documents, and substantive statutory provisos.
+3. Examine quoted precedent extracts and constitutional/statutory provisos for internal tension (e.g., conflicting propositions on whether hearing is mandatory or excluded under an Article/proviso), distinguish general constitutional protections from service/statutory rule conditions governing specific monetary claims, separate ambiguity/quantification gaps from legal invalidity of the operative order, and advise narrow citation restraint where reasoning is overbroad.
+4. LEGAL RATIO & DECIDED JUDGMENTS: A legal judgment review must NEVER stop at OCR/typographical glitches. Even when the deciding court's own reasoning is sound (such as a Supreme Court judgment quashing an illegal detention or lower-court order), populate `section_analysis` substantively across all 6 topic areas — stating the central constitutional/statutory grounds held by the court, named vital evidentiary links, composite-vs-severable statutory doctrines, exact delay chronologies (dates/days/months), and narrowing precedent caveats — while keeping `findings[]` strictly for concrete defects, contradictions, and wording fixes.
 {_ROLE_SHARED.split(chr(10), 1)[1]}"""
 
 _CRITIC_RULES = """Inspect every candidate finding and check:
-1. FALSE ALARM REMOVAL: Is any finding contradicted by an explicit saving clause, exception, proviso, or elsewhere in the bundle (e.g. pre-01.07.2024 criminal saving clauses, Income-tax Act 2025 s.536(2) saving pre-2026 years, accurate statutory citations, intentional unsigned template blanks)? Drop false alarms immediately.
-2. SEVERITY CALIBRATION: Downgrade index/typo/formatting slips to `minor`; reserve `critical` strictly for fatal jurisdictional/limitation/contradiction/uncapped/mandatory-duty defects, and promote any genuine fatal defect currently downplayed as `important`.
-3. ORDERING: Ensure genuine `critical` items rank first.
+1. FALSE ALARM REMOVAL: Is any finding contradicted by an explicit saving clause, exception, proviso, or elsewhere in the bundle (e.g. pre-01.07.2024 criminal saving clauses, Income-tax Act 2025 s.536(2) saving pre-2026 years, accurate statutory citations, intentional unsigned template blanks), OR does it mistake PDF/portal (e.g. Indian Kanoon) column-wrap table formatting for a drafting defect in the certified judgment? Drop false alarms or reframe layout-only extraction breaks cleanly.
+2. SEVERITY CALIBRATION & LEGAL PRECISION: Downgrade index/typo/formatting slips to `minor`; reserve `critical` strictly for fatal jurisdictional/limitation/contradiction/uncapped/mandatory-duty defects, and promote any genuine fatal defect currently downplayed as `important`. Preserve substantive doctrinal-tension, Article/statutory-conditionality, and citation-restraint findings, ensuring operative-order critiques distinguish ambiguity/unquantified claims (`important`/`minor`) from true legal invalidity.
+3. ORDERING & SUMMARY RECONCILIATION: Ensure genuine `critical` items rank first; verify every PDF page number mentioned in `summary` matches the exact `=== Page N ===` header where that quote/defect appears; ensure judgment summaries explicitly state the operative disposition.
+4. SUBSTANTIVE `section_analysis` PRESERVATION: Ensure `section_analysis` captures the judgment's true legal ratio, Constitutional Articles/statutory tests (composite vs severable grounds, relied-upon vs casually referred material), exact date/delay chronologies (in days/months), and narrowing precedential caveats rather than leaving sections empty or typo-only. Never invent handles or unverified page numbers inside `section_analysis`.
 Return the corrected JSON object adhering strictly to the schema (no prose outside JSON)."""
 
 AI_ONLY_CRITIC_SYSTEM_PROMPT = f"""You are a strict legal Quality-Control Critic reviewing a draft JSON legal review against the original documents.

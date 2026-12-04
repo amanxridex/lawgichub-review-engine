@@ -600,6 +600,82 @@ class TestStage4CoverageUI(unittest.TestCase):
         self.assertIn('id="covTable"', html_str)
         self.assertIn("Text Coverage", html_str)
         self.assertIn("cov-col-compact", html_str)
+        self.assertIn('id="partyModeSelect"', html_str)
+        self.assertIn('id="processingBanner"', html_str)
+        self.assertIn('id="exportJsonBtn"', html_str)
+        self.assertIn("restoreSessionIfPresent", html_str)
+
+    def test_02_decided_sc_judgment_and_explicit_neutral_never_mislabeled_as_tax_assessee(self):
+        from review_component.side import resolve_side
+
+        sc_case = {
+            "case_id": "R44_SIDE_SC_NON_TAX",
+            "request": {"text": "Review this uploaded legal document carefully.", "via": "typed"},
+            "context": {"reply_language": "english"},
+            "documents": [
+                {
+                    "id": "doc1",
+                    "name": "1072_2010_Order_09-Aug-2017.pdf",
+                    "format": "pdf",
+                    "pages": 2,
+                    "unread_pages": [],
+                    "text": (
+                        "=== Page 1 ===\nREPORTABLE\nIN THE SUPREME COURT OF INDIA\n"
+                        "CIVIL APPELLATE JURISDICTION\nCIVIL APPEAL NOS.9790-9791 OF 2017\n"
+                        "N.A.L. LAYOUT RESIDENTS ASSOCIATION ...APPELLANT(S)\nVERSUS\n"
+                        "BANGALORE DEVELOPMENT AUTHORITY & ORS ...RESPONDENT(S)\n"
+                        "J U D G M E N T\nASHOK BHUSHAN, J.\n"
+                        "=== Page 2 ===\nThe appeals are disposed of under the Land Acquisition Act, 1894.\n"
+                    ),
+                }
+            ],
+        }
+        s1 = resolve_side(sc_case)
+        self.assertEqual(s1.how, "not_needed")
+        self.assertIsNone(s1.reviewed_for)
+        self.assertNotIn("assessee", (s1.reason or "").lower())
+
+        explicit_neutral = {
+            "case_id": "R44_SIDE_NEUTRAL_EXPLICIT",
+            "request": {"text": "Review draft.", "side": "neutral", "via": "typed"},
+            "context": {"reply_language": "english"},
+            "documents": [
+                {
+                    "id": "doc1",
+                    "name": "appeal.docx",
+                    "format": "docx",
+                    "pages": None,
+                    "unread_pages": [],
+                    "text": "IN THE APPELLATE TRIBUNAL\nMEMORANDUM OF APPEAL\nAppellant v. Respondent\n",
+                }
+            ],
+        }
+        s2 = resolve_side(explicit_neutral)
+        self.assertEqual(s2.how, "not_needed")
+        self.assertIsNone(s2.reviewed_for)
+
+        genuine_tax_appeal = {
+            "case_id": "R44_SIDE_TAX_GENUINE",
+            "request": {"text": "Review appeal paper book.", "via": "typed"},
+            "context": {"reply_language": "english"},
+            "documents": [
+                {
+                    "id": "doc1",
+                    "name": "form35.pdf",
+                    "format": "pdf",
+                    "pages": 1,
+                    "unread_pages": [],
+                    "text": (
+                        "=== Page 1 ===\nFORM NO. 35\nAppeal under section 246A of the Income-tax Act, 1961\n"
+                        "Alpha Traders Pvt. Ltd., Appellant-Assessee\nVERSUS\nAssessing Officer\n"
+                    ),
+                }
+            ],
+        }
+        s3 = resolve_side(genuine_tax_appeal)
+        self.assertEqual(s3.how, "from_document")
+        self.assertEqual(s3.reviewed_for, "Appellant-Assessee")
+        self.assertIn("Tax appeal", s3.reason or "")
 
 
 if __name__ == "__main__":

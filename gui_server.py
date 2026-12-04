@@ -572,6 +572,7 @@ def _execute_review_request(state: AppState, body: Dict[str, Any]) -> Tuple[int,
             "document_classification": status_rep.get("document_classification"),
             "disclosure_reasons": status_rep.get("disclosure_reasons") or [],
             "review_status_report": status_rep,
+            "section_analysis": meta_out.get("section_analysis") or {},
             "model_id": meta_out.get("model_id") or tel.get("model_id"),
             "model_version": meta_out.get("model_version") or tel.get("model_version"),
             "ai_status": meta_out.get("ai_status") or tel.get("ai_status"),
@@ -612,7 +613,18 @@ def _execute_review_request(state: AppState, body: Dict[str, Any]) -> Tuple[int,
             ),
             "latency_ms": tel.get("latency_ms", 0.0),
             "calculations_count": meta_out.get("calculations_count", 0),
+            "calculations": tel.get("calculations") or [],
+            "prechecks": tel.get("prechecks") or "",
             "handles_seen_count": len(tel.get("handles_seen") or []),
+            "handles_seen": tel.get("handles_seen") or [],
+            "deterministic_findings": tel.get("deterministic_findings") or [],
+            "ai_findings": tel.get("ai_findings") or [],
+            "merged_findings": tel.get("merged_findings") or [],
+            "suppressed": tel.get("suppressed") or [],
+            "duplicated": tel.get("duplicated") or [],
+            "conflicting": tel.get("conflicting") or [],
+            "lost_findings": tel.get("lost_findings") or [],
+            "trace": tel.get("trace"),
             "errors": tel.get("errors") or [],
             "budget_summary": budget_guard.summary() if budget_guard is not None else None,
         },
@@ -681,6 +693,9 @@ def create_handler(app_state: AppState):
                         "valid_modes": list(VALID_REVIEW_MODES),
                         "live_api_enabled_by_default": False,
                         "api_key_configured": bool(os.environ.get("OPENROUTER_API_KEY", "").strip()),
+                        "default_model_id": "openai/gpt-5.6-luna",
+                        "default_provider": "amazon-bedrock",
+                        "default_reasoning_effort": "low",
                         "ocr_available": False,
                         "ocr_note": "No local OCR engine (Tesseract/Poppler) is configured; scanned PDFs and raster images cannot be OCR'd locally.",
                         "max_upload_bytes": MAX_UPLOAD_BYTES,
@@ -840,7 +855,27 @@ def create_server(host: str = "127.0.0.1", port: int = 8765, *, lookups: Optiona
     return ThreadingHTTPServer((host, port), create_handler(state))
 
 
+def _load_dotenv_if_present() -> None:
+    env_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
+    if not os.path.isfile(env_path):
+        return
+    try:
+        with open(env_path, "r", encoding="utf-8") as fh:
+            for raw in fh:
+                line = raw.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                key, val = line.split("=", 1)
+                key = key.strip()
+                val = val.strip().strip('"').strip("'")
+                if key:
+                    os.environ.setdefault(key, val)
+    except OSError:
+        pass
+
+
 def main() -> None:
+    _load_dotenv_if_present()
     port = int(os.environ.get("PORT", "8765"))
     server = create_server("127.0.0.1", port)
     print(f"LawgicHub Legal Document Review running at http://127.0.0.1:{port}", flush=True)

@@ -537,6 +537,9 @@ def review(
                         "ai_status": "offline_skipped",
                         "deterministic_status": "succeeded",
                         "handles_seen": list(det_pipe["handles_seen"]),
+                        "calculations": list(det_pipe.get("calculations") or []),
+                        "prechecks": det_pipe.get("prechecks") or "",
+                        "trace": det_pipe.get("trace").to_dict() if hasattr(det_pipe.get("trace"), "to_dict") else det_pipe.get("trace"),
                     }
                 )
             return out_det
@@ -971,6 +974,14 @@ def review(
                 if c_text.strip():
                     c_out = extract_json_object(c_text)
                     if isinstance(c_out, dict) and isinstance(c_out.get("findings"), list):
+                        if ai_pass1_raw and isinstance(ai_pass1_raw.get("section_analysis"), dict):
+                            merged_sec = dict(ai_pass1_raw["section_analysis"])
+                            if isinstance(c_out.get("section_analysis"), dict):
+                                for sk, sv in c_out["section_analysis"].items():
+                                    if isinstance(sv, str) and sv.strip():
+                                        merged_sec[sk] = sv
+                            c_out = dict(c_out)
+                            c_out["section_analysis"] = merged_sec
                         raw_out = c_out
             except BudgetExceededError as bexc:
                 call_errors.append(redact_secrets(f"pass2_critic_budget: {bexc}"))
@@ -1255,6 +1266,9 @@ def review(
                 "ai_status": (final_out.get("metadata") or {}).get("ai_status"),
                 "deterministic_status": det_status,
                 "handles_seen": sorted(tracker.handles_seen),
+                "calculations": list(det_calcs) if det_enabled else [],
+                "prechecks": prechecks if det_enabled else "",
+                "trace": det_pipe.get("trace").to_dict() if (det_pipe and hasattr(det_pipe.get("trace"), "to_dict")) else (det_pipe.get("trace") if det_pipe else None),
             }
         )
 

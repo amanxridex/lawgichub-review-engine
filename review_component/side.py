@@ -16,7 +16,11 @@ def _extract_caption_party(text: str, role_pattern: str) -> Optional[str]:
     )
     if m:
         cand = re.sub(r"\s+", " ", m.group(1)).strip(" ,.-:\n\t")
-        if 3 <= len(cand) <= 75 and not re.search(r"\b(IN THE COURT|BEFORE THE|HON'BLE|VERSUS|VS)\b", cand, re.I):
+        if 3 <= len(cand) <= 75 and not re.search(
+            r"\b(?:IN THE COURT|BEFORE THE|HON'BLE|VERSUS|VS|FORM\s+NO|APPEAL\s+UNDER|INCOME-TAX)\b",
+            cand,
+            re.I,
+        ):
             return cand
     return None
 
@@ -48,6 +52,16 @@ def resolve_side(
     roles = infer_document_roles(case)
 
     # ── Tier 1: Explicit request / UI button / user statement ──
+    if explicit_side.lower() in {"neutral", "neutral review", "neutral / objective", "objective", "neither", "no side", "none"}:
+        return SideResolution(
+            reviewed_for=None,
+            how="not_needed",
+            other_side=None,
+            reason="Explicitly requested neutral review without representing either party.",
+            evidence="request.side:neutral",
+            is_neutral=True,
+        )
+
     if explicit_side:
         other = _infer_opposing_side(doc_text, explicit_side) or (ai_side or {}).get("other_side")
         return SideResolution(
@@ -153,7 +167,8 @@ def resolve_side(
     for indicator_pat, party_role, opp_role, reason_txt in (
         (r"\b(?:bail\s+(?:petition|application)|nbw[\s-]*recall|anticipatory\s+bail)\b", "Accused-Petitioners", "State / Complainant", "Bail/recall petition drafted for the accused petitioners."),
         (r"\b(?:application\s+for\s+discharge|262\s+bnss|counsel\s+for\s+the\s+accused)\b", "Accused-Applicant", "State / Prosecution", "Discharge/defence filing drafted for the accused."),
-        (r"\b(?:appeal\s+under\s+section\s+246a|form\s*(?:no\.?)?\s*35|appellant)\b", "Appellant-Assessee", "Revenue (Assessing Officer / Faceless Penalty Unit)", "Tax appeal paper book drafted for the appellant assessee."),
+        (r"\b(?:appeal\s+under\s+section\s+246a|form\s*(?:no\.?)?\s*35|appellant[- ]assessee)\b", "Appellant-Assessee", "Revenue (Assessing Officer / Faceless Penalty Unit)", "Tax appeal paper book drafted for the appellant assessee."),
+        (r"\b(?:assessee)\b", "Appellant-Assessee", "Revenue (Assessing Officer / Faceless Penalty Unit)", "Tax appeal paper book drafted for the appellant assessee."),
         (r"\bmemorandum\s+of\s+(?:the\s+)?petitioner|\bmemorial\s+(?:for|on\s+behalf\s+of)\s+(?:the\s+)?petitioner\b", "Petitioner", "Respondent / State", "Memorial authored on behalf of the Petitioner."),
         (r"\bobjections\b.*\bdecree\s+holder\b|\bdecree\s+holder.{0,40}respondent\b", "Decree Holder / Respondent", "Judgment Debtor / Applicant", "Objections drafted for the Decree Holder / Respondent."),
         (r"\bnotice\s+is\s+(?:hereby\s+)?(?:issued|sent|given)\s+(?:on\s+behalf\s+of|for)\b|\blegal\s+notice\b", "Notice Sender / Payee", "Noticee / Opposite Party", "Legal notice drafted on behalf of the sender."),
@@ -178,6 +193,21 @@ def resolve_side(
                 evidence=indicator_pat[:40],
             )
 
+    if not roles.get("is_final_judgment_or_order") and re.search(
+        r"\b(?:memorandum\s+of\s+appeal|civil\s+appeal|second\s+appeal|regular\s+first\s+appeal|appellant)\b",
+        low_head + " " + all_heads + " " + tail_text.lower(),
+        re.S,
+    ):
+        cap = _extract_caption_party(head_text, r"(?:Appellant|Petitioner|Plaintiff|Applicant|Complainant)") or "Appellant"
+        opp = _infer_opposing_side(doc_text, cap) or "Respondent"
+        return SideResolution(
+            reviewed_for=cap,
+            how="from_document",
+            other_side=opp,
+            reason="Appeal filing prepared on behalf of the Appellant.",
+            evidence="non_tax_appeal_filing",
+        )
+
     # Also detect `our_draft` format where drafting is clearly for one party
     if first_doc.get("format") == "our_draft":
         party = _guess_drafting_party(doc_text, low_doc) or (ai_side or {}).get("reviewed_for") or "Drafting Party"
@@ -188,6 +218,20 @@ def resolve_side(
             other_side=other,
             reason="Working draft (`our_draft`) prepared for the named filing/sending party.",
             evidence="format:our_draft",
+        )
+
+    if roles.get("is_final_judgment_or_order") and not re.search(
+        r"\b(?:acting\s+for|appearing\s+for|my\s+client|we\s+represent|our\s+reply|"
+        r"appeal\s+against|loopholes\s+for|note\s+for\s+counsel|draft\s+(?:an?\s+)?(?:appeal|slp|review|petition))\b",
+        req_low,
+    ):
+        return SideResolution(
+            reviewed_for=None,
+            how="not_needed",
+            other_side=None,
+            reason="Decided court judgment/order reviewed neutrally without an instructed client party.",
+            evidence="final_court_judgment",
+            is_neutral=True,
         )
 
     # ── Tier 3: Assumed with explicit disclosure (e.g. one-sided commercial clause without side stated) ──
