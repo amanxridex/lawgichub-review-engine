@@ -17,10 +17,16 @@ from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tupl
 
 from . import MAX_TOOL_ROUNDS, TEMPERATURE, review
 from .budget import BudgetExceededError, BudgetGuard, ModelPricing, estimate_message_tokens
-from .llm import ModelConfigError, redact_secrets, validate_model_id, verify_model_availability
+from .llm import (
+    ModelConfigError,
+    chat_completion,
+    redact_secrets,
+    validate_model_id,
+    verify_model_availability,
+)
 from .postprocess import normalise
 from .prompts import CRITIC_SYSTEM_PROMPT, PROMPT_VERSION, SYSTEM_PROMPT, build_user_prompt
-from .providers import AIProvider, NullAIProvider
+from .providers import AIProvider, MockAIProvider, NullAIProvider, OpenRouterProvider
 
 SEV_ORD = {"minor": 0, "important": 1, "critical": 2}
 ALLOWED_MODES = ("deterministic_only", "ai_only", "hybrid")
@@ -218,6 +224,7 @@ def build_preflight_plan(
         "api_key_present": has_key,
         "model_id": clean_model,
         "model_verified": verified_info is not None,
+        "verified_model": verified_info,
         "model_version": (verified_info or {}).get("model_version"),
         "max_requests": max_requests,
         "estimated_initial_input_tokens_per_pass": init_prompt_tokens,
@@ -374,6 +381,10 @@ def run_round4_evaluation(
         raise RuntimeError(
             "Live external API calls are disabled (`allow_live_api=False`); pass an offline provider factory or explicit live approval."
         )
+    if needs_ai and allow_live_api and not os.environ.get("OPENROUTER_API_KEY", "").strip():
+        raise RuntimeError(
+            "OPENROUTER_API_KEY environment variable is required when `allow_live_api=True`."
+        )
 
     plan = build_preflight_plan(
         cases,
@@ -404,12 +415,15 @@ def run_round4_evaluation(
         if needs_ai
         else None
     )
+    if budget_guard is not None:
+        budget_guard.validate_configured()
 
     rid = run_id or datetime.now(timezone.utc).strftime("r4_%Y%m%dT%H%M%SZ")
     run_root = os.path.join(out_dir, rid)
     os.makedirs(run_root, exist_ok=True)
 
     mode_summaries: Dict[str, Any] = {}
+    used_live_provider = False
     for m in modes:
         repeat_rows: List[Dict[str, Any]] = []
         for rep_idx in range(1, max(1, repeats) + 1):
@@ -427,17 +441,37 @@ def run_round4_evaluation(
                     provider: AIProvider = NullAIProvider()
                 elif ai_provider_factory is not None:
                     provider = ai_provider_factory(m, rep_idx, case)
+                    if isinstance(provider, NullAIProvider):
+                        raise RuntimeError(
+                            f"NullAIProvider cannot execute mode={m!r}; only deterministic_only may use NullAIProvider."
+                        )
+                    if allow_live_api and isinstance(provider, MockAIProvider):
+                        raise RuntimeError(
+                            "Offline MockAIProvider cannot satisfy live verification (`allow_live_api=True`)."
+                        )
                 else:
-                    provider = None  # uses OpenRouterProvider only when `allow_live_api=True`
+                    provider = OpenRouterProvider(
+                        completion_fn=chat_completion,
+                        model=plan["model_id"],
+                        require_explicit_model=True,
+                        verified_model=plan["verified_model"],
+                        budget_guard=budget_guard,
+                        max_retries=max_retries,
+                    )
+                    used_live_provider = True
 
                 out = review(
                     case,
                     lookups,
                     ai_provider=provider,
                     mode=m,
-                    model_id=plan["model_id"],
+                    model_id=(plan["model_id"] if m in ("ai_only", "hybrid") else None),
                     require_explicit_model=(m in ("ai_only", "hybrid")),
-                    budget_guard=budget_guard,
+                    verified_model=(plan["verified_model"] if m in ("ai_only", "hybrid") else None),
+                    model_catalog=model_catalog,
+                    budget_guard=(budget_guard if m in ("ai_only", "hybrid") else None),
+                    require_verified_model=(m in ("ai_only", "hybrid")),
+                    require_budget_guard=(m in ("ai_only", "hybrid")),
                     max_retries=max_retries,
                     telemetry_out=telemetry,
                 )
@@ -494,7 +528,7 @@ def run_round4_evaluation(
     summary = {
         "run_id": rid,
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-        "executed_live_api": bool(allow_live_api and needs_ai and ai_provider_factory is None),
+        "executed_live_api": bool(allow_live_api and needs_ai and used_live_provider),
         "historical_v3_full_separate": True,
         "prompt_version": PROMPT_VERSION,
         "temperature": TEMPERATURE,
@@ -526,6 +560,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--max-budget-usd", type=float, default=None)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--live-approved", action="store_true")
+    parser.add_argument("--catalog-json", default=None, help="Optional offline OpenRouter /models snapshot JSON path.")
     args = parser.parse_args(list(argv) if argv is not None else None)
 
     modes = ALLOWED_MODES if args.mode == "all" else (args.mode,)
@@ -533,6 +568,22 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if needs_ai and not args.dry_run and not args.live_approved:
         print("REFUSED: AI modes require --dry-run (for estimation) or explicit --live-approved + credentials + budget.", flush=True)
         return 2
+    if needs_ai and args.live_approved:
+        if not (args.model and str(args.model).strip()):
+            print("REFUSED: --model is mandatory for live AI runs (no default model selection).", flush=True)
+            return 2
+        if args.max_budget_usd is None or not math.isfinite(args.max_budget_usd) or args.max_budget_usd <= 0.0:
+            print("REFUSED: positive --max-budget-usd cap is mandatory for live AI runs.", flush=True)
+            return 2
+        if not os.environ.get("OPENROUTER_API_KEY", "").strip():
+            print("REFUSED: OPENROUTER_API_KEY environment variable is required for --live-approved runs.", flush=True)
+            return 2
+
+    offline_catalog: Optional[List[Dict[str, Any]]] = None
+    if args.catalog_json:
+        with open(args.catalog_json, encoding="utf-8") as cfh:
+            cdata = json.load(cfh)
+        offline_catalog = cdata.get("data", cdata) if isinstance(cdata, dict) else cdata
 
     cases: List[Dict[str, Any]] = []
     keys_by_id: Dict[str, Dict[str, Any]] = {}
@@ -550,30 +601,40 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             keys_by_id[case["case_id"]] = keys_by_case_id_tmp
 
     if args.dry_run:
-        plan = build_preflight_plan(
-            cases,
-            modes=modes,
-            repeats=args.repeats,
-            model_id=args.model,
-            max_budget_usd=args.max_budget_usd,
-            allow_live_catalog=False,
-        )
+        try:
+            plan = build_preflight_plan(
+                cases,
+                modes=modes,
+                repeats=args.repeats,
+                model_id=args.model,
+                max_budget_usd=args.max_budget_usd,
+                model_catalog=offline_catalog,
+                allow_live_catalog=False,
+            )
+        except (ModelConfigError, BudgetExceededError, ValueError) as exc:
+            print(f"DRY-RUN REFUSED: {redact_secrets(str(exc))}", flush=True)
+            return 2
         print(json.dumps(plan, indent=2))
         return 0
 
-    summary = run_round4_evaluation(
-        cases,
-        Lookups(),
-        modes=modes,
-        repeats=args.repeats,
-        out_dir=args.out,
-        run_id=args.run_id,
-        validator_fn=validate,
-        keys_by_case_id=keys_by_id,
-        model_id=args.model,
-        max_budget_usd=args.max_budget_usd,
-        allow_live_api=bool(args.live_approved),
-    )
+    try:
+        summary = run_round4_evaluation(
+            cases,
+            Lookups(),
+            modes=modes,
+            repeats=args.repeats,
+            out_dir=args.out,
+            run_id=args.run_id,
+            validator_fn=validate,
+            keys_by_case_id=keys_by_id,
+            model_id=args.model,
+            model_catalog=offline_catalog,
+            max_budget_usd=args.max_budget_usd,
+            allow_live_api=bool(args.live_approved),
+        )
+    except (ModelConfigError, BudgetExceededError, RuntimeError, ValueError) as exc:
+        print(f"REFUSED: {redact_secrets(str(exc))}", flush=True)
+        return 2
     print(json.dumps(summary, indent=2))
     return 0
 

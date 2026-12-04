@@ -291,13 +291,29 @@ class TestRound4OfflineHarness(unittest.TestCase):
         self.assertEqual(info["id"], "mock/legal-reviewer-v1")
         self.assertEqual(info["model_version"], "mock-legal-reviewer-v1-2026")
 
-        # 4. No silent model substitution across retries in chat_completion
+        # 4. Direct chat_completion requires catalog verification and BudgetGuard, and never switches models across retries
+        pricing_r4 = ModelPricing.from_openrouter_pricing(_MOCK_CATALOG[0]["pricing"])
+        with self.assertRaises(ModelConfigError):
+            chat_completion(
+                [{"role": "user", "content": "hi"}],
+                model="mock/legal-reviewer-v1",
+                budget_guard=BudgetGuard(max_budget_usd=1.0, pricing=pricing_r4),
+            )
+        with self.assertRaises(BudgetExceededError):
+            chat_completion(
+                [{"role": "user", "content": "hi"}],
+                model="mock/legal-reviewer-v1",
+                model_catalog=_MOCK_CATALOG,
+                budget_guard=None,
+            )
+
         seen_models = []
 
         def fake_post(url, headers, payload, timeout):
             seen_models.append(payload["model"])
             raise RuntimeError("transient upstream 503")
 
+        guard_retry = BudgetGuard(max_budget_usd=1.0, pricing=pricing_r4)
         with patch.dict(os.environ, {"OPENROUTER_API_KEY": "sk-or-test-1234567890"}):
             with patch("review_component.llm._post_json", side_effect=fake_post):
                 with patch("review_component.llm.time.sleep", return_value=None):
@@ -306,9 +322,12 @@ class TestRound4OfflineHarness(unittest.TestCase):
                             [{"role": "user", "content": "hi"}],
                             model="mock/legal-reviewer-v1",
                             require_explicit_model=True,
+                            model_catalog=_MOCK_CATALOG,
+                            budget_guard=guard_retry,
                             max_retries=2,
                         )
         self.assertEqual(seen_models, ["mock/legal-reviewer-v1", "mock/legal-reviewer-v1", "mock/legal-reviewer-v1"])
+        self.assertEqual(guard_retry.requests_attempted, 3)
         self.assertNotIn("sk-or-test-1234567890", str(ctx.exception))
 
     def test_05_budget_exhaustion_stops_before_request_execution(self):
@@ -363,6 +382,8 @@ class TestRound4OfflineHarness(unittest.TestCase):
             attempts += 1
             raise TimeoutError("timed out with Bearer sk-or-supersecret999")
 
+        pricing_r4 = ModelPricing.from_openrouter_pricing(_MOCK_CATALOG[0]["pricing"])
+        guard_r4 = BudgetGuard(max_budget_usd=1.0, pricing=pricing_r4)
         with patch.dict(os.environ, {"OPENROUTER_API_KEY": "sk-or-supersecret999"}):
             with patch("review_component.llm._post_json", side_effect=always_502):
                 with patch("review_component.llm.time.sleep", return_value=None):
@@ -371,9 +392,12 @@ class TestRound4OfflineHarness(unittest.TestCase):
                             [{"role": "user", "content": "test"}],
                             model="mock/legal-reviewer-v1",
                             require_explicit_model=True,
+                            model_catalog=_MOCK_CATALOG,
+                            budget_guard=guard_r4,
                             max_retries=1,
                         )
         self.assertEqual(attempts, 2)  # 1 initial + 1 retry max
+        self.assertEqual(guard_r4.requests_attempted, 2)
         msg = str(ctx.exception)
         self.assertNotIn("sk-or-supersecret999", msg)
         self.assertIn("[REDACTED", redact_secrets("Authorization: Bearer sk-or-abcdef123456"))

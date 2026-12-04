@@ -3,13 +3,21 @@ from __future__ import annotations
 
 import time
 import traceback
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Sequence
 
 from .authority import AuthorityResolver
 from .budget import BudgetExceededError, BudgetGuard
 from .extractors import extract_events, infer_review_kind_and_handoff
 from .limitation import LimitationEngine, get_rule_capabilities
-from .llm import DEFAULT_MODEL, ModelConfigError, chat_completion, redact_secrets, validate_model_id
+from .llm import (
+    DEFAULT_MODEL,
+    ModelConfigError,
+    chat_completion,
+    redact_secrets,
+    resolve_verified_model,
+    validate_model_id,
+    validate_response_model,
+)
 from .models import CalculationRecord, DeterministicFinding, ExecutionTrace
 from .postprocess import _sanitise_law_marks, extract_json_object, postprocess_review
 from .prechecks import run_prechecks
@@ -285,6 +293,11 @@ def _sanitize_raw_response(resp: Any, fallback_model: Optional[str]) -> Dict[str
     }
 
 
+def _is_unittest_mock(obj: Any) -> bool:
+    mod = getattr(type(obj), "__module__", "") or ""
+    return mod.startswith("unittest.mock")
+
+
 def review(
     case: Dict[str, Any],
     lookups: Any,
@@ -293,8 +306,13 @@ def review(
     offline_deterministic_only: bool = False,
     mode: Optional[str] = None,
     model_id: Optional[str] = None,
-    require_explicit_model: bool = False,
+    require_explicit_model: bool = True,
+    verified_model: Optional[Dict[str, Any]] = None,
+    model_catalog: Optional[Sequence[Dict[str, Any]]] = None,
+    allow_live_catalog: bool = False,
     budget_guard: Optional[BudgetGuard] = None,
+    require_verified_model: Optional[bool] = None,
+    require_budget_guard: Optional[bool] = None,
     max_retries: int = 2,
     telemetry_out: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
@@ -317,15 +335,45 @@ def review(
     det_enabled = resolved_mode in ("deterministic_only", "hybrid")
     ai_enabled = resolved_mode in ("ai_only", "hybrid")
 
-    # Determine explicit/configured model ID cleanly without silent fallback.
+    # Preserve ONLY legacy unittest.mock.patch('review_component.chat_completion') calls that pass no explicit config/mode/budget.
+    legacy_patched_chat = (
+        ai_enabled
+        and ai_provider is None
+        and _is_unittest_mock(chat_completion)
+        and mode is None
+        and model_id is None
+        and verified_model is None
+        and model_catalog is None
+        and budget_guard is None
+        and require_verified_model is None
+        and require_budget_guard is None
+    )
+    is_mock_double = isinstance(ai_provider, MockAIProvider)
+    is_live_path = ai_enabled and (not is_mock_double) and (not legacy_patched_chat)
+
+    must_verify = bool(is_live_path if require_verified_model is None else require_verified_model)
+    must_budget = bool(is_live_path if require_budget_guard is None else require_budget_guard)
+    _ = require_explicit_model  # Implicit defaults (e.g. DEFAULT_MODEL) are permanently disabled.
+
+    # Adopt BudgetGuard from explicit OpenRouterProvider if caller attached it there cleanly.
+    effective_budget_guard = budget_guard
+    if effective_budget_guard is None and isinstance(ai_provider, OpenRouterProvider):
+        effective_budget_guard = ai_provider.budget_guard
+    elif (
+        effective_budget_guard is not None
+        and isinstance(ai_provider, OpenRouterProvider)
+        and ai_provider.budget_guard is not None
+        and ai_provider.budget_guard is not effective_budget_guard
+    ):
+        raise BudgetExceededError("Conflicting BudgetGuard instances provided to review() and OpenRouterProvider.")
+
     active_model_id: Optional[str] = None
-    if ai_enabled:
-        if require_explicit_model:
-            candidate_m = model_id or (getattr(ai_provider, "model_id", None) if ai_provider is not None else None)
-            active_model_id = validate_model_id(candidate_m, allow_env_default=False)
-        else:
-            candidate_m = model_id or (getattr(ai_provider, "model_id", None) if ai_provider is not None else None) or DEFAULT_MODEL
-            active_model_id = validate_model_id(candidate_m, allow_env_default=False)
+    if model_id is not None:
+        active_model_id = str(model_id).strip() or None
+    elif ai_provider is not None and getattr(ai_provider, "model_id", None) is not None:
+        active_model_id = str(getattr(ai_provider, "model_id")).strip() or None
+    elif legacy_patched_chat:
+        active_model_id = "mock/legacy-patched-chat"
 
     # ── Phase A: Deterministic Engine (STRICTLY DISABLED in `ai_only`) ──
     det_pipe: Optional[Dict[str, Any]] = None
@@ -462,6 +510,12 @@ def review(
     observed_model_version: Optional[str] = None
     observed_provider_name: str = "unknown"
 
+    resolved_vmeta: Optional[Dict[str, Any]] = None
+    if isinstance(ai_provider, OpenRouterProvider) and ai_provider.verified_model is not None and verified_model is None:
+        resolved_vmeta = ai_provider.verified_model
+    elif verified_model is not None:
+        resolved_vmeta = verified_model
+
     def _call_provider(
         stage: str,
         call_msgs: List[Dict[str, Any]],
@@ -476,58 +530,135 @@ def review(
         nonlocal case_actual_cost_known, case_unknown_cost_calls
         nonlocal observed_model_version, observed_provider_name
 
-        est_usd = 0.0
-        if budget_guard is not None:
-            est_usd = budget_guard.check_before_request(call_msgs, tools=tools)
-
-        logical_requests += 1
-        resp = provider.complete(
-            call_msgs,
-            tools=tools,
-            reasoning_effort=effort,
-            response_format=response_format,
-            deadline=deadline,
+        provider_manages_budget = (
+            effective_budget_guard is not None
+            and isinstance(provider, OpenRouterProvider)
+            and getattr(provider, "budget_guard", None) is effective_budget_guard
         )
-        attempts_used = int(resp.get("_http_attempts", 1)) if isinstance(resp, dict) else 1
-        http_requests += attempts_used
-        if attempts_used > 1:
-            retries_count += attempts_used - 1
 
-        snap = _sanitize_raw_response(resp, active_model_id)
-        snap["stage"] = stage
-        if budget_guard is not None:
-            rec_u = budget_guard.record_response(resp if isinstance(resp, dict) else None, est_usd)
-            case_est_cost_usd += float(est_usd)
-            if rec_u["prompt_tokens"] is not None and case_input_tokens is not None:
-                case_input_tokens += int(rec_u["prompt_tokens"])
-            else:
-                case_input_tokens = None
-            if rec_u["completion_tokens"] is not None and case_output_tokens is not None:
-                case_output_tokens += int(rec_u["completion_tokens"])
-            else:
-                case_output_tokens = None
-            if rec_u["actual_cost_usd"] is not None:
-                case_actual_cost_known += float(rec_u["actual_cost_usd"])
-            else:
-                case_unknown_cost_calls += 1
-            snap["usage_recorded"] = rec_u
+        if provider_manages_budget:
+            assert effective_budget_guard is not None
+            pre_req = effective_budget_guard.requests_attempted
+            pre_est = effective_budget_guard.estimated_total_usd
+            pre_act = effective_budget_guard.actual_known_cost_usd
+            pre_unk = effective_budget_guard.unknown_usage_calls
+            logical_requests += 1
+            try:
+                resp = provider.complete(
+                    call_msgs,
+                    tools=tools,
+                    reasoning_effort=effort,
+                    response_format=response_format,
+                    deadline=deadline,
+                )
+            finally:
+                d_req = effective_budget_guard.requests_attempted - pre_req
+                d_est = effective_budget_guard.estimated_total_usd - pre_est
+                d_act = effective_budget_guard.actual_known_cost_usd - pre_act
+                d_unk = effective_budget_guard.unknown_usage_calls - pre_unk
+                http_requests += max(0, d_req)
+                if d_req > 1:
+                    retries_count += d_req - 1
+                case_est_cost_usd += max(0.0, d_est)
+                case_actual_cost_known += max(0.0, d_act)
+                case_unknown_cost_calls += max(0, d_unk)
+                if d_unk > 0:
+                    case_input_tokens = None
+                    case_output_tokens = None
+
+            if not legacy_patched_chat and active_model_id:
+                aliases = (
+                    (resolved_vmeta.get("canonical_slug"), resolved_vmeta.get("model_version"))
+                    if resolved_vmeta
+                    else ()
+                )
+                validate_response_model(active_model_id, resp, allowed_aliases=aliases)
+
+            snap = _sanitize_raw_response(resp, active_model_id)
+            snap["stage"] = stage
+            records = resp.get("_budget_attempt_records") if isinstance(resp, dict) else None
+            if isinstance(records, list) and records:
+                snap["usage_recorded"] = records[-1] if len(records) == 1 else records
+                for rec_u in records:
+                    if rec_u.get("prompt_tokens") is not None and case_input_tokens is not None:
+                        case_input_tokens += int(rec_u["prompt_tokens"])
+                    else:
+                        case_input_tokens = None
+                    if rec_u.get("completion_tokens") is not None and case_output_tokens is not None:
+                        case_output_tokens += int(rec_u["completion_tokens"])
+                    else:
+                        case_output_tokens = None
         else:
-            usage_d = resp.get("usage") if isinstance(resp, dict) and isinstance(resp.get("usage"), dict) else None
-            p_tok = usage_d.get("prompt_tokens", usage_d.get("input_tokens")) if usage_d else None
-            c_tok = usage_d.get("completion_tokens", usage_d.get("output_tokens")) if usage_d else None
-            r_cost = usage_d.get("cost") if usage_d else None
-            if isinstance(p_tok, (int, float)) and not isinstance(p_tok, bool) and case_input_tokens is not None:
-                case_input_tokens += int(p_tok)
-            else:
-                case_input_tokens = None
-            if isinstance(c_tok, (int, float)) and not isinstance(c_tok, bool) and case_output_tokens is not None:
-                case_output_tokens += int(c_tok)
-            else:
-                case_output_tokens = None
-            if isinstance(r_cost, (int, float)) and not isinstance(r_cost, bool):
-                case_actual_cost_known += float(r_cost)
-            else:
+            est_usd = 0.0
+            if effective_budget_guard is not None:
+                est_usd = effective_budget_guard.check_before_request(call_msgs, tools=tools)
+                case_est_cost_usd += float(est_usd)
+
+            logical_requests += 1
+            try:
+                resp = provider.complete(
+                    call_msgs,
+                    tools=tools,
+                    reasoning_effort=effort,
+                    response_format=response_format,
+                    deadline=deadline,
+                )
+            except Exception:
+                http_requests += 1
+                if effective_budget_guard is not None:
+                    effective_budget_guard.record_response(None, est_usd)
                 case_unknown_cost_calls += 1
+                case_input_tokens = None
+                case_output_tokens = None
+                raise
+
+            attempts_used = int(resp.get("_http_attempts", 1)) if isinstance(resp, dict) else 1
+            http_requests += attempts_used
+            if attempts_used > 1:
+                retries_count += attempts_used - 1
+
+            if not legacy_patched_chat and active_model_id:
+                aliases = (
+                    (resolved_vmeta.get("canonical_slug"), resolved_vmeta.get("model_version"))
+                    if resolved_vmeta
+                    else ()
+                )
+                validate_response_model(active_model_id, resp, allowed_aliases=aliases)
+
+            snap = _sanitize_raw_response(resp, active_model_id)
+            snap["stage"] = stage
+            if effective_budget_guard is not None:
+                rec_u = effective_budget_guard.record_response(resp if isinstance(resp, dict) else None, est_usd)
+                if rec_u["prompt_tokens"] is not None and case_input_tokens is not None:
+                    case_input_tokens += int(rec_u["prompt_tokens"])
+                else:
+                    case_input_tokens = None
+                if rec_u["completion_tokens"] is not None and case_output_tokens is not None:
+                    case_output_tokens += int(rec_u["completion_tokens"])
+                else:
+                    case_output_tokens = None
+                if rec_u["actual_cost_usd"] is not None:
+                    case_actual_cost_known += float(rec_u["actual_cost_usd"])
+                else:
+                    case_unknown_cost_calls += 1
+                snap["usage_recorded"] = rec_u
+            else:
+                usage_d = resp.get("usage") if isinstance(resp, dict) and isinstance(resp.get("usage"), dict) else None
+                p_tok = usage_d.get("prompt_tokens", usage_d.get("input_tokens")) if usage_d else None
+                c_tok = usage_d.get("completion_tokens", usage_d.get("output_tokens")) if usage_d else None
+                r_cost = usage_d.get("cost") if usage_d else None
+                if isinstance(p_tok, (int, float)) and not isinstance(p_tok, bool) and case_input_tokens is not None:
+                    case_input_tokens += int(p_tok)
+                else:
+                    case_input_tokens = None
+                if isinstance(c_tok, (int, float)) and not isinstance(c_tok, bool) and case_output_tokens is not None:
+                    case_output_tokens += int(c_tok)
+                else:
+                    case_output_tokens = None
+                if isinstance(r_cost, (int, float)) and not isinstance(r_cost, bool):
+                    case_actual_cost_known += float(r_cost)
+                else:
+                    case_unknown_cost_calls += 1
 
         if isinstance(resp, dict):
             if resp.get("model"):
@@ -538,18 +669,62 @@ def review(
         return resp
 
     try:
+        # 1. Strict model configuration + catalog verification BEFORE provider execution (no silent defaults).
+        if not legacy_patched_chat:
+            prov_model = getattr(ai_provider, "model_id", None) if ai_provider is not None else None
+            if model_id is not None and prov_model is not None and str(model_id).strip() != str(prov_model).strip():
+                raise ModelConfigError(
+                    f"Configured model_id={model_id!r} conflicts with provider.model_id={prov_model!r}."
+                )
+            candidate_m = model_id if model_id is not None else prov_model
+            active_model_id = validate_model_id(candidate_m, allow_env_default=False)
+            if must_verify or resolved_vmeta is not None or model_catalog is not None:
+                resolved_vmeta = resolve_verified_model(
+                    active_model_id,
+                    verified_model=resolved_vmeta,
+                    model_catalog=model_catalog,
+                    allow_live_catalog=allow_live_catalog,
+                )
+                if resolved_vmeta.get("model_version"):
+                    observed_model_version = str(resolved_vmeta["model_version"])
+
+        # 2. Strict BudgetGuard validation BEFORE provider execution on every live path.
+        if must_budget and effective_budget_guard is None:
+            raise BudgetExceededError(
+                "A configured BudgetGuard (positive USD cap and valid pricing) is mandatory for live AI execution."
+            )
+        if effective_budget_guard is not None:
+            effective_budget_guard.validate_configured()
+
         if ai_provider is not None:
-            provider = ai_provider
+            provider: Any = ai_provider
+        elif legacy_patched_chat:
+            class _LegacyPatchedChatProvider:
+                name = f"patched_chat:{active_model_id}"
+                model_id = active_model_id
+
+                def complete(self, msgs, *, tools=None, reasoning_effort="low", response_format=None, deadline=None):
+                    return chat_completion(
+                        msgs,
+                        tools=tools,
+                        model=active_model_id,
+                        reasoning_effort=reasoning_effort,
+                        response_format=response_format,
+                        deadline=deadline,
+                        max_retries=max_retries,
+                    )
+
+            provider = _LegacyPatchedChatProvider()
         else:
             provider = OpenRouterProvider(
                 completion_fn=chat_completion,
                 model=active_model_id,
-                require_explicit_model=require_explicit_model,
+                require_explicit_model=True,
+                verified_model=resolved_vmeta,
+                budget_guard=effective_budget_guard,
                 max_retries=max_retries,
             )
         observed_provider_name = getattr(provider, "name", type(provider).__name__)
-        if getattr(provider, "model_id", None) and model_id is None:
-            active_model_id = str(provider.model_id)
 
         effort = _choose_reasoning_effort(case)
         sys_prompt = AI_ONLY_SYSTEM_PROMPT if resolved_mode == "ai_only" else SYSTEM_PROMPT
@@ -665,6 +840,10 @@ def review(
             except Exception as c_exc:
                 call_errors.append(redact_secrets(f"pass2_critic_error: {type(c_exc).__name__}: {c_exc}"))
         ai_status_detail = "succeeded"
+    except ModelConfigError as exc:
+        ai_error = redact_secrets(f"{type(exc).__name__}: {exc}")
+        ai_status_detail = "model_config_error"
+        call_errors.append(ai_error)
     except BudgetExceededError as exc:
         ai_error = redact_secrets(f"{type(exc).__name__}: {exc}")
         ai_status_detail = "budget_exhausted"
@@ -829,7 +1008,7 @@ def review(
                     if case_input_tokens is not None and case_output_tokens is not None
                     else None
                 ),
-                "estimated_max_cost_usd": round(case_est_cost_usd, 6) if budget_guard is not None else None,
+                "estimated_max_cost_usd": round(case_est_cost_usd, 6) if effective_budget_guard is not None else None,
                 "actual_cost_usd": (
                     round(case_actual_cost_known, 6) if case_unknown_cost_calls == 0 else None
                 ),

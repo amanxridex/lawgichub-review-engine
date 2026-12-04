@@ -108,6 +108,9 @@
   - `ai_only` (`MockAIProvider`): `2/2` valid, `2` `ai` findings (`0` `deterministic` — verified isolated), `2/4` planted, `0/1` traps, `4` logical/HTTP requests, `880` input / `440` output tokens, `$0.070356` max est / `$0.00176` mock actual.
   - `hybrid` (`MockAIProvider`): `2/2` valid, `4` findings (`1` `both`, `2` `ai`, `1` `deterministic`), `4/4` planted, `0/1` traps, `1` suppressed praise-padding finding, `1` duplicate merged, `1` severity mismatch conflict logged, `0` lost findings.
 
+- **Round 4.1 Model & Budget Guard Hardening (`test_round4_1_guards.py` — `14` tests; `120/120` full suite passing):**
+  - Explicit catalog-verified model pinning and active `BudgetGuard` (positive USD cap + valid pricing) enforced across `chat_completion()`, `OpenRouterProvider.complete()`, live `review()`, and `benchmark_r4` (no silent `DEFAULT_MODEL` fallback; provider model-substitution rejected; per-retry & per-stage budget checks; `MockAIProvider`/`NullAIProvider` blocked from live verification; `deterministic_only` unaffected).
+
 ### Not Yet Tested (Awaiting Explicit Live Approval)
 - Fresh live OpenRouter **`ai_only`** evaluation on `cases/D01..D30` (`NOT RUN`).
 - Fresh live OpenRouter **`hybrid`** evaluation on `cases/D01..D30` (`NOT RUN`).
