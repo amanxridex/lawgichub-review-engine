@@ -125,7 +125,8 @@ def _check_unanswered_paragraphs(
         vs = resolver.verify_section(
             "Code of Civil Procedure, 1908", "VIII", "order", ("written statement", "specific")
         )
-        handle, vstatus = vs.handle, vs.verification_status
+        handle = vs.handle if vs.is_authoritative else None
+        vstatus = vs.verification_status
 
     sec_tag = f" [sec:{handle}]" if handle else ""
     auths = [{"handle": handle, "use": "Order VIII Rules 3 & 5 CPC: allegations not specifically denied risk deemed admission."}] if handle else []
@@ -183,9 +184,10 @@ def _check_worker_headcounts(
     vstatus = "unresolved"
     if resolver:
         vs = resolver.verify_section("Code on Social Security, 2020", "2", "section", ("contractor", "employee"))
-        if not vs.handle:
+        if not vs.is_authoritative:
             vs = resolver.verify_section("Code on Social Security, 2020", "16", "section", ("fund",))
-        h_ss, vstatus = vs.handle, vs.verification_status
+        h_ss = vs.handle if vs.is_authoritative else None
+        vstatus = vs.verification_status
 
     out: List[DeterministicFinding] = []
     sec_tag = f" [sec:{h_ss}]" if h_ss else ""
@@ -237,9 +239,10 @@ def _check_pocso_reporting_duty(
     vstatus = "unresolved"
     if resolver:
         vs19 = resolver.verify_section("POCSO", "19", "section", ("Special Juvenile Police Unit", "local police"))
-        h_19, vstatus = vs19.handle, vs19.verification_status
+        h_19 = vs19.handle if vs19.is_authoritative else None
+        vstatus = vs19.verification_status
         vs21 = resolver.verify_section("POCSO", "21", "section", ("punishment", "fail"))
-        h_21 = vs21.handle
+        h_21 = vs21.handle if vs21.is_authoritative else None
 
     for doc in docs:
         text = doc.get("text") or ""
@@ -323,7 +326,8 @@ def _check_repealed_criminal_evidence_codes(
             vs = "unresolved"
             if resolver:
                 v = resolver.verify_section("BSA", "63", "section", ("electronic record", "certificate"))
-                h_bsa, vs = v.handle, v.verification_status
+                h_bsa = v.handle if v.is_authoritative else None
+                vs = v.verification_status
             page, quote = make_quote_at(doc, m.start(), m.end())
             tag = f" [sec:{h_bsa}]" if h_bsa else ""
             out.append(
@@ -368,7 +372,8 @@ def _check_tax_penalty_percentage(
             vs = "unresolved"
             if resolver:
                 v = resolver.verify_section("Income-tax Act, 1961", "270A", "section", ("fifty per cent",))
-                h_270a, vs = v.handle, v.verification_status
+                h_270a = v.handle if v.is_authoritative else None
+                vs = v.verification_status
             page, quote = make_quote_at(doc, m.start(), m.end())
             tag = f" [sec:{h_270a}]" if h_270a else ""
             out.append(
@@ -420,7 +425,8 @@ def _check_hma_jurisdiction(
             vs = "unresolved"
             if resolver:
                 v = resolver.verify_section("Hindu Marriage Act, 1955", "19", "section", ("wife is the petitioner", "resided together"))
-                h_19, vs = v.handle, v.verification_status
+                h_19 = v.handle if v.is_authoritative else None
+                vs = v.verification_status
             page, quote = make_quote_at(doc, m.start(), m.end())
             tag = f" [sec:{h_19}]" if h_19 else ""
             out.append(
@@ -471,7 +477,8 @@ def _check_small_company_exclusion(
             vs = "unresolved"
             if resolver:
                 v = resolver.verify_section("Companies Act, 2013", "2", "section", ("small company", "holding company", "subsidiary company"))
-                h_2, vs = v.handle, v.verification_status
+                h_2 = v.handle if v.is_authoritative else None
+                vs = v.verification_status
             anchor_m = wm or m
             page, quote = make_quote_at(doc, anchor_m.start(), anchor_m.end())
             tag = f" [sec:{h_2}]" if h_2 else ""
@@ -508,7 +515,8 @@ def _check_pleading_verification(
     vs = "unresolved"
     if resolver:
         v = resolver.verify_section("Code of Civil Procedure, 1908", "VI", "order", ("verification",))
-        h_o6, vs = v.handle, v.verification_status
+        h_o6 = v.handle if v.is_authoritative else None
+        vs = v.verification_status
     tag = f" [sec:{h_o6}]" if h_o6 else ""
     return [
         DeterministicFinding(

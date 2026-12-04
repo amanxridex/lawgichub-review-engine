@@ -353,6 +353,7 @@ def infer_document_roles(case: Dict[str, Any]) -> Dict[str, Any]:
     return {
         "is_income_tax": bool(re.search(r"\b(?:income-tax|270a|275\(1\)|246a|249\(|cit\(a\)|faceless penalty)\b", all_low)),
         "is_civil_appeal": bool(re.search(r"\b(?:decree|first appeal|section 96|o\.s\.|original suit|junior civil judge|senior civil judge)\b", all_low)),
+        "is_arbitration": bool(re.search(r"\b(?:arbitral\s+award|section\s+34[^\n]{0,40}arbitration|arbitration\s+and\s+conciliation\s+act)\b", all_low)),
         "is_writ_or_227": bool(re.search(r"\b(?:article\s+226|article\s+227|writ\s+petition|miscellaneous\s+petition)\b", all_low)),
         "is_criminal": bool(re.search(r"\b(?:bail|fir|cr\.?p\.?c|bnss|ipc|bns|accused|complainant|discharge|section\s+262|section\s+230|magistrate)\b", all_low)),
         "is_ni_138": bool(re.search(r"\b(?:section\s+138|negotiable\s+instruments|dishonour|cheque\s+return\s+memo)\b", all_low)),
@@ -465,8 +466,18 @@ def _classify_event_type(ctx: str, dm_pos: int, full_line: str) -> Optional[str]
         if "served" in ctx:
             return "demand_notice_served"
         return "demand_notice_date"
-    if re.search(r"appeal\s+(?:was\s+|has\s+been\s+|is\s+)?(?:filed|presented)\s+(?:on|dated)|date\s+of\s+filing\s+(?:of\s+)?appeal|form\s*(?:no\.?)?\s*35.*dated", ctx):
+    if re.search(r"(?:order\s+of\s+appeal|appellate\s+order|cit\(a\)\s+order|itat\s+order)[^\n]{0,80}(?:received|communicated)", ctx):
+        return "appellate_order_received"
+    if re.search(
+        r"(?:present\s+)?appeal\s+(?:was\s+|has\s+been\s+|is\s+)?(?:filed|presented)\b|"
+        r"date\s+of\s+filing\s+(?:of\s+)?appeal|form\s*(?:no\.?)?\s*35",
+        ctx,
+    ):
         return "appeal_filed"
+    if re.search(r"arbitral\s+award\s+(?:was\s+)?(?:received|delivered|signed\s+and\s+received)|receipt\s+of\s+(?:the\s+)?(?:signed\s+)?(?:arbitral\s+)?award", ctx):
+        return "award_received"
+    if re.search(r"application\s+(?:under\s+section\s+34|to\s+set\s+aside[^\n]{0,30}award)\s+(?:was\s+|is\s+)?(?:filed|presented|dated)|set[- ]aside\s+(?:petition|application)\s+filed", ctx):
+        return "set_aside_filed"
 
     # Extract signature/footer Date: DD.MM.YYYY lines on applications/petitions
     if re.match(r"^\s*date\s*:\s*\d", full_line, re.I):

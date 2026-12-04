@@ -6,6 +6,7 @@ import re
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 from .authority import assert_finding_provenance
+from .extractors import infer_review_kind_and_handoff
 from .severity import calibrate_severity, rank_and_sort_findings
 from .side import resolve_side
 
@@ -242,24 +243,54 @@ def _build_coverage(case: Dict[str, Any], raw_cov: Any) -> List[Dict[str, Any]]:
     return coverage
 
 
-def _is_duplicate_finding(cand: Dict[str, Any], kept: List[Dict[str, Any]]) -> bool:
-    """Detect whether `cand` duplicates an already-accepted finding on the same document."""
+_KEY_STATUTE_REF_RE = re.compile(
+    r"\b(?:275\s*\(\s*1\s*\)\s*\(\s*[a-z]\s*\)|249\s*\(\s*2\s*\)|116\s*\(\s*[ab]\s*\)|"
+    r"262\s*\(\s*1\s*\)|s\.?\s*19\s+POCSO|s\.?\s*2\s*\(\s*85\s*\)|34\s*\(\s*3\s*\)|Order\s+VIII)\b",
+    re.IGNORECASE,
+)
+
+
+def _merge_if_duplicate(cand: Dict[str, Any], kept: List[Dict[str, Any]]) -> bool:
+    """Detect duplicate findings across sources, upgrading kept provenance to `both` when matched."""
     cq = normalise(cand.get("quote") or "")
     cp = {w for w in normalise(cand.get("problem") or "").split() if len(w) > 4}
+    c_refs = {re.sub(r"\s+", "", m.group(0).lower()) for m in _KEY_STATUTE_REF_RE.finditer(f"{cand.get('problem', '')} {cand.get('why_it_matters', '')}")}
     cdoc = cand.get("document")
+
     for prev in kept:
         if prev.get("document") != cdoc:
             continue
         pq = normalise(prev.get("quote") or "")
+        matched = False
         if cq and pq and (cq in pq or pq in cq):
+            matched = True
+        elif cand.get("_rule_id") and prev.get("_rule_id") and cand["_rule_id"] == prev["_rule_id"]:
+            matched = True
+        elif c_refs:
+            p_refs = {re.sub(r"\s+", "", m.group(0).lower()) for m in _KEY_STATUTE_REF_RE.finditer(f"{prev.get('problem', '')} {prev.get('why_it_matters', '')}")}
+            if c_refs & p_refs:
+                matched = True
+
+        if not matched:
+            pp = {w for w in normalise(prev.get("problem") or "").split() if len(w) > 4}
+            if len(cp) >= 4 and len(pp) >= 4:
+                overlap = len(cp & pp) / min(len(cp), len(pp))
+                if overlap >= 0.55:
+                    matched = True
+
+        if matched:
+            p_src = prev.get("provenance") or prev.get("_source") or "ai"
+            c_src = cand.get("provenance") or cand.get("_source") or "ai"
+            if p_src != c_src:
+                prev["_source"] = "both"
+                prev["provenance"] = "both"
+            # Merge additional verified handles cleanly
+            existing_handles = {a.get("handle") for a in (prev.get("authorities") or []) if isinstance(a, dict)}
+            for a in cand.get("authorities") or []:
+                if isinstance(a, dict) and a.get("handle") and a["handle"] not in existing_handles:
+                    prev.setdefault("authorities", []).append(a)
+                    existing_handles.add(a["handle"])
             return True
-        if cand.get("_rule_id") and prev.get("_rule_id") and cand["_rule_id"] == prev["_rule_id"]:
-            return True
-        pp = {w for w in normalise(prev.get("problem") or "").split() if len(w) > 4}
-        if len(cp) >= 4 and len(pp) >= 4:
-            overlap = len(cp & pp) / min(len(cp), len(pp))
-            if overlap >= 0.60:
-                return True
     return False
 
 
@@ -269,12 +300,12 @@ def postprocess_review(
     handles_seen: Set[str],
     *,
     deterministic_findings: Optional[List[Dict[str, Any]]] = None,
+    extra_metadata: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """Normalise, merge deterministic findings, calibrate severity/side, and validate schema."""
+    """Normalise, merge deterministic + AI findings with provenance, calibrate severity/side, and validate schema."""
     want_lang = str(((case.get("context") or {}).get("reply_language")) or "english").lower()
-    kind = raw_out.get("review_kind")
-    if kind not in KINDS:
-        kind = "full"
+    raw_kind = raw_out.get("review_kind")
+    kind = raw_kind if raw_kind in KINDS else "full"
 
     summary = raw_out.get("summary")
     if not isinstance(summary, str) or not summary.strip():
@@ -284,13 +315,32 @@ def postprocess_review(
     if not isinstance(handoff, dict) or handoff.get("wanted") not in HANDOFF_WANTED:
         handoff = {"wanted": "other", "note": summary} if kind == "not_a_review" else None
 
-    if kind in ("could_not_review", "not_a_review"):
-        return {
+    ai_returned_could_not = raw_kind == "could_not_review"
+    has_det = bool(deterministic_findings)
+    partial_from_ai_cnr = False
+
+    if kind == "not_a_review" or (kind == "could_not_review" and not has_det):
+        out = {
             "review_kind": kind,
             "language": want_lang,
             "summary": _sanitise_law_marks(summary, handles_seen),
             "handoff": handoff,
         }
+        if extra_metadata is not None:
+            out["metadata"] = dict(extra_metadata)
+        return out
+
+    if ai_returned_could_not and has_det:
+        # Never discard valid deterministic findings when AI returned could_not_review!
+        inferred_kind, inferred_ho = infer_review_kind_and_handoff(case)
+        kind = inferred_kind if inferred_kind in KINDS else "full"
+        handoff = handoff or inferred_ho
+        partial_from_ai_cnr = True
+        if want_lang == "english":
+            summary = (
+                f"Partial deterministic review completed (AI enrichment returned could_not_review: {summary[:140]}). "
+                "Verified deterministic findings are preserved below."
+            )
 
     verdict = raw_out.get("verdict")
     if verdict not in VERDICTS:
@@ -435,6 +485,10 @@ def postprocess_review(
 
         fix_type = f.get("fix_type") if f.get("fix_type") in FIX_TYPES else "action"
 
+        prov = f.get("provenance") or f.get("_source") or "ai"
+        if prov not in ("deterministic", "ai", "both"):
+            prov = "ai"
+
         candidate = {
             "rank": 1,
             "severity": severity,
@@ -446,7 +500,8 @@ def postprocess_review(
             "fix": fix,
             "fix_type": fix_type,
             "authorities": f.get("authorities") or [],
-            "_source": f.get("_source", "ai"),
+            "provenance": prov,
+            "_source": prov,
             "_rule_id": f.get("_rule_id"),
             "_impact_tags": f.get("_impact_tags") or [],
             "_verification_status": f.get("_verification_status", "verified"),
@@ -456,14 +511,14 @@ def postprocess_review(
         # Calibrate severity deterministically before deduplication
         candidate["severity"] = calibrate_severity(candidate)
 
-        if _is_duplicate_finding(candidate, cleaned_findings):
+        if _merge_if_duplicate(candidate, cleaned_findings):
             continue
         cleaned_findings.append(candidate)
 
     # Sort findings strictly `critical -> important -> minor` deterministically!
     ranked_findings = rank_and_sort_findings(cleaned_findings, max_findings=MAX_FINDINGS)
 
-    # Strip internal metadata fields before finalizing output schema.
+    # Preserve provenance explicitly on each public finding.
     public_findings: List[Dict[str, Any]] = []
     for f in ranked_findings:
         public_findings.append(
@@ -478,6 +533,7 @@ def postprocess_review(
                 "fix": f["fix"],
                 "fix_type": f["fix_type"],
                 "authorities": f["authorities"],
+                "provenance": f.get("provenance") or f.get("_source") or "ai",
             }
         )
 
@@ -494,7 +550,7 @@ def postprocess_review(
     if verdict == "fit_to_use" and any(f["severity"] in ("critical", "important") for f in public_findings):
         verdict = "fit_with_changes"
 
-    out = {
+    out: Dict[str, Any] = {
         "review_kind": kind,
         "language": want_lang,
         "verdict": verdict,
@@ -506,5 +562,13 @@ def postprocess_review(
         "findings": public_findings,
         "handoff": handoff,
     }
+    meta = dict(extra_metadata or {})
+    if partial_from_ai_cnr:
+        meta["partial_review"] = True
+        meta["ai_status"] = "could_not_review"
+        meta.setdefault("deterministic_status", "succeeded")
+        meta.setdefault("ai_error", raw_out.get("summary") or "AI returned could_not_review")
+    if meta:
+        out["metadata"] = meta
     _sanitise_all_text(out, handles_seen)
     return out

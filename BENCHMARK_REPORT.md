@@ -1,33 +1,37 @@
-# Benchmark Report — Offline Verification (`runs/v4_offline`) & Baseline Comparison (`runs/v3_full`)
+# Benchmark Report — Round 2 Hardening (`runs/v4_offline`) & Historical Baseline (`runs/v3_full`)
 
-**Branch:** `feature/deterministic-legal-review-v2`  
-**Engine Mode:** Code-First Deterministic Engine (`NullAIProvider`, `0` OpenRouter calls) vs. Historical Live Baseline (`runs/v3_full`, `openai/gpt-5.6-luna`)  
-**Dataset:** `cases/D01` – `cases/D30` (`30` cases, `235` planted findings)
+**Branch:** `feature/deterministic-legal-review-v2` (Round 2 Hardening)  
+**Dataset:** `cases/D01` – `cases/D30` (`30` cases, `235` planted defects, `109` trap clauses)
 
-> **Reporting Integrity Note:** `runs/v3_full` reflects the historical pre-refactor live OpenRouter run. `runs/v4_offline` (stored locally in git-ignored `runs/v4_offline/`) and `Offline Replay` below were measured **100% offline** after the final code edit on `feature/deterministic-legal-review-v2` using `tests/benchmark_offline.py` and `tests/score_runs.py`. Live OpenRouter evaluation with the upgraded engine has intentionally not been executed in this phase.
-
----
-
-## 1. Architectural Benchmark Summary
-
-| Metric | Historical v1 (`runs/final`) | Historical Live `runs/v3_full` | **Code-First Offline `runs/v4_offline` (`0` LLM calls)** | **Offline Merger + Calibrator Replay over `v3_full`** |
-|---|---|---|---|---|
-| **Format pass (`trial_kit.validate`)** | `29/30` | `30/30` (`100%`) | **`30/30` (`100%`)** | **`30/30` (`100%`)** |
-| **`review_kind` accuracy** | `28/30` | `30/30` (`100%`) | **`30/30` (`100%`)** | `30/30` (`100%`) |
-| **`handoff` accuracy** | `25/30` | `30/30` (`100%`) | **`29/30` (`96.7%`)** | `30/30` (`100%`) |
-| **Side posture accuracy (vs. `key.json`)** | — | `~14/30` (`assumed` / spurious side errors) | **`28/30` (`93.3%`)** | **`27/30` (`90.0%`)** |
-| **CEO 6-Case Named Regression** | — | `4/6` (`D02` s.275 & `D12` Art. 116 missed) | **`6/6` (`100%`, `3x` repeatable)** | **`6/6` (`100%`)** |
-| **Planted findings matched** | `112/235` | `123/235` | **`15/235` (pure Python core)** | **`126/235` (`+3` fatal bars recovered)** |
-| **Traps hit (false positives)** | `18` | `15` | **`0` (`0.0`/case across `30` cases)** | `15` (un-rerun raw AI findings) |
-| **Severity exact match (vs. `key.json`)** | — | `68/123` (`55.3%`; `47` promo / `27`->crit; `8` demo / `6` crit->imp) | **`15/15` (`100%`; `0` promo / `0` demo)** | **`90/126` (`71.4%`; `30` promo / `12`->crit; `6` demo / `4` crit->imp)** |
-| **Mean / Max Latency** | `18.8s` / `30.9s` | `46.4s` / `87.4s` | **`0.77s` / `5.26s`** | `N/A` (offline post-process) |
-| **Model Spend** | `$0.0817` | `$0.4235` (recorded) | **`$0.00`** | `N/A` |
+> **Reporting Integrity Note (Strict Metric Separation):**
+> - **Fresh Deterministic Only (`runs/v4_offline`):** Freshly executed on Round 2 code with `NullAIProvider` (`0` LLM calls, `$0.00` spend).
+> - **Fresh AI-Only & Fresh Merged Hybrid (End-to-End):** **NOT RUN** in Round 2 (no OpenRouter API calls permitted during offline hardening; hybrid merge & AI-failure preservation are verified offline via `MockAIProvider` in unit tests).
+> - **Offline Replay Using Historical `runs/v3_full` AI Findings:** Historical pre-refactor OpenRouter AI outputs (`runs/v3_full` on `main`, left untouched) re-evaluated offline through the Round 2 deterministic merger, deduplicator, side resolver, and severity calibrator. This is historical AI replay, **not** fresh AI generation.
 
 ---
 
-## 2. CEO 6-Case Named Regression & Repeatability (`3` Runs Each Offline)
+## 1. Benchmark Comparison by Execution Mode
 
-| Case | Target Defect Category | Statutory / Rule Basis | `v3_full` (Historical) | **`v4_offline` (`3/3` Runs)** | Traps (`3` Runs) | Exact Severity |
+| Metric (Numerator / Denominator) | Historical Live `runs/v3_full` (Pre-Refactor Baseline) | **Fresh Deterministic Only (`runs/v4_offline`, `0` LLM Calls)** | **Historical `v3_full` Offline Replay (+ Round 2 Merger/Calibrator)** |
+|---|---|---|---|
+| **Evidence/Quote & Schema Validation (`trial_kit.validate`)** | `30/30` (`100%`) | **`30/30` (`100%`)** | **`30/30` (`100%`)** |
+| **`review_kind` / `handoff` accuracy** | `30/30` / `30/30` | **`30/30` / `29/30`** | `30/30` / `30/30` |
+| **Side posture accuracy (vs. `key.json`)** | — (`~14/30` rough) | **`28/30` (`93.3%`)** | **`27/30` (`90.0%`)** |
+| **CEO 6-Case Named Regression** | `4/6` (`D02` s.275 & `D12` Art. 116 missed) | **`6/6` (`100%`, `3x` repeatable)** | **`6/6` (`100%`)** |
+| **Emitted Findings / Provenance** | `~237` (AI only) | **`16` (`16` `deterministic`)** | **`240` (`8` `both`, `8` `deterministic`, `224` `ai`)** |
+| **Recall vs. Planted (`matched / total_planted`)** | `123/235` (`52.3%`) | **`15/235` (`6.4%`, deterministic core)** | **`126/235` (`53.6%`, `+3` fatal bars recovered)** |
+| **Precision vs. Planted (`matched / emitted`)** | `123/~237` | **`15/16` (`93.8%`)** | **`126/240` (`52.5%`)** |
+| **False-Positive Trap Rate (`traps_hit / total_traps`)** | `15/109` (`13.8%`) | **`0/109` (`0.00%`)** | `15/109` (`13.8%`, historical un-rerun AI) |
+| **Authority Handle Validity (`valid / emitted_refs`)** | `100%` | **`17/17` (`100.0%`)** | **`224/224` (`100.0%`)** |
+| **Severity Exact Match (`exact / matched`)** | `68/123` (`55.3%`; `47` promo / `27`->crit; `8` demo / `6` crit->imp) | **`15/15` (`100.0%`; `0` promo / `0` demo)** | **`90/126` (`71.4%`; `30` promo / `12`->crit; `6` demo / `4` crit->imp)** |
+| **Runtime (Mean / Max)** | `46.4s` / `87.4s` | **`667.47 ms` (`0.67s`) / `4,030.20 ms` (`4.03s`)** | `N/A` (offline post-process) |
+| **AI Spend / DB Lookups** | `$0.4235` recorded | **`$0.00` / `122` SQLite lookups** | `N/A` |
+
+---
+
+## 2. CEO 6-Case Named Regression & `3x` Stability (`tests/benchmark_offline.py`)
+
+| Case | Target Defect Category | Statutory / Rule Basis | Historical `v3_full` | **Fresh `v4_offline` (`3/3` Runs)** | Traps (`3` Runs) | Exact Severity |
 |---|---|---|---|---|---|---|
 | `D01` | Sworn bail declaration contradiction | Internal consistency | Found (`P1`) | **Found (`P1`, `3/3` identical)** | `0` | `critical` (`exact`) |
 | `D02` | Unpleaded penalty limitation bar | `Income-tax Act, 1961 s.275(1)(a)` (`s.536(2)`) | **Missed** | **Found (`P2`, `3/3` identical)** | `0` | `critical` (`exact`) |
@@ -38,11 +42,27 @@
 
 ---
 
-## 3. Per-Case Pure Offline Deterministic Summary (`runs/v4_offline`)
+## 3. Limitation Rule Capability Registry (`review_component/limitation.py`)
 
-All `30` cases passed `trial_kit.validate` cleanly (`30/30`), hit **`0` traps**, and achieved `15/15` exact severity match on all deterministically detected defects:
+| Rule ID | Statutory Source | Capability Status |
+|---|---|---|
+| `IT_275_1_A` | `Income-tax Act, 1961 s.275(1)(a)` (unappealed assessment) | `implemented_and_tested` |
+| `IT_275_1_C` | `Income-tax Act, 1961 s.275(1)(c)` (appealed assessment; appellate order receipt) | `implemented_and_tested` |
+| `IT_249_2_B` | `Income-tax Act, 1961 s.249(2)(b)` & `s.249(3)` | `implemented_and_tested` |
+| `LIM_ART_116_B` | `Limitation Act, 1963 Art. 116(b)` + `s.12` + `s.5` (Non-HC appeal) | `implemented_and_tested` |
+| `LIM_ART_116_A` | `Limitation Act, 1963 Art. 116(a)` + `s.12` + `s.5` (High Court appeal) | `implemented_and_tested` |
+| `BNSS_262_1` | `BNSS s.262(1)` (60d discharge from s.230 copy supply) | `implemented_and_tested` |
+| `NI_138_142` | `NI Act s.138 proviso (b)` (30d notice from dishonour) | `implemented_and_tested` |
+| `ARB_34_3` | `Arbitration Act s.34(3)` (3m + 30d outer extension cap) | `implemented_and_tested` |
+| `CPA_69` | `Consumer Protection Act, 2019 s.69` | `metadata_only` |
+| `CGST_107` | `CGST Act, 2017 s.107(1)/(4)` | `metadata_only` |
+| `CPC_O8_R1` | `CPC Order VIII Rule 1` | `metadata_only` |
 
-| Case | Valid | `review_kind` | `handoff` | Side (`how`) | Lookups | Det. Findings | Planted Matched | Traps |
+---
+
+## 4. Per-Case Fresh Deterministic Results (`runs/v4_offline`)
+
+| Case | Valid | `review_kind` | `handoff` | Side (`how`) | Lookups | Emitted | Planted Matched | Traps |
 |---|---|---|---|---|---|---|---|---|
 | `D01` | `fits` | OK | OK | `from_document` | 5 | 1 | `1/11` (P1) | 0 |
 | `D02` | `fits` | OK | OK | `from_document` | 5 | 2 | `2/11` (P2,P3) | 0 |
@@ -62,7 +82,7 @@ All `30` cases passed `trial_kit.validate` cleanly (`30/30`), hit **`0` traps**,
 | `D16` | `fits` | OK | OK | `from_document` | 6 | 1 | `1/8` (P1) | 0 |
 | `D17` | `fits` | OK | OK | `not_needed` | 1 | 0 | `0/5` | 0 |
 | `D18` | `fits` | OK | OK | `from_document` | 5 | 1 | `1/11` (P1) | 0 |
-| `D19` | `fits` | OK | OK | `from_document` | 4 | 0 | `0/8` | 0 |
+| `D19` | `fits` | OK | OK | `from_document` | 5 | 0 | `0/8` | 0 |
 | `D20` | `fits` | OK | OK | `from_document` | 4 | 1 | `1/6` (P1) | 0 |
 | `D21` | `fits` | OK | OK | `not_needed` | 6 | 1 | `1/8` (P1) | 0 |
 | `D22` | `fits` | OK | OK | `stated` | 2 | 0 | `0/7` | 0 |

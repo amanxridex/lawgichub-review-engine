@@ -1,17 +1,14 @@
 """Code-First, AI-Second Legal Document Review Engine for LawgicHub."""
 from __future__ import annotations
 
-import json
 import time
 import traceback
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 from .authority import AuthorityResolver
 from .extractors import extract_events, infer_review_kind_and_handoff
-from .limitation import LimitationEngine
+from .limitation import LimitationEngine, get_rule_capabilities
 from .llm import DEFAULT_MODEL, chat_completion
-
-TEMPERATURE = 0.0
 from .models import CalculationRecord, DeterministicFinding, ExecutionTrace
 from .postprocess import _sanitise_law_marks, extract_json_object, postprocess_review
 from .prechecks import run_prechecks
@@ -25,8 +22,8 @@ from .tools import LookupTracker, TOOL_SCHEMAS
 MAX_TOOL_ROUNDS = 7
 SOFT_BUDGET_SECONDS = 155.0
 DEFAULT_SEED = 42
+TEMPERATURE = 0.0
 
-# Minimal offline non-English localization templates ensuring script compliance under offline mode.
 _LOCALIZED_OFFLINE_TEMPLATES: Dict[str, Dict[str, str]] = {
     "hindi": {
         "summary_with_findings": "इस दस्तावेज़ की विधिक एवं तथ्यात्मक समीक्षा पूर्ण कर ली गई है। नीचे प्रमुख वैधानिक और प्रारूपण त्रुटियाँ दर्ज हैं।",
@@ -65,7 +62,6 @@ _LOCALIZED_OFFLINE_TEMPLATES: Dict[str, Dict[str, str]] = {
 
 
 def _choose_reasoning_effort(case: Dict[str, Any]) -> str:
-    """Use medium reasoning for multi-document, statutory, or long complex cases."""
     docs = case.get("documents") or []
     total_chars = sum(len(d.get("text") or "") for d in docs)
     if len(docs) >= 2 or total_chars > 25000:
@@ -74,7 +70,6 @@ def _choose_reasoning_effort(case: Dict[str, Any]) -> str:
 
 
 def _localize_offline_output(case: Dict[str, Any], out: Dict[str, Any]) -> Dict[str, Any]:
-    """Ensure offline deterministic prose satisfies validate.py language script rules."""
     want_lang = str(((case.get("context") or {}).get("reply_language")) or "english").lower()
     tpl = _LOCALIZED_OFFLINE_TEMPLATES.get(want_lang)
     if not tpl:
@@ -101,8 +96,6 @@ def _localize_offline_output(case: Dict[str, Any], out: Dict[str, Any]) -> Dict[
     if isinstance(loc.get("handoff"), dict) and loc["handoff"].get("wanted") == "rewrite":
         loc["handoff"] = {"wanted": "rewrite", "note": tpl["handoff_rewrite"]}
 
-    # Check script ratio; if English deterministic findings dominate a short non-English review,
-    # translate their problem/why wrappers so target-script ratio comfortably clears validate.py >= 0.5.
     target_chars = sum(1 for ch in (loc["summary"] + "".join(c["note"] for c in cov_out) + (loc["side"].get("reason") or "")) if ord(ch) > 127)
     latin_finding_chars = sum(
         sum(1 for ch in f"{f.get('problem', '')} {f.get('why_it_matters', '')}" if ch.isascii() and ch.isalpha())
@@ -128,35 +121,22 @@ def run_deterministic_pipeline(
     case: Dict[str, Any],
     lookups: Any = None,
 ) -> Dict[str, Any]:
-    """Execute Phases 1–4 + 7 deterministically (zero LLM tokens / network calls).
-
-    Returns a structured inspection artifact containing:
-    - `output`: valid schema-compliant deterministic review dict
-    - `handles_seen`: sorted list of grounded DB handles fetched during this run
-    - `calculations`: list of serialized `CalculationRecord`s
-    - `deterministic_findings`: list of `DeterministicFinding` objects
-    - `prechecks`: text summary of deterministic extractions
-    - `prefetched`: verified bare-act texts fetched via lookups
-    - `trace`: `ExecutionTrace` telemetry dict
-    """
+    """Execute Phases 1–4 + 7 deterministically (zero LLM tokens / network calls)."""
     t0 = time.perf_counter()
     tracker = LookupTracker(lookups)
     resolver = AuthorityResolver(tracker) if lookups is not None else None
 
-    # Phase 1: Structured extraction
     t_ext0 = time.perf_counter()
     events = extract_events(case)
     review_kind, handoff = infer_review_kind_and_handoff(case)
     side_res = resolve_side(case)
     t_ext_ms = (time.perf_counter() - t_ext0) * 1000.0
 
-    # Phase 2: Deterministic limitation engine (with DB verification)
     t_lim0 = time.perf_counter()
     lim_engine = LimitationEngine(resolver=resolver)
     calc_records, lim_findings = lim_engine.analyze_case(case, events=events)
     t_lim_ms = (time.perf_counter() - t_lim0) * 1000.0
 
-    # Phase 3: General legal & document-consistency rule engine
     t_rule0 = time.perf_counter()
     rule_findings = run_legal_and_consistency_rules(case, resolver=resolver, events=events)
     t_rule_ms = (time.perf_counter() - t_rule0) * 1000.0
@@ -164,11 +144,9 @@ def run_deterministic_pipeline(
     all_det: List[DeterministicFinding] = [*lim_findings, *rule_findings]
     det_dicts = [df.to_review_finding() for df in all_det]
 
-    # Phase 4: Domain bare-act pre-fetching + human-readable prechecks
     prefetched = prefetch_authorities(case, tracker) if lookups is not None else ""
     prechecks = run_prechecks(case, lookups=lookups)
 
-    # Assemble deterministic draft output and run validation/post-processing
     raw_summary = _build_deterministic_summary(calc_records, det_dicts, side_res.reason)
     has_serious = any(f.get("severity") in ("critical", "important") for f in det_dicts)
     draft: Dict[str, Any] = {
@@ -183,11 +161,19 @@ def run_deterministic_pipeline(
         "findings": [],
         "handoff": handoff,
     }
+    calc_dicts = [r.to_dict() for r in calc_records]
     processed = postprocess_review(
         case,
         draft,
         tracker.handles_seen,
         deterministic_findings=det_dicts,
+        extra_metadata={
+            "partial_review": False,
+            "deterministic_status": "succeeded",
+            "ai_status": "offline_skipped",
+            "rule_capabilities": get_rule_capabilities(),
+            "calculations_count": len(calc_dicts),
+        },
     )
     processed = _localize_offline_output(case, processed)
 
@@ -210,7 +196,7 @@ def run_deterministic_pipeline(
     return {
         "output": processed,
         "handles_seen": sorted(tracker.handles_seen),
-        "calculations": [r.to_dict() for r in calc_records],
+        "calculations": calc_dicts,
         "deterministic_findings": all_det,
         "det_finding_dicts": det_dicts,
         "prechecks": prechecks,
@@ -225,7 +211,6 @@ def _build_deterministic_summary(
     det_findings: List[Dict[str, Any]],
     side_reason: str,
 ) -> str:
-    """Create a concise factual overview grounded strictly in deterministic outputs."""
     parts: List[str] = []
     crit_n = sum(1 for f in det_findings if f.get("severity") == "critical")
     imp_n = sum(1 for f in det_findings if f.get("severity") == "important")
@@ -243,6 +228,10 @@ def _build_deterministic_summary(
     if expired_lims:
         refs = ", ".join(r.statute_ref for r in expired_lims)
         parts.append(f"Limitation deadline breach detected under: {refs}.")
+    unresolved_lims = [r for r in calc_records if r.status == "unresolved"]
+    if unresolved_lims:
+        refs = ", ".join(r.rule_id for r in unresolved_lims)
+        parts.append(f"Unresolved limitation precondition/authority for: {refs}.")
     if side_reason:
         parts.append(f"Side posture: {side_reason}")
     return " ".join(parts)
@@ -255,28 +244,54 @@ def review(
     ai_provider: Optional[AIProvider] = None,
     offline_deterministic_only: bool = False,
 ) -> Dict[str, Any]:
-    """Run the LawgicHub Code-First, AI-Second review pipeline on `case` with `lookups`.
-
-    By default executes deterministic extraction/limitation/rule checks first, then
-    invokes the AI provider (`OpenRouterProvider` wrapping `chat_completion`) for
-    ambiguous legal reasoning and Pass-2 verification. Pass `offline_deterministic_only=True`
-    or `ai_provider=NullAIProvider()` for 100% offline deterministic execution.
-    """
+    """Run Code-First, AI-Second review with fault isolation preserving deterministic results."""
     t0 = time.time()
     want_lang = str(((case.get("context") or {}).get("reply_language")) or "english").lower()
 
+    # ── Phase A: Independent Deterministic Execution ──
+    det_pipe: Optional[Dict[str, Any]] = None
+    det_error: Optional[str] = None
     try:
-        pipe = run_deterministic_pipeline(case, lookups)
-        if offline_deterministic_only or isinstance(ai_provider, NullAIProvider):
-            return pipe["output"]
+        det_pipe = run_deterministic_pipeline(case, lookups)
+    except Exception as exc:
+        det_error = f"{type(exc).__name__}: {exc}"
 
-        tracker: LookupTracker = pipe["tracker"]
-        det_dicts: List[Dict[str, Any]] = pipe["det_finding_dicts"]
-        prechecks: str = pipe["prechecks"]
-        prefetched: str = pipe["prefetched"]
+    if offline_deterministic_only or isinstance(ai_provider, NullAIProvider):
+        if det_pipe is not None:
+            return det_pipe["output"]
+        return {
+            "review_kind": "could_not_review",
+            "language": want_lang,
+            "summary": _sanitise_law_marks(f"Deterministic pipeline error in offline mode: {det_error}", set()),
+            "handoff": None,
+            "metadata": {
+                "partial_review": False,
+                "deterministic_status": "failed",
+                "deterministic_error": det_error,
+                "ai_status": "offline_skipped",
+            },
+        }
 
-        # Default provider delegates cleanly to module-level `chat_completion` so unit tests
-        # patching `review_component.chat_completion` work transparently.
+    # Prepare context shared with AI phase (works cleanly even if det_pipe failed).
+    if det_pipe is not None:
+        tracker: LookupTracker = det_pipe["tracker"]
+        det_dicts: List[Dict[str, Any]] = det_pipe["det_finding_dicts"]
+        det_calcs: List[Dict[str, Any]] = det_pipe["calculations"]
+        prechecks: str = det_pipe["prechecks"]
+        prefetched: str = det_pipe["prefetched"]
+        det_status = "succeeded"
+    else:
+        tracker = LookupTracker(lookups)
+        det_dicts = []
+        det_calcs = []
+        prechecks = ""
+        prefetched = ""
+        det_status = "failed"
+
+    # ── Phase B: Optional AI Enrichment (isolated exception boundary) ──
+    raw_out: Optional[Dict[str, Any]] = None
+    ai_error: Optional[str] = None
+    try:
         provider = ai_provider or OpenRouterProvider(completion_fn=chat_completion)
         effort = _choose_reasoning_effort(case)
 
@@ -290,7 +305,7 @@ def review(
         for round_idx in range(MAX_TOOL_ROUNDS):
             elapsed = time.time() - t0
             if elapsed > SOFT_BUDGET_SECONDS:
-                break
+                raise TimeoutError("AI enrichment exceeded soft time budget")
             use_tools = None if round_idx == MAX_TOOL_ROUNDS - 1 else TOOL_SCHEMAS
             resp = provider.complete(
                 messages,
@@ -354,7 +369,6 @@ def review(
             else:
                 raise
 
-        # Pass 2 Critic verification on substantive reviews when time budget allows.
         remaining_after_p1 = 165.0 - (time.time() - t0)
         if remaining_after_p1 > 30.0 and raw_out.get("review_kind") not in ("could_not_review", "not_a_review"):
             try:
@@ -376,29 +390,87 @@ def review(
                         raw_out = c_out
             except Exception:
                 pass
+    except Exception as exc:
+        ai_error = f"{type(exc).__name__}: {exc}"
+        _ = traceback.format_exc()
 
+    # ── Phase C: Resilient Output Assembly & Fault Preservation ──
+    if ai_error is None and raw_out is not None:
+        meta = {
+            "partial_review": det_pipe is None,
+            "deterministic_status": det_status,
+            "ai_status": "could_not_review" if raw_out.get("review_kind") == "could_not_review" else "succeeded",
+            "rule_capabilities": get_rule_capabilities(),
+            "calculations_count": len(det_calcs),
+        }
+        if det_error:
+            meta["deterministic_error"] = det_error
         return postprocess_review(
             case,
             raw_out,
             tracker.handles_seen,
             deterministic_findings=det_dicts,
+            extra_metadata=meta,
         )
 
-    except Exception as exc:
-        err_msg = f"Review could not be completed due to a processing error: {exc}"
+    # AI enrichment failed! Preserve deterministic results whenever deterministic analysis surfaced findings or calcs.
+    if det_pipe is not None:
+        det_out = dict(det_pipe["output"])
+        has_det_substance = bool(det_out.get("findings")) or bool(det_calcs)
+        if has_det_substance:
+            meta = dict(det_out.get("metadata") or {})
+            meta.update(
+                {
+                    "partial_review": True,
+                    "deterministic_status": "succeeded",
+                    "ai_status": "failed",
+                    "ai_error": ai_error,
+                }
+            )
+            det_out["metadata"] = meta
+            if want_lang == "english":
+                det_out["summary"] = (
+                    f"{det_out.get('summary', '')} [Partial review: AI enrichment failed ({ai_error}); deterministic findings preserved.]"
+                ).strip()
+            return det_out
+
+        # Deterministic ran cleanly with zero triggered issues/calculations, while AI failed:
+        err_msg = f"Review could not be completed due to AI enrichment error ({ai_error}); deterministic checks found no triggered issues."
         if want_lang != "english":
             tpl = _LOCALIZED_OFFLINE_TEMPLATES.get(want_lang)
-            if tpl:
-                err_msg = tpl["summary_clean"]
-            else:
-                err_msg = f"error ({want_lang})"
-        _ = traceback.format_exc()
+            err_msg = tpl["summary_clean"] if tpl else f"error ({want_lang})"
         return {
             "review_kind": "could_not_review",
             "language": want_lang,
-            "summary": _sanitise_law_marks(err_msg, set()),
+            "summary": _sanitise_law_marks(err_msg, tracker.handles_seen),
             "handoff": None,
+            "metadata": {
+                "partial_review": True,
+                "deterministic_status": "succeeded_no_findings",
+                "ai_status": "failed",
+                "ai_error": ai_error,
+                "rule_capabilities": get_rule_capabilities(),
+            },
         }
+
+    # Both deterministic and AI failed -> truthful failure response.
+    both_msg = f"Review could not be completed: deterministic error ({det_error}) and AI error ({ai_error})."
+    if want_lang != "english":
+        tpl = _LOCALIZED_OFFLINE_TEMPLATES.get(want_lang)
+        both_msg = tpl["summary_clean"] if tpl else f"error ({want_lang})"
+    return {
+        "review_kind": "could_not_review",
+        "language": want_lang,
+        "summary": _sanitise_law_marks(both_msg, set()),
+        "handoff": None,
+        "metadata": {
+            "partial_review": False,
+            "deterministic_status": "failed",
+            "deterministic_error": det_error,
+            "ai_status": "failed",
+            "ai_error": ai_error,
+        },
+    }
 
 
 __all__ = [

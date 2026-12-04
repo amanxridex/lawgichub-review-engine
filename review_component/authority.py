@@ -1,13 +1,13 @@
-"""Database-backed statutory and case-law authority resolution & provenance checks."""
+"""Database-backed statutory and case-law authority verification & provenance checks."""
 from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 from .tools import LookupTracker
 
-# Matches bare case names matching trial_kit/validate.py's rule.
 _BARE_CASE_RE = re.compile(
     r"\b([A-Z][A-Za-z0-9.&'\-]+(?:\s+[A-Z][A-Za-z0-9.&'\-]+){0,5})\s+(?:v\.|vs\.?)\s+"
     r"([A-Z][A-Za-z0-9.&'\-]+(?:\s+[A-Z][A-Za-z0-9.&'\-]+){0,5})"
@@ -25,6 +25,31 @@ _SUBSTANTIVE_LAW_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Statuses considered safe to rely on as authoritative statutory grounding.
+VERIFIED_AUTHORITY_STATUSES = {"verified", "exact_match"}
+
+
+def _utc_now_iso() -> str:
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+
+def _normalize_sec_num(val: str) -> str:
+    """Normalize section/article identifier for exact section number comparison."""
+    s = re.sub(r"^(?:section|sec\.?|article|art\.?|order)\s+", "", str(val or "").strip(), flags=re.I)
+    # Strip subsection suffix "(1)(a)" ONLY when comparing base section match if needed
+    return s.strip().lower()
+
+
+def _base_section_num(val: str) -> str:
+    s = _normalize_sec_num(val)
+    m = re.match(r"^([0-9]+[a-z]?|[ivxlcdm]+)", s, re.I)
+    return m.group(1).lower() if m else s
+
+
+def _extract_year(act_name: str) -> Optional[int]:
+    m = re.search(r"\b(18\d{2}|19\d{2}|20\d{2})\b", act_name or "")
+    return int(m.group(1)) if m else None
+
 
 @dataclass
 class VerifiedSection:
@@ -36,9 +61,19 @@ class VerifiedSection:
     unit: str
     title: str
     text: str
-    verification_status: str  # "verified" | "partial_match" | "unresolved"
+    # Verification statuses:
+    # "verified" | "partial_match" | "conflicting_text" | "superseded_version"
+    # | "wrong_section" | "search_snippet_only" | "unavailable" | "unresolved"
+    verification_status: str
     binding_level: str = "statutory_primary"
     matched_keywords: Tuple[str, ...] = ()
+    missing_keywords: Tuple[str, ...] = ()
+    contradicting_phrases: Tuple[str, ...] = ()
+    source_id: Optional[str] = None
+    retrieved_at: str = ""
+    statutory_version: str = ""
+    matched_excerpt: str = ""
+    is_authoritative: bool = False
 
 
 class AuthorityResolver:
@@ -46,7 +81,7 @@ class AuthorityResolver:
 
     def __init__(self, tracker: Optional[LookupTracker] = None) -> None:
         self.tracker = tracker
-        self._section_cache: Dict[Tuple[str, str, str], VerifiedSection] = {}
+        self._section_cache: Dict[Tuple[str, str, str, tuple, tuple, Optional[int]], VerifiedSection] = {}
 
     def verify_section(
         self,
@@ -55,10 +90,20 @@ class AuthorityResolver:
         unit: str = "section",
         expected_keywords: Sequence[str] = (),
         effective_year_hint: Optional[int] = None,
+        forbidden_contradictions: Sequence[str] = (),
+        allow_search_fallback: bool = False,
     ) -> VerifiedSection:
-        """Fetch a bare-act section via lookups and check keyword provenance."""
+        """Fetch full bare-act text via lookups and perform strict provenance verification.
+
+        Rules enforced:
+        - Requires ALL `expected_keywords` to match in the full bare-act text for `verified`.
+        - Partial keyword hits yield `partial_match` (`is_authoritative=False`) and MUST NOT
+          promote to `verified`.
+        - Detects wrong returned section number (`wrong_section`), superseded/mismatched statutory
+          year (`superseded_version`), and explicit contradicting wording (`conflicting_text`).
+        - Never treats search snippets (`search_statutes`) as authoritative statutory text.
+        """
         normalized_act = act.strip()
-        # Disambiguate Income-tax Act 1961 vs 2025 explicitly when tax-year requires 1961.
         if (
             normalized_act.lower() in {"income-tax act", "income tax act"}
             and effective_year_hint is not None
@@ -66,10 +111,18 @@ class AuthorityResolver:
         ):
             normalized_act = "Income-tax Act, 1961"
 
-        key = (normalized_act.lower(), section.strip().lower(), unit.strip().lower())
+        key = (
+            normalized_act.lower(),
+            section.strip().lower(),
+            unit.strip().lower(),
+            tuple(expected_keywords),
+            tuple(forbidden_contradictions),
+            effective_year_hint,
+        )
         if key in self._section_cache:
             return self._section_cache[key]
 
+        ts = _utc_now_iso()
         if self.tracker is None or getattr(self.tracker, "_lookups", None) is None:
             unresolved = VerifiedSection(
                 handle=None,
@@ -78,51 +131,193 @@ class AuthorityResolver:
                 unit=unit,
                 title="",
                 text="",
-                verification_status="unresolved",
+                verification_status="unavailable",
+                missing_keywords=tuple(expected_keywords),
+                retrieved_at=ts,
+                is_authoritative=False,
             )
             self._section_cache[key] = unresolved
             return unresolved
 
-        cache_args = {"act": normalized_act, "section": section, "unit": unit}
         raw_res = self.tracker._lookups.get_section(normalized_act, section, unit=unit)
-        if raw_res and raw_res.get("handle"):
-            self.tracker._record(raw_res)
-            self.tracker._cache[("get_section", str(sorted(cache_args.items())))] = raw_res
-
         if not raw_res or not raw_res.get("handle"):
-            unresolved = VerifiedSection(
+            if allow_search_fallback and hasattr(self.tracker._lookups, "search_statutes"):
+                snippets = self.tracker._lookups.search_statutes(f"{normalized_act} {section}", limit=3)
+                if snippets:
+                    self.tracker._record(snippets)
+                    first_s = snippets[0] if isinstance(snippets, list) else {}
+                    snip_only = VerifiedSection(
+                        handle=first_s.get("handle"),
+                        act=first_s.get("act") or normalized_act,
+                        section=str(first_s.get("section") or section),
+                        unit=str(first_s.get("unit") or unit),
+                        title=first_s.get("title") or "",
+                        text=first_s.get("snippet") or "",
+                        verification_status="search_snippet_only",
+                        missing_keywords=tuple(expected_keywords),
+                        source_id=first_s.get("handle"),
+                        retrieved_at=ts,
+                        is_authoritative=False,
+                    )
+                    self._section_cache[key] = snip_only
+                    return snip_only
+
+            unavail = VerifiedSection(
                 handle=None,
                 act=normalized_act,
                 section=section,
                 unit=unit,
                 title="",
                 text="",
-                verification_status="unresolved",
+                verification_status="unavailable",
+                missing_keywords=tuple(expected_keywords),
+                retrieved_at=ts,
+                is_authoritative=False,
             )
-            self._section_cache[key] = unresolved
-            return unresolved
+            self._section_cache[key] = unavail
+            return unavail
 
-        text = raw_res.get("text") or ""
-        title = raw_res.get("title") or ""
-        hay = (title + "\n" + text).lower()
-        matched = tuple(kw for kw in expected_keywords if kw.lower() in hay)
-        if not expected_keywords or len(matched) == len(expected_keywords) or (
-            len(expected_keywords) >= 2 and len(matched) >= 1
+        # Check if lookup returned snippet-only payload without actual statutory text.
+        text = str(raw_res.get("text") or "")
+        if not text.strip():
+            snip_only = VerifiedSection(
+                handle=raw_res.get("handle"),
+                act=raw_res.get("act") or normalized_act,
+                section=str(raw_res.get("section") or section),
+                unit=str(raw_res.get("unit") or unit),
+                title=str(raw_res.get("title") or ""),
+                text=str(raw_res.get("snippet") or ""),
+                verification_status="search_snippet_only" if raw_res.get("snippet") else "unavailable",
+                missing_keywords=tuple(expected_keywords),
+                source_id=raw_res.get("handle"),
+                retrieved_at=ts,
+                is_authoritative=False,
+            )
+            self._section_cache[key] = snip_only
+            return snip_only
+
+        # Verify statutory identity before recording handle as valid authority.
+        returned_act = str(raw_res.get("act") or normalized_act)
+        returned_sec = str(raw_res.get("section") or section)
+        req_year = _extract_year(normalized_act)
+        ret_year = _extract_year(returned_act)
+        if req_year is not None and ret_year is not None and req_year != ret_year:
+            sup = VerifiedSection(
+                handle=raw_res.get("handle"),
+                act=returned_act,
+                section=returned_sec,
+                unit=str(raw_res.get("unit") or unit),
+                title=str(raw_res.get("title") or ""),
+                text=text,
+                verification_status="superseded_version",
+                missing_keywords=tuple(expected_keywords),
+                source_id=raw_res.get("handle"),
+                retrieved_at=ts,
+                statutory_version=str(ret_year),
+                is_authoritative=False,
+            )
+            self._section_cache[key] = sup
+            return sup
+
+        if (
+            effective_year_hint is not None
+            and "income-tax act" in returned_act.lower()
+            and effective_year_hint < 2026
+            and ret_year == 2025
         ):
-            status = "verified"
-        else:
+            sup = VerifiedSection(
+                handle=raw_res.get("handle"),
+                act=returned_act,
+                section=returned_sec,
+                unit=str(raw_res.get("unit") or unit),
+                title=str(raw_res.get("title") or ""),
+                text=text,
+                verification_status="superseded_version",
+                missing_keywords=tuple(expected_keywords),
+                source_id=raw_res.get("handle"),
+                retrieved_at=ts,
+                statutory_version=str(ret_year),
+                is_authoritative=False,
+            )
+            self._section_cache[key] = sup
+            return sup
+
+        if _base_section_num(returned_sec) != _base_section_num(section):
+            wrong_sec = VerifiedSection(
+                handle=raw_res.get("handle"),
+                act=returned_act,
+                section=returned_sec,
+                unit=str(raw_res.get("unit") or unit),
+                title=str(raw_res.get("title") or ""),
+                text=text,
+                verification_status="wrong_section",
+                missing_keywords=tuple(expected_keywords),
+                source_id=raw_res.get("handle"),
+                retrieved_at=ts,
+                is_authoritative=False,
+            )
+            self._section_cache[key] = wrong_sec
+            return wrong_sec
+
+        # Record valid bare-act retrieval in LookupTracker.
+        cache_args = {"act": normalized_act, "section": section, "unit": unit}
+        self.tracker._record(raw_res)
+        self.tracker._cache[("get_section", str(sorted(cache_args.items())))] = raw_res
+
+        title = str(raw_res.get("title") or "")
+        hay = (title + "\n" + text).lower()
+
+        contradicting = tuple(fc for fc in forbidden_contradictions if fc.lower() in hay)
+        matched = tuple(kw for kw in expected_keywords if kw.lower() in hay)
+        missing = tuple(kw for kw in expected_keywords if kw.lower() not in hay)
+
+        if contradicting:
+            status = "conflicting_text"
+            is_auth = False
+        elif expected_keywords and missing:
             status = "partial_match"
+            is_auth = False
+        else:
+            status = "verified"
+            is_auth = True
+
+        # Extract short version/effective-date note & matched excerpt for auditability.
+        ver_match = re.search(
+            r"(?:w\.e\.f\.?\s*[0-9]{1,2}[-./][0-9]{1,2}[-./][0-9]{2,4}|Act\s+No\.?\s*\d+\s+of\s+\d{4}(?:,\s*w\.e\.f\.?\s*[0-9.-]+)?|effective\s+from\s+[^\n.]+)",
+            text,
+            re.I,
+        )
+        stat_ver = (
+            ver_match.group(0).strip()
+            if ver_match
+            else (str(ret_year) if ret_year else str(returned_act))
+        )
+        excerpt = ""
+        if matched:
+            idx = hay.find(matched[0].lower())
+            if idx != -1:
+                full_str = title + "\n" + text
+                excerpt = re.sub(r"\s+", " ", full_str[max(0, idx - 50) : idx + 150]).strip()
+        if not excerpt:
+            excerpt = re.sub(r"\s+", " ", text[:180]).strip()
 
         verified = VerifiedSection(
             handle=raw_res["handle"],
-            act=raw_res.get("act") or normalized_act,
-            section=str(raw_res.get("section") or section),
+            act=returned_act,
+            section=returned_sec,
             unit=str(raw_res.get("unit") or unit),
             title=title,
             text=text,
             verification_status=status,
             binding_level="statutory_primary",
             matched_keywords=matched,
+            missing_keywords=missing,
+            contradicting_phrases=contradicting,
+            source_id=f"{raw_res['handle']} ({returned_act} {unit} {returned_sec})",
+            retrieved_at=ts,
+            statutory_version=stat_ver,
+            matched_excerpt=excerpt,
+            is_authoritative=is_auth,
         )
         self._section_cache[key] = verified
         return verified
@@ -133,7 +328,7 @@ class AuthorityResolver:
         court: Optional[str] = None,
         limit: int = 3,
     ) -> Optional[Dict[str, Any]]:
-        """Query judgment lookup safely and record handle if found."""
+        """Query judgment lookup safely and retrieve full text before accepting."""
         if self.tracker is None or getattr(self.tracker, "_lookups", None) is None:
             return None
         hits = self.tracker._lookups.search_judgments(query, court=court, limit=limit)
@@ -143,10 +338,11 @@ class AuthorityResolver:
         first = hits[0] if isinstance(hits, list) else None
         if first and first.get("handle"):
             full = self.tracker._lookups.get_judgment(first["handle"])
-            if full:
+            if full and (full.get("text") or "").strip():
                 self.tracker._record(full)
                 return full
-        return first
+        # Do NOT return search snippet alone as verified judgment text.
+        return None
 
     @property
     def handles_seen(self) -> Set[str]:
@@ -164,7 +360,6 @@ def sanitize_citation_prose(
     if not text:
         return text
 
-    # 1. Replace any [cite:H] / [sec:H] whose handle was not fetched with [unverified: H].
     def _check_tag(m: re.Match[str]) -> str:
         handle = m.group(1)
         if handle in valid_handles:
@@ -173,7 +368,6 @@ def sanitize_citation_prose(
 
     out = _CITE_TAG_RE.sub(_check_tag, text)
 
-    # 2. Ensure every bare `Party A v. Party B` has a verified tag or [unverified: ...] within 160 chars.
     def _tag_case_match(m: re.Match[str]) -> str:
         tail = out[m.end() : m.end() + 160].split("\n", 1)[0]
         if "[cite:" in tail or "[sec:" in tail or "[unverified:" in tail:
@@ -185,7 +379,6 @@ def sanitize_citation_prose(
                     return f"{m.group(0)} [cite:{h}]"
         return f"{m.group(0)} [unverified: {m.group(0)}]"
 
-    # Run backward replacements safely via regex rebuild loop.
     pieces: List[str] = []
     pos = 0
     for m in _BARE_CASE_RE.finditer(out):
@@ -197,7 +390,6 @@ def sanitize_citation_prose(
     pieces.append(out[pos:])
     out = "".join(pieces)
 
-    # 3. Tag bare reporter citations cleanly as well.
     pieces = []
     pos = 0
     for m in _REPORTER_RE.finditer(out):
@@ -235,18 +427,15 @@ def assert_finding_provenance(
 
     out["authorities"] = cleaned_auths
 
-    # Sanitize prose fields to prevent dangling invalid handles or untagged case names.
     for fld in ("problem", "why_it_matters", "fix"):
         if isinstance(out.get(fld), str):
             out[fld] = sanitize_citation_prose(out[fld], valid_handles)
 
-    # Mark unverified if substantive statutory/case law is claimed without any verified handle.
     body = f"{out.get('problem', '')} {out.get('why_it_matters', '')}"
     if _SUBSTANTIVE_LAW_RE.search(body) and not cleaned_auths and "[unverified:" not in body:
-        # Leave fact-only or minor drafting findings clean, but disclose unverified law cleanly if needed.
-        if out.get("_source") == "deterministic" and out.get("_verification_status") == "unresolved":
+        if out.get("_verification_status") in ("unresolved", "partial_match", "unavailable", "search_snippet_only"):
             out["why_it_matters"] = (
-                f"{out['why_it_matters']} [unverified: statutory text unavailable in offline lookup]"
+                f"{out['why_it_matters']} [unverified: statutory authority not fully verified]"
             ).strip()
 
     return out

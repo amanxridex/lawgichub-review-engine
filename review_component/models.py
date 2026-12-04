@@ -1,4 +1,4 @@
-"""Structured data models for the code-first LawgicHub deterministic review engine."""
+"""Structured data models, confidence labels, and audit trails for LawgicHub."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -27,6 +27,7 @@ class DateEvent:
     page: Optional[int]
     quote: str
     confidence: str = "high"  # high | medium | low
+    fact_status: str = "established_fact"  # "established_fact" | "inferred_fact" | "missing_fact"
     details: str = ""
 
 
@@ -49,19 +50,27 @@ class LimitationRule:
     effective_dates: str
     source_reference: str
     expected_keywords: tuple[str, ...] = ()
+    extension_days: int = 0
+    supports_condonation: bool = False
     verification_status: str = "unverified"
     handle: Optional[str] = None
 
 
 @dataclass
 class CalculationRecord:
-    """Auditable limitation computation result produced deterministically."""
+    """Auditable limitation computation result with explicit uncertainty & fact controls."""
 
     rule_id: str
-    status: str  # "expired" | "within_limit" | "condonable_expired" | "ambiguous" | "unresolved" | "laches_risk"
+    # Legal statuses:
+    # "within_limit" | "ambiguous" | "potentially_extendable" | "condonable_expired"
+    # | "expired" | "unresolved" | "laches_risk"
+    status: str
     statute_ref: str
     handle: Optional[str]
-    verification_status: str  # "verified" | "partial_match" | "unresolved"
+    # Authority verification statuses:
+    # "verified" | "exact_match" | "partial_match" | "conflicting_text"
+    # | "superseded_version" | "search_snippet_only" | "unavailable" | "unresolved"
+    verification_status: str
     trigger_label: str
     trigger_date: Optional[date]
     comparison_label: str
@@ -71,24 +80,34 @@ class CalculationRecord:
     exclusion_note: str
     adjusted_deadline: Optional[date]
     adjusted_deadline_max: Optional[date]
-    elapsed_days: Optional[int]
-    is_time_barred: Optional[bool]
-    margin_days: Optional[int]  # positive => days remaining, negative => days overdue
+    extension_days: int = 0
+    extended_deadline: Optional[date] = None
+    elapsed_days: Optional[int] = None
+    is_time_barred: Optional[bool] = None
+    margin_days: Optional[int] = None
     ambiguity_notes: List[str] = field(default_factory=list)
+    missing_facts: List[str] = field(default_factory=list)
     condonation_note: str = ""
+    statutory_version: str = ""
+    authority_source_status: str = ""  # "retrieved" | "unavailable" | "search_snippet_only"
+    fact_status: str = "established_fact"  # "established_fact" | "inferred_fact" | "missing_fact"
+    rule_status: str = "verified_legal_rule"  # "verified_legal_rule" | "unverified_legal_rule"
+    conclusion_type: str = "calculated_result"  # "calculated_result" | "unresolved_result"
     doc_id: str = "doc1"
     page: Optional[int] = None
     quote: str = ""
     pleaded_in_draft: Optional[bool] = None
 
     def to_dict(self) -> Dict[str, Any]:
-        """Serialize record into JSON-friendly dictionary for trace/audit output."""
+        """Serialize record into JSON-friendly dictionary for audit logs and metadata."""
         return {
             "rule_id": self.rule_id,
             "status": self.status,
             "statute_ref": self.statute_ref,
             "handle": self.handle,
             "verification_status": self.verification_status,
+            "authority_source_status": self.authority_source_status,
+            "statutory_version": self.statutory_version,
             "trigger_label": self.trigger_label,
             "trigger_date": self.trigger_date.isoformat() if self.trigger_date else None,
             "comparison_label": self.comparison_label,
@@ -100,11 +119,17 @@ class CalculationRecord:
             "adjusted_deadline_max": (
                 self.adjusted_deadline_max.isoformat() if self.adjusted_deadline_max else None
             ),
+            "extension_days": self.extension_days,
+            "extended_deadline": self.extended_deadline.isoformat() if self.extended_deadline else None,
             "elapsed_days": self.elapsed_days,
             "is_time_barred": self.is_time_barred,
             "margin_days": self.margin_days,
             "ambiguity_notes": list(self.ambiguity_notes),
+            "missing_facts": list(self.missing_facts),
             "condonation_note": self.condonation_note,
+            "fact_status": self.fact_status,
+            "rule_status": self.rule_status,
+            "conclusion_type": self.conclusion_type,
             "doc_id": self.doc_id,
             "page": self.page,
             "quote": self.quote,
@@ -125,13 +150,17 @@ class DeterministicFinding:
     problem: str
     why_it_matters: str
     fix: str
-    fix_type: str  # "replace" | "insert_after" | "insert_before" | "delete" | "action"
+    fix_type: str  # "replace" | "insert_after" | "delete" | "action"
     authorities: List[Dict[str, str]] = field(default_factory=list)
-    verification_status: str = "verified"  # "verified" | "fact_only" | "unresolved"
+    verification_status: str = "verified"  # "verified" | "fact_only" | "unresolved" | "partial_match"
+    fact_status: str = "established_fact"
+    rule_status: str = "verified_legal_rule"
+    conclusion_type: str = "calculated_result"
+    provenance: str = "deterministic"  # "deterministic" | "ai" | "both"
     impact_tags: tuple[str, ...] = ()
 
     def to_review_finding(self, rank: int = 1) -> Dict[str, Any]:
-        """Convert to public LawgicHub output finding dictionary."""
+        """Convert to LawgicHub output finding dictionary with provenance metadata."""
         return {
             "rank": rank,
             "severity": self.severity,
@@ -143,11 +172,15 @@ class DeterministicFinding:
             "fix": self.fix,
             "fix_type": self.fix_type,
             "authorities": list(self.authorities),
-            "_source": "deterministic",
+            "provenance": self.provenance,
+            "_source": self.provenance,
             "_rule_id": self.rule_id,
             "_category": self.category,
             "_impact_tags": list(self.impact_tags),
             "_verification_status": self.verification_status,
+            "_fact_status": self.fact_status,
+            "_rule_status": self.rule_status,
+            "_conclusion_type": self.conclusion_type,
         }
 
 
