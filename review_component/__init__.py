@@ -138,7 +138,9 @@ def run_deterministic_pipeline(
     t_lim_ms = (time.perf_counter() - t_lim0) * 1000.0
 
     t_rule0 = time.perf_counter()
-    rule_findings = run_legal_and_consistency_rules(case, resolver=resolver, events=events)
+    rule_unresolved: List[CalculationRecord] = []
+    rule_findings = run_legal_and_consistency_rules(case, resolver=resolver, events=events, unresolved_out=rule_unresolved)
+    calc_records.extend(rule_unresolved)
     t_rule_ms = (time.perf_counter() - t_rule0) * 1000.0
 
     all_det: List[DeterministicFinding] = [*lim_findings, *rule_findings]

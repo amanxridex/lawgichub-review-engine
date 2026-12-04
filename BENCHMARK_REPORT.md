@@ -1,6 +1,6 @@
-# Benchmark Report — Round 2 Hardening (`runs/v4_offline`) & Historical Baseline (`runs/v3_full`)
+# Benchmark Report — Round 3 Hardening (`runs/v4_offline`) & Historical Baseline (`runs/v3_full`)
 
-**Branch:** `feature/deterministic-legal-review-v2` (Round 2 Hardening)  
+**Branch:** `feature/deterministic-legal-review-v2` (Round 3 Statutory Authority & Version Hardening)  
 **Dataset:** `cases/D01` – `cases/D30` (`30` cases, `235` planted defects, `109` trap clauses)
 
 > **Reporting Integrity Note (Strict Metric Separation):**
@@ -22,10 +22,10 @@
 | **Recall vs. Planted (`matched / total_planted`)** | `123/235` (`52.3%`) | **`15/235` (`6.4%`, deterministic core)** | **`126/235` (`53.6%`, `+3` fatal bars recovered)** |
 | **Precision vs. Planted (`matched / emitted`)** | `123/~237` | **`15/16` (`93.8%`)** | **`126/240` (`52.5%`)** |
 | **False-Positive Trap Rate (`traps_hit / total_traps`)** | `15/109` (`13.8%`) | **`0/109` (`0.00%`)** | `15/109` (`13.8%`, historical un-rerun AI) |
-| **Authority Handle Validity (`valid / emitted_refs`)** | `100%` | **`17/17` (`100.0%`)** | **`224/224` (`100.0%`)** |
+| **Authority Handle Validity (`valid / emitted_refs`)** | `100%` | **`18/18` (`100.0%`)** | **`225/225` (`100.0%`)** |
 | **Severity Exact Match (`exact / matched`)** | `68/123` (`55.3%`; `47` promo / `27`->crit; `8` demo / `6` crit->imp) | **`15/15` (`100.0%`; `0` promo / `0` demo)** | **`90/126` (`71.4%`; `30` promo / `12`->crit; `6` demo / `4` crit->imp)** |
-| **Runtime (Mean / Max)** | `46.4s` / `87.4s` | **`667.47 ms` (`0.67s`) / `4,030.20 ms` (`4.03s`)** | `N/A` (offline post-process) |
-| **AI Spend / DB Lookups** | `$0.4235` recorded | **`$0.00` / `122` SQLite lookups** | `N/A` |
+| **Runtime (Mean / Max)** | `46.4s` / `87.4s` | **`526.69 ms` (`0.53s`) / `3,520.25 ms` (`3.52s`)** | `N/A` (offline post-process) |
+| **AI Spend / DB Lookups** | `$0.4235` recorded | **`$0.00` / `115` SQLite lookups** | `N/A` |
 
 ---
 

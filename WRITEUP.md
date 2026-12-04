@@ -16,9 +16,9 @@ In response to engineering and CEO audit feedback, `review_component` was refact
    - Enforces `Income-tax Act, 1961 s.275(1)(a)` vs. `s.275(1)(c)` precondition checks (`no_assess_appeal`, `has_assess_appeal`, `conflicting_evidence` -> `unresolved`, `unknown` -> `unresolved`) and strips negative phrasing (`"no appeal was filed..."`) before testing positive appeal patterns.
    - Never silently substitutes `context.today` when required filing or application dates are missing (`status = "unresolved"`), and never asserts unverified time-bars or critical findings when authority verification fails or facts are incomplete.
 
-3. **Strict Database-Backed Authority Verification (`review_component/authority.py`):**
-   - `AuthorityResolver` verifies statutory sections dynamically against `Lookups` (`get_section` / `get_judgment`), preserves `source_id`, UTC `retrieved_at`, `statutory_version` (`w.e.f.` markers), `matched_keywords`, `missing_keywords`, and `matched_excerpt`, and records fetched handles cleanly in `handles_seen`.
-   - Enforces strict exactness (`VERIFIED_AUTHORITY_STATUSES = {"verified", "exact_match"}`): partial keyword matches yield `partial_match` (`is_authoritative = False`), alongside explicit states for `conflicting_text`, `wrong_section`, `superseded_version`, `search_snippet_only`, and `unavailable`. Snippet-only judgment matches are rejected.
+3. **Strict Clause-Level, Version & Effective-Date Authority Verification (`review_component/authority.py`):**
+   - `AuthorityResolver` independently verifies canonical Act identity (`wrong_act`), exact unit (`wrong_unit` — preventing `section` vs `article` vs `schedule` mix-ups), exact base section (`wrong_section`), exact subsection/clause (`wrong_subsection`, `clause_not_isolated`), statutory version/amendment effective dates (`future_effective_amendment`, `outdated_version`, `superseded_version`, `conflicting_versions`, `missing_effective_date`), repeal/savings provisions (`repealed_not_saved`, `not_applicable_due_to_savings` via `Income-tax Act, 2025 s.536(2)` and `BNSS s.531(2)`), and clause-scoped legal proposition checks (`partial_match`, `conflicting_text`, `proposition_not_established`).
+   - Preserves `source_id`, UTC `retrieved_at`, `statutory_version`, `subsection`, `relevant_date`, `amendment_effective_date`, `version_applicable`, `effective_date_status`, `savings_note`, `matched_keywords`, `missing_keywords`, and `matched_excerpt`.
    - Enforces handle provenance: unverified or fabricated `[cite:...]` / `[sec:...]` handles and untagged bare case citations are stripped or converted to `[unverified: ...]`.
 
 4. **General Legal Rule Engine (`review_component/rule_engine.py`):**
@@ -36,37 +36,41 @@ In response to engineering and CEO audit feedback, `review_component` was refact
 > **Scope disclosure:** Live OpenRouter calls were intentionally excluded during Round 1 and Round 2 (`NullAIProvider` / `MockAIProvider` only). Historical live OpenRouter results (`runs/v3_full`) remain preserved on `main` (and tracked in `runs/v3_full/`) and are strictly separated below from fresh Round 2 deterministic runs.
 
 ### Automated Unit & Hardening Regression Tests
-- **`59/59` offline unit & regression tests passing** (`tests/test_review_component.py` [24], `tests/test_limitation_engine.py` [9], `tests/test_rules_and_calibration.py` [10], `tests/test_round2_hardening.py` [16]):
-  - **Round 2 Hardening (`test_round2_hardening.py`, 16 tests):** AI provider timeout/exception/empty/malformed-JSON/`could_not_review` isolation, partial-review preservation, `both`/`deterministic`/`ai` provenance deduplication, `potential_extension` & `ARB_34_3` 30-day outer cap, missing-date no-`today`-substitution, 6-case `IT_275` precondition matrix, `RULE_CAPABILITY_REGISTRY` consistency, 8 authority strictness cases (`partial_match`, `conflicting_text`, `wrong_section`, `superseded_version`, `search_snippet_only`, `unavailable`, valid metadata), and unresolved-authority uncertainty controls.
+- **`73/73` offline unit & regression tests passing** (`tests/test_review_component.py` [24], `tests/test_limitation_engine.py` [9], `tests/test_rules_and_calibration.py` [10], `tests/test_round2_hardening.py` [16], `tests/test_round3_authority.py` [14]):
+  - **Round 3 Adversarial Authority & Version Suite (`test_round3_authority.py`, 14 tests):** exact Act/unit/section/subsection/version verification, wrong subsection & unisolated clause rejection, wrong unit rejection, sibling-subsection keyword leakage rejection (Art. 116(b) vs (a), Companies s.2(85) vs (6), IT s.275(1)(a) vs (b)), outdated text & unsaved repeal, real-DB future-effective amendment rejection (`IT s.275 Note 22 w.e.f. 1-4-2025` tested on `2024-05-10`), dual-version selection & overlapping conflict rejection, missing effective-date & `BNSS s.531(2)` savings exclusion, snippet-only & unavailable failure, wrong Act with matching number/year (`Specific Relief Act, 1963` vs `Limitation Act, 1963` s.12), keyword-present proposition decoy rejection, and clause-level verification of all `11` `LIMITATION_RULES` plus `14` `rule_engine` clauses in `data/extract.sqlite`.
+  - **Round 2 Hardening (`test_round2_hardening.py`, 16 tests):** AI provider timeout/exception/empty/malformed-JSON/`could_not_review` isolation, partial-review preservation, `both`/`deterministic`/`ai` provenance deduplication, `potentially_extendable` & `ARB_34_3` 30-day outer cap, missing-date no-`today`-substitution, 6-case `IT_275` precondition matrix, `RULE_CAPABILITY_REGISTRY` consistency, 8 authority strictness cases, and unresolved-authority uncertainty controls.
   - **Core & Rule Suites (43 tests):** leap years, quarter-end math, `Art. 116` & `s.12` ambiguity, saving clauses (`01.07.2024`), `POCSO s.19`, `HMA s.19`, `Companies Act s.2(85)`, contradictions, worker thresholds, blank-trap rejection, fake-handle stripping, multilingual scripts (`hindi`, `marathi`, `telugu`), and repeatability.
 
 ### Offline 30-Case Benchmark (`tests/benchmark_offline.py` -> git-ignored `runs/v4_offline/`)
-- **Fresh Deterministic Only (`0` LLM calls, `122` SQLite lookups, `$0.00` spend):**
+- **Fresh Deterministic Only (`0` LLM calls, `115` SQLite lookups, `$0.00` spend):**
   - **Format validity (`trial_kit.validate`):** **`30/30` (`100%`)**
   - **`review_kind` accuracy:** **`30/30` (`100%`)**
   - **`handoff` accuracy:** **`29/30`** (`96.7%`)
   - **Side posture alignment:** **`28/30`** (`93.3%`)
   - **Emitted findings / planted recall / precision:** **`16` emitted**, **`15/235` recalled**, **`15/16` precision (`93.8%`)**
   - **Traps hit (false positives):** **`0/109`**
-  - **Authority handles valid:** **`17/17`**
+  - **Authority handles valid:** **`18/18`**
   - **Severity exact match:** **`15/15` (`100%`, `0` promotions, `0` demotions)**
-  - **Latency:** **`667.47 ms` mean, `4030.2 ms` max**
+  - **Latency:** **`526.69 ms` mean, `3520.25 ms` max**
 - **CEO 6-Case Named Regression (`D01, D02, D09, D12, D16, D23` x `3` runs each):**
   - **`6/6` target defects found deterministically** (`D01 P1`, `D02 P2`, `D09 P7`, `D12 P1`, `D16 P1`, `D23 P1`), **`0` traps**, **`6/6` repeatable across `3` runs**.
-- **Historical `v3_full` Offline Replay (historical `v3_full` AI outputs + fresh Round 2 deterministic merger/calibrator):**
+- **Historical `v3_full` Offline Replay (historical `v3_full` AI outputs + fresh Round 2/3 deterministic merger/calibrator):**
   - **Valid schema & evidence:** **`30/30`**
   - **Emitted findings & provenance:** **`240`** total (`both: 8`, `ai: 224`, `deterministic: 8`)
-  - **Planted recall / traps / authority:** **`126/235` recalled**, **`15/109` traps** (unchanged historical AI false alarms), **`224/224` valid handles**
+  - **Planted recall / traps / authority:** **`126/235` recalled**, **`15/109` traps** (unchanged historical AI false alarms), **`225/225` valid handles**
   - **Severity exact match:** **`90/126` (`71.4%`, `30` promotions with `12` `important -> critical`, `6` demotions with `4` `critical -> important`)**
   - **CEO named defects:** **`6/6` found**.
 
 ---
 
-## 3. Known Limitations & Next Phase
+## 3. Known Limitations & Items Requiring Human / DB Review
 
 1. **`metadata_only` Limitation Rules:**
-   - `CPA_69`, `CGST_107`, and `CPC_O8_R1` remain explicitly marked `metadata_only` in `RULE_CAPABILITY_REGISTRY` and do not yet invoke full dedicated deadline calculators (general statutory timing analysis applies).
-2. **AI-Second Precedent & Ambiguity Reasoning Not Yet Re-Evaluated Live:**
-   - Fresh live hybrid evaluation (`OpenRouterProvider`) was explicitly deferred from Round 2 (`NOT RUN`). Unreplayed semantic items across attached judgment PDFs and commercial drafting require the dedicated live OpenRouter phase to measure end-to-end improvements in AI recall and trap suppression.
-3. **Legacy Historical `v3_full` Artifacts:**
+   - `CPA_69`, `CGST_107` (note s.107(4) grants 1 calendar month extension rather than fixed 30 days), and `CPC_O8_R1` (dual 90d ordinary vs 120d Commercial Courts caps) remain explicitly marked `metadata_only` in `RULE_CAPABILITY_REGISTRY`.
+2. **Pre-01.04.2025 `Income-tax Act s.275` Text & Gazette Commencement Notes Missing from Extract DB:**
+   - `data/extract.sqlite` holds only post-01.04.2025 `s.275` wording (`Note 22: Sub. by Act No. 7 of 2025, w.e.f. 1-4-2025`), so pre-01.04.2025 tax assessment penalty dates fail closed (`future_effective_amendment` -> `unresolved`) instead of guessing prior law.
+   - `BNSS` (`s.1` / `s.262`), `BSA` (`s.1` / `s.63`), `Limitation Act Art. 116`, and substituted bracketed clauses (`NI Act s.138(b)` footnote `5`, `HMA s.19(iiia)` footnote `2`) omit explicit gazette commencement/`w.e.f.` dates in `extract.sqlite`, causing `require_effective_date=True` strict mode to return `missing_effective_date` until full bare-act footnotes are supplied.
+3. **AI-Second Precedent & Ambiguity Reasoning Not Yet Re-Evaluated Live:**
+   - Fresh live hybrid evaluation (`OpenRouterProvider`) was explicitly deferred from Round 2 and Round 3 (`NOT RUN`). Unreplayed semantic items across attached judgment PDFs and commercial drafting require the dedicated live OpenRouter phase.
+4. **Legacy Historical `v3_full` Artifacts:**
    - Historical `runs/v3_full` remains in git only as the pre-refactor baseline reference and retains `15` historical AI traps during offline replay.

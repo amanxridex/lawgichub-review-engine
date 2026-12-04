@@ -6,7 +6,13 @@ from collections import Counter
 from datetime import date
 from typing import Any, Dict, List, Optional, Tuple
 
-from .extractors import add_months, end_of_quarter, extract_events, parse_date_token
+from .extractors import (
+    add_months,
+    end_of_quarter,
+    extract_events,
+    extract_unanswered_paragraphs,
+    parse_date_token,
+)
 from .limitation import LimitationEngine
 from .rule_engine import run_legal_and_consistency_rules
 from .statute_rules import match_applicable_rules
@@ -118,11 +124,20 @@ def run_prechecks(case: Dict[str, Any], lookups: Any = None) -> str:
         if doc_hints:
             hints.append(f"[{did}] " + " ".join(doc_hints))
 
-    # 6. Multi-doc unanswered paragraphs + deterministic consistency checks
-    det_findings = run_legal_and_consistency_rules(case, resolver=None, events=events)
-    for df in det_findings:
-        if df.rule_id == "CPC_O8_UNANSWERED_PARAGRAPHS":
-            hints.append(f"[{df.document}] {df.problem} Check if these paragraphs are left unanswered (deemed admission risk).")
+    # 6. Multi-doc unanswered paragraphs (factual structure hint; verified legally by rule_engine)
+    unans_hits = extract_unanswered_paragraphs(case)
+    if unans_hits:
+        by_pair: Dict[str, List[Dict[str, Any]]] = {}
+        for h in unans_hits:
+            by_pair.setdefault(f"{h['reply_doc']}:{h['open_doc']}", []).append(h)
+        for grp in by_pair.values():
+            first = grp[0]
+            missing_nums = ", ".join(str(x["missing_para"]) for x in grp)
+            hints.append(
+                f"[{first['reply_doc']}] Opposing {first['open_doc']} has paragraphs up to {first['open_max']}, "
+                f"while {first['reply_doc']}'s paragraph-wise reply stops at Paragraph {first['reply_max']}, "
+                f"leaving Paragraphs {missing_nums} unanswered (verify deemed admission risk)."
+            )
 
     # 7. Verified statutory domain rules
     rules = match_applicable_rules(case)

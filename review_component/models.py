@@ -49,7 +49,9 @@ class LimitationRule:
     condonation_rule: str
     effective_dates: str
     source_reference: str
+    subsection: str = ""
     expected_keywords: tuple[str, ...] = ()
+    required_propositions: tuple[str, ...] = ()
     extension_days: int = 0
     supports_condonation: bool = False
     verification_status: str = "unverified"
@@ -90,6 +92,12 @@ class CalculationRecord:
     condonation_note: str = ""
     statutory_version: str = ""
     authority_source_status: str = ""  # "retrieved" | "unavailable" | "search_snippet_only"
+    subsection: str = ""
+    relevant_date: Optional[str] = None
+    amendment_effective_date: Optional[str] = None
+    version_applicable: Optional[bool] = None
+    effective_date_status: str = ""
+    savings_note: str = ""
     fact_status: str = "established_fact"  # "established_fact" | "inferred_fact" | "missing_fact"
     rule_status: str = "verified_legal_rule"  # "verified_legal_rule" | "unverified_legal_rule"
     conclusion_type: str = "calculated_result"  # "calculated_result" | "unresolved_result"
@@ -108,6 +116,12 @@ class CalculationRecord:
             "verification_status": self.verification_status,
             "authority_source_status": self.authority_source_status,
             "statutory_version": self.statutory_version,
+            "subsection": self.subsection,
+            "relevant_date": self.relevant_date,
+            "amendment_effective_date": self.amendment_effective_date,
+            "version_applicable": self.version_applicable,
+            "effective_date_status": self.effective_date_status,
+            "savings_note": self.savings_note,
             "trigger_label": self.trigger_label,
             "trigger_date": self.trigger_date.isoformat() if self.trigger_date else None,
             "comparison_label": self.comparison_label,

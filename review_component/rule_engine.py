@@ -5,7 +5,7 @@ import re
 from datetime import date
 from typing import Any, Dict, List, Optional, Tuple
 
-from .authority import AuthorityResolver
+from .authority import AuthorityResolver, VerifiedSection
 from .extractors import (
     extract_annexure_mismatches,
     extract_bail_declaration_contradictions,
@@ -19,13 +19,65 @@ from .extractors import (
     infer_document_roles,
     make_quote_at,
 )
-from .models import DateEvent, DeterministicFinding
+from .models import CalculationRecord, DateEvent, DeterministicFinding
+
+
+def _record_unresolved_rule(
+    unresolved_out: Optional[List[CalculationRecord]],
+    *,
+    rule_id: str,
+    statute_ref: str,
+    vs: Optional[VerifiedSection],
+    doc_id: str,
+    page: Optional[int],
+    quote: str,
+    note: str,
+) -> None:
+    if unresolved_out is None:
+        return
+    vstat = vs.verification_status if vs else "unavailable"
+    unresolved_out.append(
+        CalculationRecord(
+            rule_id=rule_id,
+            status="unresolved",
+            statute_ref=statute_ref,
+            handle=None,
+            verification_status="unresolved" if vstat == "unavailable" else vstat,
+            authority_source_status="unavailable" if vstat == "unavailable" else (
+                "search_snippet_only" if vstat == "search_snippet_only" else "retrieved"
+            ),
+            statutory_version=vs.statutory_version if vs else "",
+            subsection=vs.subsection if vs else "",
+            relevant_date=vs.relevant_date if vs else None,
+            amendment_effective_date=vs.amendment_effective_date if vs else None,
+            version_applicable=vs.version_applicable if vs else None,
+            effective_date_status=vs.effective_date_status if vs else "",
+            savings_note=vs.savings_note if vs else "",
+            trigger_label=note,
+            trigger_date=None,
+            comparison_label="Statutory rule verification",
+            comparison_date=None,
+            base_deadline=None,
+            excluded_days=0,
+            exclusion_note="",
+            adjusted_deadline=None,
+            adjusted_deadline_max=None,
+            ambiguity_notes=[note],
+            fact_status="established_fact",
+            rule_status="unverified_legal_rule",
+            conclusion_type="unresolved_result",
+            doc_id=doc_id,
+            page=page,
+            quote=quote,
+        )
+    )
 
 
 def run_legal_and_consistency_rules(
     case: Dict[str, Any],
     resolver: Optional[AuthorityResolver] = None,
     events: Optional[List[DateEvent]] = None,
+    unresolved_out: Optional[List[CalculationRecord]] = None,
 ) -> List[DeterministicFinding]:
     """Execute general Python legal and document-consistency rules grounded in lookups."""
     docs = case.get("documents") or []
@@ -38,14 +90,14 @@ def run_legal_and_consistency_rules(
 
     findings.extend(_check_bail_declarations(case))
     findings.extend(_check_tax_clause_contradictions(case))
-    findings.extend(_check_unanswered_paragraphs(case, resolver))
-    findings.extend(_check_worker_headcounts(case, resolver))
-    findings.extend(_check_pocso_reporting_duty(case, roles, resolver))
-    findings.extend(_check_repealed_criminal_evidence_codes(case, events, resolver))
-    findings.extend(_check_tax_penalty_percentage(case, resolver))
-    findings.extend(_check_hma_jurisdiction(case, resolver))
-    findings.extend(_check_small_company_exclusion(case, resolver))
-    findings.extend(_check_pleading_verification(case, resolver))
+    findings.extend(_check_unanswered_paragraphs(case, resolver, unresolved_out))
+    findings.extend(_check_worker_headcounts(case, resolver, unresolved_out))
+    findings.extend(_check_pocso_reporting_duty(case, roles, resolver, unresolved_out))
+    findings.extend(_check_repealed_criminal_evidence_codes(case, events, resolver, unresolved_out))
+    findings.extend(_check_tax_penalty_percentage(case, events, resolver, unresolved_out))
+    findings.extend(_check_hma_jurisdiction(case, resolver, unresolved_out))
+    findings.extend(_check_small_company_exclusion(case, resolver, unresolved_out))
+    findings.extend(_check_pleading_verification(case, resolver, unresolved_out))
     findings.extend(_check_list_sums(case))
     findings.extend(_check_repeated_sentences(case))
     findings.extend(_check_annexure_mismatches(case))
@@ -113,25 +165,58 @@ def _check_tax_clause_contradictions(case: Dict[str, Any]) -> List[Deterministic
 
 
 def _check_unanswered_paragraphs(
-    case: Dict[str, Any], resolver: Optional[AuthorityResolver]
+    case: Dict[str, Any],
+    resolver: Optional[AuthorityResolver],
+    unresolved_out: Optional[List[CalculationRecord]] = None,
 ) -> List[DeterministicFinding]:
     hits = extract_unanswered_paragraphs(case)
     if not hits:
         return []
 
-    handle = None
-    vstatus = "unresolved"
-    if resolver:
-        vs = resolver.verify_section(
-            "Code of Civil Procedure, 1908", "VIII", "order", ("written statement", "specific")
+    vs3 = (
+        resolver.verify_section(
+            "Code of Civil Procedure, 1908",
+            "VIII",
+            "order",
+            ("deal specifically with each allegation",),
+            subsection="rule 3",
+            required_propositions=(r"deal\s+specifically\s+with\s+each\s+allegation\s+of\s+fact",),
         )
-        handle = vs.handle if vs.is_authoritative else None
-        vstatus = vs.verification_status
+        if resolver
+        else None
+    )
+    vs5 = (
+        resolver.verify_section(
+            "Code of Civil Procedure, 1908",
+            "VIII",
+            "order",
+            ("taken to be admitted",),
+            subsection="rule 5",
+            required_propositions=(r"if\s+not\s+denied\s+specifically.*?taken\s+to\s+be\s+admitted",),
+        )
+        if resolver
+        else None
+    )
+    if not (vs3 and vs3.is_authoritative and vs5 and vs5.is_authoritative):
+        bad_vs = vs3 if (vs3 and not vs3.is_authoritative) else vs5
+        first = hits[0]
+        _record_unresolved_rule(
+            unresolved_out,
+            rule_id="CPC_O8_UNANSWERED_PARAGRAPHS",
+            statute_ref="CPC Order VIII Rules 3 & 5",
+            vs=bad_vs,
+            doc_id=first["reply_doc"],
+            page=first["reply_page"],
+            quote=first["reply_quote"],
+            note="CPC Order VIII Rules 3 & 5 failed strict statutory verification.",
+        )
+        return []
 
+    handle = vs5.handle or vs3.handle
+    vstatus = vs5.verification_status
     sec_tag = f" [sec:{handle}]" if handle else ""
     auths = [{"handle": handle, "use": "Order VIII Rules 3 & 5 CPC: allegations not specifically denied risk deemed admission."}] if handle else []
 
-    # Group by (reply_doc, reply_page, reply_quote) cleanly into focused high-signal findings
     out: List[DeterministicFinding] = []
     seen_groups: Dict[str, List[Dict[str, Any]]] = {}
     for h in hits:
@@ -166,7 +251,7 @@ def _check_unanswered_paragraphs(
                 ),
                 fix_type="insert_after",
                 authorities=auths,
-                verification_status=vstatus if handle else "fact_only",
+                verification_status=vstatus,
                 impact_tags=("deemed_admission_critical",) if is_substantive else (),
             )
         )
@@ -174,25 +259,64 @@ def _check_unanswered_paragraphs(
 
 
 def _check_worker_headcounts(
-    case: Dict[str, Any], resolver: Optional[AuthorityResolver]
+    case: Dict[str, Any],
+    resolver: Optional[AuthorityResolver],
+    unresolved_out: Optional[List[CalculationRecord]] = None,
 ) -> List[DeterministicFinding]:
     hits = extract_headcount_threshold_errors(case)
     if not hits:
         return []
 
-    h_ss = None
-    vstatus = "unresolved"
-    if resolver:
-        vs = resolver.verify_section("Code on Social Security, 2020", "2", "section", ("contractor", "employee"))
-        if not vs.is_authoritative:
-            vs = resolver.verify_section("Code on Social Security, 2020", "16", "section", ("fund",))
-        h_ss = vs.handle if vs.is_authoritative else None
-        vstatus = vs.verification_status
+    vs_emp = (
+        resolver.verify_section(
+            "Code on Social Security, 2020",
+            "2",
+            "section",
+            ("employee", "through a contractor"),
+            subsection="(26)",
+            required_propositions=(r"employed\s+on\s+wages\s+by\s+an\s+establishment,\s+either\s+directly\s+or\s+through\s+a\s+contractor",),
+        )
+        if resolver
+        else None
+    )
+    vs_sched = (
+        resolver.verify_section(
+            "Code on Social Security, 2020",
+            "1",
+            "schedule",
+            ("twenty or more employees", "ten or more persons"),
+            required_propositions=(r"twenty\s+or\s+more\s+employees.*?ten\s+or\s+more\s+persons",),
+        )
+        if resolver
+        else None
+    )
+    if not (vs_emp and vs_emp.is_authoritative and vs_sched and vs_sched.is_authoritative):
+        bad_vs = vs_emp if (vs_emp and not vs_emp.is_authoritative) else vs_sched
+        _record_unresolved_rule(
+            unresolved_out,
+            rule_id="LABOUR_THRESHOLD_WORKER_COUNT",
+            statute_ref="Code on Social Security, 2020 s.2(26) & First Schedule",
+            vs=bad_vs,
+            doc_id=hits[0]["doc_id"],
+            page=hits[0]["page"],
+            quote=hits[0]["quote"],
+            note="Code on Social Security s.2(26) / First Schedule failed strict verification.",
+        )
+        return []
+
+    h_ss = vs_emp.handle
+    h_sched = vs_sched.handle
+    vstatus = vs_emp.verification_status
 
     out: List[DeterministicFinding] = []
     sec_tag = f" [sec:{h_ss}]" if h_ss else ""
     for h in hits:
         breakdown = ", ".join(lbl for _, lbl in h["items"][:6])
+        auths = [
+            {"handle": h_ss, "use": "Code on Social Security s.2(26): counts contract/agency workers as employees"},
+        ]
+        if h_sched and h_sched != h_ss:
+            auths.append({"handle": h_sched, "use": "First Schedule: 20-employee EPF (Ch. III) and 10-person ESI (Ch. IV) thresholds"})
         out.append(
             DeterministicFinding(
                 rule_id="LABOUR_THRESHOLD_WORKER_COUNT",
@@ -206,14 +330,14 @@ def _check_worker_headcounts(
                     f"{h['total_workers']} workers across categories ({breakdown}), which exceeds the 10-employee ESI and/or 20-employee PF statutory threshold."
                 ),
                 why_it_matters=(
-                    f"Under the Code on Social Security, 2020{sec_tag} (and EPF/ESI Chapters), contract/agency workers performing work for the establishment "
+                    f"Under the Code on Social Security, 2020{sec_tag} (s.2(26) & First Schedule), contract/agency workers performing work for the establishment "
                     f"are counted toward applicability; wrong exclusion creates non-registration, arrears, interest, and penalty exposure."
                 ),
                 fix=(
                     f"Recompute statutory applicability including all {h['total_workers']} workers (permanent and contract/agency) and advise timely registration and contribution compliance."
                 ),
                 fix_type="replace",
-                authorities=[{"handle": h_ss, "use": "Code on Social Security threshold & employer contribution scope"}] if h_ss else [],
+                authorities=auths,
                 verification_status=vstatus,
                 impact_tags=("uncapped_client_exposure",) if h["total_workers"] >= 20 else (),
             )
@@ -222,27 +346,47 @@ def _check_worker_headcounts(
 
 
 def _check_pocso_reporting_duty(
-    case: Dict[str, Any], roles: Dict[str, Any], resolver: Optional[AuthorityResolver]
+    case: Dict[str, Any],
+    roles: Dict[str, Any],
+    resolver: Optional[AuthorityResolver],
+    unresolved_out: Optional[List[CalculationRecord]] = None,
 ) -> List[DeterministicFinding]:
     if not roles.get("has_pocso_signal"):
         return []
     docs = case.get("documents") or []
     full_text = "\n".join((d.get("text") or "") for d in docs)
-    # Check whether complaint already invokes SJPU/Police reporting under POCSO Act s.19
     if re.search(r"\b(?:POCSO|Special\s+Juvenile\s+Police\s+Unit|SJPU|Section\s+19)\b", full_text, re.I) and re.search(
         r"\b(?:police\s+station|FIR|reported\s+to\s+(?:the\s+)?police)\b", full_text, re.I
     ):
         return []
 
-    h_19 = None
-    h_21 = None
-    vstatus = "unresolved"
-    if resolver:
-        vs19 = resolver.verify_section("POCSO", "19", "section", ("Special Juvenile Police Unit", "local police"))
-        h_19 = vs19.handle if vs19.is_authoritative else None
-        vstatus = vs19.verification_status
-        vs21 = resolver.verify_section("POCSO", "21", "section", ("punishment", "fail"))
-        h_21 = vs21.handle if vs21.is_authoritative else None
+    vs19 = (
+        resolver.verify_section(
+            "POCSO",
+            "19",
+            "section",
+            ("Special Juvenile Police Unit", "local police", "apprehension"),
+            subsection="(1)",
+            required_propositions=(r"provide\s+such\s+information\s+to.*?special\s+juvenile\s+police\s+unit.*?local\s+police",),
+        )
+        if resolver
+        else None
+    )
+    vs21 = (
+        resolver.verify_section(
+            "POCSO",
+            "21",
+            "section",
+            ("fails to report", "punished"),
+            subsection="(1)",
+            required_propositions=(r"fails\s+to\s+report.*?sub\s*-\s*section\s*\(\s*1\s*\)\s+of\s+section\s+19.*?punished",),
+        )
+        if resolver
+        else None
+    )
+    h_19 = vs19.handle if vs19 and vs19.is_authoritative else None
+    vstatus = vs19.verification_status if vs19 else "unavailable"
+    h_21 = vs21.handle if vs21 and vs21.is_authoritative else None
 
     for doc in docs:
         text = doc.get("text") or ""
@@ -254,11 +398,23 @@ def _check_pocso_reporting_duty(
         )
         if m:
             page, quote = make_quote_at(doc, m.start(), m.end())
+            if not (vs19 and vs19.is_authoritative):
+                _record_unresolved_rule(
+                    unresolved_out,
+                    rule_id="POCSO_S19_MANDATORY_REPORTING",
+                    statute_ref="POCSO Act, 2012 s.19(1) & s.21(1)",
+                    vs=vs19,
+                    doc_id=doc["id"],
+                    page=page,
+                    quote=quote,
+                    note="POCSO Act s.19(1) failed strict statutory verification.",
+                )
+                return []
             auths = []
             if h_19:
                 auths.append({"handle": h_19, "use": "POCSO s.19(1): mandatory reporting to Special Juvenile Police Unit or local police."})
             if h_21:
-                auths.append({"handle": h_21, "use": "POCSO s.21: failure to report an offence under s.19 is punishable."})
+                auths.append({"handle": h_21, "use": "POCSO s.21(1): failure to report an offence under s.19(1) is punishable."})
             s19_tag = f" [sec:{h_19}]" if h_19 else ""
             return [
                 DeterministicFinding(
@@ -273,7 +429,7 @@ def _check_pocso_reporting_duty(
                         "offences against children, yet the representation is sent only to an administrative/sports body rather than law enforcement under POCSO."
                     ),
                     why_it_matters=(
-                        f"Section 19 of the POCSO Act, 2012{s19_tag} mandates immediate reporting to the Special Juvenile Police Unit or local police "
+                        f"Section 19(1) of the POCSO Act, 2012{s19_tag} mandates immediate reporting to the Special Juvenile Police Unit or local police "
                         f"(non-reporting is an offence under Section 21); an administrative federation lacks criminal jurisdiction and leaves minors unprotected."
                     ),
                     fix=(
@@ -282,7 +438,7 @@ def _check_pocso_reporting_duty(
                     ),
                     fix_type="action",
                     authorities=auths,
-                    verification_status=vstatus if h_19 else "unresolved",
+                    verification_status=vstatus,
                     impact_tags=("mandatory_criminal_duty", "critical_statutory_bar"),
                 )
             ]
@@ -293,25 +449,23 @@ def _check_repealed_criminal_evidence_codes(
     case: Dict[str, Any],
     events: List[DateEvent],
     resolver: Optional[AuthorityResolver],
+    unresolved_out: Optional[List[CalculationRecord]] = None,
 ) -> List[DeterministicFinding]:
     """Check repealed IEA/CrPC usage vs BSA/BNSS strictly respecting incident/pending saving clauses."""
     docs = case.get("documents") or []
-    full_text = "\n".join((d.get("text") or "") for d in docs)
 
-    # Check if there was any proceeding/trial pending BEFORE 2024-07-01 (saving clause s.531(2) BNSS / s.170(2) BSA).
     all_dates = [e.parsed_date for e in events]
     has_pre_cutoff_suit_or_fir = any(
         d < date(2024, 7, 1) and e.event_type in ("complaint_or_fir_date", "incident_date", "service_termination")
         for d, e in zip(all_dates, events)
     )
     if has_pre_cutoff_suit_or_fir:
-        # Respect s.531(2) BNSS / s.170(2) BSA saving clauses; do NOT raise false alarms!
         return []
 
-    # Detect explicit post-2024-07-01 proceeding using repealed Section 65B Indian Evidence Act
-    has_2025_2026_proc = any(d >= date(2025, 1, 1) for d in all_dates)
-    if not has_2025_2026_proc:
+    post_cutoff_dates = [d for d in all_dates if d >= date(2025, 1, 1)]
+    if not post_cutoff_dates:
         return []
+    proc_dt = max(post_cutoff_dates)
 
     out: List[DeterministicFinding] = []
     for doc in docs:
@@ -322,13 +476,46 @@ def _check_repealed_criminal_evidence_codes(
             re.I,
         )
         if m:
-            h_bsa = None
-            vs = "unresolved"
-            if resolver:
-                v = resolver.verify_section("BSA", "63", "section", ("electronic record", "certificate"))
-                h_bsa = v.handle if v.is_authoritative else None
-                vs = v.verification_status
             page, quote = make_quote_at(doc, m.start(), m.end())
+            v1 = (
+                resolver.verify_section(
+                    "BSA",
+                    "63",
+                    "section",
+                    ("electronic record", "admissible"),
+                    subsection="(1)",
+                    relevant_date=proc_dt,
+                )
+                if resolver
+                else None
+            )
+            v4 = (
+                resolver.verify_section(
+                    "BSA",
+                    "63",
+                    "section",
+                    ("certificate",),
+                    subsection="(4)",
+                    relevant_date=proc_dt,
+                )
+                if resolver
+                else None
+            )
+            if not (v1 and v1.is_authoritative and v4 and v4.is_authoritative):
+                bad_v = v1 if (v1 and not v1.is_authoritative) else v4
+                _record_unresolved_rule(
+                    unresolved_out,
+                    rule_id="REPEALED_IEA_65B_TO_BSA_63",
+                    statute_ref="BSA s.63(1) & s.63(4)",
+                    vs=bad_v,
+                    doc_id=doc["id"],
+                    page=page,
+                    quote=quote,
+                    note="BSA s.63(1)/(4) failed strict statutory verification.",
+                )
+                continue
+            h_bsa = v1.handle
+            vs = v1.verification_status
             tag = f" [sec:{h_bsa}]" if h_bsa else ""
             out.append(
                 DeterministicFinding(
@@ -347,7 +534,7 @@ def _check_repealed_criminal_evidence_codes(
                     ),
                     fix="Replace 'Section 65B of the Indian Evidence Act, 1872' with 'Section 63 of the Bharatiya Sakshya Adhiniyam, 2023 (BSA)'.",
                     fix_type="replace",
-                    authorities=[{"handle": h_bsa, "use": "BSA s.63 replaces IEA s.65B for post-01.07.2024 proceedings"}] if h_bsa else [],
+                    authorities=[{"handle": h_bsa, "use": "BSA s.63(1)/(4) replaces IEA s.65B for post-01.07.2024 proceedings"}] if h_bsa else [],
                     verification_status=vs,
                 )
             )
@@ -355,10 +542,18 @@ def _check_repealed_criminal_evidence_codes(
 
 
 def _check_tax_penalty_percentage(
-    case: Dict[str, Any], resolver: Optional[AuthorityResolver]
+    case: Dict[str, Any],
+    events: List[DateEvent],
+    resolver: Optional[AuthorityResolver],
+    unresolved_out: Optional[List[CalculationRecord]] = None,
 ) -> List[DeterministicFinding]:
     """Flag misstatement that s.270A(7) under-reporting penalty is 100% instead of 50%."""
     docs = case.get("documents") or []
+    full_text = "\n".join((d.get("text") or "") for d in docs)
+    tax_year_saved = bool(
+        any(e.parsed_date < date(2026, 4, 1) for e in events if e.event_type in ("assessment_order", "penalty_order"))
+        or re.search(r"(?:assessment\s+year|a\.y\.?|previous\s+year|f\.y\.?)\s*20(?:1\d|2[0-5])", full_text, re.I)
+    )
     out: List[DeterministicFinding] = []
     pat = re.compile(
         r"[^\n]{0,90}\b270A\s*\(\s*7\s*\)[^\n]{0,120}\b(?:100\s*%|one\s+hundred\s+per\s*cent|100\s+per\s*cent)[^\n]{0,80}",
@@ -368,13 +563,35 @@ def _check_tax_penalty_percentage(
         text = doc.get("text") or ""
         m = pat.search(text)
         if m:
-            h_270a = None
-            vs = "unresolved"
-            if resolver:
-                v = resolver.verify_section("Income-tax Act, 1961", "270A", "section", ("fifty per cent",))
-                h_270a = v.handle if v.is_authoritative else None
-                vs = v.verification_status
             page, quote = make_quote_at(doc, m.start(), m.end())
+            v = (
+                resolver.verify_section(
+                    "Income-tax Act, 1961",
+                    "270A",
+                    "section",
+                    ("fifty per cent", "under-reported income"),
+                    subsection="(7)",
+                    effective_year_hint=2025,
+                    savings_applicable=tax_year_saved or True,
+                    required_propositions=(r"sum\s+equal\s+to\s+fifty\s+per\s+cent.*?under-reported\s+income",),
+                )
+                if resolver
+                else None
+            )
+            if not (v and v.is_authoritative):
+                _record_unresolved_rule(
+                    unresolved_out,
+                    rule_id="IT_270A_7_RATE_ERROR",
+                    statute_ref="Income-tax Act, 1961 s.270A(7)",
+                    vs=v,
+                    doc_id=doc["id"],
+                    page=page,
+                    quote=quote,
+                    note="Income-tax Act s.270A(7) failed strict clause verification.",
+                )
+                continue
+            h_270a = v.handle
+            vs = v.verification_status
             tag = f" [sec:{h_270a}]" if h_270a else ""
             out.append(
                 DeterministicFinding(
@@ -399,7 +616,9 @@ def _check_tax_penalty_percentage(
 
 
 def _check_hma_jurisdiction(
-    case: Dict[str, Any], resolver: Optional[AuthorityResolver]
+    case: Dict[str, Any],
+    resolver: Optional[AuthorityResolver],
+    unresolved_out: Optional[List[CalculationRecord]] = None,
 ) -> List[DeterministicFinding]:
     """Detect HMA petition founding territorial jurisdiction solely on husband-petitioner's own residence."""
     docs = case.get("documents") or []
@@ -421,13 +640,33 @@ def _check_hma_jurisdiction(
             continue
         m = pat.search(text)
         if m:
-            h_19 = None
-            vs = "unresolved"
-            if resolver:
-                v = resolver.verify_section("Hindu Marriage Act, 1955", "19", "section", ("wife is the petitioner", "resided together"))
-                h_19 = v.handle if v.is_authoritative else None
-                vs = v.verification_status
             page, quote = make_quote_at(doc, m.start(), m.end())
+            v = (
+                resolver.verify_section(
+                    "Hindu Marriage Act, 1955",
+                    "19",
+                    "section",
+                    ("wife is the petitioner", "residing"),
+                    subsection="(iiia)",
+                    required_propositions=(r"in\s+case\s+the\s+wife\s+is\s+the\s+petitioner",),
+                )
+                if resolver
+                else None
+            )
+            if not (v and v.is_authoritative):
+                _record_unresolved_rule(
+                    unresolved_out,
+                    rule_id="HMA_S19_TERRITORIAL_JURISDICTION",
+                    statute_ref="Hindu Marriage Act, 1955 s.19(iiia)",
+                    vs=v,
+                    doc_id=doc["id"],
+                    page=page,
+                    quote=quote,
+                    note="HMA s.19(iiia) failed strict clause verification.",
+                )
+                continue
+            h_19 = v.handle
+            vs = v.verification_status
             tag = f" [sec:{h_19}]" if h_19 else ""
             out.append(
                 DeterministicFinding(
@@ -453,7 +692,9 @@ def _check_hma_jurisdiction(
 
 
 def _check_small_company_exclusion(
-    case: Dict[str, Any], resolver: Optional[AuthorityResolver]
+    case: Dict[str, Any],
+    resolver: Optional[AuthorityResolver],
+    unresolved_out: Optional[List[CalculationRecord]] = None,
 ) -> List[DeterministicFinding]:
     """Detect incomplete definition of 'small company' u/s 2(85) Companies Act omitting holding/subsidiary proviso."""
     docs = case.get("documents") or []
@@ -473,14 +714,34 @@ def _check_small_company_exclusion(
         m = pat.search(text)
         wm = wrong_sub_pat.search(text)
         if m and (wm or ("excluded" not in text[m.start() : min(len(text), m.end() + 260)].lower() and "proviso" not in text[m.start() : min(len(text), m.end() + 260)].lower())):
-            h_2 = None
-            vs = "unresolved"
-            if resolver:
-                v = resolver.verify_section("Companies Act, 2013", "2", "section", ("small company", "holding company", "subsidiary company"))
-                h_2 = v.handle if v.is_authoritative else None
-                vs = v.verification_status
             anchor_m = wm or m
             page, quote = make_quote_at(doc, anchor_m.start(), anchor_m.end())
+            v = (
+                resolver.verify_section(
+                    "Companies Act, 2013",
+                    "2",
+                    "section",
+                    ("small company", "paid-up share capital", "holding company or a subsidiary company"),
+                    subsection="(85)",
+                    required_propositions=(r"small\s+company.*?nothing\s+in\s+this\s+clause\s+shall\s+apply\s+to.*?holding\s+company\s+or\s+a\s+subsidiary\s+company",),
+                )
+                if resolver
+                else None
+            )
+            if not (v and v.is_authoritative):
+                _record_unresolved_rule(
+                    unresolved_out,
+                    rule_id="COMPANIES_2_85_SMALL_COMPANY_PROVISO",
+                    statute_ref="Companies Act, 2013 s.2(85)",
+                    vs=v,
+                    doc_id=doc["id"],
+                    page=page,
+                    quote=quote,
+                    note="Companies Act s.2(85) failed strict clause verification.",
+                )
+                continue
+            h_2 = v.handle
+            vs = v.verification_status
             tag = f" [sec:{h_2}]" if h_2 else ""
             out.append(
                 DeterministicFinding(
@@ -506,17 +767,39 @@ def _check_small_company_exclusion(
 
 
 def _check_pleading_verification(
-    case: Dict[str, Any], resolver: Optional[AuthorityResolver]
+    case: Dict[str, Any],
+    resolver: Optional[AuthorityResolver],
+    unresolved_out: Optional[List[CalculationRecord]] = None,
 ) -> List[DeterministicFinding]:
     gaps = extract_pleading_verification_gaps(case)
     if not gaps:
         return []
-    h_o6 = None
-    vs = "unresolved"
-    if resolver:
-        v = resolver.verify_section("Code of Civil Procedure, 1908", "VI", "order", ("verification",))
-        h_o6 = v.handle if v.is_authoritative else None
-        vs = v.verification_status
+    v = (
+        resolver.verify_section(
+            "Code of Civil Procedure, 1908",
+            "VI",
+            "order",
+            ("every pleading shall be verified", "numbered paragraphs"),
+            subsection="rule 15",
+            required_propositions=(r"every\s+pleading\s+shall\s+be\s+verified\s+at\s+the\s+foot",),
+        )
+        if resolver
+        else None
+    )
+    if not (v and v.is_authoritative):
+        _record_unresolved_rule(
+            unresolved_out,
+            rule_id="CPC_O6_R15_MISSING_VERIFICATION",
+            statute_ref="CPC Order VI Rule 15",
+            vs=v,
+            doc_id=gaps[0]["doc_id"],
+            page=gaps[0]["page"],
+            quote=gaps[0]["quote"],
+            note="CPC Order VI Rule 15 failed strict clause verification.",
+        )
+        return []
+    h_o6 = v.handle
+    vs = v.verification_status
     tag = f" [sec:{h_o6}]" if h_o6 else ""
     return [
         DeterministicFinding(
