@@ -1,9 +1,9 @@
 {
   "run_id": "r4_offline_sample",
-  "generated_at_utc": "2026-12-04T13:47:36.441188+00:00",
+  "generated_at_utc": "2026-12-07T08:08:14.687833+00:00",
   "executed_live_api": false,
   "historical_v3_full_separate": true,
-  "prompt_version": "r4.0",
+  "prompt_version": "v3.5",
   "temperature": 0.0,
   "preflight": {
     "cases_count": 2,
@@ -16,11 +16,22 @@
     "api_key_present": false,
     "model_id": "mock/r4-offline-sample-v1",
     "model_verified": true,
+    "verified_model": {
+      "id": "mock/r4-offline-sample-v1",
+      "canonical_slug": "mock-r4-offline-sample-v1-2026",
+      "model_version": "mock-r4-offline-sample-v1-2026",
+      "context_length": 131072,
+      "pricing": {
+        "prompt": "0.000001",
+        "completion": "0.000002",
+        "request": "0.0"
+      }
+    },
     "model_version": "mock-r4-offline-sample-v1-2026",
-    "max_requests": 36,
-    "estimated_initial_input_tokens_per_pass": 2253,
-    "estimated_max_input_tokens": 40554,
-    "estimated_max_output_tokens": 294912,
+    "max_requests": 24,
+    "estimated_initial_input_tokens_per_pass": 5788,
+    "estimated_max_input_tokens": 69456,
+    "estimated_max_output_tokens": 196608,
     "pricing": {
       "prompt_per_token": 1e-06,
       "completion_per_token": 2e-06,
@@ -29,13 +40,13 @@
       "is_valid": true
     },
     "max_budget_usd": 1.0,
-    "estimated_max_cost_usd": 0.630378
+    "estimated_max_cost_usd": 0.462672
   },
   "budget_summary": {
     "max_budget_usd": 1.0,
-    "max_requests": 36,
+    "max_requests": 24,
     "requests_attempted": 8,
-    "estimated_total_usd": 0.144946,
+    "estimated_total_usd": 0.153861,
     "committed_budget_usd": 0.00352,
     "actual_cost_usd": 0.00352,
     "actual_known_partial_cost_usd": 0.00352,
@@ -60,25 +71,25 @@
           "mode": "deterministic_only",
           "cases": 2,
           "validate_pass": 2,
-          "kind_exact": 2,
+          "kind_exact": 0,
           "handoff_exact": 2,
-          "side_accurate": 2,
-          "emitted_findings": 2,
+          "side_accurate": 1,
+          "emitted_findings": 0,
           "provenance_breakdown": {
             "both": 0,
             "ai": 0,
-            "deterministic": 2
+            "deterministic": 0
           },
-          "planted_found": 2,
+          "planted_found": 0,
           "planted_total": 4,
-          "recall": 0.5,
+          "recall": 0.0,
           "precision": 1.0,
           "traps_hit": 0,
           "traps_total": 1,
           "trap_rate": 0.0,
           "severity": {
-            "matched": 2,
-            "exact": 2,
+            "matched": 0,
+            "exact": 0,
             "promo": 0,
             "demo": 0,
             "crit_to_imp": 0,
@@ -100,10 +111,10 @@
           "lost_count": 0,
           "deterministic_preserved_on_ai_failure": 0,
           "latency_ms": {
-            "mean": 59.74,
-            "median": 59.74,
-            "p95": 84.82,
-            "max": 84.82
+            "mean": 0.17,
+            "median": 0.17,
+            "p95": 0.22,
+            "max": 0.22
           },
           "cost_per_case_usd": 0.0,
           "repeat": 1
@@ -113,25 +124,25 @@
         "mode": "deterministic_only",
         "cases": 2,
         "validate_pass": 2,
-        "kind_exact": 2,
+        "kind_exact": 0,
         "handoff_exact": 2,
-        "side_accurate": 2,
-        "emitted_findings": 2,
+        "side_accurate": 1,
+        "emitted_findings": 0,
         "provenance_breakdown": {
           "both": 0,
           "ai": 0,
-          "deterministic": 2
+          "deterministic": 0
         },
-        "planted_found": 2,
+        "planted_found": 0,
         "planted_total": 4,
-        "recall": 0.5,
+        "recall": 0.0,
         "precision": 1.0,
         "traps_hit": 0,
         "traps_total": 1,
         "trap_rate": 0.0,
         "severity": {
-          "matched": 2,
-          "exact": 2,
+          "matched": 0,
+          "exact": 0,
           "promo": 0,
           "demo": 0,
           "crit_to_imp": 0,
@@ -153,26 +164,26 @@
         "lost_count": 0,
         "deterministic_preserved_on_ai_failure": 0,
         "latency_ms": {
-          "mean": 59.74,
-          "median": 59.74,
-          "p95": 84.82,
-          "max": 84.82
+          "mean": 0.17,
+          "median": 0.17,
+          "p95": 0.22,
+          "max": 0.22
         },
         "cost_per_case_usd": 0.0,
         "repeat": 1
       },
       "variance": {
         "planted_found_range": [
-          2,
-          2
+          0,
+          0
         ],
         "traps_hit_range": [
           0,
           0
         ],
         "emitted_range": [
-          2,
-          2
+          0,
+          0
         ],
         "exact_repeat_match": true
       }
@@ -215,7 +226,7 @@
           "retries": 0,
           "input_tokens": 880,
           "output_tokens": 440,
-          "estimated_max_cost_usd": 0.070356,
+          "estimated_max_cost_usd": 0.076821,
           "actual_cost_usd": 0.00176,
           "suppressed_count": 0,
           "duplicated_count": 0,
@@ -223,10 +234,10 @@
           "lost_count": 0,
           "deterministic_preserved_on_ai_failure": 0,
           "latency_ms": {
-            "mean": 1.16,
-            "median": 1.16,
-            "p95": 1.35,
-            "max": 1.35
+            "mean": 2.83,
+            "median": 2.83,
+            "p95": 3.49,
+            "max": 3.49
           },
           "cost_per_case_usd": 0.00088,
           "repeat": 1
@@ -268,7 +279,7 @@
         "retries": 0,
         "input_tokens": 880,
         "output_tokens": 440,
-        "estimated_max_cost_usd": 0.070356,
+        "estimated_max_cost_usd": 0.076821,
         "actual_cost_usd": 0.00176,
         "suppressed_count": 0,
         "duplicated_count": 0,
@@ -276,10 +287,10 @@
         "lost_count": 0,
         "deterministic_preserved_on_ai_failure": 0,
         "latency_ms": {
-          "mean": 1.16,
-          "median": 1.16,
-          "p95": 1.35,
-          "max": 1.35
+          "mean": 2.83,
+          "median": 2.83,
+          "p95": 3.49,
+          "max": 3.49
         },
         "cost_per_case_usd": 0.00088,
         "repeat": 1
@@ -309,24 +320,24 @@
           "kind_exact": 2,
           "handoff_exact": 2,
           "side_accurate": 2,
-          "emitted_findings": 4,
+          "emitted_findings": 3,
           "provenance_breakdown": {
-            "both": 1,
-            "ai": 2,
-            "deterministic": 1
+            "both": 0,
+            "ai": 3,
+            "deterministic": 0
           },
-          "planted_found": 4,
+          "planted_found": 3,
           "planted_total": 4,
-          "recall": 1.0,
+          "recall": 0.75,
           "precision": 1.0,
           "traps_hit": 0,
           "traps_total": 1,
           "trap_rate": 0.0,
           "severity": {
-            "matched": 4,
-            "exact": 4,
+            "matched": 3,
+            "exact": 2,
             "promo": 0,
-            "demo": 0,
+            "demo": 1,
             "crit_to_imp": 0,
             "imp_to_crit": 0
           },
@@ -338,18 +349,18 @@
           "retries": 0,
           "input_tokens": 880,
           "output_tokens": 440,
-          "estimated_max_cost_usd": 0.07459,
+          "estimated_max_cost_usd": 0.07704,
           "actual_cost_usd": 0.00176,
-          "suppressed_count": 1,
-          "duplicated_count": 1,
-          "conflicting_count": 1,
+          "suppressed_count": 2,
+          "duplicated_count": 0,
+          "conflicting_count": 0,
           "lost_count": 0,
           "deterministic_preserved_on_ai_failure": 0,
           "latency_ms": {
-            "mean": 47.38,
-            "median": 47.38,
-            "p95": 73.85,
-            "max": 73.85
+            "mean": 1.56,
+            "median": 1.56,
+            "p95": 2.35,
+            "max": 2.35
           },
           "cost_per_case_usd": 0.00088,
           "repeat": 1
@@ -362,24 +373,24 @@
         "kind_exact": 2,
         "handoff_exact": 2,
         "side_accurate": 2,
-        "emitted_findings": 4,
+        "emitted_findings": 3,
         "provenance_breakdown": {
-          "both": 1,
-          "ai": 2,
-          "deterministic": 1
+          "both": 0,
+          "ai": 3,
+          "deterministic": 0
         },
-        "planted_found": 4,
+        "planted_found": 3,
         "planted_total": 4,
-        "recall": 1.0,
+        "recall": 0.75,
         "precision": 1.0,
         "traps_hit": 0,
         "traps_total": 1,
         "trap_rate": 0.0,
         "severity": {
-          "matched": 4,
-          "exact": 4,
+          "matched": 3,
+          "exact": 2,
           "promo": 0,
-          "demo": 0,
+          "demo": 1,
           "crit_to_imp": 0,
           "imp_to_crit": 0
         },
@@ -391,34 +402,34 @@
         "retries": 0,
         "input_tokens": 880,
         "output_tokens": 440,
-        "estimated_max_cost_usd": 0.07459,
+        "estimated_max_cost_usd": 0.07704,
         "actual_cost_usd": 0.00176,
-        "suppressed_count": 1,
-        "duplicated_count": 1,
-        "conflicting_count": 1,
+        "suppressed_count": 2,
+        "duplicated_count": 0,
+        "conflicting_count": 0,
         "lost_count": 0,
         "deterministic_preserved_on_ai_failure": 0,
         "latency_ms": {
-          "mean": 47.38,
-          "median": 47.38,
-          "p95": 73.85,
-          "max": 73.85
+          "mean": 1.56,
+          "median": 1.56,
+          "p95": 2.35,
+          "max": 2.35
         },
         "cost_per_case_usd": 0.00088,
         "repeat": 1
       },
       "variance": {
         "planted_found_range": [
-          4,
-          4
+          3,
+          3
         ],
         "traps_hit_range": [
           0,
           0
         ],
         "emitted_range": [
-          4,
-          4
+          3,
+          3
         ],
         "exact_repeat_match": true
       }

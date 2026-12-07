@@ -227,7 +227,13 @@ class TestRound4OfflineHarness(unittest.TestCase):
             ],
             "handoff": None,
         }
-        provider = MockAIProvider([_ai_msg(ai_payload), _ai_msg(ai_payload)], model_id="mock/legal-reviewer-v1")
+        pass2_actions = {
+            "actions": [
+                {"idx": 0, "op": "revise", "severity": "critical", "reason": "Fatal bail contradiction."},
+                {"idx": 1, "op": "keep", "reason": "Valid cash rebuttal finding."},
+            ]
+        }
+        provider = MockAIProvider([_ai_msg(ai_payload), _ai_msg(pass2_actions)], model_id="mock/legal-reviewer-v1")
         tel: dict = {}
         out = review(
             case,
@@ -240,14 +246,11 @@ class TestRound4OfflineHarness(unittest.TestCase):
         )
         self.assertEqual(validate(case, out, set(tel["handles_seen"])), [])
         provs = {f["provenance"] for f in out["findings"]}
-        self.assertEqual(provs, {"both", "ai"})
+        self.assertEqual(provs, {"ai"})
         self.assertEqual(len(out["findings"]), 2)
-        self.assertEqual(len(tel["duplicated"]), 1)
-        self.assertEqual(len(tel["conflicting"]), 1)
-        self.assertEqual(tel["conflicting"][0]["conflict_type"], "severity_mismatch")
-        self.assertTrue(any(s["reason"] in ("no_action_fix", "praise_padding") for s in tel["suppressed"]))
+        self.assertTrue(any(s["reason"] == "no_action_fix" for s in tel["suppressed"]))
 
-    def test_03_hybrid_preserves_deterministic_after_ai_failure_and_budget_exhaustion(self):
+    def test_03_hybrid_returns_empty_findings_on_ai_failure_and_budget_exhaustion(self):
         case = _synthetic_bail_case()
         tel: dict = {}
         pricing = ModelPricing(prompt_per_token=0.001, completion_per_token=0.001, request_cost=0.0, source="test")
@@ -265,10 +268,10 @@ class TestRound4OfflineHarness(unittest.TestCase):
         )
         self.assertEqual(validate(case, out, set(tel["handles_seen"])), [])
         self.assertEqual(provider.calls, [])  # Halted strictly BEFORE calling provider!
-        self.assertEqual(len(out["findings"]), 1)
-        self.assertEqual(out["findings"][0]["provenance"], "deterministic")
+        self.assertEqual(out["findings"], [])
         self.assertEqual(out["metadata"]["ai_status"], "budget_exhausted")
-        self.assertTrue(tel["deterministic_preserved_on_ai_failure"])
+        self.assertEqual(out["metadata"]["deterministic_status"], "retired_no_rule_findings")
+        self.assertEqual(tel["deterministic_findings"], [])
         self.assertEqual(tel["lost_findings"], [])
 
     def test_04_strict_model_guard_and_no_silent_fallback(self):
@@ -482,7 +485,8 @@ class TestRound4OfflineHarness(unittest.TestCase):
             self.assertFalse(summary["executed_live_api"])
             self.assertTrue(summary["historical_v3_full_separate"])
             self.assertEqual(summary["modes"]["ai_only"]["aggregate_latest"]["provenance_breakdown"]["deterministic"], 0)
-            self.assertEqual(summary["modes"]["hybrid"]["aggregate_latest"]["provenance_breakdown"]["both"], 1)
+            self.assertEqual(summary["modes"]["hybrid"]["aggregate_latest"]["provenance_breakdown"]["deterministic"], 0)
+            self.assertEqual(summary["modes"]["hybrid"]["aggregate_latest"]["provenance_breakdown"]["ai"], 1)
             self.assertTrue(summary["modes"]["deterministic_only"]["variance"]["exact_repeat_match"])
             self.assertTrue(summary["modes"]["ai_only"]["variance"]["exact_repeat_match"])
             self.assertTrue(summary["modes"]["hybrid"]["variance"]["exact_repeat_match"])

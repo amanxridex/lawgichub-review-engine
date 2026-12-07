@@ -1,0 +1,354 @@
+"""Comprehensive offline tests for V3 architecture guarantees (Rajat Rules 1 & 2)."""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import unittest
+from unittest.mock import patch
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+from review_component import MockAIProvider, review
+from review_component.postprocess import extract_quote_context, postprocess_review, preverify_candidates
+from review_component.prompts import PROMPT_VERSION, build_check_prompt, build_user_prompt
+from review_component.severity import rank_and_sort_findings
+from review_component.side import resolve_side
+from review_component.tools import LookupTracker, run_date_deadline_tool, run_number_tool
+from trial_kit.lookups import Lookups
+from trial_kit.validate import validate
+
+
+def _ai_resp(payload: dict, cost: float = 0.0002) -> dict:
+    return {
+        "id": "v3-arch-mock",
+        "model": "mock/legal-reviewer-v1",
+        "choices": [{"finish_reason": "stop", "message": {"role": "assistant", "content": json.dumps(payload)}}],
+        "usage": {"prompt_tokens": 200, "completion_tokens": 90, "cost": cost},
+    }
+
+
+class TestV3ArchitectureRules(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.lookups = Lookups()
+
+    def test_01_rule1_side_never_uses_regex_and_preserves_ai_or_stated(self):
+        # Even for lease / tax / court order, resolve_side trusts structured input or verbatim ai_side
+        lease_case = {
+            "case_id": "V3_SIDE_01",
+            "request": {"text": "Review this agreement before we sign tomorrow.", "via": "typed"},
+            "context": {"reply_language": "english"},
+            "documents": [{"id": "doc1", "name": "lease.docx", "format": "docx", "pages": 1, "unread_pages": [], "text": "THIS LEASE AGREEMENT between Landlord and Tenant..."}],
+        }
+        ai_side = {"reviewed_for": "Tenant", "how": "from_document", "other_side": "Landlord", "reason": "Request asks before signing."}
+        res = resolve_side(lease_case, ai_side=ai_side)
+        self.assertEqual(res.reviewed_for, "Tenant")
+        self.assertEqual(res.how, "from_document")
+        self.assertEqual(res.other_side, "Landlord")
+
+        # Missing other_side on assumed side is synthesized only to satisfy validate() schema
+        res_assumed = resolve_side(
+            lease_case,
+            ai_side={"reviewed_for": "Lessee", "how": "assumed", "other_side": None, "reason": "Protective assumption."},
+        )
+        self.assertEqual(res_assumed.how, "assumed")
+        self.assertEqual(res_assumed.other_side, "the opposing party")
+
+        # Structured case_file.acting_for forces stated side
+        cf_case = {
+            "case_id": "V3_SIDE_02",
+            "request": {"text": "Review draft.", "via": "typed"},
+            "context": {"reply_language": "english", "case_file": {"acting_for": "Respondent No. 2"}},
+            "documents": [{"id": "doc1", "name": "reply.docx", "format": "docx", "pages": 1, "unread_pages": [], "text": "Reply."}],
+        }
+        res_cf = resolve_side(cf_case, ai_side={"reviewed_for": "Petitioner", "how": "from_document", "other_side": "State", "reason": "Wrong guess."})
+        self.assertEqual(res_cf.how, "stated")
+        self.assertEqual(res_cf.reviewed_for, "Respondent No. 2")
+
+    def test_02_rule1_severity_sorting_makes_zero_keyword_overrides(self):
+        # Even if finding quotes 'limitation' or 'jurisdiction', model's minor/important label is preserved!
+        items = [
+            {"severity": "minor", "document": "doc1", "page": 2, "quote": "limitation bar jurisdiction void contract", "problem": "p1", "why_it_matters": "w1", "fix": "f1", "fix_type": "action"},
+            {"severity": "critical", "document": "doc1", "page": 5, "quote": "simple header", "problem": "p2", "why_it_matters": "w2", "fix": "f2", "fix_type": "action"},
+        ]
+        sorted_items = rank_and_sort_findings(items)
+        self.assertEqual([x["severity"] for x in sorted_items], ["critical", "minor"])
+        self.assertEqual(sorted_items[1]["quote"], "limitation bar jurisdiction void contract")
+
+    def test_03_rule2_template_blanks_dropped_by_pass2_verifier_unless_detail_supplied(self):
+        from review_component import MockAIProvider, review
+
+        contract_case = {
+            "case_id": "V3_BLANK_CONTRACT",
+            "request": {"text": "Review this contract.", "via": "typed"},
+            "context": {"reply_language": "english"},
+            "documents": [
+                {
+                    "id": "doc1",
+                    "name": "agreement.pdf",
+                    "format": "pdf",
+                    "pages": 1,
+                    "unread_pages": [],
+                    "text": "=== Page 1 ===\nAgreement dated [____] between [Party A Name] and Acme LLP. Dated: ___/___/2026.\nLiability is capped at Rs. 1,000.",
+                }
+            ],
+        }
+        pass1_payload = {
+            "review_kind": "full",
+            "language": "english",
+            "verdict": "fit_with_changes",
+            "summary": "Review.",
+            "side": {"reviewed_for": "Acme LLP", "how": "from_document", "other_side": "Counterparty", "reason": "Named."},
+            "coverage": [],
+            "findings": [
+                {
+                    "rank": 1,
+                    "severity": "important",
+                    "document": "doc1",
+                    "page": 1,
+                    "quote": "between [Party A Name] and Acme LLP",
+                    "problem": "Counterparty name placeholder is blank / unfilled.",
+                    "why_it_matters": "Cannot identify party.",
+                    "fix": "Fill counterparty name.",
+                    "fix_type": "replace",
+                    "authorities": [],
+                },
+                {
+                    "rank": 2,
+                    "severity": "critical",
+                    "document": "doc1",
+                    "page": 1,
+                    "quote": "Liability is capped at Rs. 1,000.",
+                    "problem": "Nominal Rs. 1,000 liability cap leaves real loss unrecovered.",
+                    "why_it_matters": "Exposes client to uncompensated damages.",
+                    "fix": "Raise liability cap to contract value.",
+                    "fix_type": "replace",
+                    "authorities": [],
+                },
+            ],
+            "handoff": None,
+        }
+        pass2_actions = {
+            "actions": [
+                {"idx": 0, "op": "drop", "reason": "Template placeholder for lawyer; not a defect unless user gave party name."},
+                {"idx": 1, "op": "keep", "reason": "Nominal liability cap is a real commercial defect."},
+            ]
+        }
+        prov = MockAIProvider([_ai_resp(pass1_payload), _ai_resp(pass2_actions)], model_id="mock/legal-reviewer-v1")
+        tel: dict = {}
+        out = review(contract_case, self.lookups, ai_provider=prov, mode="hybrid", model_id="mock/legal-reviewer-v1", telemetry_out=tel)
+        self.assertEqual(validate(contract_case, out, set(tel["handles_seen"])), [])
+        self.assertEqual(len(out["findings"]), 1)
+        self.assertIn("Liability is capped", out["findings"][0]["quote"])
+
+    def test_04_pass1_plus_localized_pass2_check_drops_bad_and_keeps_valid(self):
+        case = {
+            "case_id": "V3_PASS2_FLOW",
+            "request": {"text": "Review our reply notice.", "side": "Respondent", "via": "typed"},
+            "context": {"today": "2026-11-24", "reply_language": "english"},
+            "documents": [
+                {
+                    "id": "doc1",
+                    "name": "reply.docx",
+                    "format": "docx",
+                    "pages": 1,
+                    "unread_pages": [],
+                    "text": (
+                        "REPLY TO LEGAL NOTICE\n"
+                        "1. The Respondent admits execution of the loan agreement dated 01.01.2022 for Rs. 5,00,000.\n"
+                        "2. The Respondent denies any default.\n"
+                        "3. Signed on [DATE_PLACEHOLDER].\n"
+                    ),
+                }
+            ],
+        }
+        sec = self.lookups.get_section("NI Act", "138")
+        handle = sec["handle"]
+
+        pass1_tool_call = {
+            "id": "p1-tc",
+            "model": "mock/legal-reviewer-v1",
+            "choices": [
+                {
+                    "finish_reason": "tool_calls",
+                    "message": {
+                        "role": "assistant",
+                        "content": "",
+                        "tool_calls": [
+                            {"id": "tc1", "type": "function", "function": {"name": "get_section", "arguments": '{"act": "NI Act", "section": "138"}'}},
+                            {"id": "tc2", "type": "function", "function": {"name": "calculate_date_deadline", "arguments": '{"start_date": "2022-01-01", "period_years": 3, "reference_date": "2026-11-24"}'}},
+                        ],
+                    },
+                }
+            ],
+            "usage": {"prompt_tokens": 250, "completion_tokens": 40, "cost": 0.0001},
+        }
+        pass1_draft = _ai_resp(
+            {
+                "review_kind": "full",
+                "language": "english",
+                "verdict": "fit_with_changes",
+                "summary": "Unqualified loan admission weakens Respondent defence.",
+                "side": {"reviewed_for": "Respondent", "how": "stated", "other_side": "Claimant", "reason": "Stated."},
+                "coverage": [],
+                "findings": [
+                    {
+                        "rank": 1,
+                        "severity": "important",
+                        "document": "doc1",
+                        "page": None,
+                        "quote": "The Respondent admits execution of the loan agreement dated 01.01.2022 for Rs. 5,00,000.",
+                        "problem": "Unqualified admission of debt dated 01.01.2022 without raising limitation defence.",
+                        "why_it_matters": "Surrenders time-bar plea and liability contest.",
+                        "fix": "Without prejudice, plead limitation bar after 3 years from 01.01.2022.",
+                        "fix_type": "replace",
+                        "authorities": [{"handle": handle, "use": "Context reference."}],
+                    },
+                    {
+                        "rank": 2,
+                        "severity": "minor",
+                        "document": "doc1",
+                        "page": None,
+                        "quote": "The Respondent denies any default.",
+                        "problem": "Check whether denial aligns with bank statement.",
+                        "why_it_matters": "Verify consistency.",
+                        "fix": "Confirm with client and verify bank record.",
+                        "fix_type": "action",
+                        "authorities": [],
+                    },
+                ],
+                "handoff": None,
+            }
+        )
+        # Pass-2 upgrades finding #0 (0-based idx) to critical and drops #1 ("check/verify" padding)
+        pass2_actions = _ai_resp(
+            {
+                "actions": [
+                    {"idx": 0, "op": "revise", "severity": "critical", "reason": "Admission waives limitation bar that alone loses the matter."},
+                    {"idx": 1, "op": "drop", "reason": "Weak check/verify instruction with no actual defect in text."},
+                ]
+            }
+        )
+
+        seen_prompts = []
+
+        def fake_complete(msgs, **kw):
+            seen_prompts.append(msgs[-1]["content"])
+            return [pass1_tool_call, pass1_draft, pass2_actions][len(seen_prompts) - 1]
+
+        provider = MockAIProvider([fake_complete, fake_complete, fake_complete], model_id="mock/legal-reviewer-v1")
+        tel: dict = {}
+        out = review(
+            case,
+            self.lookups,
+            ai_provider=provider,
+            mode="hybrid",
+            model_id="mock/legal-reviewer-v1",
+            telemetry_out=tel,
+        )
+        self.assertEqual(validate(case, out, set(tel["handles_seen"])), [])
+        self.assertEqual(len(out["findings"]), 1)
+        self.assertEqual(out["findings"][0]["severity"], "critical")
+        self.assertEqual(tel["tool_calls_count"], 2)
+        self.assertEqual(len(tel["calculations"]), 1)
+        self.assertEqual(tel["calculations"][0]["tool"], "calculate_date_deadline")
+        self.assertTrue(tel["calculations"][0]["result"]["is_expired"])
+        # Confirm Pass-2 received localized context and tool calculations
+        p2_prompt = seen_prompts[2]
+        self.assertIn("calc_records", p2_prompt) if "calc_records" in p2_prompt else self.assertIn("calculate_date_deadline", p2_prompt)
+        self.assertIn("local_context", p2_prompt)
+
+    def test_05_preverify_candidates_and_localized_context_window(self):
+        doc_text = "=== Page 1 ===\nHeader.\n=== Page 2 ===\nPrefix words " + ("a " * 60) + "Target sentence in body." + (" b" * 60)
+        case = {"case_id": "V3_CTX", "documents": [{"id": "doc1", "format": "pdf", "pages": 2, "unread_pages": [], "text": doc_text}]}
+        ctx = extract_quote_context(doc_text, "Target sentence in body.", window=40)
+        self.assertIn("Target sentence in body.", ctx)
+        self.assertLess(len(ctx), 150)
+
+        kept, dropped = preverify_candidates(
+            case,
+            [
+                {"document": "doc1", "quote": "Target sentence in body.", "page": 99, "problem": "p", "why_it_matters": "w", "fix": "f"},
+                {"document": "doc1", "quote": "completely missing hallucinated text", "page": 1, "problem": "p", "why_it_matters": "w", "fix": "f"},
+            ],
+        )
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(kept[0]["page"], 2)
+        self.assertIn("Target sentence in body.", kept[0]["_context_window"])
+        self.assertEqual(len(dropped), 1)
+
+    def test_06_prompt_version_v3_and_check_prompt_build(self):
+        from review_component.prompts import get_system_prompt
+
+        self.assertEqual(PROMPT_VERSION, "v3.5")
+        case = {"case_id": "V3_PR", "request": {"text": "Review."}, "context": {"today": "2026-11-24"}, "documents": [{"id": "doc1", "text": "Clause 1."}]}
+        sys_p = get_system_prompt(include_section_analysis=False)
+        self.assertNotIn("section_analysis", sys_p)
+        up = build_user_prompt(case)
+        self.assertIn('"today":"2026-11-24"', up)
+        cp = build_check_prompt(case, {"review_kind": "full", "side": {"how": "not_needed"}, "findings": []}, [], fetched_evidence="", calc_records=[])
+        self.assertIn('"candidates"', cp)
+
+    def test_07_localized_doc_id_resolution_when_model_outputs_composite_doc_id(self):
+        case = {
+            "case_id": "V3_DOCID",
+            "documents": [
+                {"id": "doc1", "format": "pdf", "pages": 1, "unread_pages": [], "text": "=== Page 1 ===\nRecovery of employee contribution in installments.\n"},
+                {"id": "doc2", "format": "pdf", "pages": 1, "unread_pages": [], "text": "=== Page 1 ===\nGeneral service guidelines.\n"},
+            ],
+        }
+        kept, dropped = preverify_candidates(
+            case,
+            [{"document": "doc1 और doc2", "quote": "Recovery of employee contribution in installments.", "page": 1, "problem": "p", "why_it_matters": "w", "fix": "f"}],
+        )
+        self.assertEqual(dropped, [])
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(kept[0]["document"], "doc1")
+
+    def test_08_subsection_slicing_for_long_definitions_and_verified_cite_restoration(self):
+        tracker = LookupTracker(self.lookups)
+        res85 = json.loads(tracker.execute("get_section", '{"act": "Companies Act, 2013", "section": "2(85)"}'))
+        self.assertIn("(85)", res85.get("text", ""))
+        self.assertIn("small company", res85.get("text", "").lower())
+
+        res26 = json.loads(tracker.execute("get_section", '{"act": "Code on Social Security, 2020", "section": "2(26)"}'))
+        self.assertIn("(26)", res26.get("text", ""))
+
+        # Verified judgment handle in authorities restores [cite:H] instead of [unverified: ...]
+        j_hits = json.loads(tracker.execute("search_judgments", '{"query": "Hussainbhai", "limit": 2}'))
+        jh = j_hits[0]["handle"]
+        case = {"case_id": "V3_CITE_META", "context": {"reply_language": "english"}, "documents": [{"id": "doc1", "format": "docx", "pages": 1, "unread_pages": [], "text": "Hussainbhai principle applies."}]}
+        raw_out = {
+            "review_kind": "full",
+            "language": "english",
+            "verdict": "fit_with_changes",
+            "summary": "Review.",
+            "side": {"reviewed_for": "Client", "how": "from_document", "other_side": "Workers", "reason": "Memo."},
+            "coverage": [],
+            "findings": [
+                {
+                    "rank": 1,
+                    "severity": "important",
+                    "document": "doc1",
+                    "page": None,
+                    "quote": "Hussainbhai principle applies.",
+                    "problem": "Hussainbhai v. Alath Factory Thozhilali Union holds economic control determines employer status.",
+                    "why_it_matters": "Misstates employer control test.",
+                    "fix": "Cite Hussainbhai accurately.",
+                    "fix_type": "replace",
+                    "authorities": [{"handle": jh, "use": "Economic control test."}],
+                }
+            ],
+            "handoff": None,
+        }
+        out = postprocess_review(case, raw_out, set(tracker.handles_seen), handle_meta=tracker.handle_meta)
+        self.assertEqual(validate(case, out, tracker.handles_seen), [])
+        self.assertIn(f"[cite:{jh}]", out["findings"][0]["problem"])
+        self.assertNotIn("[unverified:", out["findings"][0]["problem"])
+
+
+if __name__ == "__main__":
+    unittest.main()

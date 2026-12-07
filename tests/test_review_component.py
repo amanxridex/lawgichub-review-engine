@@ -8,9 +8,6 @@ from unittest.mock import patch
 
 from review_component import review
 from review_component.postprocess import extract_json_object, postprocess_review
-from review_component.prechecks import run_prechecks
-from review_component.prefetch import prefetch_authorities
-from review_component.statute_rules import RULES, match_applicable_rules
 from review_component.tools import LookupTracker
 from trial_kit.lookups import Lookups
 from trial_kit.validate import validate
@@ -176,15 +173,10 @@ class TestReviewComponentOffline(unittest.TestCase):
         obj = extract_json_object('```json\n{"review_kind": "full"}\n```')
         self.assertEqual(obj["review_kind"], "full")
 
-    def test_prechecks_surfaces_verification_and_annexure_hints_on_d05(self):
+    def test_pass2_drops_template_blank_via_model_verifier(self):
+        # Under V3 Rule 1 & Rule 2, Python does not guess meaning via blank regexes; Pass-2 drops placeholders.
         case = _load_case("cases/D05/case.json")
-        hints = run_prechecks(case)
-        self.assertIn("VERIFICATION", hints)
-        self.assertIn("P-6", hints)
-
-    def test_postprocess_drops_deliberate_blank_trap_in_our_draft(self):
-        case = _load_case("cases/D05/case.json")
-        raw_out = {
+        pass1 = {
             "review_kind": "full",
             "language": "english",
             "verdict": "fit_with_changes",
@@ -207,24 +199,43 @@ class TestReviewComponentOffline(unittest.TestCase):
             ],
             "handoff": None,
         }
-        out = postprocess_review(case, raw_out, set())
+        pass2 = {"actions": [{"idx": 0, "op": "drop", "reason": "Deliberate template blank for lawyer to fill."}]}
+        with patch(
+            "review_component.chat_completion",
+            side_effect=[
+                {"choices": [{"message": {"role": "assistant", "content": json.dumps(pass1)}}]},
+                {"choices": [{"message": {"role": "assistant", "content": json.dumps(pass2)}}]},
+            ],
+        ):
+            out = review(case, self.lookups)
         self.assertEqual(out["findings"], [])
 
-    def test_lookup_tracker_adds_1961_hint_for_income_tax_2025(self):
+    def test_lookup_tracker_resolves_income_tax_2025_and_1961(self):
         tracker = LookupTracker(self.lookups)
-        res = json.loads(tracker.execute("get_section", '{"act": "Income-tax Act", "section": "275"}'))
-        self.assertEqual(res.get("act"), "Income-tax Act, 2025")
-        self.assertIn("Income-tax Act, 1961", res.get("note", ""))
-
-    def test_prechecks_does_not_match_words_ending_in_rs_as_currency(self):
-        case = _load_case("cases/D06/case.json")
-        hints = run_prechecks(case)
-        self.assertNotIn("5.1 (x1)", hints)
+        res25 = json.loads(tracker.execute("get_section", '{"act": "Income-tax Act", "section": "275"}'))
+        self.assertEqual(res25.get("act"), "Income-tax Act, 2025")
+        self.assertIn("handle", res25)
+        res61 = json.loads(tracker.execute("get_section", '{"act": "Income-tax Act, 1961", "section": "275"}'))
+        self.assertIn("handle", res61)
 
     def test_postprocess_clean_and_multilingual_marathi_telugu(self):
-        d14 = _load_case("cases/D14/case.json")
+        clean_case = {
+            "case_id": "SYN_CLEAN_01",
+            "request": {"text": "Review contract clause.", "via": "typed"},
+            "context": {"reply_language": "english"},
+            "documents": [
+                {
+                    "id": "doc1",
+                    "name": "clause.docx",
+                    "format": "docx",
+                    "pages": 1,
+                    "unread_pages": [],
+                    "text": "The eligibility clause complies with applicable tender guidelines.",
+                }
+            ],
+        }
         clean_out = postprocess_review(
-            d14,
+            clean_case,
             {
                 "review_kind": "full",
                 "language": "english",
@@ -237,7 +248,7 @@ class TestReviewComponentOffline(unittest.TestCase):
             },
             set(),
         )
-        self.assertEqual(validate(d14, clean_out, set()), [])
+        self.assertEqual(validate(clean_case, clean_out, set()), [])
 
         d15 = _load_case("cases/D15/case.json")
         mr_out = postprocess_review(
@@ -256,9 +267,23 @@ class TestReviewComponentOffline(unittest.TestCase):
         )
         self.assertEqual(validate(d15, mr_out, set()), [])
 
-        d30 = _load_case("cases/D30/case.json")
+        te_case = {
+            "case_id": "SYN_TE_01",
+            "request": {"text": "ఈ కోర్టు ఉత్తర్వును సమీక్షించండి.", "via": "typed"},
+            "context": {"reply_language": "telugu"},
+            "documents": [
+                {
+                    "id": "doc1",
+                    "name": "order_te.docx",
+                    "format": "docx",
+                    "pages": 1,
+                    "unread_pages": [],
+                    "text": "హైకోర్టు ఉత్తర్వు తేదీ 01.02.2026.",
+                }
+            ],
+        }
         te_out = postprocess_review(
-            d30,
+            te_case,
             {
                 "review_kind": "full",
                 "language": "telugu",
@@ -271,7 +296,7 @@ class TestReviewComponentOffline(unittest.TestCase):
             },
             set(),
         )
-        self.assertEqual(validate(d30, te_out, set()), [])
+        self.assertEqual(validate(te_case, te_out, set()), [])
 
     def test_postprocess_tags_case_name_matching_validate_window(self):
         d09 = _load_case("cases/D09/case.json")
@@ -403,35 +428,24 @@ class TestReviewComponentOffline(unittest.TestCase):
         self.assertEqual(out["findings"], [])
         self.assertIn("Page number could not be verified", out["coverage"][0]["note"])
 
-    def test_prechecks_detects_unanswered_paragraphs_in_d16(self):
-        d16 = _load_case("cases/D16/case.json")
-        hints = run_prechecks(d16)
-        self.assertIn("9, 10", hints)
-        self.assertIn("unanswered", hints)
-
-    def test_prechecks_detects_repeated_sentences_on_d28(self):
-        d28 = _load_case("cases/D28/case.json")
-        hints = run_prechecks(d28)
-        self.assertIn("Repeated identical sentences detected", hints)
-        self.assertIn("Recent date spans in text:", hints)
-
-    def test_prechecks_detects_duration_mismatch_and_list_sum_on_d21(self):
-        d21 = _load_case("cases/D21/case.json")
-        hints = run_prechecks(d21)
-        self.assertIn("Duration mismatch:", hints)
-        self.assertIn("85,000", hints)
-
-    def test_prefetch_authorities_records_handles_on_ex01(self):
-        ex01 = _load_case("example/EX01.case.json")
-        tracker = LookupTracker(self.lookups)
-        block = prefetch_authorities(ex01, tracker)
-        self.assertIn("PRE-FETCHED STATUTORY TEXTS", block)
-        self.assertTrue(len(tracker.handles_seen) >= 1)
-
     def test_postprocess_enforces_stated_side_from_request(self):
-        d06 = _load_case("cases/D06/case.json")
+        syn_side_case = {
+            "case_id": "SYN_STATED_SIDE",
+            "request": {"text": "Review NDA.", "side": "GanakCloud", "via": "typed"},
+            "context": {"reply_language": "english"},
+            "documents": [
+                {
+                    "id": "doc1",
+                    "name": "nda.docx",
+                    "format": "docx",
+                    "pages": 1,
+                    "unread_pages": [],
+                    "text": "MUTUAL NDA between GanakCloud and Vendor Corp.",
+                }
+            ],
+        }
         out = postprocess_review(
-            d06,
+            syn_side_case,
             {
                 "review_kind": "full",
                 "language": "english",
@@ -447,31 +461,11 @@ class TestReviewComponentOffline(unittest.TestCase):
         self.assertEqual(out["side"]["how"], "stated")
         self.assertEqual(out["side"]["reviewed_for"], "GanakCloud")
 
-    def test_all_statute_rules_resolve_in_lookups_no_invented_laws(self):
-        # Sample-verify representative rules across domains so unit tests stay fast
+    def test_representative_statutes_resolve_via_lookups_tool(self):
+        tracker = LookupTracker(self.lookups)
         for act, sec, unit in [("NI Act", "138", "section"), ("POCSO", "19", "section"), ("Limitation Act", "116", "article")]:
-            res = self.lookups.get_section(act, sec, unit=unit)
-            self.assertIsNotNone(res, f"{act} {unit} {sec} not found in lookups!")
-
-    def test_statute_rules_trigger_pocso_on_d23_and_ni138_on_ex01(self):
-        d23 = _load_case("cases/D23/case.json")
-        domains_23 = {r.domain for r in match_applicable_rules(d23)}
-        self.assertIn("pocso", domains_23)
-
-        ex01 = _load_case("example/EX01.case.json")
-        domains_ex = {r.domain for r in match_applicable_rules(ex01)}
-        self.assertIn("cheque_bounce", domains_ex)
-
-    def test_prechecks_computes_tax_fy_and_decree_timeline(self):
-        d02 = _load_case("cases/D02/case.json")
-        h02 = run_prechecks(d02)
-        self.assertIn("COMPUTED EVENT TIMELINE", h02)
-        self.assertIn("30.09.2026", h02)
-
-        d12 = _load_case("cases/D12/case.json")
-        h12 = run_prechecks(d12)
-        self.assertIn("COMPUTED EVENT TIMELINE", h12)
-        self.assertIn("65d before today", h12)
+            res = json.loads(tracker.execute("get_section", json.dumps({"act": act, "section": sec, "unit": unit})))
+            self.assertIn("handle", res, f"{act} {unit} {sec} failed handle resolution!")
 
     def test_postprocess_enforces_three_part_structural_quality(self):
         ex01 = _load_case("example/EX01.case.json")

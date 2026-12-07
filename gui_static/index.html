@@ -1688,21 +1688,27 @@
           `).join("")
         : `<div class="scope-row">Scope metadata recorded for status: <strong>${esc(status)}</strong>.</div>`;
 
-      /* Modal Calculations & Pre-Checks */
+      /* Modal Calculations & Tool Checks */
       const calcs = Array.isArray(tel.calculations) ? tel.calculations : [];
       els.calcCountBadge.textContent = String(calcs.length);
       els.modalCalcList.innerHTML = calcs.length
-        ? calcs.map((c, idx) => `
+        ? calcs.map((c, idx) => {
+            const res = c.result || c;
+            const title = c.tool || c.rule_id || c.kind || "Calculation";
+            const cStatus = (res && (res.status || (res.error ? "error" : "resolved"))) || c.status || "evaluated";
+            const isOk = cStatus === "resolved" || cStatus === "within_limit" || (res && !res.error && c.status !== "error");
+            const summaryText = c.summary || c.result_summary || JSON.stringify(res);
+            return `
             <div class="calc-item">
-              <div><strong>${idx + 1}. ${esc(c.rule_id || c.kind || "Calculation")}</strong> · Status: <span class="badge ${c.status === "resolved" ? "ok" : "warn"}">${esc(c.status || "evaluated")}</span></div>
-              <div>${esc(c.summary || c.result_summary || JSON.stringify(c))}</div>
-            </div>
-          `).join("")
-        : `<div class="calc-item">0 statutory limitation/arithmetic calculation rules triggered on this document.</div>`;
+              <div><strong>${idx + 1}. ${esc(title)}</strong> · Status: <span class="badge ${isOk ? "ok" : "warn"}">${esc(cStatus)}</span></div>
+              <div>${esc(summaryText)}</div>
+            </div>`;
+          }).join("")
+        : `<div class="calc-item">0 date/number tool calculations called on this document.</div>`;
 
       els.modalPrechecksBox.textContent = tel.prechecks
         ? String(tel.prechecks)
-        : "No Python pre-check hints recorded (AI-only mode or none triggered).";
+        : "None (V3 Rule 1 & Rule 2: model determines meaning; code runs verified tools & format/quote/page checks only).";
 
       /* Modal Provenance & Findings */
       const detCount = (tel.deterministic_findings || []).length;

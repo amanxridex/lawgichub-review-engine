@@ -285,6 +285,64 @@ class TestRound42IngestionAndGui(unittest.TestCase):
         bad_pdf = ingest_uploaded_file("corrupt.pdf", b"NOT_A_PDF")
         self.assertEqual(bad_pdf["parsing_status"], "failed")
 
+    def test_02b_pdf_flatedecode_trailing_newline_regression(self):
+        """Regression test: zlib streams ending with 0x0a ('\\n') or 0x0d ('\\r') must preserve exact /Length bytes."""
+        sample_lines: dict[bytes, tuple[str, bytes]] = {}
+        expected_line = "High Court Order Dated 14.05.2026 Compliance"
+        for tail in (b"\n", b"\r"):
+            for m in range(16):
+                for c in range(65, 91):
+                    comment = ("A" * m) + chr(c)
+                    raw = (
+                        f"% {comment}\n"
+                        f"BT /F1 11 Tf 50 750 Td 14 TL\n"
+                        f"({_pdf_escape(expected_line)}) Tj\nET\n"
+                    ).encode("cp1252")
+                    comp = zlib.compress(raw)
+                    if comp.endswith(tail):
+                        sample_lines[tail] = (expected_line, comp)
+                        break
+                if tail in sample_lines:
+                    break
+            self.assertIn(tail, sample_lines, f"Could not generate zlib payload ending with {tail!r}")
+
+        for tail, (expected_line, comp) in sample_lines.items():
+            for sep in (b"\n", b""):
+                c_body = (
+                    f"<< /Filter /FlateDecode /Length {len(comp)} >>\nstream\n".encode("ascii")
+                    + comp
+                    + sep
+                    + b"endstream"
+                )
+                objs = [
+                    b"<< /Type /Catalog /Pages 2 0 R >>",
+                    b"<< /Type /Pages /Count 1 /Kids [ 4 0 R ] >>",
+                    b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+                    b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] "
+                    b"/Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>",
+                    c_body,
+                ]
+                out = bytearray(b"%PDF-1.4\n")
+                offsets = [0]
+                for idx, body in enumerate(objs, start=1):
+                    offsets.append(len(out))
+                    out.extend(f"{idx} 0 obj\n".encode("ascii"))
+                    out.extend(body)
+                    out.extend(b"\nendobj\n")
+                xref_pos = len(out)
+                out.extend(f"xref\n0 {len(objs) + 1}\n0000000000 65535 f \n".encode("ascii"))
+                for off in offsets[1:]:
+                    out.extend(f"{off:010d} 00000 n \n".encode("ascii"))
+                out.extend(
+                    f"trailer\n<< /Size {len(objs) + 1} /Root 1 0 R >>\nstartxref\n{xref_pos}\n%%EOF\n".encode("ascii")
+                )
+
+                res = ingest_uploaded_file(f"trailing_{ord(tail)}.pdf", bytes(out))
+                self.assertEqual(res["parsing_status"], "parsed")
+                self.assertEqual(res["pages_not_read"], [])
+                self.assertEqual(res["ocr_failures"], [])
+                self.assertIn(expected_line, res["document"]["text"])
+
     def test_03_gui_health_and_static_ui_safety(self):
         with patch.dict(os.environ, {"OPENROUTER_API_KEY": "sk-or-super-secret-do-not-expose"}):
             st, _, raw = self._req("GET", "/api/health")
@@ -359,13 +417,9 @@ class TestRound42IngestionAndGui(unittest.TestCase):
             self.assertTrue(rev["overview"]["validate_pass"], msg=f"Validate errors: {rev['overview']['validate_errors']}")
             self.assertEqual(rev["overview"]["pages_read_count"], 2)
             self.assertEqual(rev["overview"]["pages_unread_count"], 0)
+            self.assertEqual(rev["overview"]["review_status"], "parsed_only")
             self.assertEqual(rev["overview"]["ai_status"], "offline_skipped")
-            self.assertGreaterEqual(len(rev["findings"]), 1)
-
-            f0 = rev["findings"][0]
-            self.assertEqual(f0["provenance"], "deterministic")
-            self.assertEqual(f0["page"], 2)  # Sworn declaration is on Page 2!
-            self.assertIn("neither of them has at any time filed an application for bail", normalise(f0["quote"]))
+            self.assertEqual(rev["findings"], [])
 
             tel = rev["telemetry"]
             self.assertEqual(tel["logical_requests"], 0)
@@ -373,6 +427,7 @@ class TestRound42IngestionAndGui(unittest.TestCase):
             self.assertEqual(tel["actual_cost_usd"], 0.0)
             self.assertEqual(tel["actual_cost_status"], "not_applicable")
             self.assertFalse(tel["unknown_usage_or_cost"])
+            self.assertEqual(tel["deterministic_findings"], [])
 
             # GET /api/review/{review_id} matches cleanly
             st_get, _, raw_get = self._req("GET", f"/api/review/{rev['review_id']}")

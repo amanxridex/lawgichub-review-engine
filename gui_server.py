@@ -40,7 +40,6 @@ from review_component.ingestion import (
     ingest_uploaded_file,
 )
 from review_component.llm import redact_secrets, resolve_verified_model, validate_model_id
-from review_component.prechecks import run_prechecks
 from review_component.status import build_review_status_report
 from tests.score_runs import score_case
 from trial_kit.lookups import Lookups
@@ -426,6 +425,7 @@ def _execute_review_request(state: AppState, body: Dict[str, Any]) -> Tuple[int,
                     require_explicit_model=True,
                     require_verified_model=True,
                     require_budget_guard=True,
+                    include_section_analysis=True,
                     telemetry_out=tel,
                 )
             handles_seen = set(tel.get("handles_seen") or [])
@@ -740,7 +740,7 @@ def create_handler(app_state: AppState):
                     "case_id": cid,
                     "case": ck["case"],
                     "key": ck["key"],
-                    "prechecks": run_prechecks(ck["case"]),
+                    "prechecks": "",
                     "primary": _get_run_payload(run_name, cid),
                     "compare": _get_run_payload(compare_run, cid) if compare_run else None,
                 }

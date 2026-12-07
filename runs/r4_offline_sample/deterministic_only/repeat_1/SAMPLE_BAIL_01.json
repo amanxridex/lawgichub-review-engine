@@ -1,15 +1,13 @@
 {
-  "review_kind": "full",
+  "review_kind": "could_not_review",
   "language": "english",
-  "verdict": "fit_with_changes",
-  "summary": "Deterministic legal verification identified 1 issue(s) (1 critical, 0 important, 0 minor). Side posture: Bail/recall petition drafted for the accused petitioners.",
-  "answer": null,
-  "score": null,
+  "verdict": null,
+  "summary": "Document text was parsed cleanly, but substantive legal review did not run (ai_status=offline_skipped; Python does not generate heuristic legal findings).",
   "side": {
-    "reviewed_for": "Accused-Petitioners",
-    "how": "from_document",
-    "other_side": "State / Complainant",
-    "reason": "Bail/recall petition drafted for the accused petitioners."
+    "reviewed_for": null,
+    "how": "not_needed",
+    "other_side": null,
+    "reason": "No client side provided offline without AI review."
   },
   "coverage": [
     {
@@ -19,44 +17,94 @@
       "note": "All readable pages read."
     }
   ],
-  "findings": [
-    {
-      "rank": 1,
-      "severity": "critical",
-      "document": "doc1",
-      "page": null,
-      "quote": "43. The Petitioners declare on oath that neither of them has at any time filed an application for bail before this Court.",
-      "problem": "Internal contradiction in sworn declaration: this passage states no prior bail or warrant-cancellation application was ever filed, whereas an earlier passage in the same document references an earlier application ('12. The Petitioners had earlier moved a petition for bail on 07.07.2025, which was rejected.').",
-      "why_it_matters": "Litigants seeking bail must truthfully disclose previous bail/recall applications and their outcome; a declaration contradicted by the petition itself exposes the petitioner to summary dismissal and adverse suppression findings.",
-      "fix": "Amend the declaration to accurately disclose the particulars, date, court, and fate of the earlier bail/anticipatory bail application.",
-      "fix_type": "replace",
-      "authorities": [],
-      "provenance": "deterministic"
-    }
-  ],
+  "findings": [],
   "handoff": null,
   "metadata": {
     "mode": "deterministic_only",
-    "deterministic_enabled": true,
+    "deterministic_enabled": false,
     "ai_enabled": false,
     "partial_review": false,
-    "deterministic_status": "succeeded",
+    "deterministic_status": "retired_no_rule_findings",
     "ai_status": "offline_skipped",
-    "prompt_version": "r4.0",
+    "prompt_version": "v3.5",
     "temperature": 0.0,
-    "rule_capabilities": {
-      "IT_275_1_A": "implemented_and_tested",
-      "IT_275_1_C": "implemented_and_tested",
-      "IT_249_2_B": "implemented_and_tested",
-      "LIM_ART_116_B": "implemented_and_tested",
-      "LIM_ART_116_A": "implemented_and_tested",
-      "BNSS_262_1": "implemented_and_tested",
-      "NI_138_142": "implemented_and_tested",
-      "ARB_34_3": "implemented_and_tested",
-      "CPA_69": "metadata_only",
-      "CGST_107": "metadata_only",
-      "CPC_O8_R1": "metadata_only"
-    },
-    "calculations_count": 0
+    "calculations_count": 0,
+    "coverage_detail": [
+      {
+        "document": "doc1",
+        "read": "full",
+        "pages_not_read": [],
+        "note": "All readable pages read."
+      }
+    ],
+    "review_status": "parsed_only",
+    "substantive_review_complete": false,
+    "intended_review_kind": "full",
+    "review_status_report": {
+      "review_status": "parsed_only",
+      "substantive_review_complete": false,
+      "intended_review_kind": "full",
+      "verdict_claimed": null,
+      "verdict_trustworthy": false,
+      "disclosure_reasons": [
+        "ai_status=offline_skipped (deterministic_only / offline mode; external AI disabled)"
+      ],
+      "ingestion": {
+        "status": "complete",
+        "documents_uploaded": 1,
+        "documents_processed": 1,
+        "documents_skipped": 0
+      },
+      "text_extraction": {
+        "status": "complete",
+        "pages_total": 0,
+        "pages_read_count": 0,
+        "pages_unread_count": 0,
+        "ocr_failures_count": 0
+      },
+      "document_classification": {
+        "primary_type": "docx",
+        "sub_type": "model_interpreted",
+        "classification_basis": "Document format/readability from ingestion; semantic classification handled by model.",
+        "per_document": [
+          {
+            "document": "doc1",
+            "filename": "bail.docx",
+            "format": "docx",
+            "provenance": null,
+            "primary_type": "docx",
+            "readable": true,
+            "unread_pages_count": 0
+          }
+        ]
+      },
+      "checks_applicable": [],
+      "checks_executed": {
+        "tool_calculations_run": [],
+        "calculations_count": 0,
+        "deterministic_findings_count": 0,
+        "quote_and_page_verification": "active"
+      },
+      "checks_skipped": [
+        {
+          "rule_id": "AI_SUBSTANTIVE_REVIEW",
+          "reason": "ai_status=offline_skipped (deterministic_only / offline mode; external AI disabled)"
+        }
+      ],
+      "authority_verification": {
+        "status": "not_performed",
+        "handles_seen_count": 0,
+        "handles_seen": [],
+        "handles_cited_count": 0,
+        "handles_cited": [],
+        "unresolved_authority_count": 0,
+        "detail": "No external/SQLite lookup handles relied upon."
+      },
+      "ai_execution": {
+        "ai_enabled": false,
+        "ai_status": "offline_skipped",
+        "reason": "ai_status=offline_skipped (deterministic_only / offline mode; external AI disabled)"
+      }
+    }
   }
 }

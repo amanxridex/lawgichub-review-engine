@@ -15,10 +15,9 @@ if ROOT not in sys.path:
 
 from gui_server import create_server
 from review_component import MockAIProvider, review, run_deterministic_pipeline
-from review_component.extractors import extract_events, infer_document_roles
 from review_component.ingestion import ingest_uploaded_file
-from review_component.limitation import LimitationEngine
 from review_component.status import classify_case_documents
+from review_component.tools import run_date_deadline_tool, run_number_tool
 from tests.test_round4_2_gui import build_synthetic_pdf
 from trial_kit.lookups import Lookups
 from trial_kit.validate import validate
@@ -71,20 +70,21 @@ class TestStage1TrustworthyStatusModel(unittest.TestCase):
         self.assertEqual(out["review_kind"], "could_not_review")
 
         meta = out["metadata"]
-        self.assertEqual(meta["review_status"], "unsupported_document_type")
+        self.assertEqual(meta["review_status"], "parsed_only")
         self.assertFalse(meta["substantive_review_complete"])
         self.assertEqual(meta["intended_review_kind"], "full")
         self.assertEqual(meta["ai_status"], "offline_skipped")
+        self.assertEqual(out["findings"], [])
 
         rep = meta["review_status_report"]
         self.assertEqual(rep["ingestion"]["status"], "complete")
         self.assertEqual(rep["text_extraction"]["status"], "complete")
-        self.assertEqual(rep["document_classification"]["primary_type"], "court_judgment")
-        self.assertFalse(rep["document_classification"]["supported_for_deterministic_review"])
+        self.assertEqual(rep["document_classification"]["primary_type"], "pdf")
+        self.assertEqual(rep["document_classification"]["sub_type"], "model_interpreted")
         self.assertEqual(rep["checks_executed"]["calculations_count"], 0)
-        self.assertEqual(rep["authority_verification"]["status"], "prefetched_unused")
+        self.assertEqual(rep["authority_verification"]["status"], "not_performed")
         self.assertEqual(rep["ai_execution"]["ai_status"], "offline_skipped")
-        self.assertTrue(any(s["rule_id"] == "AI_SUBSTANTIVE_MERITS_AND_PRECEDENT_REVIEW" for s in rep["checks_skipped"]))
+        self.assertTrue(any(s["rule_id"] == "AI_SUBSTANTIVE_REVIEW" for s in rep["checks_skipped"]))
 
     def test_02_supported_doc_with_zero_findings_and_no_ai_is_parsed_only(self):
         case = {
@@ -113,7 +113,7 @@ class TestStage1TrustworthyStatusModel(unittest.TestCase):
         self.assertEqual(out["metadata"]["review_status"], "parsed_only")
         self.assertFalse(out["metadata"]["substantive_review_complete"])
 
-    def test_03_minor_deterministic_finding_without_ai_never_claims_fit_to_use(self):
+    def test_03_offline_mode_with_duplicate_text_emits_zero_rule_findings(self):
         case = {
             "case_id": "R44_MINOR_ONLY",
             "request": {"text": "Review this plaint.", "via": "typed"},
@@ -137,12 +137,10 @@ class TestStage1TrustworthyStatusModel(unittest.TestCase):
         res = run_deterministic_pipeline(case, self.lookups)
         out = res["output"]
         self.assertEqual(validate(case, out, set(res["handles_seen"])), [])
-        self.assertEqual(len(out["findings"]), 1)
-        self.assertEqual(out["findings"][0]["severity"], "minor")
-        self.assertEqual(out["verdict"], "fit_with_changes")
-        self.assertEqual(out["metadata"]["review_status"], "partially_reviewed")
+        self.assertEqual(out["findings"], [])
+        self.assertIsNone(out.get("verdict"))
+        self.assertEqual(out["metadata"]["review_status"], "parsed_only")
         self.assertFalse(out["metadata"]["substantive_review_complete"])
-        self.assertTrue(out["metadata"]["partial_review"])
 
     def test_04_ai_full_coverage_vs_partial_pdf_fit_to_use_gating(self):
         ai_clean = {
@@ -247,7 +245,7 @@ class TestStage1TrustworthyStatusModel(unittest.TestCase):
                 rev = json.loads(r_run.read().decode("utf-8"))
 
             ov = rev["overview"]
-            self.assertEqual(ov["review_status"], "unsupported_document_type")
+            self.assertEqual(ov["review_status"], "parsed_only")
             self.assertFalse(ov["substantive_review_complete"])
             self.assertIsNone(ov["verdict"])
             self.assertEqual(ov["review_kind"], "could_not_review")
@@ -409,12 +407,12 @@ class TestStage2PdfIncrementalAndPositioning(unittest.TestCase):
         self.assertIn("=== Page 2 ===\nPage Two Independent Content", txt)
 
 
-class TestStage3ClassificationAndEventExtraction(unittest.TestCase):
+class TestStage3ClassificationAndRule2Tools(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.lookups = Lookups()
 
-    def test_01_supreme_court_civil_appeal_not_classified_as_active_writ(self):
+    def test_01_status_classification_uses_metadata_only_no_regex_meaning(self):
         case = {
             "case_id": "R44_SC_CA",
             "request": {"text": "Review this PDF.", "via": "typed"},
@@ -428,162 +426,24 @@ class TestStage3ClassificationAndEventExtraction(unittest.TestCase):
                     "unread_pages": [],
                     "text": (
                         "=== Page 1 ===\nREPORTABLE\nIN THE SUPREME COURT OF INDIA\n"
-                        "CIVIL APPELLATE JURISDICTION\nCIVIL APPEAL NO. 10610 OF 2017\n"
-                        "(ARISING OUT OF S.L.P. (C) NO. 3244 OF 2017)\n"
-                        "STATE OF UTTAR PRADESH & OTHERS ...APPELLANTS\nVERSUS\nMAWANA SUGARS LIMITED ...RESPONDENT\n"
-                        "J U D G M E N T\nAMITAVA ROY,J.\nLeave granted.\n"
-                        "=== Page 2 ===\n18. The respondent had earlier approached the High Court in a writ petition under Article 226.\n"
-                        "The appeal is allowed in the above terms.\n"
+                        "CIVIL APPEAL NO. 10610 OF 2017\n"
+                        "=== Page 2 ===\nThe respondent had earlier approached the High Court in a writ petition.\n"
                     ),
                 }
             ],
         }
-        roles = infer_document_roles(case)
-        self.assertTrue(roles["is_civil_appeal"])
-        self.assertTrue(roles["is_supreme_court_judgment"])
-        self.assertTrue(roles["is_final_judgment_or_order"])
-        self.assertFalse(roles["is_pending_civil_appeal_limitation"])
-        self.assertFalse(roles["is_writ_or_227"])
-        self.assertFalse(roles["is_active_writ_or_227"])
+        cls = classify_case_documents(case)
+        self.assertEqual(cls["primary_type"], "pdf")
+        self.assertEqual(cls["sub_type"], "model_interpreted")
+        self.assertTrue(cls["per_document"][0]["readable"])
 
-        cls = classify_case_documents(case, roles=roles)
-        self.assertEqual(cls["primary_type"], "court_judgment")
-        self.assertEqual(cls["sub_type"], "supreme_court_civil_appeal_judgment")
-        self.assertFalse(cls["supported_for_deterministic_review"])
-
-        # Compare against a genuine active High Court writ petition -> MUST still classify as writ!
-        writ_case = {
-            "case_id": "R44_ACTIVE_WRIT",
-            "request": {"text": "Review writ petition.", "via": "typed"},
-            "context": {"reply_language": "english"},
-            "documents": [
-                {
-                    "id": "doc1",
-                    "name": "wp.docx",
-                    "format": "docx",
-                    "pages": 1,
-                    "unread_pages": [],
-                    "text": (
-                        "IN THE HIGH COURT OF JUDICATURE AT ALLAHABAD\n"
-                        "WRIT PETITION (C) NO. 4021 OF 2026\nPETITION UNDER ARTICLE 226 OF THE CONSTITUTION\n"
-                        "The Petitioner seeks quashing of the notice dated 01.02.2026.\nVERIFICATION: Verified cleanly.\n"
-                    ),
-                }
-            ],
-        }
-        writ_roles = infer_document_roles(writ_case)
-        self.assertTrue(writ_roles["is_writ_or_227"])
-        self.assertTrue(writ_roles["is_active_writ_or_227"])
-        self.assertEqual(classify_case_documents(writ_case, roles=writ_roles)["sub_type"], "writ_or_227_petition")
-
-    def test_02_distinguishes_judgments_orders_pleadings_applications_notices_and_agreements(self):
-        samples = [
-            ("order.pdf", "pdf", "=== Page 1 ===\nIN THE HIGH COURT OF DELHI\nORDER SHEET\nCORAM: HON'BLE JUDGE\nOrder pronounced.\n", "court_order"),
-            ("ws.docx", "docx", "IN THE CITY CIVIL COURT\nWRITTEN STATEMENT ON BEHALF OF DEFENDANT\nPara-wise reply:\n1. Denied.\nVERIFICATION: Signed.\n", "pleading"),
-            ("bail.docx", "docx", "IN THE SESSIONS COURT\nBAIL APPLICATION NO. 12 OF 2026\nThe Accused applies for regular bail u/s 483 BNSS.\n", "application_or_petition"),
-            ("notice.docx", "docx", "STATUTORY DEMAND NOTICE UNDER SECTION 138 NI ACT\nCheque return memo dated 01.03.2026.\n", "ni138_notice_or_complaint"),
-            ("contract.docx", "docx", "THIS SERVICE AGREEMENT is executed on 01.01.2026 between Party A and Party B. Contract price Rs. 1,00,000.\n", "agreement_or_contract"),
-            ("demand.txt", "text_file", "LEGAL NOTICE DATED 10.02.2026\nYou are called upon to pay within 15 days.\n", "legal_notice"),
-        ]
-        for fname, fmt, txt, exp_type in samples:
-            c = {
-                "case_id": f"CLS_{exp_type}",
-                "request": {"text": "Review document.", "via": "typed"},
-                "context": {"reply_language": "english"},
-                "documents": [{"id": "doc1", "name": fname, "format": fmt, "pages": 1 if fmt == "pdf" else None, "unread_pages": [], "text": txt}],
-            }
-            cls = classify_case_documents(c)
-            self.assertEqual(cls["primary_type"], exp_type, f"Mismatch for {fname}: got {cls}")
-
-    def test_03_report_md_exact_phrases_never_misclassified_as_tenancy_end_or_application_date(self):
-        case = {
-            "case_id": "R44_REPORT_PHRASES",
-            "request": {"text": "Review this order.", "via": "typed"},
-            "context": {"reply_language": "english"},
-            "documents": [
-                {
-                    "id": "doc1",
-                    "name": "48_2017_Order_18-Aug-2017.pdf",
-                    "format": "pdf",
-                    "pages": 30,
-                    "unread_pages": [],
-                    "text": (
-                        "=== Page 1 ===\nREPORTABLE\nIN THE SUPREME COURT OF INDIA\nCIVIL APPEAL NO. 10610 OF 2017\n"
-                        "J U D G M E N T\nAMITAVA ROY,J.\nLeave granted.\n"
-                        "=== Page 5 ===\nfor its captive consumption in its distilleries till 6.6.2016,\n"
-                        "=== Page 24 ===\n(equivalent of self-consumption of molasses up to 31.10.2015\n"
-                        "=== Page 30 ===\nDate : 18-08-2017 This matter was called on for pronouncement of judgment.\n"
-                    ),
-                }
-            ],
-        }
-        evs = extract_events(case)
-        by_raw = {e.raw_text: e for e in evs}
-
-        self.assertEqual(by_raw["6.6.2016"].event_type, "dated_event")
-        self.assertEqual(by_raw["6.6.2016"].page, 5)
-        self.assertIn("distilleries till 6.6.2016", by_raw["6.6.2016"].quote)
-
-        self.assertEqual(by_raw["31.10.2015"].event_type, "dated_event")
-        self.assertEqual(by_raw["31.10.2015"].page, 24)
-        self.assertIn("self-consumption of molasses up to 31.10.2015", by_raw["31.10.2015"].quote)
-
-        self.assertNotEqual(by_raw["18-08-2017"].event_type, "application_date")
-        self.assertEqual(by_raw["18-08-2017"].event_type, "judgment_date")
-        self.assertEqual(by_raw["18-08-2017"].page, 30)
-        self.assertIn("18-08-2017", by_raw["18-08-2017"].quote)
-
-        # Genuine tenancy context STILL extracts `tenancy_end` and `application_date` accurately
-        lease_and_app_case = {
-            "case_id": "R44_GENUINE_TENANCY_AND_APP",
-            "request": {"text": "Review.", "via": "typed"},
-            "context": {"reply_language": "english"},
-            "documents": [
-                {
-                    "id": "doc1",
-                    "name": "lease_application.docx",
-                    "format": "docx",
-                    "pages": None,
-                    "unread_pages": [],
-                    "text": (
-                        "RENT AGREEMENT APPLICATION\n"
-                        "The lease tenancy agreement commenced w.e.f. 01.08.2026 and expires till 31.08.2027.\n"
-                        "Date: 15.04.2026\n"
-                    ),
-                }
-            ],
-        }
-        evs2 = extract_events(lease_and_app_case)
-        types2 = {e.raw_text: e.event_type for e in evs2}
-        self.assertEqual(types2["31.08.2027"], "tenancy_end")
-        self.assertEqual(types2["15.04.2026"], "application_date")
-
-    def test_04_uncertain_trigger_or_comparison_reports_unresolved_never_invents_limitation(self):
-        # Pending appeal mentions impugned decree date without filing date AND without context.today -> must be unresolved!
-        incomplete_appeal = {
-            "case_id": "R44_UNRES_APPEAL",
-            "request": {"text": "Check first appeal limitation.", "via": "typed"},
-            "context": {"reply_language": "english"},  # Note: NO context.today!
-            "documents": [
-                {
-                    "id": "doc1",
-                    "name": "first_appeal_draft.docx",
-                    "format": "docx",
-                    "pages": 1,
-                    "unread_pages": [],
-                    "text": (
-                        "FIRST APPEAL UNDER SECTION 96 CPC\n"
-                        "The judgment and decree dated 10.01.2026 was passed by the Senior Civil Judge.\n"
-                    ),
-                }
-            ],
-        }
-        lim = LimitationEngine(resolver=None)
-        recs, findings = lim.analyze_case(incomplete_appeal)
-        self.assertEqual(len(recs), 1)
-        self.assertEqual(recs[0].status, "unresolved")
-        self.assertIn("appeal_filing_date_or_context_today", recs[0].missing_facts)
-        self.assertEqual(findings, [])
+    def test_02_date_and_number_tools_compute_exact_results_from_model_inputs(self):
+        d = run_date_deadline_tool({"start_date": "2026-01-31", "period_months": 1, "reference_date": "2026-03-05"})
+        self.assertEqual(d["base_expiry_date"], "2026-02-28")
+        self.assertTrue(d["is_expired"])
+        self.assertEqual(d["days_late"], 5)
+        n = run_number_tool({"numbers": [18, 250000], "operation": "percentage"})
+        self.assertEqual(n["percent_of_base_formatted"], "45000")
 
 
 class TestStage4CoverageUI(unittest.TestCase):
@@ -672,10 +532,13 @@ class TestStage4CoverageUI(unittest.TestCase):
                 }
             ],
         }
-        s3 = resolve_side(genuine_tax_appeal)
+        s3 = resolve_side(
+            genuine_tax_appeal,
+            ai_side={"reviewed_for": "Appellant-Assessee", "how": "from_document", "other_side": "Assessing Officer", "reason": "Form 35 appeal filed by assessee."},
+        )
         self.assertEqual(s3.how, "from_document")
         self.assertEqual(s3.reviewed_for, "Appellant-Assessee")
-        self.assertIn("Tax appeal", s3.reason or "")
+        self.assertIn("Form 35", s3.reason or "")
 
 
 if __name__ == "__main__":

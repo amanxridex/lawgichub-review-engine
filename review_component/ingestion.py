@@ -294,19 +294,30 @@ def _read_pdf_obj(buf: bytes, pos: int) -> Tuple[Any, int]:
             pos_after = _skip_ws_comments(pos)
             if buf[pos_after : pos_after + 6] == b"stream":
                 s_pos = pos_after + 6
-                if s_pos < n and buf[s_pos] == 13:
+                if buf[s_pos : s_pos + 2] == b"\r\n":
+                    s_pos += 2
+                elif s_pos < n and buf[s_pos] in (10, 13):
                     s_pos += 1
-                if s_pos < n and buf[s_pos] == 10:
-                    s_pos += 1
-                end_idx = buf.find(b"endstream", s_pos)
-                if end_idx == -1:
-                    end_idx = n
-                raw_stream = buf[s_pos:end_idx]
-                if raw_stream.endswith(b"\r\n"):
-                    raw_stream = raw_stream[:-2]
-                elif raw_stream.endswith(b"\n") or raw_stream.endswith(b"\r"):
-                    raw_stream = raw_stream[:-1]
-                next_pos = end_idx + 9 if end_idx < n else n
+                raw_len = d.get("/Length")
+                used_exact_len = False
+                if isinstance(raw_len, int) and raw_len >= 0 and s_pos + raw_len <= n:
+                    after_len = _skip_ws_comments(s_pos + raw_len)
+                    if buf[after_len : after_len + 9] == b"endstream":
+                        raw_stream = buf[s_pos : s_pos + raw_len]
+                        next_pos = after_len + 9
+                        used_exact_len = True
+                if not used_exact_len:
+                    end_idx = buf.find(b"endstream", s_pos)
+                    if end_idx == -1:
+                        end_idx = n
+                    raw_stream = buf[s_pos:end_idx]
+                    # Do NOT strip trailing \r/\n blindly when FlateDecode stream could end in 0x0a/0x0d.
+                    if d.get("/Filter") != _PdfName("/FlateDecode"):
+                        if raw_stream.endswith(b"\r\n"):
+                            raw_stream = raw_stream[:-2]
+                        elif raw_stream.endswith(b"\n") or raw_stream.endswith(b"\r"):
+                            raw_stream = raw_stream[:-1]
+                    next_pos = end_idx + 9 if end_idx < n else n
                 return _PdfStream(d, raw_stream), next_pos
             return d, pos
         # Hex string <...>
@@ -390,11 +401,18 @@ def _decode_pdf_stream(stream: _PdfStream) -> Tuple[Optional[bytes], Optional[st
         if fname == "/FlateDecode":
             try:
                 data = zlib.decompress(data)
-            except zlib.error:
+            except zlib.error as zerr:
+                decompressed = None
                 try:
-                    data = zlib.decompress(data, -zlib.MAX_WBITS)
-                except zlib.error as exc:
-                    return None, f"FlateDecode decompression error: {exc}"
+                    decompressed = zlib.decompressobj().decompress(data)
+                except zlib.error:
+                    try:
+                        decompressed = zlib.decompress(data, -zlib.MAX_WBITS)
+                    except zlib.error:
+                        pass
+                if decompressed is None:
+                    return None, f"FlateDecode decompression error: {zerr}"
+                data = decompressed
             dp = stream.header.get("/DecodeParms")
             if isinstance(dp, dict) and int(dp.get("/Predictor") or 1) >= 10:
                 cols = int(dp.get("/Columns") or 1)

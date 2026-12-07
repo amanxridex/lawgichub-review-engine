@@ -41,12 +41,73 @@
     "ai_enabled": true,
     "model_id": "mock/r4-offline-sample-v1",
     "model_version": "mock/r4-offline-sample-v1-2026",
-    "prompt_version": "r4.0",
+    "prompt_version": "v3.5",
     "temperature": 0.0,
     "partial_review": false,
-    "deterministic_status": "disabled",
+    "deterministic_status": "retired_no_rule_findings",
     "ai_status": "succeeded",
-    "rule_capabilities": {},
-    "calculations_count": 0
+    "calculations_count": 0,
+    "review_status": "substantively_reviewed",
+    "substantive_review_complete": true,
+    "intended_review_kind": "full",
+    "review_status_report": {
+      "review_status": "substantively_reviewed",
+      "substantive_review_complete": true,
+      "intended_review_kind": "full",
+      "verdict_claimed": "fit_with_changes",
+      "verdict_trustworthy": true,
+      "disclosure_reasons": [],
+      "ingestion": {
+        "status": "complete",
+        "documents_uploaded": 1,
+        "documents_processed": 1,
+        "documents_skipped": 0
+      },
+      "text_extraction": {
+        "status": "complete",
+        "pages_total": 0,
+        "pages_read_count": 0,
+        "pages_unread_count": 0,
+        "ocr_failures_count": 0
+      },
+      "document_classification": {
+        "primary_type": "docx",
+        "sub_type": "model_interpreted",
+        "classification_basis": "Document format/readability from ingestion; semantic classification handled by model.",
+        "per_document": [
+          {
+            "document": "doc1",
+            "filename": "lease.docx",
+            "format": "docx",
+            "provenance": null,
+            "primary_type": "docx",
+            "readable": true,
+            "unread_pages_count": 0
+          }
+        ]
+      },
+      "checks_applicable": [],
+      "checks_executed": {
+        "tool_calculations_run": [],
+        "calculations_count": 0,
+        "deterministic_findings_count": 0,
+        "quote_and_page_verification": "active"
+      },
+      "checks_skipped": [],
+      "authority_verification": {
+        "status": "not_performed",
+        "handles_seen_count": 0,
+        "handles_seen": [],
+        "handles_cited_count": 0,
+        "handles_cited": [],
+        "unresolved_authority_count": 0,
+        "detail": "No external/SQLite lookup handles relied upon."
+      },
+      "ai_execution": {
+        "ai_enabled": true,
+        "ai_status": "succeeded",
+        "reason": null
+      }
+    }
   }
 }

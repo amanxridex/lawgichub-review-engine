@@ -3,8 +3,8 @@
   "mode": "deterministic_only",
   "model_id": null,
   "model_version": null,
-  "prompt_version": "r4.0",
-  "provider": "deterministic_python",
+  "prompt_version": "v3.5",
+  "provider": "offline_parsed_only",
   "temperature": 0.0,
   "input_tokens": 0,
   "output_tokens": 0,
@@ -12,113 +12,58 @@
   "estimated_max_cost_usd": 0.0,
   "actual_cost_usd": 0.0,
   "actual_cost_status": "not_applicable",
-  "latency_ms": 84.82,
+  "latency_ms": 0.22,
   "logical_requests": 0,
   "http_requests": 0,
   "errors": [],
   "retries": 0,
   "timeouts": 0,
   "raw_responses": [],
-  "deterministic_findings": [
-    {
-      "rank": 1,
-      "severity": "critical",
-      "document": "doc1",
-      "page": null,
-      "quote": "1. The Lessor lets out the premises for a term of 11 months commencing from 01 March 2024 to 30 April 2025.",
-      "problem": "Lease term labels the tenancy as 11 months, but its stated dates run from 01.03.2024 to 30.04.2025 (14 months / 426 days, exceeding 1 year), while claiming registration is not required.",
-      "why_it_matters": "Under Section 17(1)(d) of the Registration Act, 1908 [sec:S-0969deb24e] and Section 107 TPA, a lease for a term exceeding one year must be registered; if left unregistered, Section 49 [sec:S-717e296e15] bars it from affecting the property or being received in evidence.",
-      "fix": "Align the end date so the term does not exceed 11 months (or 1 year), or execute and register the lease deed on appropriate stamp duty.",
-      "fix_type": "replace",
-      "authorities": [
-        {
-          "handle": "S-0969deb24e",
-          "use": "Registration Act s.17(1)(d): leases exceeding one year require compulsory registration."
-        },
-        {
-          "handle": "S-717e296e15",
-          "use": "Registration Act s.49: unregistered compulsorily registrable lease cannot affect immovable property or be received as evidence."
-        },
-        {
-          "handle": "S-45fe6de000",
-          "use": "Transfer of Property Act s.107: lease >1 year can only be made by a registered instrument."
-        }
-      ],
-      "provenance": "deterministic",
-      "_source": "deterministic",
-      "_rule_id": "LEASE_EXCEEDS_ONE_YEAR_UNREGISTERED",
-      "_category": "stamp_registration",
-      "_impact_tags": [
-        "registration_bar",
-        "void_enforceability",
-        "critical_statutory_bar"
-      ],
-      "_verification_status": "verified",
-      "_fact_status": "established_fact",
-      "_rule_status": "verified_legal_rule",
-      "_conclusion_type": "calculated_result"
-    }
-  ],
+  "deterministic_findings": [],
   "ai_findings": [],
-  "merged_findings": [
-    {
-      "rank": 1,
-      "severity": "critical",
-      "document": "doc1",
-      "page": null,
-      "quote": "1. The Lessor lets out the premises for a term of 11 months commencing from 01 March 2024 to 30 April 2025.",
-      "problem": "Lease term labels the tenancy as 11 months, but its stated dates run from 01.03.2024 to 30.04.2025 (14 months / 426 days, exceeding 1 year), while claiming registration is not required.",
-      "why_it_matters": "Under Section 17(1)(d) of the Registration Act, 1908 [sec:S-0969deb24e] and Section 107 TPA, a lease for a term exceeding one year must be registered; if left unregistered, Section 49 [sec:S-717e296e15] bars it from affecting the property or being received in evidence.",
-      "fix": "Align the end date so the term does not exceed 11 months (or 1 year), or execute and register the lease deed on appropriate stamp duty.",
-      "fix_type": "replace",
-      "authorities": [
-        {
-          "handle": "S-0969deb24e",
-          "use": "Registration Act s.17(1)(d): leases exceeding one year require compulsory registration."
-        },
-        {
-          "handle": "S-717e296e15",
-          "use": "Registration Act s.49: unregistered compulsorily registrable lease cannot affect immovable property or be received as evidence."
-        },
-        {
-          "handle": "S-45fe6de000",
-          "use": "Transfer of Property Act s.107: lease >1 year can only be made by a registered instrument."
-        }
-      ],
-      "provenance": "deterministic"
-    }
-  ],
+  "merged_findings": [],
   "suppressed": [],
   "duplicated": [],
   "conflicting": [],
   "lost_findings": [],
   "ai_status": "offline_skipped",
-  "deterministic_status": "succeeded",
-  "handles_seen": [
-    "S-0969deb24e",
-    "S-45fe6de000",
-    "S-717e296e15"
-  ],
+  "deterministic_status": "retired_no_rule_findings",
+  "handles_seen": [],
+  "calculations": [],
+  "prechecks": "",
+  "trace": {
+    "mode": "offline_parsed_only",
+    "seed": 42,
+    "temperature": 0.0,
+    "extraction_ms": 0.0,
+    "limitation_ms": 0.0,
+    "rule_engine_ms": 0.0,
+    "total_ms": 0.19,
+    "lookup_calls": 0,
+    "verified_handles_count": 0,
+    "llm_calls": 0,
+    "deterministic_findings_count": 0,
+    "ai_findings_count": 0,
+    "calculations_count": 0
+  },
   "run_id": "r4_offline_sample",
   "repeat": 1,
   "validate_pass": true,
   "validate_errors": [],
   "score": {
     "case_id": "SAMPLE_LEASE_02",
-    "kind_ok": true,
+    "kind_ok": false,
     "handoff_ok": true,
     "side_ok": true,
-    "planted_found": 1,
+    "planted_found": 0,
     "planted_total": 2,
-    "found_ids": [
-      "P1"
-    ],
+    "found_ids": [],
     "traps_hit": 0,
     "traps_total": 0,
     "trap_ids": [],
     "severity": {
-      "matched": 1,
-      "exact": 1,
+      "matched": 0,
+      "exact": 0,
       "promo": 0,
       "demo": 0,
       "crit_to_imp": 0,

@@ -217,18 +217,17 @@ class TestRound41StrictGuards(unittest.TestCase):
             self.assertEqual(tel_ai["logical_requests"], 0)
             self.assertEqual(tel_ai["http_requests"], 0)
 
-            # 2. hybrid default (even with require_explicit_model=False!) refuses implicit DEFAULT_MODEL and preserves deterministic.
+            # 2. hybrid default (even with require_explicit_model=False!) refuses implicit DEFAULT_MODEL; Rule 2 emits 0 Python findings.
             tel_hyb: dict = {}
             out_hyb = review(case, self.lookups, require_explicit_model=False, telemetry_out=tel_hyb)
             self.assertEqual(validate(case, out_hyb, set(tel_hyb["handles_seen"])), [])
             self.assertEqual(out_hyb["metadata"]["ai_status"], "model_config_error")
-            self.assertTrue(out_hyb["metadata"]["partial_review"])
-            self.assertEqual(len(out_hyb["findings"]), 1)
-            self.assertEqual(out_hyb["findings"][0]["provenance"], "deterministic")
-            self.assertTrue(tel_hyb["deterministic_preserved_on_ai_failure"])
+            self.assertEqual(out_hyb["metadata"]["deterministic_status"], "retired_no_rule_findings")
+            self.assertEqual(out_hyb["findings"], [])
+            self.assertEqual(tel_hyb["deterministic_findings"], [])
             self.assertEqual(tel_hyb["logical_requests"], 0)
 
-            # 3. Verified model without BudgetGuard on live hybrid -> blocks with budget_exhausted & preserves deterministic.
+            # 3. Verified model without BudgetGuard on live hybrid -> blocks with budget_exhausted & emits 0 Python findings.
             tel_nobud: dict = {}
             out_nobud = review(
                 case,
@@ -240,8 +239,7 @@ class TestRound41StrictGuards(unittest.TestCase):
                 telemetry_out=tel_nobud,
             )
             self.assertEqual(out_nobud["metadata"]["ai_status"], "budget_exhausted")
-            self.assertEqual(len(out_nobud["findings"]), 1)
-            self.assertEqual(out_nobud["findings"][0]["provenance"], "deterministic")
+            self.assertEqual(out_nobud["findings"], [])
             self.assertEqual(tel_nobud["logical_requests"], 0)
         self.assertEqual(mock_post.call_count, 0)
 
@@ -252,9 +250,10 @@ class TestRound41StrictGuards(unittest.TestCase):
         self.assertEqual(validate(case, out, set(tel["handles_seen"])), [])
         self.assertEqual(out["metadata"]["mode"], "deterministic_only")
         self.assertFalse(out["metadata"]["ai_enabled"])
+        self.assertEqual(out["metadata"]["review_status"], "parsed_only")
         self.assertEqual(tel["logical_requests"], 0)
-        self.assertEqual(len(out["findings"]), 1)
-        self.assertEqual(out["findings"][0]["provenance"], "deterministic")
+        self.assertEqual(out["findings"], [])
+        self.assertEqual(tel["deterministic_findings"], [])
 
     def test_05_response_model_substitution_rejected_everywhere(self):
         # 1. Direct validator permits exact, alias, or build suffix; rejects different models.
@@ -322,8 +321,7 @@ class TestRound41StrictGuards(unittest.TestCase):
         )
         self.assertEqual(provider.calls, [])
         self.assertEqual(out["metadata"]["ai_status"], "model_config_error")
-        self.assertEqual(len(out["findings"]), 1)
-        self.assertEqual(out["findings"][0]["provenance"], "deterministic")
+        self.assertEqual(out["findings"], [])
 
     def test_07_http_retry_loop_checks_budget_per_retry_and_pins_model(self):
         # Set budget tight enough for 1 initial attempt (est ~ $0.0164) + 1 retry (< $0.045 total), blocking 2nd retry!
@@ -454,7 +452,7 @@ class TestRound41StrictGuards(unittest.TestCase):
         self.assertEqual(guard.requests_attempted, 1)
         self.assertLessEqual(guard.committed_budget_usd, 0.025 + 1e-9)
         self.assertEqual(out["metadata"]["ai_status"], "budget_exhausted")
-        self.assertEqual(out["findings"][0]["provenance"], "deterministic")
+        self.assertEqual(out["findings"], [])
 
     def test_11_json_repair_blocked_before_overspend(self):
         case = _bail_case()
@@ -478,8 +476,7 @@ class TestRound41StrictGuards(unittest.TestCase):
         )
         self.assertEqual(len(provider.calls), 1)  # json_repair request NEVER executed!
         self.assertEqual(out["metadata"]["ai_status"], "budget_exhausted")
-        self.assertEqual(len(out["findings"]), 1)
-        self.assertEqual(out["findings"][0]["provenance"], "deterministic")
+        self.assertEqual(out["findings"], [])
 
     def test_12_pass2_critic_blocked_before_overspend_preserves_pass1(self):
         case = _bail_case()
