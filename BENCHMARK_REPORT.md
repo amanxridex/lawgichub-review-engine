@@ -61,3 +61,14 @@
   3. **Portal Font-Encoding Artifacts (`3` cases: `FT04 [0]`, `FT09 [0,2,3]`, `FT16 [1] CRITICAL not_fit`):** Indian Kanoon Type1 `/F8` byte `\200` extracted as `€` instead of Rupee `₹`, causing fake currency-mismatch findings.
   4. **Over-Severe Verdicts & Rewrite Posture (`0/20` `fit_to_use`):** Valid signed HC judgments were labeled `fit_with_changes` or `not_fit` with `fix_type="replace"` instructions to rewrite judicial holdings (`FT02`, `FT13`, `FT16`, `FT20`).
   5. **Isolated Side Drift (`FT10`):** Emitted `how="assumed"` under an identical neutral prompt where `19/20` returned `not_needed`.
+
+---
+
+## 4. `test10` Live Audit (`v3.6`, 10 Allahabad HC Judgments, `runs/test10_v36/`) & `v3.7` Status
+
+- **Ingestion & Execution (`v3.6`):** `10/10` PDFs parsed (`0` unread pages, `0` warnings, `0` `€`, `0` `\ufffd`); **`10/10` `validate_pass=True`**; **`10/10` `side="not_needed"`**; **`16.98s` median** (`10.61s`–`19.64s`); **`$0.08489` total** (`$0.00849` avg/judgment); `0` fake missing-page findings; `1 fit_to_use`, `8 fit_with_changes`, `1 not_fit` (`T02`); Pass-2 dropped `6` false candidates across `4` cases (`T04, T06, T07, T08, T09`).
+- **Remaining Errors Exposed on `test10` & Fixed Offline in `v3.7` (No Live Re-Run):**
+  - `T08 [2], T09 [2], T10 [0]`: Flagged archived September 2023 compliance windows as `1,155+` days overdue (`important`).
+  - `T09 [0]`: Misread father-in-law's daughter (`Applicant 4`) and cited nonexistent NOIDA facts on page 3; `T04`/`T09` summaries retained dropped/transition chatter.
+  - `T03 [1]`: Attached *National Seeds Corp* (`J-48ea852ada`) to *Paramjeet Singh Patheja* via footnote match; `8/29` decided-judgment findings still used `fix_type="replace"` because Pass-2 lacked `"fix_type"`/`"authorities"` in `revise`.
+  - **V3.7 Fixes Built & Offline-Verified (`$0.00` live spend):** Updated `prompts.py`, `tools.py`, and `__init__.py` with `TITLE=` snippet labeling, `fix_type`/`authorities` in Pass-2 `revise`, historical-order deadline guards, caption/family tracing, and Pass-2 `summary`/`verdict` sync. Live `v3.7` re-run not executed per user instruction.

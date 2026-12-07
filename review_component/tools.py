@@ -341,12 +341,16 @@ class LookupTracker:
                 }
                 if isinstance(item.get("text"), str) and item["text"].strip():
                     label = item.get("act") or item.get("title") or h
+                    cit = f" ({item['citations']})" if item.get("citations") else ""
                     sec = f" s.{item['section']}" if item.get("section") else ""
-                    self._fetched_texts.append(f"[{h}] {label}{sec}:\n{item['text'][:2500]}")
+                    self._fetched_texts.append(f"[{h}] TITLE={label}{cit}{sec}:\n{item['text'][:2500]}")
                 elif isinstance(item.get("snippet"), str) and item["snippet"].strip():
                     label = item.get("act") or item.get("title") or h
+                    cit = f" ({item['citations']})" if item.get("citations") else ""
                     sec = f" s.{item['section']}" if item.get("section") else ""
-                    self._fetched_texts.append(f"[{h}] {label}{sec} (snippet): {item['snippet'][:500]}")
+                    self._fetched_texts.append(
+                        f"[{h}] TITLE={label}{cit}{sec} (search snippet only — verify TITLE matches before citing): {item['snippet'][:500]}"
+                    )
         return result
 
     def execute(self, name: str, raw_args: str) -> str:

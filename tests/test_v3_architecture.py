@@ -283,7 +283,7 @@ class TestV3ArchitectureRules(unittest.TestCase):
     def test_06_prompt_version_v3_and_check_prompt_build(self):
         from review_component.prompts import get_system_prompt
 
-        self.assertEqual(PROMPT_VERSION, "v3.6")
+        self.assertEqual(PROMPT_VERSION, "v3.7")
         case = {"case_id": "V3_PR", "request": {"text": "Review."}, "context": {"today": "2026-11-24"}, "documents": [{"id": "doc1", "format": "pdf", "pages": 2, "unread_pages": [], "text": "Clause 1. " + ("x " * 700) + "Signed by Judge."}]}
         sys_p = get_system_prompt(include_section_analysis=False)
         self.assertNotIn("section_analysis", sys_p)
@@ -421,6 +421,111 @@ class TestV3ArchitectureRules(unittest.TestCase):
         self.assertEqual(out["verdict"], "fit_to_use")
         self.assertIn("JUDGE SIGNATURE", seen_prompts[1])
         self.assertIn('"unread_pages":[]', seen_prompts[1])
+
+    def test_10_pass2_revises_fix_type_and_clears_misbound_authorities_and_historical_deadlines(self):
+        tracker = LookupTracker(self.lookups)
+        j_hits = json.loads(tracker.execute("search_judgments", '{"query": "Hussainbhai", "limit": 1}'))
+        jh = j_hits[0]["handle"]
+        self.assertIn("TITLE=", tracker.fetched_summary())
+
+        j_case = {
+            "case_id": "V37_JUDGMENT_FIXES",
+            "request": {"text": "Review this uploaded court judgment carefully.", "via": "typed"},
+            "context": {"today": "2026-12-07", "reply_language": "english"},
+            "documents": [
+                {
+                    "id": "doc1",
+                    "name": "order_2023.pdf",
+                    "format": "pdf",
+                    "pages": 1,
+                    "unread_pages": [],
+                    "text": (
+                        "=== Page 1 ===\nIN THE HIGH COURT OF JUDICATURE\n"
+                        "21. Section 2(e) CPC is misstated instead of Section 2(2) CPC.\n"
+                        "32. Appellants shall furnish bail bonds within three months from 14.09.2023.\n"
+                        "Order Date :- 14.09.2023 Judge Signature"
+                    ),
+                }
+            ],
+        }
+
+        def _tool_resp():
+            return {
+                "id": "v37-t1",
+                "model": "mock/legal-reviewer-v1",
+                "choices": [
+                    {
+                        "finish_reason": "stop",
+                        "message": {
+                            "role": "assistant",
+                            "content": "",
+                            "tool_calls": [
+                                {
+                                    "id": "tc_j",
+                                    "type": "function",
+                                    "function": {"name": "search_judgments", "arguments": '{"query": "Hussainbhai", "limit": 1}'},
+                                }
+                            ],
+                        },
+                    }
+                ],
+                "usage": {"prompt_tokens": 120, "completion_tokens": 30, "cost": 0.0001},
+            }
+
+        p1 = {
+            "review_kind": "full",
+            "language": "english",
+            "verdict": "fit_with_changes",
+            "summary": "1. Section 2(e) error noted. 2. Bond deadline expired in Dec 2023.",
+            "side": {"reviewed_for": None, "how": "not_needed", "other_side": None, "reason": "Neutral court order."},
+            "coverage": [],
+            "findings": [
+                {
+                    "rank": 1,
+                    "severity": "important",
+                    "document": "doc1",
+                    "page": 1,
+                    "quote": "Section 2(e) CPC is misstated instead of Section 2(2) CPC.",
+                    "problem": "Cites Section 2(e) CPC instead of Section 2(2) CPC on arbitral award.",
+                    "why_it_matters": "Statutory sub-clause confusion.",
+                    "fix": "Amend judgment reference to Section 2(2) CPC.",
+                    "fix_type": "replace",
+                    "authorities": [{"handle": jh, "use": "Unrelated footnote citation."}],
+                },
+                {
+                    "rank": 2,
+                    "severity": "important",
+                    "document": "doc1",
+                    "page": 1,
+                    "quote": "Appellants shall furnish bail bonds within three months from 14.09.2023.",
+                    "problem": "The bond-filing deadline expired on 14.12.2023, over 1,000 days ago.",
+                    "why_it_matters": "Compliance deadline is past.",
+                    "fix": "Confirm whether appellants complied in 2023.",
+                    "fix_type": "action",
+                    "authorities": [],
+                },
+            ],
+            "handoff": None,
+        }
+        p2 = {
+            "side": None,
+            "review_kind": None,
+            "verdict": "fit_with_changes",
+            "summary": "1. Statutory reference error (Section 2(e) vs 2(2) CPC) noted for clarification.",
+            "actions": [
+                {"idx": 0, "op": "revise", "fix_type": "action", "authorities": [], "fix": "Seek clerical clarification noting Section 2(2) CPC."},
+                {"idx": 1, "op": "drop", "reason": "Historical 2023 order deadline relative to today is not a judgment defect."},
+            ],
+        }
+        prov = MockAIProvider([_tool_resp(), _ai_resp(p1), _ai_resp(p2)], model_id="mock/legal-reviewer-v1")
+        tel: dict = {}
+        out = review(j_case, self.lookups, ai_provider=prov, mode="hybrid", model_id="mock/legal-reviewer-v1", telemetry_out=tel)
+        self.assertEqual(validate(j_case, out, set(tel["handles_seen"])), [])
+        self.assertEqual(len(out["findings"]), 1)
+        self.assertEqual(out["findings"][0]["fix_type"], "action")
+        self.assertEqual(out["findings"][0]["authorities"], [])
+        self.assertNotIn("Dec 2023", out["summary"])
+        self.assertIn("clerical clarification", out["findings"][0]["fix"])
 
 
 if __name__ == "__main__":

@@ -17,6 +17,7 @@ from .llm import (
 )
 from .models import ExecutionTrace
 from .postprocess import (
+    FIX_TYPES,
     KINDS,
     SEVERITIES,
     SIDE_HOW,
@@ -235,6 +236,11 @@ def _apply_check_actions(
                     val = act.get(fld)
                     if isinstance(val, str) and val.strip():
                         item[fld] = val.strip()
+                ft = str(act.get("fix_type") or "").strip().lower()
+                if ft in FIX_TYPES:
+                    item["fix_type"] = ft
+                if isinstance(act.get("authorities"), list):
+                    item["authorities"] = act["authorities"]
         kept.append(item)
 
     merged_out["findings"] = kept
