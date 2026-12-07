@@ -227,6 +227,7 @@ def _apply_check_actions(
 
         item = dict(cand)
         item.pop("_context_window", None)
+        item.pop("_compare_window", None)
         if op in ("revise", "keep") and act:
             sev = str(act.get("severity") or "").strip().lower()
             if sev in SEVERITIES:
@@ -751,6 +752,7 @@ def review(
         for c in preverified_cands:
             c2 = dict(c)
             c2.pop("_context_window", None)
+            c2.pop("_compare_window", None)
             cleaned_before_p2.append(c2)
         raw_out["findings"] = cleaned_before_p2
 

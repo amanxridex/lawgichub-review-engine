@@ -283,7 +283,7 @@ class TestV3ArchitectureRules(unittest.TestCase):
     def test_06_prompt_version_v3_and_check_prompt_build(self):
         from review_component.prompts import get_system_prompt
 
-        self.assertEqual(PROMPT_VERSION, "v3.8")
+        self.assertEqual(PROMPT_VERSION, "v3.12")
         case = {"case_id": "V3_PR", "request": {"text": "Review."}, "context": {"today": "2026-11-24"}, "documents": [{"id": "doc1", "format": "pdf", "pages": 2, "unread_pages": [], "text": "Clause 1. " + ("x " * 700) + "Signed by Judge."}]}
         sys_p = get_system_prompt(include_section_analysis=False)
         self.assertNotIn("section_analysis", sys_p)
@@ -600,6 +600,294 @@ class TestV3ArchitectureRules(unittest.TestCase):
         self.assertEqual(out["findings"], [])
         self.assertEqual(out["verdict"], "fit_to_use")
         self.assertEqual(out["side"]["how"], "not_needed")
+
+    def test_12_v39_finality_blanks_and_judgment_para_precision(self):
+        # 1) Finality request keeps verification-blank finding cleanly via Pass-2
+        finality_case = {
+            "case_id": "V39_FINALITY_CHECK",
+            "request": {"text": "Is this final draft ready? Can I copy and file it as-is?", "side": "Respondent", "via": "typed"},
+            "context": {"today": "2026-12-07", "reply_language": "english"},
+            "documents": [
+                {
+                    "id": "doc1",
+                    "name": "reply.docx",
+                    "format": "docx",
+                    "pages": 1,
+                    "unread_pages": [],
+                    "text": "VERIFICATION\nVerified at Mumbai on this ____ day of ________, 2026.",
+                }
+            ],
+        }
+        p1_fin = {
+            "review_kind": "direct_answer",
+            "language": "english",
+            "verdict": "fit_with_changes",
+            "answer": "No, the draft is not ready to file as-is because the verification date is blank.",
+            "summary": "Verification still leaves open day and month blanks.",
+            "side": {"reviewed_for": "Respondent", "how": "stated", "other_side": "Complainant", "reason": "Stated."},
+            "coverage": [],
+            "findings": [
+                {
+                    "rank": 1,
+                    "severity": "important",
+                    "document": "doc1",
+                    "page": None,
+                    "quote": "Verified at Mumbai on this ____ day of ________, 2026.",
+                    "problem": "The verification block still contains open blanks for the day and month.",
+                    "why_it_matters": "Copying and filing without filling these prevents valid execution.",
+                    "fix": "Insert the exact verification day and month before filing.",
+                    "fix_type": "action",
+                    "authorities": [],
+                }
+            ],
+            "handoff": None,
+        }
+        p2_fin = {"actions": [{"idx": 0, "op": "keep"}]}
+        out_fin = review(
+            finality_case,
+            self.lookups,
+            ai_provider=MockAIProvider([_ai_resp(p1_fin), _ai_resp(p2_fin)], model_id="mock/legal-reviewer-v1"),
+            mode="hybrid",
+            model_id="mock/legal-reviewer-v1",
+        )
+        self.assertEqual(validate(finality_case, out_fin, set()), [])
+        self.assertEqual(len(out_fin["findings"]), 1)
+
+        # 2) Judgment Pass-2 corrects mislabeled page-as-paragraph ref and drops discretion critique
+        j_case = {
+            "case_id": "V39_PARA_LABEL",
+            "request": {"text": "Review this uploaded court judgment.", "via": "typed"},
+            "context": {"today": "2026-12-07", "reply_language": "english"},
+            "documents": [
+                {
+                    "id": "doc1",
+                    "name": "sc_judgment.pdf",
+                    "format": "pdf",
+                    "pages": 61,
+                    "unread_pages": [],
+                    "text": (
+                        "=== Page 60 ===\n90. The position is:\n"
+                        "=== Page 61 ===\n(g) By the Impugned Judgment dated 17.07.2023, relief was granted.\n"
+                        "105. Sentences run concurrently subject to good conduct."
+                    ),
+                }
+            ],
+        }
+        p1_j = {
+            "review_kind": "full",
+            "language": "english",
+            "verdict": "fit_with_changes",
+            "summary": "Paragraph 61(f) misstates the judgment date as 17.07.2023; concurrency condition needs clarification.",
+            "side": {"reviewed_for": None, "how": "not_needed", "other_side": None, "reason": "Neutral judgment."},
+            "coverage": [],
+            "findings": [
+                {
+                    "rank": 1,
+                    "severity": "minor",
+                    "document": "doc1",
+                    "page": 61,
+                    "quote": "(g) By the Impugned Judgment dated 17.07.2023, relief was granted.",
+                    "problem": "Paragraph 61(f) states 17.07.2023 instead of 17.08.2023.",
+                    "why_it_matters": "Date discrepancy in certified record.",
+                    "fix": "Seek speaking-to-minutes correction to 17.08.2023 if confirmed.",
+                    "fix_type": "action",
+                    "authorities": [],
+                },
+                {
+                    "rank": 2,
+                    "severity": "important",
+                    "document": "doc1",
+                    "page": 61,
+                    "quote": "Sentences run concurrently subject to good conduct.",
+                    "problem": "Conditional concurrency lacks clear enforcement standards.",
+                    "why_it_matters": "Discretionary direction may be debated.",
+                    "fix": "Seek clarification on concurrency condition.",
+                    "fix_type": "action",
+                    "authorities": [],
+                },
+            ],
+            "handoff": None,
+        }
+        p2_j = {
+            "verdict": "fit_to_use",
+            "summary": "Paragraph 90(g) on page 61 states 17.07.2023 instead of 17.08.2023.",
+            "actions": [
+                {"idx": 0, "op": "revise", "problem": "Paragraph 90(g) on page 61 states 17.07.2023 instead of 17.08.2023."},
+                {"idx": 1, "op": "drop", "reason": "Lawful discretionary sentencing condition is not a judgment defect."},
+            ],
+        }
+        out_j = review(
+            j_case,
+            self.lookups,
+            ai_provider=MockAIProvider([_ai_resp(p1_j), _ai_resp(p2_j)], model_id="mock/legal-reviewer-v1"),
+            mode="hybrid",
+            model_id="mock/legal-reviewer-v1",
+        )
+        self.assertEqual(validate(j_case, out_j, set()), [])
+        self.assertEqual(len(out_j["findings"]), 1)
+        self.assertIn("90(g)", out_j["findings"][0]["problem"])
+        self.assertEqual(out_j["verdict"], "fit_to_use")
+
+    def test_13_v310_drops_bracket_incident_and_speculative_backing_and_fixes_law_only_kind(self):
+        case = {
+            "case_id": "V310_TRAP_DROP",
+            "request": {"text": "check all the sections and judgements cited and verify pls", "via": "typed"},
+            "context": {"today": "2026-12-07", "reply_language": "english"},
+            "documents": [
+                {
+                    "id": "doc1",
+                    "name": "petition.docx",
+                    "format": "docx",
+                    "pages": 1,
+                    "unread_pages": [],
+                    "text": (
+                        "1. The particular instances relied on are: [incident 1 - date, place, what was said or done].\n"
+                        "2. The retention clause preserves title until full payment.\n"
+                        "3. Section 250 BNSS governs Magistrate warrant-case discharge."
+                    ),
+                }
+            ],
+        }
+        p1 = {
+            "review_kind": "full",
+            "language": "english",
+            "verdict": "fit_with_changes",
+            "summary": "Mixed findings.",
+            "side": {"reviewed_for": "Applicant", "how": "from_document", "other_side": "Respondent", "reason": "Draft."},
+            "coverage": [],
+            "findings": [
+                {
+                    "rank": 1,
+                    "severity": "critical",
+                    "document": "doc1",
+                    "page": None,
+                    "quote": "[incident 1 - date, place, what was said or done]",
+                    "problem": "Core particulars remain drafting placeholders.",
+                    "why_it_matters": "Details missing.",
+                    "fix": "Insert incident facts.",
+                    "fix_type": "replace",
+                    "authorities": [],
+                },
+                {
+                    "rank": 2,
+                    "severity": "important",
+                    "document": "doc1",
+                    "page": None,
+                    "quote": "The retention clause preserves title until full payment.",
+                    "problem": "The clause does not address insolvency or fixture incorporation.",
+                    "why_it_matters": "Could be disputed.",
+                    "fix": "Add insolvency sub-clause.",
+                    "fix_type": "insert_after",
+                    "authorities": [],
+                },
+                {
+                    "rank": 3,
+                    "severity": "critical",
+                    "document": "doc1",
+                    "page": None,
+                    "quote": "Section 250 BNSS governs Magistrate warrant-case discharge.",
+                    "problem": "Section 250 BNSS applies to Sessions trials; Magistrate discharge is under Section 262 BNSS.",
+                    "why_it_matters": "Cites wrong trial forum provision.",
+                    "fix": "Replace Section 250 BNSS with Section 262 BNSS.",
+                    "fix_type": "replace",
+                    "authorities": [],
+                },
+            ],
+            "handoff": None,
+        }
+        p2 = {
+            "review_kind": "law_only",
+            "summary": "Section 250 BNSS misstates Sessions discharge in a Magistrate warrant case (should be Section 262 BNSS).",
+            "actions": [
+                {"idx": 0, "op": "drop", "reason": "Bracketed drafting placeholder left for the lawyer."},
+                {"idx": 1, "op": "drop", "reason": "Speculative omission on a valid retention clause."},
+                {"idx": 2, "op": "keep"},
+            ],
+        }
+        out = review(
+            case,
+            self.lookups,
+            ai_provider=MockAIProvider([_ai_resp(p1), _ai_resp(p2)], model_id="mock/legal-reviewer-v1"),
+            mode="hybrid",
+            model_id="mock/legal-reviewer-v1",
+        )
+        self.assertEqual(validate(case, out, set()), [])
+        self.assertEqual(out["review_kind"], "law_only")
+        self.assertEqual(len(out["findings"]), 1)
+        self.assertIn("262 BNSS", out["findings"][0]["fix"])
+
+    def test_14_v311_preserves_cross_paragraph_contradiction_and_memo_from_document(self):
+        memo_text = (
+            "LEGAL OPINION MEMORANDUM TO BOARD OF TRUSTEES, ALPHA TRUST\n"
+            "Question I: PF liability.\n"
+            + ("Background statutory analysis paragraph. " * 45)
+            + "\n4. Appeal was dismissed on 11.03.2026.\n"
+            + ("Middle detailed chronology text. " * 65)
+            + "\n15. Appeal was dismissed on 13.03.2026.\nQuestion III: [To be completed.]"
+        )
+        case = {
+            "case_id": "V311_CROSS_PARA_MEMO",
+            "request": {"text": "Review focus: Legal accuracy (Laws, citations and legal reasoning)", "focus": "legal_accuracy", "via": "review_box"},
+            "context": {"today": "2026-12-07", "reply_language": "english"},
+            "documents": [{"id": "doc1", "name": "memo.docx", "format": "docx", "pages": 1, "unread_pages": [], "text": memo_text}],
+        }
+        p1 = {
+            "review_kind": "law_only",
+            "language": "english",
+            "verdict": "fit_with_changes",
+            "summary": "Unanswered Question III and contradictory dismissal dates across paragraphs 4 and 15.",
+            "side": {"reviewed_for": "Alpha Trust", "how": "from_document", "other_side": None, "reason": "Opinion addressed to Alpha Trust."},
+            "coverage": [],
+            "findings": [
+                {
+                    "rank": 1,
+                    "severity": "critical",
+                    "document": "doc1",
+                    "page": None,
+                    "quote": "Appeal was dismissed on 11.03.2026.",
+                    "compare_quote": "Appeal was dismissed on 13.03.2026.",
+                    "problem": "Paragraph 4 gives 11.03.2026 while paragraph 15 states 13.03.2026.",
+                    "why_it_matters": "Contradictory dismissal date affects limitation.",
+                    "fix": "Reconcile dismissal date between paragraphs 4 and 15.",
+                    "fix_type": "replace",
+                    "authorities": [],
+                },
+                {
+                    "rank": 2,
+                    "severity": "critical",
+                    "document": "doc1",
+                    "page": None,
+                    "quote": "Question III: [To be completed.]",
+                    "problem": "Question III requested in the opinion remains completely unanswered.",
+                    "why_it_matters": "Client opinion omits core legal answer.",
+                    "fix": "Insert substantive answer for Question III.",
+                    "fix_type": "replace",
+                    "authorities": [],
+                },
+            ],
+            "handoff": None,
+        }
+        p2 = {"actions": [{"idx": 0, "op": "keep"}, {"idx": 1, "op": "keep"}]}
+        seen_p2_prompts = []
+
+        def _cap_cmp(msgs, **kw):
+            seen_p2_prompts.append(msgs[-1]["content"])
+            return _ai_resp(p1 if len(seen_p2_prompts) == 1 else p2)
+
+        out = review(
+            case,
+            self.lookups,
+            ai_provider=MockAIProvider([_cap_cmp, _cap_cmp], model_id="mock/legal-reviewer-v1"),
+            mode="hybrid",
+            model_id="mock/legal-reviewer-v1",
+        )
+        self.assertEqual(validate(case, out, set()), [])
+        self.assertEqual(out["side"]["how"], "from_document")
+        self.assertIsNone(out["side"]["other_side"])
+        self.assertEqual(len(out["findings"]), 2)
+        self.assertNotIn("compare_quote", out["findings"][0])
+        self.assertIn("compare_context", seen_p2_prompts[1])
+        self.assertIn("13.03.2026", seen_p2_prompts[1])
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-# Project DRE — Model-Led Legal Document Review Engine (V3)
+# Project DRE — Model-Led Legal Document Review Engine (V3 — `v3.12`)
 
 **Project DRE** is an Indian legal document review engine with a browser GUI (`gui_server.py`) and a V3 model-led, tool-verified review pipeline (`review_component/`).
 
@@ -26,10 +26,10 @@ Project DRE V3 obeys two core design rules:
   - **`calculate_date_deadline` (`run_date_deadline_tool`):** Calendar-exact deadline arithmetic across varying month lengths, leap years, and exclusion periods using model-identified dates and statutory limits.
   - **`calculate_numbers` (`run_number_tool`):** Exact arithmetic on figures extracted by the model.
 - **Two-Pass Model Review & Localized Verifier (`review_component/prompts.py`, `review_component/__init__.py`):**
-  - **Pass-1 (`PROMPT_VERSION = "v3.8"`):** Reviews the document(s), invokes date/number/authority tools as needed (verifying exact title/citation matches on lookup handles, excluding historical archived compliance dates on neutrally reviewed court orders, and summarizing intentional procedural disposals without treating unannexed cited G.O.s as order defects), and produces structured `findings[]` paired with verbatim quotes, page references, statutory/case handles, `why_it_matters`, actionable fixes, and structured `section_analysis`.
-  - **Pass-2 Localized Verifier (`hybrid` mode):** Evaluates candidate findings against extracted ±750-char localized document context windows (`preverify_candidates`), `doc_heads` (`pages`, `unread_pages`, `tail`), and `TITLE=`-labeled tool evidence; drops hallucinations, expired historical order deadlines, portal-reflow false alarms, encoding glitches, and template blanks; revises `fix_type`/`authorities`; and re-syncs `side`/`verdict`/`summary` via `_apply_check_actions`.
+  - **Pass-1 (`PROMPT_VERSION = "v3.12"`):** Reviews the document(s), invokes date/number/authority tools as needed (verifying exact `TITLE=` matches on lookup handles, excluding historical archived compliance dates on neutrally reviewed court orders, summarizing intentional procedural disposals without treating unannexed cited G.O.s as order defects, and attaching optional `compare_quote` passages on cross-paragraph/cross-doc conflicts), and produces structured `findings[]` paired with verbatim quotes, page references, statutory/case handles, `why_it_matters`, actionable fixes, and structured `section_analysis`.
+  - **Pass-2 Localized Verifier (`hybrid` mode):** Evaluates candidate findings against extracted ±750-char localized document context windows (`preverify_candidates`), resolved `compare_context` second-passage excerpts (`_extract_compare_context`), `doc_heads` (`pages`, `unread_pages`, `tail`), and `TITLE=`-labeled tool evidence; drops hallucinations, expired historical order deadlines, portal-reflow false alarms, encoding glitches, and template blanks while preserving cross-paragraph contradictions; revises `fix_type`/`authorities`/paragraph labels; and re-syncs `side`/`review_kind`/`verdict`/`summary` via `_apply_check_actions`.
 - **Post-Processing & Truthful Status (`review_component/postprocess.py`, `review_component/status.py`, `review_component/models.py`, `trial_kit/validate.py`):**
-  - Repairs quotes to exact source substrings, verifies PDF page numbers (without defaulting unfound quotes to page `1`), resolves composite document IDs (`_resolve_doc_id`), strips no-action `"This is correct, but..."` findings (`_is_no_action_fix`), converts unverified handles via `_match_verified_handle` into `[unverified: ...]`, and gates verdicts truthfully (`parsed_only`, `partially_reviewed`, `review_incomplete`, `unsupported_document_type`).
+  - Repairs quotes to exact source substrings, verifies PDF page numbers via `_resolve_pdf_page` (without defaulting unfound quotes to page `1`), resolves composite document IDs (`_resolve_doc_id`), strips no-action `"This is correct, but..."` findings (`_is_no_action_fix`), converts unverified handles via `_match_verified_handle` into `[unverified: ...]`, and gates verdicts truthfully (`parsed_only`, `partially_reviewed`, `review_incomplete`, `unsupported_document_type`).
 
 ---
 
@@ -138,3 +138,12 @@ Requires local `data/extract.sqlite` (and local `cases/` for kit scoring; writes
 ```powershell
 .\.venv\Scripts\python.exe -m review_component.benchmark_r4 --cases-dir cases --mode deterministic_only --out runs --run-id r4_det_check
 ```
+
+---
+
+## 5. Latest Release Benchmark Summary (`v3.12`)
+
+- **Offline Unit & Architecture Tests (`unittest discover -s tests`):** **`84/84` passing** (`0` live API calls, `$0.00`).
+- **Dev-20 Calibration (`runs/v3_12_dev/`, `openai/gpt-5.6-luna`, `hybrid`):** `20/20` schema valid, **`20/20` `review_kind`**, **`19/20` `side`**, **`47.57%`** weighted planted recall (`74/166` full matches; up from `44.66%` in `v3.5`), `10` traps hit, **`25.77s` median** (`35.13s` max, `0 >90s`), **`$0.01235` (`~₹1.05`) mean cost**.
+- **Blind Holdout-10 Verification (`runs/v3_12_holdout/`, executed once after freezing `v3.12`):** `10/10` schema valid, `8/10` `review_kind`, `8/10` `side` (`27/30` combined), **`61.24%`** weighted planted recall (`41/69` full matches; up from `56.59%` / `38/69` in `v3.5`), `9` traps hit, **`25.69s` median** (`61.0s` max, `0 >90s`), **`$0.01161` (`~₹0.99`) mean cost** (`115/235` = `48.94%` combined full matches across all 30 cases, up from `108/235` on V2 & `v3.5`).
+- See [BENCHMARK_REPORT.md](BENCHMARK_REPORT.md) and [WRITEUP.md](WRITEUP.md) for the complete `v3.5`–`v3.12` progression and real High Court judgment audits (`FOR-TEST`, `test10`, `test8`, `test9`).

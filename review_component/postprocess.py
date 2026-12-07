@@ -115,6 +115,25 @@ def _find_pdf_page(text: str, nq: str) -> Optional[int]:
     return None
 
 
+def _resolve_pdf_page(doc_text: str, quote: str) -> Tuple[str, Optional[int]]:
+    """Locate a repaired quote's starting PDF page, falling back to 6/4-word spans cleanly."""
+    page = _find_pdf_page(doc_text, normalise(quote))
+    if page is not None:
+        return quote, page
+    words = quote.split()
+    for win in (6, 4):
+        if len(words) < win:
+            continue
+        for i in range(0, len(words) - win + 1):
+            sub = " ".join(words[i : i + win])
+            nsub = normalise(sub)
+            if QUOTE_MIN <= len(nsub) <= QUOTE_MAX:
+                p_try = _find_pdf_page(doc_text, nsub)
+                if p_try is not None:
+                    return sub, p_try
+    return quote, None
+
+
 def _repair_quote(doc_text: str, quote: str) -> Optional[str]:
     """Ensure quote is 4-250 chars, free of page markers, and verbatim in doc_text."""
     if not isinstance(quote, str):
@@ -177,6 +196,21 @@ def _resolve_doc_id(raw_did: Any, docs: Dict[str, Any], raw_quote: Any) -> Optio
     return None
 
 
+def _extract_compare_context(docs: Dict[str, Any], raw_did: Any, raw_cmp_quote: Any) -> str:
+    """Resolve optional `compare_quote` via pure quote lookup so Pass-2 sees both ends of a contradiction."""
+    if not isinstance(raw_cmp_quote, str) or not raw_cmp_quote.strip():
+        return ""
+    cmp_did = _resolve_doc_id(raw_did, docs, raw_cmp_quote)
+    if cmp_did is None:
+        return ""
+    cmp_text = (docs[cmp_did].get("text") or "")
+    repaired = _repair_quote(cmp_text, raw_cmp_quote)
+    if not repaired:
+        return ""
+    excerpt = extract_quote_context(cmp_text, repaired, window=450)
+    return f"[{cmp_did}] {excerpt}".strip() if excerpt else ""
+
+
 def extract_quote_context(doc_text: str, repaired_quote: str, window: int = 450) -> str:
     """Return a clean ±`window`-char local excerpt around `repaired_quote` inside `doc_text`."""
     clean_doc = _PAGE_LINE.sub(" ", doc_text or "")
@@ -236,21 +270,7 @@ def preverify_candidates(
 
         page = None
         if doc.get("format") == "pdf":
-            page = _find_pdf_page(doc_text, normalise(repaired))
-            if page is None:
-                # Try sub-window lookup cleanly
-                words = repaired.split()
-                for win in (6, 4):
-                    if len(words) >= win and page is None:
-                        for i in range(0, len(words) - win + 1):
-                            sub = " ".join(words[i : i + win])
-                            nsub = normalise(sub)
-                            if QUOTE_MIN <= len(nsub) <= QUOTE_MAX:
-                                p_try = _find_pdf_page(doc_text, nsub)
-                                if p_try is not None:
-                                    repaired = sub
-                                    page = p_try
-                                    break
+            repaired, page = _resolve_pdf_page(doc_text, repaired)
             if page is None:
                 suppressed.append(
                     {
@@ -290,10 +310,15 @@ def preverify_candidates(
             continue
 
         item = dict(f)
+        raw_cmp_quote = item.pop("compare_quote", None)
+        raw_cmp_doc = item.pop("compare_document", None) or did
         item["document"] = did
         item["quote"] = repaired
         item["page"] = page
         item["_context_window"] = extract_quote_context(doc_text, repaired, window=750)
+        cmp_ctx = _extract_compare_context(docs, raw_cmp_doc, raw_cmp_quote)
+        if cmp_ctx:
+            item["_compare_window"] = cmp_ctx
         verified.append(item)
 
     return verified, suppressed
@@ -654,25 +679,11 @@ def postprocess_review(
         is_pdf = doc.get("format") == "pdf"
         page = None
         if is_pdf:
-            nq = normalise(repaired_quote)
-            detected_page = _find_pdf_page(doc_text, nq)
+            repaired_quote, detected_page = _resolve_pdf_page(doc_text, repaired_quote)
             if detected_page is None:
-                words = repaired_quote.split()
-                for win in (6, 4):
-                    if len(words) >= win and detected_page is None:
-                        for i in range(0, len(words) - win + 1):
-                            sub = " ".join(words[i : i + win])
-                            nsub = normalise(sub)
-                            if QUOTE_MIN <= len(nsub) <= QUOTE_MAX:
-                                p_try = _find_pdf_page(doc_text, nsub)
-                                if p_try is not None:
-                                    repaired_quote = sub
-                                    detected_page = p_try
-                                    break
-                if detected_page is None:
-                    unlocated_notes.setdefault(did, []).append(f'"{repaired_quote[:50]}"')
-                    _log_suppress(f, "unlocated_pdf_page")
-                    continue
+                unlocated_notes.setdefault(did, []).append(f'"{repaired_quote[:50]}"')
+                _log_suppress(f, "unlocated_pdf_page")
+                continue
             page = detected_page
 
         fix_type = f.get("fix_type") if f.get("fix_type") in FIX_TYPES else "action"

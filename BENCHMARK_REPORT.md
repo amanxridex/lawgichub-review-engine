@@ -1,29 +1,27 @@
-# Benchmark Report — Project DRE V3 (`v3.5`)
+# Benchmark Report — Project DRE V3 (`v3.12`)
 
 **Model (Live Runs):** `openai/gpt-5.6-luna` via OpenRouter (`amazon-bedrock`, `"low"` reasoning effort)  
-**Evaluation Modes Tracked:** Offline Unit & Synthetic Suite (`$0.00`), 20-Case Dev Calibration (`runs/v3_dev_v5`), Single 10-Case Sealed Blind Holdout (`runs/v3_holdout_final`), Historical V1 Reference (`runs/v3_full`), and 20 Unseen Real High Court Judgment PDFs (`runs/for_test_v3`)
+**Latest Release (`v3.12`) Runs:** Offline Unit & Synthetic Suite (`84/84` `$0.00`), 20-Case Dev (`runs/v3_12_dev`), Single 10-Case Blind Holdout (`runs/v3_12_holdout`), Historical `v3.5` Reference (`runs/v3_dev_v5`, `runs/v3_holdout_final`), Historical V1 (`runs/v3_full`), and Real Judgment PDF Audits (`runs/for_test_v3`, `runs/test10_v36`, `runs/test8_v37`, `runs/test9_v38`)
 
 > **Methodology Integrity Note:**
-> - **Blind Holdout Discipline:** `HOLDOUT_IDS` (10 cases) remained unopened during V3 prompt/architecture iterations on the 20 Dev cases and were executed **once** after freezing `PROMPT_VERSION = "v3.5"`.
+> - **Blind Holdout Discipline:** `HOLDOUT_IDS` (10 cases) remained untouched during `v3.6`–`v3.12` iterations and were executed **once** on frozen `PROMPT_VERSION = "v3.12"` (`runs/v3_12_holdout`).
 > - **Offline vs. Live Separation:** `deterministic_only` (`parsed_only` in V3) and `runs/r4_offline_sample/` use `NullAIProvider`/`MockAIProvider` (`$0.00`) strictly to verify pipeline contracts and mode isolation, and are never counted as live AI accuracy.
 
 ---
 
-## 1. Dev-20 vs. Sealed Blind Holdout-10 vs. Historical V1 Reference
+## 1. Latest `v3.12` vs. `v3.5` vs. Historical V1 Reference
 
-| Metric | Historical V1 (`runs/v3_full`, Dev-20 slice) | **V3 `v3.5` Dev-20 (`runs/v3_dev_v5`)** | **V3 `v3.5` Blind Holdout-10 (`runs/v3_holdout_final`)** |
-|---|---|---|---|
-| **Schema & Quote Validation (`trial_kit.validate`)** | `20/20` (`100%`) | **`20/20` (`100%`)** | **`10/10` (`100%`)** |
-| **Document `kind` Accuracy** | `20/20` (`100%`) | **`20/20` (`100%`)** | **`10/10` (`100%`)** |
-| **Client `side` Accuracy** | `14/20` (`70.0%`) | **`19/20` (`95.0%`)** | **`9/10` (`90.0%`, `28/30` combined)** |
-| **Weighted Planted Recall** | `52.43%` (`162.0 / 309.0`, `83/166` full) | **`44.66%` (`138.0 / 309.0`, `70/166` full)** | **`56.59%` (`73.0 / 129.0`, `38/69` full)** |
-| **Traps Hit (False Positives)** | `9` across `20` cases | **`7` across `20` cases (`14/20` zero-trap)** | **`8` across `10` cases** |
-| **Unmatched Extra Findings** | `85` | **`83`** | **`46`** |
-| **Emitted Findings** | `162` | — | — |
-| **Latency (Median / p90 / Max)** | — | **`20.80s` / `33.58s` / `53.05s`** (`3` >30s, `0` >90s) | **`23.52s` / `31.35s` / `34.29s`** (`2` >30s, `0` >90s) |
-| **Live Cost (Total / Mean USD / Est. INR)** | — | **`$0.23149` / `$0.01157` (`₹0.98`)** | **`$0.10516` / `$0.01052` (`₹0.89`)** |
+| Metric | Historical V1 (`runs/v3_full`, Dev-20) | `v3.5` Dev-20 / Holdout-10 | **`v3.12` Dev-20 (`runs/v3_12_dev`)** | **`v3.12` Blind Holdout-10 (`runs/v3_12_holdout`)** |
+|---|---|---|---|---|
+| **Schema & Quote Validation (`trial_kit.validate`)** | `20/20` (`100%`) | `20/20` / `10/10` | **`20/20` (`100%`)** | **`10/10` (`100%`)** |
+| **`review_kind` Accuracy** | `20/20` (`100%`) | `20/20` / `10/10` | **`20/20` (`100%`)** | **`8/10`** (`D08`, `D27`) |
+| **Client `side` Accuracy** | `14/20` (`70.0%`) | `19/20` / `9/10` | **`19/20` (`95.0%`)** (`D29`) | **`8/10`** (`27/30` combined; `D03`, `D22`) |
+| **Weighted Planted Recall** | `52.43%` (`162.0 / 309.0`, `83/166`) | `44.66%` / `56.59%` (`70/166` + `38/69`) | **`47.57%` (`147.0 / 309.0`, `74/166` full)** | **`61.24%` (`79.0 / 129.0`, `41/69` full)** |
+| **Traps Hit (False Positives)** | `9` across `20` | `7` / `8` | **`10`** (`103` extras) | **`9`** (`60` extras) |
+| **Latency (Median / p90 / Max)** | — | `20.80s` / `23.52s` median | **`25.77s` / `30.31s` / `35.13s`** (`4` >30s, `0` >90s) | **`25.69s` / `48.66s` / `61.00s`** (`3` >30s, `0` >90s) |
+| **Live Cost (Total / Mean USD / Est. INR)** | — | `$0.23149` / `$0.10516` | **`$0.24702` / `$0.01235` (`₹1.05`)** | **`$0.11614` / `$0.01161` (`₹0.99`)** |
 
-*Note on Holdout-10 `side` (`9/10`): On `D03`, the engine identified the exact client party (`Complainant`) with `how="from_document"`, whereas the scoring key expected `how="stated"`.*
+*Combined 30-case (`D01`–`D30`) `v3.12` totals: **`30/30` valid**, **`115/235` (`48.94%`) full planted matches (`51.60%` weighted)** vs **`108/235` (`45.96%`, `48.17%` weighted)** in `v3.5` (and `108/235` in V2), **`$0.36316` total (`$0.01211` / `₹1.03` mean)**, `0 >90s`.*
 
 ---
 
@@ -79,3 +77,16 @@
 
 - **Ingestion & Execution (`v3.7`):** `8/8` PDFs parsed (`0` unread pages, `0` warnings, `0` `€`, `0` `\ufffd`); **`8/8` `validate_pass=True`**; **`8/8` `side="not_needed"`**; **`8.43s` median** (`5.40s`–`11.19s`); **`$0.02765` total** (`$0.00346` avg/judgment); **`7/8` `fit_to_use` (`E02`–`E08`)**, **`1/8` `fit_with_changes` (`E01`)**, `0` `not_fit`; `0` fake missing pages, `0` overdue 2023 compliance alerts, `0` misbound handles, `0` `fix_type="replace"` edits; Pass-2 cleanly dropped 2 trivial citation/spacing nitpicks on `E03` and recalibrated it to `fit_to_use`.
 - **Single False Alarm Fixed Offline in `v3.8` (`$0.00` live spend, no live re-run):** `E01` (*C/M Smt. Shivkali Devi...*) converted an intentional procedural disposal (permitting G.O. dated `26.09.2023` applications, 5-month decision direction, policy challenge left open, G.O. not annexed) into `3` non-defect `action` findings (`fit_with_changes`). Added Pass-1 + Pass-2 procedural-disposal / unannexed-policy guard in `prompts.py` (`PROMPT_VERSION = "v3.8"`).
+
+---
+
+## 6. `test9` Live Audit (`v3.8`, 9 Mixed SC & HC Judgments, `runs/test9_v38/`) & `v3.9`–`v3.12` Evolution
+
+- **Ingestion & Execution (`v3.8` on `..\test9`):** `9/9` PDFs parsed (`0` unread pages, `0` warnings, `0` `€`, `0` `\ufffd`); **`9/9` `validate_pass=True`**; **`9/9` `side="not_needed"`**; **`8/9` `fit_to_use` (`N02`–`N09`)** and `1/9` `fit_with_changes` (`N01` — caught real `30.1.2026` incident year error, header `29.8.2023 / 4.9.2023`, and para `63/64` date conflict); **`5.86s` median** (`3.66s`–`18.54s`, 68p *Celir LLP* in `16.90s`); **`$0.05068` total (`$0.00563` / ~`₹0.48` mean)**. Honest minor flaws surfaced: `N02` mislabeled `paragraph 90(g)` on page `61` as `"paragraph 61(f)"`, and `N01` attached an adjacent-paragraph quote on rank 2 plus a discretionary `"good conduct"` concurrency critique on rank 3.
+- **`v3.9` (`runs/v3_9_dev/`) & `v3.10` (`runs/v3_10_dev/`) Dev-20 Diagnostic Runs:**
+  - `v3.9` expanded audit lenses (POCSO mandatory duty, O.8 R.5 reply completeness, Companies Act `s.2(85)` / `s.29(1A)`, finality blanks, `page` vs `paragraph` precision), raising Dev-20 recall **`44.66% -> 52.75%`** (`84/166` full, `$0.24357`, `22.98s` median), but increased speculative/placeholder traps (`7 -> 14`) and dropped `D25` `kind` (`19/20`).
+  - `v3.10` tightened trap rules and fixed `D25` (`law_only`), slashing traps back **`14 -> 7` (`3` genuine)** (`$0.23786`, `23.07s` median), but negative Pass-1 prohibitions and Pass-2 single-window context drops (`Clause 9.5 vs Article 15`, `para 4 vs para 15`) lowered Dev-20 recall to `45.95%` (`73/166`).
+- **`v3.12` Structural Architecture Upgrade & Blind Validation (`runs/v3_12_dev/`, `runs/v3_12_holdout/`):**
+  - Added `compare_quote` -> `compare_context` dual-passage resolution (`_extract_compare_context` in `postprocess.py`), extracted shared `_resolve_pdf_page`, and eliminated self-contradictory negative prohibitions in Pass-1 (`SYSTEM_PROMPT` streamlined from `13,741` -> `11,322` chars; Pass-2 retains trap/speculation pruning with explicit cross-paragraph protection).
+  - **Dev-20 (`runs/v3_12_dev/`):** `20/20` valid, **`20/20` `review_kind`**, **`19/20` `side`**, `47.57%` weighted recall (`74/166` full), `10` traps, **`25.77s` median (`35.13s` max)**, `$0.24702` total (`$0.01235` / `₹1.05`).
+  - **Blind Holdout-10 (`runs/v3_12_holdout/`):** `10/10` valid, `8/10` `review_kind`, `8/10` `side`, **`61.24%` weighted recall (`41/69` full)**, `9` traps, **`25.69s` median (`61.00s` max)**, `$0.11614` total (`$0.01161` / `₹0.99`). Combined `D01`–`D30` `v3.12`: **`115/235` (`48.94%`) full planted matches (`51.60%` weighted)**, up from `108/235` in V2 & `v3.5`.
