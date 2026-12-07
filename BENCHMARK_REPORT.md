@@ -71,4 +71,11 @@
   - `T08 [2], T09 [2], T10 [0]`: Flagged archived September 2023 compliance windows as `1,155+` days overdue (`important`).
   - `T09 [0]`: Misread father-in-law's daughter (`Applicant 4`) and cited nonexistent NOIDA facts on page 3; `T04`/`T09` summaries retained dropped/transition chatter.
   - `T03 [1]`: Attached *National Seeds Corp* (`J-48ea852ada`) to *Paramjeet Singh Patheja* via footnote match; `8/29` decided-judgment findings still used `fix_type="replace"` because Pass-2 lacked `"fix_type"`/`"authorities"` in `revise`.
-  - **V3.7 Fixes Built & Offline-Verified (`$0.00` live spend):** Updated `prompts.py`, `tools.py`, and `__init__.py` with `TITLE=` snippet labeling, `fix_type`/`authorities` in Pass-2 `revise`, historical-order deadline guards, caption/family tracing, and Pass-2 `summary`/`verdict` sync. Live `v3.7` re-run not executed per user instruction.
+  - **V3.7 Fixes Built & Offline-Verified (`$0.00` live spend):** Updated `prompts.py`, `tools.py`, and `__init__.py` with `TITLE=` snippet labeling, `fix_type`/`authorities` in Pass-2 `revise`, historical-order deadline guards, caption/family tracing, and Pass-2 `summary`/`verdict` sync.
+
+---
+
+## 5. `test8` Live Audit (`v3.7`, 8 Allahabad HC Judgments, `runs/test8_v37/`) & `v3.8` Status
+
+- **Ingestion & Execution (`v3.7`):** `8/8` PDFs parsed (`0` unread pages, `0` warnings, `0` `€`, `0` `\ufffd`); **`8/8` `validate_pass=True`**; **`8/8` `side="not_needed"`**; **`8.43s` median** (`5.40s`–`11.19s`); **`$0.02765` total** (`$0.00346` avg/judgment); **`7/8` `fit_to_use` (`E02`–`E08`)**, **`1/8` `fit_with_changes` (`E01`)**, `0` `not_fit`; `0` fake missing pages, `0` overdue 2023 compliance alerts, `0` misbound handles, `0` `fix_type="replace"` edits; Pass-2 cleanly dropped 2 trivial citation/spacing nitpicks on `E03` and recalibrated it to `fit_to_use`.
+- **Single False Alarm Fixed Offline in `v3.8` (`$0.00` live spend, no live re-run):** `E01` (*C/M Smt. Shivkali Devi...*) converted an intentional procedural disposal (permitting G.O. dated `26.09.2023` applications, 5-month decision direction, policy challenge left open, G.O. not annexed) into `3` non-defect `action` findings (`fit_with_changes`). Added Pass-1 + Pass-2 procedural-disposal / unannexed-policy guard in `prompts.py` (`PROMPT_VERSION = "v3.8"`).

@@ -1,4 +1,4 @@
-# Project DRE V3 — Engineering Write-Up (`v3.7`)
+# Project DRE V3 — Engineering Write-Up (`v3.8`)
 
 ## 1. Architectural Reset: Model-Led Meaning, Verified Tools, Code-Only Checks
 
@@ -15,7 +15,7 @@ Based on V2 benchmark feedback across unseen papers, V3 removed all pattern-matc
      - `run_number_tool` (`calculate_numbers`): exact decimal/integer calculation over numbers extracted by the model.
      - 4 SQLite database lookup tools (`lookup_statute`, `search_statutes`, `lookup_case`, `search_cases`) backed by `data/extract.sqlite`, using `_get_section_with_subsection` to prevent long definition sections (such as `Companies Act, 2013 s.2(85)`) from being truncated and `handle_meta` to record verified authority provenance.
    - **Two-Pass Model Flow (`review_component/prompts.py`, `review_component/__init__.py`):**
-     - **Pass-1 (`PROMPT_VERSION = "v3.7"`):** Identifies document kind, party posture (`side.how="not_needed"` on neutrally reviewed decided orders), and legal/drafting defects while calling verified tools (`_choose_reasoning_effort` = `"low"`, verifying exact case `TITLE=` matches before attaching handles and avoiding false overdue alerts on archived 2023 court compliance periods).
+     - **Pass-1 (`PROMPT_VERSION = "v3.8"`):** Identifies document kind, party posture (`side.how="not_needed"` on neutrally reviewed decided orders), and legal/drafting defects while calling verified tools (`_choose_reasoning_effort` = `"low"`, verifying exact case `TITLE=` matches before attaching handles, excluding historical archived compliance periods, and avoiding false defect flags on intentional procedural disposals).
      - **Pass-2 Localized Verifier (`hybrid` mode):** Receives candidate findings paired with localized ±750-char context windows (`preverify_candidates`), `doc_heads` (`pages`, `unread_pages`, `tail`), and `TITLE=`-labeled `fetched_tool_evidence`; drops hallucinations, expired historical-order compliance deadlines, family/party misreads, portal-reflow missing-page claims, font-encoding glitches, and template blanks; supports `"fix_type"` + `"authorities"` updates; and re-syncs `side`/`verdict`/`summary` via `_apply_check_actions`.
    - **Deterministic Post-Processing (`review_component/postprocess.py`, `review_component/status.py`):**
      - Resolves composite document IDs (`_resolve_doc_id`), repairs exact verbatim quotes and PDF page numbers without defaulting unlocated quotes to page `1`, removes no-action `"This is correct, but..."` padding via `_is_no_action_fix`, tags unverified authority handles as `[unverified: ...]` via `_match_verified_handle`, and reports `parsed_only` in offline `deterministic_only` mode (`0` Python-invented findings).
@@ -62,3 +62,9 @@ Running `v3.6` live on 10 September 2023 Allahabad High Court judgments (`..\tes
 3. **Pass-2 Unable to Flip `fix_type="replace"` -> `"action"` (`8/29` findings):** Pass-2's `revise` schema and `_apply_check_actions` omitted `"fix_type"`. **Fix:** Added `"fix_type"` support to Pass-2 schema & `_apply_check_actions` (`__init__.py`).
 4. **Cross-Page Family-Role Misread & Stale `summary` (`T09 [0]`, `T04 Summary #4`):** Misread father-in-law's daughter (`para 8`) vs sister-in-law (`Applicant 4`) and retained dropped para-36 notes in `summary`. **Fix:** Enforced caption/array role tracing, banned unverified `"page X says..."` guesses, and required Pass-2 to re-sync `summary` & `verdict` whenever candidates are dropped.
 5. **Legacy ASCII Hindi Readability (`T07 [2]`):** Clarified Kruti Dev ASCII extracts as minor readability caveats rather than judicial-reasoning flaws.
+
+---
+
+## 5. `test8` Live Validation (`v3.7`) & `v3.8` Refinement (`$0.00` Offline Verified)
+
+Running `v3.7` live across 8 September 2023 Allahabad High Court judgments (`..\test8`, `$0.02765` total / `$0.00346` avg, `8.43s` median latency) verified **`8/8` clean PDF parsing** (`0` `€`/`\ufffd`), **`8/8 validate_pass=True`**, **`8/8 side="not_needed"`**, **`7/8` `fit_to_use` (`E02`–`E08`)**, **`0`** fake missing pages, **`0`** stale 2023 overdue alarms, **`0`** misbound handles, and **`0`** judgment `replace` rewrites (`E03` calibrated from 2 trivial nitpicks to `fit_to_use`). The single remaining error (`E01`, treating an intentional procedural disposal permitting applications under G.O. dated 26.09.2023 and leaving challenges open as 3 non-defect findings -> `fit_with_changes`) was fixed in **`v3.8`** (`prompts.py` Pass-1 + Pass-2 procedural-disposal guard) and verified offline (`$0.00`).

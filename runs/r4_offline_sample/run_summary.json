@@ -1,9 +1,9 @@
 {
   "run_id": "r4_offline_sample",
-  "generated_at_utc": "2026-12-07T08:46:51.917594+00:00",
+  "generated_at_utc": "2026-12-07T09:56:05.693729+00:00",
   "executed_live_api": false,
   "historical_v3_full_separate": true,
-  "prompt_version": "v3.7",
+  "prompt_version": "v3.8",
   "temperature": 0.0,
   "preflight": {
     "cases_count": 2,
@@ -29,8 +29,8 @@
     },
     "model_version": "mock-r4-offline-sample-v1-2026",
     "max_requests": 24,
-    "estimated_initial_input_tokens_per_pass": 7941,
-    "estimated_max_input_tokens": 95292,
+    "estimated_initial_input_tokens_per_pass": 8178,
+    "estimated_max_input_tokens": 98136,
     "estimated_max_output_tokens": 196608,
     "pricing": {
       "prompt_per_token": 1e-06,
@@ -40,13 +40,13 @@
       "is_valid": true
     },
     "max_budget_usd": 1.0,
-    "estimated_max_cost_usd": 0.488508
+    "estimated_max_cost_usd": 0.491352
   },
   "budget_summary": {
     "max_budget_usd": 1.0,
     "max_requests": 24,
     "requests_attempted": 8,
-    "estimated_total_usd": 0.161052,
+    "estimated_total_usd": 0.16188,
     "committed_budget_usd": 0.00352,
     "actual_cost_usd": 0.00352,
     "actual_known_partial_cost_usd": 0.00352,
@@ -111,10 +111,10 @@
           "lost_count": 0,
           "deterministic_preserved_on_ai_failure": 0,
           "latency_ms": {
-            "mean": 0.15,
-            "median": 0.15,
-            "p95": 0.17,
-            "max": 0.17
+            "mean": 0.16,
+            "median": 0.16,
+            "p95": 0.2,
+            "max": 0.2
           },
           "cost_per_case_usd": 0.0,
           "repeat": 1
@@ -164,10 +164,10 @@
         "lost_count": 0,
         "deterministic_preserved_on_ai_failure": 0,
         "latency_ms": {
-          "mean": 0.15,
-          "median": 0.15,
-          "p95": 0.17,
-          "max": 0.17
+          "mean": 0.16,
+          "median": 0.16,
+          "p95": 0.2,
+          "max": 0.2
         },
         "cost_per_case_usd": 0.0,
         "repeat": 1
@@ -226,7 +226,7 @@
           "retries": 0,
           "input_tokens": 880,
           "output_tokens": 440,
-          "estimated_max_cost_usd": 0.080417,
+          "estimated_max_cost_usd": 0.080831,
           "actual_cost_usd": 0.00176,
           "suppressed_count": 0,
           "duplicated_count": 0,
@@ -234,10 +234,10 @@
           "lost_count": 0,
           "deterministic_preserved_on_ai_failure": 0,
           "latency_ms": {
-            "mean": 1.14,
-            "median": 1.14,
-            "p95": 1.32,
-            "max": 1.32
+            "mean": 1.27,
+            "median": 1.27,
+            "p95": 1.44,
+            "max": 1.44
           },
           "cost_per_case_usd": 0.00088,
           "repeat": 1
@@ -279,7 +279,7 @@
         "retries": 0,
         "input_tokens": 880,
         "output_tokens": 440,
-        "estimated_max_cost_usd": 0.080417,
+        "estimated_max_cost_usd": 0.080831,
         "actual_cost_usd": 0.00176,
         "suppressed_count": 0,
         "duplicated_count": 0,
@@ -287,10 +287,10 @@
         "lost_count": 0,
         "deterministic_preserved_on_ai_failure": 0,
         "latency_ms": {
-          "mean": 1.14,
-          "median": 1.14,
-          "p95": 1.32,
-          "max": 1.32
+          "mean": 1.27,
+          "median": 1.27,
+          "p95": 1.44,
+          "max": 1.44
         },
         "cost_per_case_usd": 0.00088,
         "repeat": 1
@@ -349,7 +349,7 @@
           "retries": 0,
           "input_tokens": 880,
           "output_tokens": 440,
-          "estimated_max_cost_usd": 0.080635,
+          "estimated_max_cost_usd": 0.081049,
           "actual_cost_usd": 0.00176,
           "suppressed_count": 2,
           "duplicated_count": 0,
@@ -357,10 +357,10 @@
           "lost_count": 0,
           "deterministic_preserved_on_ai_failure": 0,
           "latency_ms": {
-            "mean": 1.21,
-            "median": 1.21,
-            "p95": 1.43,
-            "max": 1.43
+            "mean": 1.56,
+            "median": 1.56,
+            "p95": 1.72,
+            "max": 1.72
           },
           "cost_per_case_usd": 0.00088,
           "repeat": 1
@@ -402,7 +402,7 @@
         "retries": 0,
         "input_tokens": 880,
         "output_tokens": 440,
-        "estimated_max_cost_usd": 0.080635,
+        "estimated_max_cost_usd": 0.081049,
         "actual_cost_usd": 0.00176,
         "suppressed_count": 2,
         "duplicated_count": 0,
@@ -410,10 +410,10 @@
         "lost_count": 0,
         "deterministic_preserved_on_ai_failure": 0,
         "latency_ms": {
-          "mean": 1.21,
-          "median": 1.21,
-          "p95": 1.43,
-          "max": 1.43
+          "mean": 1.56,
+          "median": 1.56,
+          "p95": 1.72,
+          "max": 1.72
         },
         "cost_per_case_usd": 0.00088,
         "repeat": 1

@@ -283,7 +283,7 @@ class TestV3ArchitectureRules(unittest.TestCase):
     def test_06_prompt_version_v3_and_check_prompt_build(self):
         from review_component.prompts import get_system_prompt
 
-        self.assertEqual(PROMPT_VERSION, "v3.7")
+        self.assertEqual(PROMPT_VERSION, "v3.8")
         case = {"case_id": "V3_PR", "request": {"text": "Review."}, "context": {"today": "2026-11-24"}, "documents": [{"id": "doc1", "format": "pdf", "pages": 2, "unread_pages": [], "text": "Clause 1. " + ("x " * 700) + "Signed by Judge."}]}
         sys_p = get_system_prompt(include_section_analysis=False)
         self.assertNotIn("section_analysis", sys_p)
@@ -526,6 +526,80 @@ class TestV3ArchitectureRules(unittest.TestCase):
         self.assertEqual(out["findings"][0]["authorities"], [])
         self.assertNotIn("Dec 2023", out["summary"])
         self.assertIn("clerical clarification", out["findings"][0]["fix"])
+
+    def test_11_pass2_drops_intentional_procedural_disposal_and_unannexed_go_findings_on_judgment(self):
+        j_case = {
+            "case_id": "V38_PROC_DISPOSAL",
+            "request": {"text": "Review this uploaded court judgment carefully.", "via": "typed"},
+            "context": {"today": "2026-12-07", "reply_language": "english"},
+            "documents": [
+                {
+                    "id": "doc1",
+                    "name": "procedural_disposal.pdf",
+                    "format": "pdf",
+                    "pages": 1,
+                    "unread_pages": [],
+                    "text": (
+                        "=== Page 1 ===\nIN THE HIGH COURT OF JUDICATURE AT ALLAHABAD\n"
+                        "8. Writ petitions are disposed of permitting petitioners to apply under G.O. dated 26.09.2023.\n"
+                        "11. Challenge to the policy on discrimination is left open in further litigation.\n"
+                        "Order Date :- 27.9.2023"
+                    ),
+                }
+            ],
+        }
+        p1 = {
+            "review_kind": "full",
+            "language": "english",
+            "verdict": "fit_with_changes",
+            "summary": "Petitions disposed permitting applications under G.O. dated 26.09.2023 without adjudicating merits.",
+            "side": {"reviewed_for": None, "how": "not_needed", "other_side": None, "reason": "Neutral court order."},
+            "coverage": [],
+            "findings": [
+                {
+                    "rank": 1,
+                    "severity": "important",
+                    "document": "doc1",
+                    "page": 1,
+                    "quote": "Writ petitions are disposed of permitting petitioners to apply under G.O. dated 26.09.2023.",
+                    "problem": "The judgment disposes of the petitions without deciding merits and without annexing G.O. dated 26.09.2023.",
+                    "why_it_matters": "Eligibility criteria are not resolved in the order.",
+                    "fix": "Obtain G.O. dated 26.09.2023 before applying.",
+                    "fix_type": "action",
+                    "authorities": [],
+                },
+                {
+                    "rank": 2,
+                    "severity": "important",
+                    "document": "doc1",
+                    "page": 1,
+                    "quote": "Challenge to the policy on discrimination is left open in further litigation.",
+                    "problem": "The Court declined to finally adjudicate the policy discrimination challenge.",
+                    "why_it_matters": "Future challenge would have to be pleaded separately.",
+                    "fix": "Plead discrimination grounds in fresh proceedings if needed.",
+                    "fix_type": "action",
+                    "authorities": [],
+                },
+            ],
+            "handoff": None,
+        }
+        p2 = {
+            "side": None,
+            "review_kind": None,
+            "verdict": "fit_to_use",
+            "summary": "Complete High Court disposal order permitting applications under G.O. dated 26.09.2023 and expressly leaving policy challenges open.",
+            "actions": [
+                {"idx": 0, "op": "drop", "reason": "Intentional procedural disposal and unannexed referenced G.O. are not defects in the judgment."},
+                {"idx": 1, "op": "drop", "reason": "Expressly leaving policy challenges open is the Court's intended disposition, not an error."},
+            ],
+        }
+        prov = MockAIProvider([_ai_resp(p1), _ai_resp(p2)], model_id="mock/legal-reviewer-v1")
+        tel: dict = {}
+        out = review(j_case, self.lookups, ai_provider=prov, mode="hybrid", model_id="mock/legal-reviewer-v1", telemetry_out=tel)
+        self.assertEqual(validate(j_case, out, set(tel["handles_seen"])), [])
+        self.assertEqual(out["findings"], [])
+        self.assertEqual(out["verdict"], "fit_to_use")
+        self.assertEqual(out["side"]["how"], "not_needed")
 
 
 if __name__ == "__main__":

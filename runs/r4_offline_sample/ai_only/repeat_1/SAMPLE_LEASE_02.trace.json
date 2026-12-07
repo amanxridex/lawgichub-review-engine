@@ -3,16 +3,16 @@
   "mode": "ai_only",
   "model_id": "mock/r4-offline-sample-v1",
   "model_version": "mock/r4-offline-sample-v1-2026",
-  "prompt_version": "v3.7",
+  "prompt_version": "v3.8",
   "provider": "mock:mock/r4-offline-sample-v1",
   "temperature": 0.0,
   "input_tokens": 440,
   "output_tokens": 220,
   "total_tokens": 660,
-  "estimated_max_cost_usd": 0.040187,
+  "estimated_max_cost_usd": 0.040394,
   "actual_cost_usd": 0.00088,
   "actual_cost_status": "complete",
-  "latency_ms": 1.32,
+  "latency_ms": 1.44,
   "logical_requests": 2,
   "http_requests": 2,
   "errors": [],
@@ -38,7 +38,7 @@
         "prompt_tokens": 220,
         "completion_tokens": 110,
         "total_tokens": 330,
-        "estimated_max_cost_usd": 0.021735,
+        "estimated_max_cost_usd": 0.021854,
         "actual_cost_usd": 0.00044,
         "actual_cost_status": "reported"
       }
@@ -62,7 +62,7 @@
         "prompt_tokens": 220,
         "completion_tokens": 110,
         "total_tokens": 330,
-        "estimated_max_cost_usd": 0.018452,
+        "estimated_max_cost_usd": 0.01854,
         "actual_cost_usd": 0.00044,
         "actual_cost_status": "reported"
       }
