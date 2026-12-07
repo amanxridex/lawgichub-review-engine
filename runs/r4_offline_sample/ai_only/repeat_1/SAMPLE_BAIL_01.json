@@ -41,7 +41,7 @@
     "ai_enabled": true,
     "model_id": "mock/r4-offline-sample-v1",
     "model_version": "mock/r4-offline-sample-v1-2026",
-    "prompt_version": "v3.5",
+    "prompt_version": "v3.6",
     "temperature": 0.0,
     "partial_review": false,
     "deterministic_status": "retired_no_rule_findings",

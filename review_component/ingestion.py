@@ -800,8 +800,255 @@ class _PdfDoc:
         return cur
 
 
-def _decode_pdf_text_bytes(raw: bytes, cmap: Optional[Dict[bytes, str]]) -> str:
-    if cmap:
+_AGL_GLYPH_MAP: Dict[str, str] = {
+    "space": " ",
+    "nonbreakingspace": " ",
+    "exclam": "!",
+    "quotedbl": '"',
+    "numbersign": "#",
+    "dollar": "$",
+    "percent": "%",
+    "ampersand": "&",
+    "quotesingle": "'",
+    "parenleft": "(",
+    "parenright": ")",
+    "asterisk": "*",
+    "asteriskmath": "*",
+    "plus": "+",
+    "comma": ",",
+    "hyphen": "-",
+    "sfthyphen": "",
+    "period": ".",
+    "slash": "/",
+    "colon": ":",
+    "semicolon": ";",
+    "less": "<",
+    "equal": "=",
+    "greater": ">",
+    "question": "?",
+    "at": "@",
+    "bracketleft": "[",
+    "backslash": "\\",
+    "bracketright": "]",
+    "asciicircum": "^",
+    "underscore": "_",
+    "grave": "`",
+    "braceleft": "{",
+    "bar": "|",
+    "braceright": "}",
+    "asciitilde": "~",
+    "quoteleft": "\u2018",
+    "quoteright": "\u2019",
+    "quotesinglbase": "\u201a",
+    "quotedblleft": "\u201c",
+    "quotedblright": "\u201d",
+    "quotedblbase": '"',
+    "guillemotleft": "«",
+    "guillemotright": "»",
+    "guilsinglleft": "‹",
+    "guilsinglright": "›",
+    "endash": "–",
+    "emdash": "—",
+    "afii00208": "—",
+    "underscoredbl": "‗",
+    "ellipsis": "...",
+    "bullet": "•",
+    "periodcentered": "·",
+    "dagger": "†",
+    "daggerdbl": "‡",
+    "section": "§",
+    "paragraph": "¶",
+    "copyright": "©",
+    "registered": "®",
+    "trademark": "™",
+    "degree": "°",
+    "plusminus": "±",
+    "multiply": "×",
+    "divide": "÷",
+    "onequarter": "¼",
+    "onehalf": "½",
+    "threequarters": "¾",
+    "Euro": "€",
+    "IndianRupee": "₹",
+    "rupee": "₹",
+    "sterling": "£",
+    "yen": "¥",
+    "cent": "¢",
+    "currency": "¤",
+    "Agrave": "À",
+    "Aacute": "Á",
+    "Acircumflex": "Â",
+    "Atilde": "Ã",
+    "Adieresis": "Ä",
+    "Aring": "Å",
+    "AE": "Æ",
+    "Ccedilla": "Ç",
+    "Egrave": "È",
+    "Eacute": "É",
+    "Ecircumflex": "Ê",
+    "Edieresis": "Ë",
+    "Igrave": "Ì",
+    "Iacute": "Í",
+    "Icircumflex": "Î",
+    "Idieresis": "Ï",
+    "Ntilde": "Ñ",
+    "Ograve": "Ò",
+    "Oacute": "Ó",
+    "Ocircumflex": "Ô",
+    "Otilde": "Õ",
+    "Odieresis": "Ö",
+    "Ugrave": "Ù",
+    "Uacute": "Ú",
+    "Ucircumflex": "Û",
+    "Udieresis": "Ü",
+    "agrave": "à",
+    "aacute": "á",
+    "acircumflex": "â",
+    "atilde": "ã",
+    "adieresis": "ä",
+    "aring": "å",
+    "ae": "æ",
+    "amacron": "ā",
+    "ccedilla": "ç",
+    "egrave": "è",
+    "eacute": "é",
+    "ecircumflex": "ê",
+    "edieresis": "ë",
+    "igrave": "ì",
+    "iacute": "í",
+    "icircumflex": "î",
+    "idieresis": "ï",
+    "imacron": "ī",
+    "ntilde": "ñ",
+    "ograve": "ò",
+    "oacute": "ó",
+    "ocircumflex": "ô",
+    "otilde": "õ",
+    "odieresis": "ö",
+    "sacute": "ś",
+    "ugrave": "ù",
+    "uacute": "ú",
+    "ucircumflex": "û",
+    "udieresis": "ü",
+    "Alpha": "Α",
+    "Beta": "Β",
+    "Gamma": "Γ",
+    "Delta": "Δ",
+    "Epsilon": "Ε",
+    "Zeta": "Ζ",
+    "Eta": "Η",
+    "Theta": "Θ",
+    "Iota": "Ι",
+    "Kappa": "Κ",
+    "Lambda": "Λ",
+    "Mu": "Μ",
+    "Nu": "Ν",
+    "Xi": "Ξ",
+    "Omicron": "Ο",
+    "Pi": "Π",
+    "Rho": "Ρ",
+    "Sigma": "Σ",
+    "Tau": "Τ",
+    "Upsilon": "Υ",
+    "Phi": "Φ",
+    "Chi": "Χ",
+    "Psi": "Ψ",
+    "Omega": "Ω",
+    ".notdef": "",
+    "zero": "0",
+    "one": "1",
+    "two": "2",
+    "three": "3",
+    "four": "4",
+    "five": "5",
+    "six": "6",
+    "seven": "7",
+    "eight": "8",
+    "nine": "9",
+}
+
+
+def _pdf_glyph_name_to_unicode(name: str) -> Optional[str]:
+    clean = (name or "").lstrip("/")
+    if not clean:
+        return None
+    if len(clean) == 1 and 32 <= ord(clean) <= 126:
+        return clean
+    if clean in _AGL_GLYPH_MAP:
+        return _AGL_GLYPH_MAP[clean]
+    m_uni = re.fullmatch(r"uni([0-9A-Fa-f]{4})", clean)
+    if m_uni:
+        try:
+            return chr(int(m_uni.group(1), 16))
+        except ValueError:
+            return None
+    m_u = re.fullmatch(r"u([0-9A-Fa-f]{4,6})", clean)
+    if m_u:
+        try:
+            return chr(int(m_u.group(1), 16))
+        except ValueError:
+            return None
+    if re.fullmatch(r"H\d{4,6}", clean):
+        return ""
+    return None
+
+
+def _parse_font_encoding_cmap(doc: _PdfDoc, fobj: Dict[str, Any]) -> Optional[Tuple[Dict[bytes, str], bool]]:
+    """Build byte->Unicode mapping from font /Encoding (/BaseEncoding + /Differences).
+
+    Returns `(mapping, allow_high_fallback)` or `None` for standard WinAnsi/unspecified defaults.
+    Custom `/Differences` encodings without `/BaseEncoding /WinAnsiEncoding` must not decode
+    unmapped bytes `0x80..0xff` via `cp1252` (which turns unmapped byte `0x80` into a fake Euro sign).
+    """
+    enc = doc.resolve(fobj.get("/Encoding"))
+    if enc is None or str(enc) == "/WinAnsiEncoding":
+        return None
+    if str(enc) == "/MacRomanEncoding":
+        mp = {bytes([b]): bytes([b]).decode("mac_roman", errors="replace") for b in range(32, 256)}
+        return mp, False
+    if str(enc) in ("/PDFDocEncoding", "/StandardEncoding"):
+        mp = {bytes([b]): chr(b) for b in range(32, 127)}
+        return mp, False
+    if not isinstance(enc, dict):
+        return None
+
+    base = str(doc.resolve(enc.get("/BaseEncoding")) or "")
+    mp: Dict[bytes, str] = {}
+    if base == "/WinAnsiEncoding":
+        for b in range(32, 256):
+            ch = bytes([b]).decode("cp1252", errors="replace")
+            if ch != "\ufffd":
+                mp[bytes([b])] = ch
+    elif base == "/MacRomanEncoding":
+        for b in range(32, 256):
+            mp[bytes([b])] = bytes([b]).decode("mac_roman", errors="replace")
+    else:
+        for b in range(32, 127):
+            mp[bytes([b])] = chr(b)
+
+    diffs = doc.resolve(enc.get("/Differences"))
+    if isinstance(diffs, list):
+        cur_code = 0
+        for item in diffs:
+            if isinstance(item, int) and not isinstance(item, bool):
+                cur_code = item
+            elif isinstance(item, str):
+                if 0 <= cur_code <= 255:
+                    ch = _pdf_glyph_name_to_unicode(item)
+                    if ch is not None:
+                        mp[bytes([cur_code])] = ch
+                cur_code += 1
+
+    return mp, (base == "/WinAnsiEncoding")
+
+
+def _decode_pdf_text_bytes(
+    raw: bytes,
+    cmap: Optional[Dict[bytes, str]],
+    *,
+    allow_high_fallback: bool = True,
+) -> str:
+    if cmap is not None:
         out: List[str] = []
         i = 0
         key_lens = sorted({len(k) for k in cmap}, reverse=True)
@@ -818,7 +1065,7 @@ def _decode_pdf_text_bytes(raw: bytes, cmap: Optional[Dict[bytes, str]]) -> str:
                 b = raw[i]
                 if 32 <= b <= 126:
                     out.append(chr(b))
-                elif b >= 160:
+                elif allow_high_fallback and b >= 160:
                     out.append(bytes([b]).decode("cp1252", errors="replace"))
                 i += 1
         return "".join(out)
@@ -973,6 +1220,7 @@ def _extract_content_text_and_media(
     # Check direct /XObject resources
     xobjs = doc.resolve(resources.get("/XObject"))
     font_cmaps: Dict[str, Dict[bytes, str]] = {}
+    font_high_fallback: Dict[str, bool] = {}
     fonts_dict = doc.resolve(resources.get("/Font"))
     if isinstance(fonts_dict, dict):
         for fname, fref in fonts_dict.items():
@@ -983,8 +1231,13 @@ def _extract_content_text_and_media(
                     cmap_raw, cmap_err = _decode_pdf_stream(tu)
                     if cmap_raw:
                         font_cmaps[fname] = _parse_tounicode_cmap(cmap_raw)
+                        font_high_fallback[fname] = True
                     elif cmap_err:
                         warnings.append(f"Font {fname} ToUnicode stream decode failed: {cmap_err}")
+                if fname not in font_cmaps:
+                    enc_parsed = _parse_font_encoding_cmap(doc, fobj)
+                    if enc_parsed is not None:
+                        font_cmaps[fname], font_high_fallback[fname] = enc_parsed
 
     if isinstance(xobjs, dict):
         for _xname, xref in xobjs.items():
@@ -1177,7 +1430,8 @@ def _extract_content_text_and_media(
             operands.clear()
         elif tok == "Tj" and operands and isinstance(operands[-1], bytes):
             cmap = font_cmaps.get(active_font or "")
-            _emit_segment(_decode_pdf_text_bytes(operands[-1], cmap))
+            allow_fb = font_high_fallback.get(active_font or "", True)
+            _emit_segment(_decode_pdf_text_bytes(operands[-1], cmap, allow_high_fallback=allow_fb))
             operands.clear()
         elif tok == "'" and operands and isinstance(operands[-1], bytes):
             dy = -leading
@@ -1185,7 +1439,8 @@ def _extract_content_text_and_media(
             lm[5] += lm[3] * dy
             tm = list(lm)
             cmap = font_cmaps.get(active_font or "")
-            _emit_segment(_decode_pdf_text_bytes(operands[-1], cmap), force_newline=True)
+            allow_fb = font_high_fallback.get(active_font or "", True)
+            _emit_segment(_decode_pdf_text_bytes(operands[-1], cmap, allow_high_fallback=allow_fb), force_newline=True)
             operands.clear()
         elif tok == '"' and len(operands) >= 3 and isinstance(operands[-1], bytes):
             dy = -leading
@@ -1193,15 +1448,17 @@ def _extract_content_text_and_media(
             lm[5] += lm[3] * dy
             tm = list(lm)
             cmap = font_cmaps.get(active_font or "")
-            _emit_segment(_decode_pdf_text_bytes(operands[-1], cmap), force_newline=True)
+            allow_fb = font_high_fallback.get(active_font or "", True)
+            _emit_segment(_decode_pdf_text_bytes(operands[-1], cmap, allow_high_fallback=allow_fb), force_newline=True)
             operands.clear()
         elif tok == "TJ" and operands and isinstance(operands[-1], list):
             cmap = font_cmaps.get(active_font or "")
+            allow_fb = font_high_fallback.get(active_font or "", True)
             # Concatenate string pieces + kerning gaps cleanly on the same text segment.
             buf_parts: List[str] = []
             for item in operands[-1]:
                 if isinstance(item, bytes):
-                    buf_parts.append(_decode_pdf_text_bytes(item, cmap))
+                    buf_parts.append(_decode_pdf_text_bytes(item, cmap, allow_high_fallback=allow_fb))
                 elif isinstance(item, (int, float)) and float(item) <= -180.0:
                     if buf_parts and not buf_parts[-1].endswith((" ", "\n")):
                         buf_parts.append(" ")

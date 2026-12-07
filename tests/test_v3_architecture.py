@@ -283,14 +283,17 @@ class TestV3ArchitectureRules(unittest.TestCase):
     def test_06_prompt_version_v3_and_check_prompt_build(self):
         from review_component.prompts import get_system_prompt
 
-        self.assertEqual(PROMPT_VERSION, "v3.5")
-        case = {"case_id": "V3_PR", "request": {"text": "Review."}, "context": {"today": "2026-11-24"}, "documents": [{"id": "doc1", "text": "Clause 1."}]}
+        self.assertEqual(PROMPT_VERSION, "v3.6")
+        case = {"case_id": "V3_PR", "request": {"text": "Review."}, "context": {"today": "2026-11-24"}, "documents": [{"id": "doc1", "format": "pdf", "pages": 2, "unread_pages": [], "text": "Clause 1. " + ("x " * 700) + "Signed by Judge."}]}
         sys_p = get_system_prompt(include_section_analysis=False)
         self.assertNotIn("section_analysis", sys_p)
         up = build_user_prompt(case)
         self.assertIn('"today":"2026-11-24"', up)
         cp = build_check_prompt(case, {"review_kind": "full", "side": {"how": "not_needed"}, "findings": []}, [], fetched_evidence="", calc_records=[])
         self.assertIn('"candidates"', cp)
+        self.assertIn('"tail"', cp)
+        self.assertIn('"unread_pages"', cp)
+        self.assertIn("Signed by Judge.", cp)
 
     def test_07_localized_doc_id_resolution_when_model_outputs_composite_doc_id(self):
         case = {
@@ -348,6 +351,76 @@ class TestV3ArchitectureRules(unittest.TestCase):
         self.assertEqual(validate(case, out, tracker.handles_seen), [])
         self.assertIn(f"[cite:{jh}]", out["findings"][0]["problem"])
         self.assertNotIn("[unverified:", out["findings"][0]["problem"])
+
+    def test_09_pass2_resets_assumed_side_and_stale_not_fit_on_decided_judgment(self):
+        # Simulate Pass-1 emitting a fake missing-pages finding + assumed side + not_fit on a complete HC order,
+        # and Pass-2 seeing `tail` & `unread_pages` cleanly dropping it and restoring neutral side + fit_to_use.
+        filler = ("Paragraph body discussion. " * 60) + "\n"
+        j_case = {
+            "case_id": "V36_JUDGMENT_RESET",
+            "request": {"text": "Review this uploaded court judgment carefully.", "via": "typed"},
+            "context": {"reply_language": "english"},
+            "documents": [
+                {
+                    "id": "doc1",
+                    "name": "hc_order.pdf",
+                    "format": "pdf",
+                    "pages": 2,
+                    "unread_pages": [],
+                    "text": (
+                        "=== Page 1 ===\nIN THE HIGH COURT OF DELHI\nPage 1 of 213\n"
+                        + filler
+                        + "=== Page 2 ===\n65. The petition stands disposed of. JUDGE SIGNATURE /2"
+                    ),
+                }
+            ],
+        }
+        p1 = {
+            "review_kind": "full",
+            "language": "english",
+            "verdict": "not_fit",
+            "summary": "Judgment appears truncated at page 2 of 213.",
+            "side": {"reviewed_for": "Appellant", "how": "assumed", "other_side": "State", "reason": "Caption."},
+            "coverage": [],
+            "findings": [
+                {
+                    "rank": 1,
+                    "severity": "critical",
+                    "document": "doc1",
+                    "page": 1,
+                    "quote": "IN THE HIGH COURT OF DELHI Page 1 of 213",
+                    "problem": "Missing pages 3 to 213.",
+                    "why_it_matters": "Cannot read order.",
+                    "fix": "Obtain complete copy.",
+                    "fix_type": "action",
+                    "authorities": [],
+                }
+            ],
+            "handoff": None,
+        }
+        p2 = {
+            "side": {"reviewed_for": None, "how": "not_needed", "other_side": None, "reason": "Decided HC order reviewed neutrally."},
+            "review_kind": None,
+            "verdict": "fit_to_use",
+            "summary": "Complete signed High Court order disposing of the petition; no substantive defects.",
+            "actions": [{"idx": 0, "op": "drop", "reason": "Reflowed portal pagination; tail shows full disposition."}],
+        }
+        seen_prompts = []
+
+        def _cap(msgs, **kw):
+            seen_prompts.append(msgs[-1]["content"])
+            return _ai_resp(p1 if len(seen_prompts) == 1 else p2)
+
+        prov = MockAIProvider([_cap, _cap], model_id="mock/legal-reviewer-v1")
+        tel: dict = {}
+        out = review(j_case, self.lookups, ai_provider=prov, mode="hybrid", model_id="mock/legal-reviewer-v1", telemetry_out=tel)
+        self.assertEqual(validate(j_case, out, set(tel["handles_seen"])), [])
+        self.assertEqual(out["findings"], [])
+        self.assertEqual(out["side"]["how"], "not_needed")
+        self.assertIsNone(out["side"]["reviewed_for"])
+        self.assertEqual(out["verdict"], "fit_to_use")
+        self.assertIn("JUDGE SIGNATURE", seen_prompts[1])
+        self.assertIn('"unread_pages":[]', seen_prompts[1])
 
 
 if __name__ == "__main__":

@@ -736,7 +736,7 @@ def review(
 
         should_run_pass2 = (
             p1_kind not in ("could_not_review", "not_a_review")
-            and (len(preverified_cands) > 0 or p1_side_how == "not_needed")
+            and (len(preverified_cands) > 0 or p1_side_how in ("not_needed", "assumed"))
             and (155.0 - (time.time() - t0)) > 18.0
         )
 

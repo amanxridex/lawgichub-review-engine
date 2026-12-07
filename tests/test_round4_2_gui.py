@@ -343,6 +343,48 @@ class TestRound42IngestionAndGui(unittest.TestCase):
                 self.assertEqual(res["ocr_failures"], [])
                 self.assertIn(expected_line, res["document"]["text"])
 
+    def test_02c_pdf_custom_differences_encoding_avoids_fake_euro_and_maps_glyphs(self):
+        """Regression test: custom /Differences fonts must decode AGL glyph names without decoding unmapped 0x80 as Euro."""
+        raw_stream = (
+            b"BT /F8 11 Tf 50 750 Td 14 TL\n"
+            b"(Salary of \\2002,60,000/-, cr\\201che & Cr\\202che, \\203 98) Tj\n"
+            b"ET\n"
+        )
+        comp = zlib.compress(raw_stream)
+        objs = [
+            b"<< /Type /Catalog /Pages 2 0 R >>",
+            b"<< /Type /Pages /Count 1 /Kids [ 5 0 R ] >>",
+            b"<< /Type /Encoding /Differences [32 /space 129 /egrave /eacute /section] >>",
+            b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding 3 0 R >>",
+            b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] "
+            b"/Resources << /Font << /F8 4 0 R >> >> /Contents 6 0 R >>",
+            f"<< /Filter /FlateDecode /Length {len(comp)} >>\nstream\n".encode("ascii") + comp + b"\nendstream",
+        ]
+        out = bytearray(b"%PDF-1.4\n")
+        offsets = [0]
+        for idx, body in enumerate(objs, start=1):
+            offsets.append(len(out))
+            out.extend(f"{idx} 0 obj\n".encode("ascii"))
+            out.extend(body)
+            out.extend(b"\nendobj\n")
+        xref_pos = len(out)
+        out.extend(f"xref\n0 {len(objs) + 1}\n0000000000 65535 f \n".encode("ascii"))
+        for off in offsets[1:]:
+            out.extend(f"{off:010d} 00000 n \n".encode("ascii"))
+        out.extend(
+            f"trailer\n<< /Size {len(objs) + 1} /Root 1 0 R >>\nstartxref\n{xref_pos}\n%%EOF\n".encode("ascii")
+        )
+
+        res = ingest_uploaded_file("portal_differences.pdf", bytes(out))
+        self.assertEqual(res["parsing_status"], "parsed")
+        txt = res["document"]["text"]
+        self.assertNotIn("€", txt)
+        self.assertNotIn("\ufffd", txt)
+        self.assertIn("2,60,000/-", txt)
+        self.assertIn("crèche", txt)
+        self.assertIn("Créche", txt)
+        self.assertIn("§ 98", txt)
+
     def test_03_gui_health_and_static_ui_safety(self):
         with patch.dict(os.environ, {"OPENROUTER_API_KEY": "sk-or-super-secret-do-not-expose"}):
             st, _, raw = self._req("GET", "/api/health")

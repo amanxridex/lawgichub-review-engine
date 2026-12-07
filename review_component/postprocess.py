@@ -293,7 +293,7 @@ def preverify_candidates(
         item["document"] = did
         item["quote"] = repaired
         item["page"] = page
-        item["_context_window"] = extract_quote_context(doc_text, repaired, window=450)
+        item["_context_window"] = extract_quote_context(doc_text, repaired, window=750)
         verified.append(item)
 
     return verified, suppressed

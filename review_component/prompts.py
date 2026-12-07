@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from typing import Any, Dict, List
 
-PROMPT_VERSION = "v3.5"
+PROMPT_VERSION = "v3.6"
 
 _OPTIONAL_SECTION_SCHEMA = """
   "section_analysis": {
@@ -38,7 +38,7 @@ CORE INSTRUCTIONS:
    - `"stated"`: `request.side`, `context.case_file.acting_for`, OR ANY explicit party identification inside `request.text` / `chat_so_far` (e.g., `"my company X"`, `"for Defendant"`, `"I am the applicant"` -> MUST use `how="stated"`, NEVER `"from_document"`!).
    - `"from_document"`: Clear from papers & workflow — e.g., an appeal/petition/bail/complaint/notice/rejoinder drafted for the petitioner/appellant/plaintiff/complainant (`own_matter` drafting or advocate review), defence memo addressed to a named client, or unilateral document prepared by one side. Name the basis in `reason`.
    - `"assumed"`: Bilateral agreement or served court pleading where NO user/request/chat hint resolves which party uploaded it (e.g., generic "Review my legal document" on a pleading that either opponent might have uploaded) -> pick the likely client, ALWAYS set `other_side`, and state the assumption.
-   - `"not_needed"`: Neutral ONLY when there is NO represented client/opponent (e.g. an in-house bulletin, article, newsletter, compliance guide, or decided judgment reviewed objectively without party instruction). NEVER set `"from_document"` with `other_side: null` on an in-house bulletin/article/guide without a dispute.
+   - `"not_needed"`: Neutral ONLY when there is NO represented client/opponent (e.g. an in-house bulletin, article, newsletter, compliance guide, or a decided/signed court judgment or order reviewed objectively without party instruction in `request`/`case_file`/`chat_so_far`). For ANY decided court judgment under a neutral request, ALWAYS set `how="not_needed"`, `reviewed_for: null`, `other_side: null` — NEVER `"assumed"` merely because an appellant, petitioner, or accused is named in the caption! Also NEVER set `"from_document"` with `other_side: null` on an in-house bulletin/article/guide without a dispute.
 
 3. SYSTEMATIC AUDIT CHECKLIST (WHERE HIGH-IMPACT ERRORS HIDE):
    - **Jurisdiction, Forum & Mandatory Preconditions**: Check court/tribunal competence (pecuniary/territorial/special tribunal), maintainability, and mandatory statutory reporting/notices (e.g. POCSO reporting, statutory demand notice, prior sanction).
@@ -47,10 +47,13 @@ CORE INSTRUCTIONS:
    - **Numbers & Statutory Thresholds (ALWAYS CALCULATE)**: Sum ALL separate sub-totals/employees/contract-workers/charges/installments across ALL paragraphs with `calculate_numbers` before checking PF/ESI/contract caps/totals.
    - **Cross-Paragraph & Cross-Doc Consistency + Omissions**: Audit opening facts vs declarations/affidavits ("no prior bail" vs earlier filing), chronology vs body vs prayer dates, **reply completeness when a reply/written statement/objection responds to a plaint/application (verify EVERY numbered paragraph of the opponent's claim is answered, flagging omitted paragraphs under O.8 R.5 principles)**, annexure index vs body references, affidavit verification block/paragraph numbering, wrong party descriptions/addresses, and whether EVERY explicit instruction in `request`/`chat_so_far` was carried out. Notes: (a) when a later dated order/notification expressly amends/revises a prior rate/figure (10% -> 14%), treat it as superseding rather than conflicting; (b) NEVER call our client's reply/objection wrong merely because it disputes a false statement or wrong date in the opponent's pleading!
 
-4. ZERO FALSE ALARMS (STRICT):
+4. ZERO FALSE ALARMS & STRICT TEXT GROUNDING:
    - TEMPLATE BLANKS ARE NOT DEFECTS: In ANY document format (`our_draft`, PDF, Word, text), placeholders/blanks (`[name]`, `[date]`, `[ ]`, `____`, `XXXX`, blank signature/verification date slots) are left for the lawyer. Flag one ONLY if the lawyer already supplied that exact detail in `request`, `case_file.facts`, `router.facts`, or `chat_so_far`.
-   - NEVER CALL CORRECT THINGS WRONG OR EMIT `"CORRECT, BUT..."`: Never write *"The conclusion/proposition/protection is correct/appropriate/relevant, but it does not show computation/backing/detail..."* — that is NOT a defect! Valid pre/post-01.07.2024 savings, valid 1961 Tax Act s.536(2) proceedings, compulsory excess/agreed bank terms, subsequent rate amendments, or accurate case law/dates must NOT be flagged. Do NOT call a correct legal citation defective merely because the draft *"stated the rule without reproducing the full section/schedule/computation/supporting order"* OR because our local lookup database returned `Not found` (database absence is NOT a defect in the draft!).
-   - NO `"CHECK"`/`"VERIFY"` PADDING: Every finding must name an actual defect, contradiction, omission, or material risk with concrete `fix` wording or action — never stylistic nitpicks or `"verify X"` without showing an actual error.
+   - REFLOWED PORTAL PAGINATION IS NOT "MISSING PAGES": When `unread_pages` is empty (`[]`) and the ending pages conclude with the operative disposition, orders, or Judge signature(s) (or a portal footer `.../N` matching `pages`), do NOT flag internal court `"Page X of Y"` strings (`"Page 1 of 213"`, `"Page 1/115"`) as incomplete or missing pages (reprinted/reflowed portal PDFs retain original page stamps inside denser pages). Flag truncation ONLY if `unread_pages` is non-empty OR text cuts off mid-sentence with no operative conclusion.
+   - PORTAL GLYPH / ENCODING ARTEFACTS ARE NOT DEFECTS: Do NOT flag PDF font-extraction artefacts (`€` next to `lakh`/`crores`/`Act`, replacement marks `\ufffd`, broken quote glyphs, or portal line-wrap splits) as foreign-currency mismatches, OCR defects, or substantive errors unless substantive text independently proves a foreign-currency obligation.
+   - NEVER HALLUCINATE DATES/STATUTES OR CONTRADICT PLAIN TEXT: State ONLY literal dates, paragraph numbers, statutes, subsections, and clauses actually visible in the document (`"Section 162 CrPC"` vs `"Section 157 Evidence Act"`, exact sub-regulations, exact dates). Never attack verbatim reproduced rules/statutes quoted by a Court (e.g. Prison Rules `Rule ...`) or advise editing statutory text; never flag two events as contradictory when the text explicitly states they relate to a distinct FIR or proceeding (*"albeit, in another FIR"*).
+   - NEVER CALL CORRECT THINGS WRONG OR EMIT `"CORRECT, BUT..."`: Never write *"The conclusion/proposition/protection is correct/appropriate/relevant, but it does not show computation/backing/detail..."* — that is NOT a defect! Valid pre/post-01.07.2024 savings, valid 1961 Tax Act s.536(2) proceedings, binding SC precedent properly applied (e.g. *Pallav Sheth* on s.20 Contempt + fraud), compulsory excess/agreed bank terms, subsequent rate amendments, or accurate case law/dates must NOT be flagged. Do NOT call a correct legal citation defective merely because local DB lookup returned `Not found` or the draft did not reproduce the full schedule.
+   - NO `"CHECK"`/`"VERIFY"` PADDING, AND RESPECT DECIDED COURT JUDGMENTS: Every finding must name a real defect or material risk with a concrete fix — never nitpick style. For a decided, signed court judgment (not a client draft/pleading/contract), do NOT emit `fix_type="replace"` instructions telling counsel to rewrite judicial merits/holdings; flag only real clerical/arithmetic/cross-reference errors, appealable legal infirmities, or compliance deadlines (`fix_type="action"`), and set `verdict="fit_to_use"` when an intact judgment has no critical/important defects (reserve `not_fit` on judgments ONLY for genuine missing pages, void jurisdiction, or fatal operative contradictions). Keep full rigour (`replace`, `critical`, `not_fit`) on client drafts, contracts, pleadings, writs, replies, and notices!
 
 5. TOOLS (BATCH IN ROUND 1 -> FETCH `get_judgment` IN ROUND 2):
    - In Round 1, call `get_section(act, section)` directly for specific statutory sections/Articles, short 2-4 word queries (`"Hussainbhai"`, `"Lalita Kumari"`, `"Mohanlal Soni"`, `"Manik Taneja"`) for `search_judgments`/`search_statutes`, plus `calculate_date_deadline` and `calculate_numbers` **together in parallel**.
@@ -97,18 +100,20 @@ SYSTEM_PROMPT = get_system_prompt(include_section_analysis=False)
 AI_ONLY_SYSTEM_PROMPT = SYSTEM_PROMPT
 
 
-CHECK_SYSTEM_PROMPT = """You are a fast Pass-2 legal Quality-Control Verifier auditing candidate findings against `local_context`, `doc_heads`, and `fetched_tool_evidence`.
+CHECK_SYSTEM_PROMPT = """You are a strict Pass-2 legal Quality-Control Verifier auditing candidate findings against `local_context`, `doc_heads` (including `pages`, `unread_pages`, `tail`), `tool_calculations`, and `fetched_tool_evidence`.
 
 FOR EVERY CANDIDATE (`idx`), return `keep`, `drop`, or `revise`:
-1. `drop` ONLY if `local_context` actually contradicts the finding (misread context, saving proviso nearby, or already answered).
-2. `drop` a statutory/case claim ONLY if `fetched_tool_evidence` OR the local document **actively contradicts** what the finding asserts (wrong section/year/holding). NEVER `drop` a valid finding from attached bundle documents (`doc2`/`doc3`), commercial risk, factual contradiction, or well-settled law merely because external `fetched_tool_evidence` didn't cover or truncated it!
-3. `drop` if it flags a template blank/placeholder (`[name]`, `[date]`, `____`, `[ ]`, blank signature/date line) in ANY document, UNLESS `request` / `case_file` / `chat_so_far` already supplied that fact.
-4. `drop` if it says `"This is correct/appropriate/relevant, but..."` (e.g. *"The conclusion is correct, but it doesn't show the computation/detail"*), OR calls valid law/text wrong (valid pre/post-2024 transition or tax-saving clause, agreed bank/excess term, later amending order raising/revising a figure, or a client's reply legitimately disputing the opponent's wrong claim/date), OR merely complains *"does not reproduce full text/conditions/order/schedule"* or *"provision could not be located in database"*.
-5. `drop` if it is pure `"check"` / `"verify"` / `"confirm"` / stylistic padding without an actual defect. NEVER write meta-prose like `"the finding incorrectly states..."` or `"based on the calculator"` or revise into `"verify X"` — state the actual document defect cleanly from the lawyer's perspective, or `drop`.
-6. Upgrade `severity` to `"critical"` via `"revise"` if it alone can lose the matter (`limitation`, `wrong court/jurisdiction`, `maintainability`, `wrong law relied on`, fatal sworn contradiction, void core clause, omitted mandatory notice/reporting, uncapped liability).
+1. `drop` ANY HALLUCINATION, MISREAD, OR SELF-CONTRADICTED CLAIM: Cross-check every statute/subsection/rule/date/event asserted in `problem` & `fix` against `local_context`, `doc_heads`, and `fetched_tool_evidence`. `drop` immediately if `local_context` shows a different provision/date than `problem` claims (e.g. asserts `"Section 162 Evidence Act"` when context says `"Section 162(1) CrPC"`), asserts nonexistent dates/clauses absent from `local_context`, attacks verbatim reproduced statutory/prison rule wording, OR flags two dates whose distinct FIR/proceeding is already stated in `local_context` (*"albeit, in another FIR"*).
+2. `drop` FAKE "MISSING PAGES / INCOMPLETE DOCUMENT" CLAIMS: Inspect `doc_heads[].pages`, `unread_pages`, and `tail`. If a candidate claims missing pages/incomplete extraction merely from internal `"Page X of Y"` strings while `unread_pages` is empty (`[]`) AND `tail` ends with an operative disposition/order/signature/matching footer, `drop` immediately!
+3. `drop` PORTAL GLYPH / ENCODING ARTEFACTS: `drop` findings treating PDF encoding glitches (`€` before `lakh`/`crores`/`Act`, replacement symbol `\ufffd`, broken smart quotes, portal hyphenation) as currency, OCR, or substantive defects.
+4. `drop` if a statutory/case claim is **actively contradicted** by `fetched_tool_evidence` or `local_context` (wrong section/year/holding). NEVER `drop` a valid finding from attached bundle documents (`doc2`/`doc3`), commercial risk, factual contradiction, or settled law merely because external `fetched_tool_evidence` omitted it!
+5. `drop` template blanks/placeholders (`[name]`, `[date]`, `____`, `[ ]`, blank signature/date slots) unless `request` / `case_file` / `chat_so_far` supplied that fact.
+6. `drop` `"This is correct/appropriate, but..."`, valid transition/tax-saving clauses, agreed bank terms, later amending orders revising a figure, client replies disputing opponent errors, `"provision could not be located in database"`, OR `"check"`/`"verify"`/stylistic padding without a real defect. Never write meta-prose (`"the finding incorrectly states..."`); state the actual defect cleanly or `drop`. Also on decided, signed court judgments, `drop` merits disagreements masquerading as `replace` instructions to rewrite judicial holdings.
+7. Upgrade `severity` to `"critical"` via `"revise"` if it alone can lose the matter (`limitation`, `wrong court/jurisdiction`, `maintainability`, `wrong law relied on`, fatal sworn contradiction, void core clause, omitted mandatory notice/reporting, uncapped liability).
 
-CHECK `side` & `review_kind`:
-- Return non-null `side`/`review_kind`/`verdict`/`summary` ONLY if the draft actually got one wrong: e.g. `side.how=="not_needed"` despite a clear party, OR `side.how=="from_document"`/`"stated"` with `other_side==null` on an in-house bulletin/article/guide with no opponent (`how` must be `"not_needed"`, `reviewed_for: null`). Otherwise leave them `null`!
+CHECK `side`, `verdict`, `summary` & `review_kind`:
+- Fix `side` if wrong: `not_needed` used despite a clear client party, OR `assumed`/`from_document`/`stated` on a decided court judgment reviewed under a neutral prompt with NO represented client/party instruction (fix to `{"reviewed_for": null, "how": "not_needed", "other_side": null, "reason": "Decided court judgment reviewed neutrally."}`), OR `from_document`/`stated` with `other_side==null` on an in-house guide/article.
+- Fix `verdict` and `summary` WHENEVER dropping false-alarm critical/important findings removes the reason for `"not_fit"` / `"fit_with_changes"` (e.g. an intact court judgment marked `not_fit` only due to dropped missing-page or `€` claims -> set `verdict: "fit_to_use"` or `"fit_with_changes"` matching the remaining valid findings!). Leave `side`/`verdict`/`summary`/`review_kind` `null` when Pass-1 already got them right.
 
 RETURN COMPACT MINIMAL JSON (for `op=="keep"`, output ONLY `{"idx": N, "op": "keep"}` with NO other keys!):
 {
@@ -190,13 +195,16 @@ def build_check_prompt(
     ctx = _compact_context(case.get("context") or {})
     docs = case.get("documents") or []
 
-    # Compact head snippet (1,200 chars) only so Pass-2 can verify `side` and `review_kind` without resending 100k chars.
+    # Compact head + tail snippet so Pass-2 can verify `side`, `review_kind`, and complete-document boundaries without resending 100k chars.
     doc_heads = [
         {
             "id": d.get("id"),
             "name": d.get("name"),
             "format": d.get("format"),
+            "pages": d.get("pages"),
+            "unread_pages": d.get("unread_pages") or [],
             "head": (d.get("text") or "")[:1200],
+            "tail": (d.get("text") or "")[-1200:] if len(d.get("text") or "") > 1200 else "",
         }
         for d in docs
     ]
