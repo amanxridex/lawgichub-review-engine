@@ -1,0 +1,2030 @@
+{
+ "file_id": "P10",
+ "file_kind": "pleading",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "Deputy Director, Directorate of Enforcement, Ranchi Zonal Office",
+   "accept": [
+    "Directorate of Enforcement",
+    "Deputy Director"
+   ],
+   "about": "Complainant; recorded the reasons to believe and issued the provisional attachment order",
+   "pages": [
+    1,
+    32
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "Anita Srivastava",
+   "accept": [],
+   "about": "Defendant No. 9; wife of Ravi Ranjan, daughter of Arun Sinha, of Babugaon, Hazaribagh; purchaser of 6 decimals; filed the reply",
+   "pages": [
+    1,
+    18
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "Santosh Kumar @ Santosh Singh",
+   "accept": [
+    "Santosh Kumar"
+   ],
+   "about": "Defendant No. 1; principal accused who grabbed the land and controlled the sale money",
+   "pages": [
+    1,
+    11
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "Sunita Devi",
+   "accept": [
+    "Sunita Devi, wife of Naresh Sao"
+   ],
+   "about": "Vendor in Defendant No. 9's sale deed; wife of Naresh Sao of Okni; front person posing as a descendant",
+   "pages": [
+    10,
+    15,
+    18,
+    19
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "Brajesh Nath C. Pandey",
+   "accept": [],
+   "about": "Then Circle Officer, Katkamdag; created the fake Jamabandi for a cash bribe",
+   "pages": [
+    11,
+    13,
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k6",
+   "kind": "party",
+   "normalised": "Ajay Kumar Paswan",
+   "accept": [],
+   "about": "Successor Circle Officer; deleted, recreated and enlarged Jamabandis; deleted records during the search",
+   "pages": [
+    11,
+    12,
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k7",
+   "kind": "party",
+   "normalised": "Lakhan Sao",
+   "accept": [
+    "Lakhan Sao, son of Bhola Teli"
+   ],
+   "about": "Fictitious original owner of the 36.74982-acre parcel (Nilami Case 63/1937-38)",
+   "pages": [
+    13
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k8",
+   "kind": "party",
+   "normalised": "Dinesh Sao",
+   "accept": [],
+   "about": "Purported descendant of Lakhan Sao; agreement with Ankurdeep Developers",
+   "pages": [
+    14,
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k9",
+   "kind": "party",
+   "normalised": "Mukesh Kumar Sao",
+   "accept": [],
+   "about": "Dinesh Sao's son; roadside mechanic posing as descendant; HDFC account in his name used by Santosh Kumar",
+   "pages": [
+    14,
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k10",
+   "kind": "party",
+   "normalised": "Ramdhani Sao",
+   "accept": [
+    "Ramdhani Sao, son of Gaurinath Sao"
+   ],
+   "about": "Fictitious owner of the 12.18-acre parcel",
+   "pages": [
+    13,
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k11",
+   "kind": "party",
+   "normalised": "Fagu Sao",
+   "accept": [
+    "Fagu Sao, son of Somra Sao"
+   ],
+   "about": "Fictitious owner of the 14.9-acre parcel",
+   "pages": [
+    13,
+    15,
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k12",
+   "kind": "party",
+   "normalised": "Ankurdeep Developers",
+   "accept": [],
+   "about": "Proprietorship concern of Santosh Kumar",
+   "pages": [
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k13",
+   "kind": "party",
+   "normalised": "Prem Kujur",
+   "accept": [],
+   "about": "Owner of 41.60 decimals attached as property equivalent in value",
+   "pages": [
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k14",
+   "kind": "party",
+   "normalised": "Pankaj Kumar Mishra",
+   "accept": [],
+   "about": "Co-accused in FIR 287/2021",
+   "pages": [
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k15",
+   "kind": "party",
+   "normalised": "Sajid Qureshi",
+   "accept": [],
+   "about": "Co-accused in FIR 287/2021",
+   "pages": [
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k16",
+   "kind": "party",
+   "normalised": "Sabita Oraon",
+   "accept": [],
+   "about": "Person cheated in FIR 287/2021",
+   "pages": [
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k17",
+   "kind": "party",
+   "normalised": "Ranjit Toppo",
+   "accept": [],
+   "about": "Revenue Sub Inspector whose statement says the entries were made on the Circle Officer's directions",
+   "pages": [
+    14
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k18",
+   "kind": "party",
+   "normalised": "Alok Pathak",
+   "accept": [],
+   "about": "Former District Sub Registrar whose statement corroborates the bribe",
+   "pages": [
+    14
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k19",
+   "kind": "party",
+   "normalised": "Ritesh Kumar Keshri",
+   "accept": [],
+   "about": "Santosh Kumar's data entry operator",
+   "pages": [
+    14
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k20",
+   "kind": "party",
+   "normalised": "Raju Lal Mehta @ Raju Kesari",
+   "accept": [
+    "Raju Lal Mehta"
+   ],
+   "about": "Known forger who had the online page from Santosh Kumar",
+   "pages": [
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k21",
+   "kind": "party",
+   "normalised": "Vivek Anand",
+   "accept": [
+    "विवेक आनंद"
+   ],
+   "about": "Deputy Director who signed the rejoinder",
+   "pages": [
+    32
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k22",
+   "kind": "party",
+   "normalised": "Hiravan Jewellers and Pearls",
+   "accept": [
+    "M/s Hiravan Jewellers and Pearls"
+   ],
+   "about": "Defendant No. 9's business (trade licence, Annexure R-1)",
+   "pages": [
+    21
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k23",
+   "kind": "event",
+   "normalised": "2025-12-04",
+   "accept": [],
+   "about": "Date of the rejoinder",
+   "pages": [
+    32
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k24",
+   "kind": "event",
+   "normalised": "2025-11-29",
+   "accept": [],
+   "about": "Defendant No. 9's reply",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k25",
+   "kind": "event",
+   "normalised": "2025-09-24",
+   "accept": [],
+   "about": "Show cause notice by the Adjudicating Authority under Section 8(1)",
+   "pages": [
+    1,
+    22,
+    30
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k26",
+   "kind": "event",
+   "normalised": "2025-09-23",
+   "accept": [],
+   "about": "Adjudicating Authority recorded its reasons under Section 8(1)",
+   "pages": [
+    2,
+    3
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k27",
+   "kind": "event",
+   "normalised": "2025-07-23",
+   "accept": [],
+   "about": "Provisional Attachment Order No. 09/2025",
+   "pages": [
+    1,
+    2,
+    31
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k28",
+   "kind": "event",
+   "normalised": "2023-07-17",
+   "accept": [],
+   "about": "ECIR/RNZO/22/2023 recorded",
+   "pages": [
+    1,
+    12,
+    21
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k29",
+   "kind": "event",
+   "normalised": "2021-12-25",
+   "accept": [],
+   "about": "FIR 287/2021 registered at Lohsinghna Police Station",
+   "pages": [
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k30",
+   "kind": "event",
+   "normalised": "2023-07-07",
+   "accept": [],
+   "about": "FIR 152/2023 registered at Katkamdag Police Station under the Arms Act",
+   "pages": [
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k31",
+   "kind": "event",
+   "normalised": "2023-07-07",
+   "accept": [],
+   "about": "Searches under Section 17 at Santosh Kumar's premises; cash and ammunition seized; Circle Officer deleted and modified Jamabandis the same day",
+   "pages": [
+    12,
+    15,
+    17,
+    21
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k32",
+   "kind": "event",
+   "normalised": "2024-04-03",
+   "accept": [],
+   "about": "FIR 0071/2024 at Katkamdag Police Station about the fraudulent acquisition of the land at Mauja Banadag",
+   "pages": [
+    5,
+    12,
+    23,
+    27
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k33",
+   "kind": "event",
+   "normalised": "2025-03-31",
+   "accept": [],
+   "about": "Approval communicated for merging ECIR/RNZO/04/2024 with the present ECIR",
+   "pages": [
+    12
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k34",
+   "kind": "event",
+   "normalised": "2023-07-27",
+   "accept": [],
+   "about": "Survey under Section 16 with National Informatics Centre officials",
+   "pages": [
+    13
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k35",
+   "kind": "event",
+   "normalised": "2020-12-03",
+   "accept": [],
+   "about": "Circle Officer overwrote the register and created the fake Jamabandi in the name of Lakhan Sao",
+   "pages": [
+    13,
+    15,
+    20
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k36",
+   "kind": "event",
+   "normalised": "2023-01-02",
+   "accept": [],
+   "about": "Successor Circle Officer deleted the Lakhan Sao Jamabandi",
+   "pages": [
+    14,
+    20,
+    24
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k37",
+   "kind": "event",
+   "normalised": "2023-01-06",
+   "accept": [],
+   "about": "Jamabandi recreated for 1.87 acres",
+   "pages": [
+    14,
+    20,
+    24
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k38",
+   "kind": "event",
+   "normalised": "2023-01-07",
+   "accept": [],
+   "about": "Jamabandi enlarged to 16.4891 acres",
+   "pages": [
+    20
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k39",
+   "kind": "event",
+   "normalised": "2023-02-27",
+   "accept": [],
+   "about": "Jamabandi enlarged to 33.21982 acres",
+   "pages": [
+    20
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k40",
+   "kind": "event",
+   "normalised": "2023-02-28",
+   "accept": [],
+   "about": "Jamabandi enlarged to 36.74982 acres, about a month before the Defendant's sale deed",
+   "pages": [
+    14,
+    20,
+    24
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k41",
+   "kind": "event",
+   "normalised": "2020-05-29",
+   "accept": [],
+   "about": "Agreement for Rs 1,50,000 between Dinesh Sao and Ankurdeep Developers",
+   "pages": [
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k42",
+   "kind": "event",
+   "normalised": "2020-12-22",
+   "accept": [],
+   "about": "HDFC account in Mukesh Kumar Sao's name opened, under three weeks after the fake Jamabandi",
+   "pages": [
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k43",
+   "kind": "event",
+   "normalised": "2023-09-14",
+   "accept": [],
+   "about": "Mukesh Kumar Sao's first Section 50 statement (with 15.09.2023)",
+   "pages": [
+    14
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k44",
+   "kind": "event",
+   "normalised": "2022-07-13",
+   "accept": [],
+   "about": "Affidavit falsely projecting Sunita Devi as Fagu Sao's granddaughter",
+   "pages": [
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k45",
+   "kind": "event",
+   "normalised": "2020-12-17",
+   "accept": [],
+   "about": "Register entry for the 12.18-acre parcel modified into Ramdhani Sao's name",
+   "pages": [
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k46",
+   "kind": "event",
+   "normalised": "2023-07-06",
+   "accept": [],
+   "about": "Statement of the forger Raju Lal Mehta",
+   "pages": [
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k47",
+   "kind": "event",
+   "normalised": "2025-06-23",
+   "accept": [],
+   "about": "District Registrar's letter: Sunita Devi presented documents to sell more of the land",
+   "pages": [
+    10,
+    17,
+    19
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k48",
+   "kind": "event",
+   "normalised": "2023-03-31",
+   "accept": [],
+   "about": "Defendant No. 9's Sale Deed No. 1938/1764 registered",
+   "pages": [
+    18,
+    23
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k49",
+   "kind": "event",
+   "normalised": "2022-05-27",
+   "accept": [],
+   "about": "First cash instalment, more than ten months before the sale deed",
+   "pages": [
+    20,
+    21,
+    23,
+    25
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k50",
+   "kind": "event",
+   "normalised": "2022-10-15",
+   "accept": [],
+   "about": "Second cash instalment",
+   "pages": [
+    20
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k51",
+   "kind": "event",
+   "normalised": "2022-11-30",
+   "accept": [],
+   "about": "Third cash instalment",
+   "pages": [
+    20
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k52",
+   "kind": "event",
+   "normalised": "2023-02-09",
+   "accept": [],
+   "about": "Fourth cash instalment (last from bank withdrawals)",
+   "pages": [
+    20,
+    21,
+    25
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k53",
+   "kind": "event",
+   "normalised": "2023-03-27",
+   "accept": [],
+   "about": "Fifth cash instalment, out of cash in hand",
+   "pages": [
+    20
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k54",
+   "kind": "event",
+   "normalised": "2024-02-09",
+   "accept": [],
+   "about": "Municipal trade licence of the Defendant's business issued, after the purchase",
+   "pages": [
+    21,
+    23
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k55",
+   "kind": "event",
+   "normalised": "2024-01-12",
+   "accept": [],
+   "about": "Defendant's revised return for AY 2023-24 filed, after the searches and the ECIR",
+   "pages": [
+    21,
+    24
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k56",
+   "kind": "amount",
+   "normalised": "510000",
+   "accept": [],
+   "about": "Stated sale consideration, said to be paid in cash in five instalments",
+   "pages": [
+    18,
+    20,
+    21,
+    23
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k57",
+   "kind": "amount",
+   "normalised": "494910",
+   "accept": [],
+   "about": "Total income in the Defendant's return for AY 2023-24, less than the consideration",
+   "pages": [
+    21,
+    24
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k58",
+   "kind": "amount",
+   "normalised": "7663500",
+   "accept": [],
+   "about": "Cash seized in the searches",
+   "pages": [
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k59",
+   "kind": "amount",
+   "normalised": "28500000",
+   "accept": [],
+   "about": "Bribe paid in cash in four instalments to the Circle Officer (Rs 2.85 crore)",
+   "pages": [
+    14,
+    20
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k60",
+   "kind": "amount",
+   "normalised": "150000",
+   "accept": [],
+   "about": "Agreement amount between Dinesh Sao and Ankurdeep Developers",
+   "pages": [
+    15
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k61",
+   "kind": "amount",
+   "normalised": "36571497",
+   "accept": [],
+   "about": "Credited into Mukesh Kumar Sao's HDFC account, 22.12.2020 to 24.07.2023",
+   "pages": [
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k62",
+   "kind": "amount",
+   "normalised": "36489607",
+   "accept": [],
+   "about": "Debited from that account in the same period",
+   "pages": [
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k63",
+   "kind": "amount",
+   "normalised": "23684915",
+   "accept": [],
+   "about": "Credited by purchasers into Sunita Devi's HDFC account, 05.08.2022 to 15.05.2023",
+   "pages": [
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k64",
+   "kind": "amount",
+   "normalised": "345075000",
+   "accept": [],
+   "about": "Value of the 36.74982-acre parcel attached",
+   "pages": [
+    17
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k65",
+   "kind": "amount",
+   "normalised": "110475000",
+   "accept": [],
+   "about": "Value of the 12.18-acre parcel attached",
+   "pages": [
+    17
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k66",
+   "kind": "amount",
+   "normalised": "182475000",
+   "accept": [],
+   "about": "Value of the 14.9-acre parcel attached",
+   "pages": [
+    17
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k67",
+   "kind": "amount",
+   "normalised": "4708000",
+   "accept": [],
+   "about": "Value of Prem Kujur's 41.60 decimals attached as equivalent value",
+   "pages": [
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k68",
+   "kind": "amount",
+   "normalised": "642733000",
+   "accept": [],
+   "about": "Total value of the properties attached",
+   "pages": [
+    18
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k69",
+   "kind": "number",
+   "normalised": "OC 437/2025",
+   "accept": [
+    "PMLA/OC/437/DEL/2025"
+   ],
+   "about": "Original Complaint before the Adjudicating Authority",
+   "pages": [
+    1,
+    2
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k70",
+   "kind": "number",
+   "normalised": "PAO 09/2025",
+   "accept": [],
+   "about": "Provisional Attachment Order",
+   "pages": [
+    1,
+    2,
+    31
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k71",
+   "kind": "number",
+   "normalised": "ECIR/RNZO/22/2023",
+   "accept": [],
+   "about": "The ECIR",
+   "pages": [
+    1,
+    12,
+    31
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k72",
+   "kind": "number",
+   "normalised": "ECIR/RNZO/04/2024",
+   "accept": [],
+   "about": "ECIR recorded on FIR 0071/2024, merged with the present ECIR",
+   "pages": [
+    5,
+    12,
+    23
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k73",
+   "kind": "number",
+   "normalised": "FIR 287/2021",
+   "accept": [],
+   "about": "Lohsinghna Police Station, IPC 406/420/467/468/471/34",
+   "pages": [
+    5,
+    11,
+    28
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k74",
+   "kind": "number",
+   "normalised": "FIR 152/2023",
+   "accept": [],
+   "about": "Katkamdag Police Station, Arms Act 25(1-B)",
+   "pages": [
+    5,
+    11,
+    28
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k75",
+   "kind": "number",
+   "normalised": "FIR 0071/2024",
+   "accept": [
+    "FIR 71/2024"
+   ],
+   "about": "Katkamdag Police Station, fraudulent acquisition of the land at Mauja Banadag",
+   "pages": [
+    5,
+    12,
+    23,
+    27,
+    28
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k76",
+   "kind": "number",
+   "normalised": "SALE DEED 1938/1764",
+   "accept": [],
+   "about": "Defendant No. 9's sale deed",
+   "pages": [
+    18,
+    23
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k77",
+   "kind": "number",
+   "normalised": "KHATA 86",
+   "accept": [],
+   "about": "Khata of the Defendant's plot (and of Prem Kujur's land)",
+   "pages": [
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k78",
+   "kind": "number",
+   "normalised": "PLOT 1347",
+   "accept": [
+    "PLOT 1347/PART"
+   ],
+   "about": "Defendant's plot (sub plot 1347/Part)",
+   "pages": [
+    18
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k79",
+   "kind": "number",
+   "normalised": "THANA 47",
+   "accept": [],
+   "about": "Thana number of Mauja Banadag",
+   "pages": [
+    18
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k80",
+   "kind": "number",
+   "normalised": "ACCOUNT 50100071836429",
+   "accept": [],
+   "about": "HDFC account, Indrapuri Chowk Branch, in Mukesh Kumar Sao's name",
+   "pages": [
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k81",
+   "kind": "number",
+   "normalised": "ACCOUNT 50100058217346",
+   "accept": [],
+   "about": "HDFC account in Sunita Devi's name",
+   "pages": [
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k82",
+   "kind": "number",
+   "normalised": "ACCOUNT 919020047312218",
+   "accept": [],
+   "about": "Defendant's Axis Bank account from which cash was said to be withdrawn",
+   "pages": [
+    20,
+    23
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k83",
+   "kind": "number",
+   "normalised": "MOBILE 9876541906",
+   "accept": [],
+   "about": "Mobile number on Mukesh Kumar Sao's account, subscribed by Santosh Kumar",
+   "pages": [
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k84",
+   "kind": "number",
+   "normalised": "PAN BQKPD4417M",
+   "accept": [],
+   "about": "Vendor Sunita Devi's PAN",
+   "pages": [
+    18
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k85",
+   "kind": "number",
+   "normalised": "NILAMI CASE 63/1937-38",
+   "accept": [],
+   "about": "Forged auction paper for the Lakhan Sao parcel",
+   "pages": [
+    13,
+    19,
+    25,
+    26,
+    30
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k86",
+   "kind": "number",
+   "normalised": "NILAMI CASE 742/1934-35",
+   "accept": [],
+   "about": "Forged auction paper for the Ramdhani Sao parcel",
+   "pages": [
+    13
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k87",
+   "kind": "number",
+   "normalised": "NILAMI CASE 856/1936-37",
+   "accept": [],
+   "about": "Forged auction paper for the Fagu Sao parcel",
+   "pages": [
+    13
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k88",
+   "kind": "number",
+   "normalised": "RENT FIXATION CASE 41R8II OF 1961-62",
+   "accept": [],
+   "about": "Rent fixation case cited for the vendor's title",
+   "pages": [
+    19
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k89",
+   "kind": "number",
+   "normalised": "CHEQUE 000037",
+   "accept": [
+    "000038",
+    "000039"
+   ],
+   "about": "Signed blank cheques (000037 to 000039) seized from Santosh Kumar",
+   "pages": [
+    15
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k90",
+   "kind": "number",
+   "normalised": "KHATA 27",
+   "accept": [],
+   "about": "Khata of the 12.18-acre parcel",
+   "pages": [
+    13,
+    16,
+    17
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k91",
+   "kind": "number",
+   "normalised": "PLOT 1718",
+   "accept": [],
+   "about": "Prem Kujur's plot at Mouza Mandai",
+   "pages": [
+    18
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k92",
+   "kind": "law",
+   "normalised": "PMLA 2(1)(u)",
+   "accept": [],
+   "about": "Definition of proceeds of crime",
+   "pages": [
+    3,
+    26
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k93",
+   "kind": "law",
+   "normalised": "PMLA 3",
+   "accept": [],
+   "about": "Offence of money-laundering (not what is being tried)",
+   "pages": [
+    4,
+    6,
+    7,
+    27
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k94",
+   "kind": "law",
+   "normalised": "PMLA 5(1)",
+   "accept": [],
+   "about": "Provisional attachment and reasons to believe",
+   "pages": [
+    2,
+    4,
+    9,
+    10,
+    11,
+    17
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k95",
+   "kind": "law",
+   "normalised": "PMLA 5(1) SECOND PROVISO",
+   "accept": [],
+   "about": "Immediate attachment before the charge sheet",
+   "pages": [
+    10,
+    17
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k96",
+   "kind": "law",
+   "normalised": "PMLA 5(2)",
+   "accept": [],
+   "about": "Order and material forwarded to the Adjudicating Authority",
+   "pages": [
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k97",
+   "kind": "law",
+   "normalised": "PMLA 5(4)",
+   "accept": [],
+   "about": "Enjoyment of attached immovable property protected",
+   "pages": [
+    7
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k98",
+   "kind": "law",
+   "normalised": "PMLA 5(5)",
+   "accept": [],
+   "about": "Original Complaint within thirty days",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k99",
+   "kind": "law",
+   "normalised": "PMLA 8(1)",
+   "accept": [],
+   "about": "Show cause notice; noticee to show sources",
+   "pages": [
+    1,
+    2,
+    3,
+    8,
+    22,
+    29
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k100",
+   "kind": "law",
+   "normalised": "PMLA 8(2)",
+   "accept": [],
+   "about": "Finding that the property is involved in money-laundering",
+   "pages": [
+    7,
+    25,
+    31
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k101",
+   "kind": "law",
+   "normalised": "PMLA 8(3)",
+   "accept": [],
+   "about": "Confirmation of the attachment",
+   "pages": [
+    7,
+    31
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k102",
+   "kind": "law",
+   "normalised": "PMLA 8(8)",
+   "accept": [],
+   "about": "Restoration to a claimant with legitimate interest",
+   "pages": [
+    7
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k103",
+   "kind": "law",
+   "normalised": "PMLA 16",
+   "accept": [],
+   "about": "Survey",
+   "pages": [
+    12
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k104",
+   "kind": "law",
+   "normalised": "PMLA 17",
+   "accept": [],
+   "about": "Search and seizure",
+   "pages": [
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k105",
+   "kind": "law",
+   "normalised": "PMLA 23",
+   "accept": [],
+   "about": "Presumption for inter-connected transactions",
+   "pages": [
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k106",
+   "kind": "law",
+   "normalised": "PMLA 24(b)",
+   "accept": [],
+   "about": "Presumption against a person not charged",
+   "pages": [
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k107",
+   "kind": "law",
+   "normalised": "PMLA 50",
+   "accept": [],
+   "about": "Statements recorded",
+   "pages": [
+    9,
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k108",
+   "kind": "law",
+   "normalised": "PMLA 71",
+   "accept": [],
+   "about": "Overriding effect",
+   "pages": [
+    6
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k109",
+   "kind": "law",
+   "normalised": "PREVENTION OF MONEY-LAUNDERING (RESTORATION OF PROPERTY) RULES 2019",
+   "accept": [],
+   "about": "Claim for restoration",
+   "pages": [
+    7
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k110",
+   "kind": "law",
+   "normalised": "IPC 420",
+   "accept": [],
+   "about": "Scheduled offence in FIR 287/2021",
+   "pages": [
+    11
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k111",
+   "kind": "law",
+   "normalised": "IPC 467",
+   "accept": [],
+   "about": "Scheduled offence in FIR 287/2021",
+   "pages": [
+    11
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k112",
+   "kind": "law",
+   "normalised": "IPC 471",
+   "accept": [],
+   "about": "Scheduled offence in FIR 287/2021",
+   "pages": [
+    11
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k113",
+   "kind": "law",
+   "normalised": "IPC 406",
+   "accept": [],
+   "about": "Charged in FIR 287/2021",
+   "pages": [
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k114",
+   "kind": "law",
+   "normalised": "IPC 468",
+   "accept": [],
+   "about": "Charged in FIR 287/2021",
+   "pages": [
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k115",
+   "kind": "law",
+   "normalised": "IPC 34",
+   "accept": [],
+   "about": "Charged in FIR 287/2021",
+   "pages": [
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k116",
+   "kind": "law",
+   "normalised": "ARMS ACT 25(1-B)",
+   "accept": [],
+   "about": "FIR 152/2023; scheduled offence",
+   "pages": [
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k117",
+   "kind": "law",
+   "normalised": "INCOME TAX ACT 269SS",
+   "accept": [],
+   "about": "Cash of twenty thousand rupees or more for immovable property forbidden",
+   "pages": [
+    21,
+    24
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k118",
+   "kind": "law",
+   "normalised": "INCOME TAX ACT 139(5)",
+   "accept": [],
+   "about": "Defendant's return was a revised return",
+   "pages": [
+    21
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k119",
+   "kind": "law",
+   "normalised": "2022 SCC OnLine SC 929",
+   "accept": [],
+   "about": "Vijay Madanlal Choudhary v. Union of India: Sections 5 and 8 upheld",
+   "pages": [
+    4,
+    5,
+    10,
+    27
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k120",
+   "kind": "law",
+   "normalised": "Criminal Appeal No. 2779 of 2023",
+   "accept": [],
+   "about": "Pavana Dibbur v. Directorate of Enforcement: holder need not be an accused",
+   "pages": [
+    4,
+    26
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k121",
+   "kind": "law",
+   "normalised": "W.P.(C) No. 12261 of 2015",
+   "accept": [],
+   "about": "Naresh Bansal v. Adjudicating Authority (Delhi HC): taint persists",
+   "pages": [
+    4
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k122",
+   "kind": "law",
+   "normalised": "Criminal Appeal No. 143 of 2018",
+   "accept": [],
+   "about": "Deputy Director, ED v. Axis Bank (Delhi HC): tests for third-party release",
+   "pages": [
+    7
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k123",
+   "kind": "court_case",
+   "normalised": "Adjudicating Authority under the PMLA, New Delhi",
+   "accept": [
+    "Adjudicating Authority New Delhi"
+   ],
+   "about": "Forum",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k124",
+   "kind": "court_case",
+   "normalised": "Prosecution complaint filed before the Special Court under the PMLA at Ranchi",
+   "accept": [
+    "Special Court under the PMLA at Ranchi"
+   ],
+   "about": "Related proceeding",
+   "pages": [
+    5,
+    12,
+    28
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k125",
+   "kind": "court_case",
+   "normalised": "Prayer: reject the reply, find the attached properties involved in money-laundering under Section 8(2), confirm the PAO under Section 8(3)",
+   "accept": [
+    "confirm the Provisional Attachment Order"
+   ],
+   "about": "Relief sought",
+   "pages": [
+    31
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k126",
+   "kind": "deadline",
+   "normalised": "30 days",
+   "accept": [
+    "thirty days"
+   ],
+   "about": "Original Complaint filed within the statutory period after the attachment",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k127",
+   "kind": "property",
+   "normalised": "6 decimals under Khata 86, Plot 1347 (Part), Mauja Banadag, Thana No. 47, Thana Katkamdag, Hazaribagh",
+   "accept": [
+    "6 decimals Khata 86 Plot 1347 Mauja Banadag"
+   ],
+   "about": "Defendant No. 9's land, part of the attached 36.74982-acre parcel",
+   "pages": [
+    18
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k128",
+   "kind": "property",
+   "normalised": "36.74982 acres at Mauja Banadag on the fictitious Jamabandi of Lakhan Sao",
+   "accept": [
+    "36.74982 acres Mauja Banadag"
+   ],
+   "about": "Attached at Serial No. 1 of the PAO",
+   "pages": [
+    17,
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k129",
+   "kind": "property",
+   "normalised": "12.18 acres under Khata 27 at Mauja Banadag (Ramdhani Sao entry)",
+   "accept": [
+    "12.18 acres Khata No. 27"
+   ],
+   "about": "Attached at Serial No. 2",
+   "pages": [
+    17
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k130",
+   "kind": "property",
+   "normalised": "14.9 acres at Mauja Banadag (Fagu Sao entry)",
+   "accept": [
+    "14.9 acres Mauja Banadag"
+   ],
+   "about": "Attached at Serial No. 3",
+   "pages": [
+    17
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k131",
+   "kind": "property",
+   "normalised": "41.60 decimals, Khata 86, Plot 1718, Mouza Mandai, owned by Prem Kujur",
+   "accept": [
+    "41.60 decimals Plot No. 1718 Mouza Mandai"
+   ],
+   "about": "Attached as equivalent value",
+   "pages": [
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k132",
+   "kind": "statement",
+   "normalised": "Land grabbed by forged auction papers and fake Jamabandis on the Jharbhoomi portal through bribed officials is proceeds of crime from inception",
+   "accept": [
+    "forging auction papers false Jamabandis proceeds of crime"
+   ],
+   "about": "ED's case",
+   "pages": [
+    3,
+    6
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k133",
+   "kind": "statement",
+   "normalised": "The taint travels with the property; a registered sale does not cleanse it",
+   "accept": [
+    "travels with the property into whosesoever hands"
+   ],
+   "about": "ED's case",
+   "pages": [
+    4
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k134",
+   "kind": "statement",
+   "normalised": "The Defendant need not be an accused in the scheduled offence for her property to be attached",
+   "accept": [
+    "need not be an accused in the scheduled offence"
+   ],
+   "about": "ED's case",
+   "pages": [
+    4,
+    5,
+    25
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k135",
+   "kind": "statement",
+   "normalised": "The proceedings are for confirmation of attachment under Section 8, not a prosecution under Section 3",
+   "accept": [
+    "not a prosecution of the Defendant"
+   ],
+   "about": "ED's case",
+   "pages": [
+    6,
+    7,
+    27
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k136",
+   "kind": "statement",
+   "normalised": "The bona fide purchaser plea is no ground; the remedy is restoration under Section 8(8)",
+   "accept": [
+    "bona fide purchaser for value without notice"
+   ],
+   "about": "ED's case",
+   "pages": [
+    7
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k137",
+   "kind": "statement",
+   "normalised": "No search report, legal opinion, encumbrance certificate or record-room inquiry produced: no due diligence",
+   "accept": [
+    "search report legal opinion encumbrance certificate"
+   ],
+   "about": "ED's case",
+   "pages": [
+    8,
+    28
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k138",
+   "kind": "statement",
+   "normalised": "Entire consideration paid in cash in five instalments; no bank statement, no staff named, no receipt from the vendor",
+   "accept": [
+    "paid in cash in five instalments"
+   ],
+   "about": "ED's case on the Defendant's reply",
+   "pages": [
+    20,
+    23
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k139",
+   "kind": "statement",
+   "normalised": "Defendant says she first met the vendor at the registry, though she says she paid her four cash instalments before",
+   "accept": [
+    "met her directly at the office of the registering authority"
+   ],
+   "about": "ED points out the contradiction",
+   "pages": [
+    21,
+    25
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k140",
+   "kind": "statement",
+   "normalised": "The AY 2023-24 return shows income below the consideration and is a revised return filed after the searches and the ECIR",
+   "accept": [
+    "revised return total income less than the consideration"
+   ],
+   "about": "ED's case",
+   "pages": [
+    21,
+    24,
+    29
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k141",
+   "kind": "statement",
+   "normalised": "The online record was being manufactured and inflated by the accused officer in the weeks before the purchase",
+   "accept": [
+    "manufactured and inflated"
+   ],
+   "about": "ED's case",
+   "pages": [
+    20,
+    24
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k142",
+   "kind": "statement",
+   "normalised": "No record of the auction cases exists in the District Record Room or Land Acquisition Office",
+   "accept": [
+    "no record of these auction cases"
+   ],
+   "about": "ED's case",
+   "pages": [
+    13,
+    19
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k143",
+   "kind": "statement",
+   "normalised": "The vendor Sunita Devi was a front person with no title to convey",
+   "accept": [
+    "front person set up by the principal accused"
+   ],
+   "about": "ED's case",
+   "pages": [
+    19,
+    23,
+    30
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k144",
+   "kind": "statement",
+   "normalised": "Mukesh Kumar Sao admitted his forefathers never owned the land and he signed sale deeds for Santosh Kumar's buyers",
+   "accept": [
+    "forefathers never owned any such land"
+   ],
+   "about": "Section 50 statement",
+   "pages": [
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k145",
+   "kind": "statement",
+   "normalised": "Santosh Kumar controlled the accounts through his own mobile number and signed blank cheques",
+   "accept": [
+    "linking his own mobile number",
+    "signed blank cheques"
+   ],
+   "about": "ED's case",
+   "pages": [
+    15,
+    19
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k146",
+   "kind": "statement",
+   "normalised": "The accused destroyed evidence, including their mobile phones and online records",
+   "accept": [
+    "destroyed their mobile phones"
+   ],
+   "about": "Reason for immediate attachment",
+   "pages": [
+    10,
+    17
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k147",
+   "kind": "statement",
+   "normalised": "After release from jail Santosh Kumar has been trying to sell the lands",
+   "accept": [
+    "after his release from jail"
+   ],
+   "about": "Reason for attachment",
+   "pages": [
+    9,
+    10,
+    17
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k148",
+   "kind": "statement",
+   "normalised": "Reasons to believe as to the proceeds as a whole suffice; no purchaser-specific satisfaction needed",
+   "accept": [
+    "property specific satisfaction"
+   ],
+   "about": "ED's case",
+   "pages": [
+    10,
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k149",
+   "kind": "statement",
+   "normalised": "The Adjudicating Authority found the reasons prima facie sustainable and Section 5 prima facie complied with",
+   "accept": [
+    "prima facie compliance"
+   ],
+   "about": "Earlier finding",
+   "pages": [
+    3,
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k150",
+   "kind": "statement",
+   "normalised": "The real estate agent who introduced the Defendant has not been named",
+   "accept": [
+    "real estate agent not been named"
+   ],
+   "about": "ED's case",
+   "pages": [
+    21,
+    29
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k151",
+   "kind": "statement",
+   "normalised": "The trade licence was issued after the purchase and shows nothing about income",
+   "accept": [
+    "Municipal Trade Licence after the purchase"
+   ],
+   "about": "ED's case on Annexure R-1",
+   "pages": [
+    21,
+    23
+   ],
+   "importance": "important"
+  }
+ ],
+ "tables": [
+  {
+   "what": "Properties attached by the PAO",
+   "pages": [
+    17,
+    18
+   ],
+   "rows": [
+    {
+     "cells": [
+      "(i) 36.74982 acres, Mauja Banadag (Lakhan Sao entry)",
+      "345075000"
+     ]
+    },
+    {
+     "cells": [
+      "(ii) 12.18 acres, Khata 27, Mauja Banadag (Ramdhani Sao entry)",
+      "110475000"
+     ]
+    },
+    {
+     "cells": [
+      "(iii) 14.9 acres, Mauja Banadag (Fagu Sao entry)",
+      "182475000"
+     ]
+    },
+    {
+     "cells": [
+      "(iv) 41.60 decimals, Khata 86, Plot 1718, Mouza Mandai (Prem Kujur)",
+      "4708000"
+     ]
+    },
+    {
+     "cells": [
+      "Total",
+      "642733000"
+     ]
+    }
+   ]
+  },
+  {
+   "what": "Lakhan Sao Jamabandi entries over time",
+   "pages": [
+    13,
+    14,
+    20
+   ],
+   "rows": [
+    {
+     "cells": [
+      "2020-12-03",
+      "created from a 4.2-decimal entry, 11.4691 then 26.38982 acres"
+     ]
+    },
+    {
+     "cells": [
+      "2023-01-02",
+      "deleted"
+     ]
+    },
+    {
+     "cells": [
+      "2023-01-06",
+      "recreated, 1.87 acres"
+     ]
+    },
+    {
+     "cells": [
+      "2023-01-07",
+      "16.4891 acres"
+     ]
+    },
+    {
+     "cells": [
+      "2023-02-27",
+      "33.21982 acres"
+     ]
+    },
+    {
+     "cells": [
+      "2023-02-28",
+      "36.74982 acres"
+     ]
+    }
+   ]
+  },
+  {
+   "what": "Cash instalments the Defendant says she paid",
+   "pages": [
+    20
+   ],
+   "rows": [
+    {
+     "cells": [
+      "2022-05-27"
+     ]
+    },
+    {
+     "cells": [
+      "2022-10-15"
+     ]
+    },
+    {
+     "cells": [
+      "2022-11-30"
+     ]
+    },
+    {
+     "cells": [
+      "2023-02-09"
+     ]
+    },
+    {
+     "cells": [
+      "2023-03-27"
+     ]
+    }
+   ]
+  }
+ ],
+ "conflicts": [],
+ "not_facts": [
+  {
+   "value": "834002",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "1502/B",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Paragraph 10.10(b)",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Serial No. 3",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Annexure R-2",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "15:20 hours",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "21:30 hours",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "ED's rejoinder; the Defendant's reply itself is not in the file. The FIR is written both 0071/2024 and 71/2024 (same FIR). 07.07.2023 is two facts (FIR 152/2023 and the searches). Cited precedents' citations and dates are law, not facts of this matter. The ED's office address is not a fact of this matter. Amounts for the instalments are not given, only dates. Jamabandi areas recorded over time are listed in the table; the 14.9-acre parcel's Jamabandi grew to 33.26584 acres, larger than the parcel, which is the ED's point, not a conflict."
+}

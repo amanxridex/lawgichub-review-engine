@@ -1,0 +1,634 @@
+{
+ "file_id": "P22",
+ "file_kind": "pleading",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "M/s NURVANTA Edtech Private Limited",
+   "accept": [
+    "NURVANTA Edtech Private Limited"
+   ],
+   "about": "Applicant; runs the NURVANTA coaching app and platform for nursing students; registered office at Raipur, Chhattisgarh, office at Jodhpur",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "Ms. Kavita Sangwan",
+   "accept": [
+    "Kavita Sangwan"
+   ],
+   "about": "Respondent; faculty under the Service Agreement, last Team Lead – Academics & Learning and Faculty; about 28; of District Hisar, Haryana",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "Dr. Saransh Bohra",
+   "accept": [
+    "Saransh Bohra"
+   ],
+   "about": "Director and authorised signatory of the applicant; deponent",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "Sh. Rajbir Singh",
+   "accept": [
+    "Rajbir Singh"
+   ],
+   "about": "Respondent's father",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "Mr. Naveen Sihag",
+   "accept": [
+    "Naveen Sihag"
+   ],
+   "about": "Advocate through whom the respondent replied to the legal notice",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k6",
+   "kind": "court_case",
+   "normalised": "High Court of Judicature for Rajasthan at Jodhpur, S.B. Arbitration Application No. [blank] / 2026, M/s NURVANTA Edtech Private Limited v. Ms. Kavita Sangwan",
+   "accept": [
+    "S.B. ARBITRATION APPLICATION NO. ________ / 2026"
+   ],
+   "about": "The proceeding; number not yet given",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k7",
+   "kind": "event",
+   "normalised": "2024-04-03",
+   "accept": [
+    "03.04.2024"
+   ],
+   "about": "Service Agreement with Faculty executed by Aadhaar e-sign on a Rs.500 non-judicial stamp paper, notarised at Jodhpur (Annex. 1)",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k8",
+   "kind": "event",
+   "normalised": "2024-03-20",
+   "accept": [
+    "20.03.2024"
+   ],
+   "about": "Commencement date under Clause 3",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k9",
+   "kind": "deadline",
+   "normalised": "2027-03-19",
+   "accept": [
+    "19.03.2027"
+   ],
+   "about": "End of the three-year lock-in",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k10",
+   "kind": "event",
+   "normalised": "2025-09-10",
+   "accept": [
+    "10.09.2025"
+   ],
+   "about": "Start of the respondent's ten days' leave without pay",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k11",
+   "kind": "event",
+   "normalised": "2025-09-19",
+   "accept": [
+    "19.09.2025"
+   ],
+   "about": "End of the leave",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k12",
+   "kind": "event",
+   "normalised": "2025-09-20",
+   "accept": [
+    "20.09.2025"
+   ],
+   "about": "Resignation by e-mail with immediate effect (on or about)",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k13",
+   "kind": "event",
+   "normalised": "2025-09-22",
+   "accept": [
+    "22.09.2025"
+   ],
+   "about": "Respondent's official access discontinued",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k14",
+   "kind": "event",
+   "normalised": "2025-10-13",
+   "accept": [
+    "13.10.2025"
+   ],
+   "about": "Applicant asks the respondent to respond within 48 hours; no response",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k15",
+   "kind": "event",
+   "normalised": "2025-10-27",
+   "accept": [
+    "27.10.2025"
+   ],
+   "about": "Legal notice (Annex. 3), also an attempt at amicable resolution under Clause 18.1",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k16",
+   "kind": "event",
+   "normalised": "2025-12-04",
+   "accept": [
+    "04.12.2025"
+   ],
+   "about": "Notice under Section 21 invoking arbitration under Clause 18.3 (Annex. 5)",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k17",
+   "kind": "event",
+   "normalised": "2025-12-11",
+   "accept": [
+    "11.12.2025"
+   ],
+   "about": "Section 21 notice e-mailed and delivered; the speed-post copy came back 'Refused'",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k18",
+   "kind": "statement",
+   "normalised": "The thirty days from service are said to have expired on 11.12.2025, the day of service",
+   "accept": [
+    "The statutory period of thirty days from the date of service expired on 11.12.2025"
+   ],
+   "about": "Para 12",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k19",
+   "kind": "event",
+   "normalised": "2023-07-15",
+   "accept": [
+    "15.07.2023"
+   ],
+   "about": "Board resolution authorising the Director to file the application",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k20",
+   "kind": "amount",
+   "normalised": "669600",
+   "accept": [
+    "Rs.6,69,600/-"
+   ],
+   "about": "Annual remuneration for the first year (Schedule 1)",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k21",
+   "kind": "amount",
+   "normalised": "1620000",
+   "accept": [
+    "Rs.16,20,000/-"
+   ],
+   "about": "Annual remuneration for the second year (Schedule 1)",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k22",
+   "kind": "amount",
+   "normalised": "2700000",
+   "accept": [
+    "Rs.27,00,000/-"
+   ],
+   "about": "Annual remuneration for the third year (Schedule 1)",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k23",
+   "kind": "amount",
+   "normalised": "135000",
+   "accept": [
+    "Rs.1,35,000/-"
+   ],
+   "about": "Monthly remuneration at the time of resignation",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k24",
+   "kind": "amount",
+   "normalised": "810000",
+   "accept": [
+    "Rs.8,10,000/-"
+   ],
+   "about": "Claimed in lieu of the six months' notice period",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k25",
+   "kind": "amount",
+   "normalised": "516600",
+   "accept": [
+    "Rs.5,16,600/-",
+    "USD 5,400"
+   ],
+   "about": "Investment in the Audio QBank initiative, claimed as a consequential loss",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k26",
+   "kind": "amount",
+   "normalised": "500",
+   "accept": [
+    "Rs.500"
+   ],
+   "about": "Value of the non-judicial stamp paper",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k27",
+   "kind": "deadline",
+   "normalised": "six months",
+   "accept": [
+    "six months' prior written notice"
+   ],
+   "about": "Notice for termination under Clause 15.1",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k28",
+   "kind": "deadline",
+   "normalised": "30 days",
+   "accept": [
+    "within 30 days",
+    "within thirty days"
+   ],
+   "about": "Amicable discussion period before arbitration (Clause 18.1); also the time to agree on an arbitrator",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k29",
+   "kind": "deadline",
+   "normalised": "48 hours",
+   "accept": [
+    "within 48 hours"
+   ],
+   "about": "Time the applicant gave in its communication of 13.10.2025",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k30",
+   "kind": "deadline",
+   "normalised": "three years",
+   "accept": [
+    "lock-in period of three years"
+   ],
+   "about": "Lock-in under Clause 3",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k31",
+   "kind": "statement",
+   "normalised": "Clause 18.3: any dispute shall be referred to a sole arbitrator whose award binds the parties; seat and venue Jodhpur, Rajasthan",
+   "accept": [
+    "shall be referred to the sole arbitrator",
+    "The seat and venue of Arbitration shall be Jodhpur, Rajasthan"
+   ],
+   "about": "The arbitration agreement relied on",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k32",
+   "kind": "statement",
+   "normalised": "Clause 18.1: disputes to be discussed amicably and, if not resolved within 30 days, may be referred to arbitration",
+   "accept": [
+    "All disputes under this Agreement shall be amicably discussed"
+   ],
+   "about": "Pre-arbitral step",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k33",
+   "kind": "statement",
+   "normalised": "Clause 18.2: the parties submit to the jurisdiction of the courts at Jodhpur, Rajasthan",
+   "accept": [
+    "jurisdiction of courts to be Jodhpur, Rajasthan"
+   ],
+   "about": "Jurisdiction clause",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k34",
+   "kind": "statement",
+   "normalised": "Clauses 11, 12, 17 and 19 impose continuing obligations: intellectual property, confidentiality, non-solicitation, return of company property",
+   "accept": [
+    "Clauses 11, 12, 17 and 19"
+   ],
+   "about": "Post-termination obligations",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k35",
+   "kind": "statement",
+   "normalised": "The respondent said her Ph.D. would take two to three hours a week; it is full-time, about 12 to 13 hours a day",
+   "accept": [
+    "two to three hours a week",
+    "12 to 13 hours a day"
+   ],
+   "about": "Applicant's account of the resignation",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k36",
+   "kind": "statement",
+   "normalised": "The respondent left without serving notice, completing pending lectures and shoots, or handing over",
+   "accept": [
+    "did not complete pending lectures and shoots"
+   ],
+   "about": "Breach alleged",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k37",
+   "kind": "statement",
+   "normalised": "The reply admitted the Agreement and the resignation, denied liability, disputed the Clause 17 obligations and did not dispute the arbitration clause",
+   "accept": [
+    "admitted the execution of the Agreement and her resignation"
+   ],
+   "about": "Respondent's reply (Annex. 4)",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k38",
+   "kind": "statement",
+   "normalised": "The Section 21 notice proposed three names for sole arbitrator",
+   "accept": [
+    "proposing three names"
+   ],
+   "about": "List of dates",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k39",
+   "kind": "statement",
+   "normalised": "The Section 21 notice proposed a name for sole arbitrator",
+   "accept": [
+    "proposed name for appointment as sole arbitrator"
+   ],
+   "about": "Para 11",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k40",
+   "kind": "statement",
+   "normalised": "The respondent neither agreed to a proposed name nor suggested her own; the applicant did not appoint an arbitrator itself",
+   "accept": [
+    "neither agreed to any of the proposed names nor suggested any name of her own"
+   ],
+   "about": "Failure to agree on an arbitrator",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k41",
+   "kind": "statement",
+   "normalised": "Prayers: appoint a sole arbitrator; seat and venue Jodhpur; fee under the Fourth Schedule or as fixed; disclosures under Sections 11(8) and 12(1); costs",
+   "accept": [
+    "appoint a sole arbitrator"
+   ],
+   "about": "Reliefs sought",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k42",
+   "kind": "law",
+   "normalised": "Arbitration and Conciliation Act 1996 s.11(5) read with s.11(6)",
+   "accept": [
+    "Section 11(5) read with Section 11(6)"
+   ],
+   "about": "Provision invoked",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k43",
+   "kind": "law",
+   "normalised": "Arbitration and Conciliation Act 1996 s.11(6A)",
+   "accept": [
+    "Section 11(6A)"
+   ],
+   "about": "Limited prima facie enquiry into the existence of the arbitration agreement",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k44",
+   "kind": "law",
+   "normalised": "Arbitration and Conciliation Act 1996 s.7",
+   "accept": [
+    "Section 7"
+   ],
+   "about": "Arbitration agreement in writing",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k45",
+   "kind": "law",
+   "normalised": "Arbitration and Conciliation Act 1996 s.16",
+   "accept": [
+    "Section 16"
+   ],
+   "about": "Tribunal rules on its own jurisdiction",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k46",
+   "kind": "law",
+   "normalised": "Arbitration and Conciliation Act 1996 s.21",
+   "accept": [
+    "Section 21"
+   ],
+   "about": "Notice invoking arbitration",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k47",
+   "kind": "law",
+   "normalised": "Arbitration and Conciliation Act 1996 s.2(1)(e)",
+   "accept": [
+    "Section 2(1)(e)"
+   ],
+   "about": "Competent court",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k48",
+   "kind": "law",
+   "normalised": "Arbitration and Conciliation Act 1996 ss.11(8), 12 and the Fifth, Sixth and Seventh Schedules",
+   "accept": [
+    "Sections 11(8) and 12"
+   ],
+   "about": "Independence of the arbitrator",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k49",
+   "kind": "law",
+   "normalised": "Arbitration and Conciliation Act 1996 s.11(13)",
+   "accept": [
+    "Section 11(13)"
+   ],
+   "about": "Disposal within sixty days",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k50",
+   "kind": "law",
+   "normalised": "Arbitration and Conciliation Act 1996 Fourth Schedule",
+   "accept": [
+    "Fourth Schedule"
+   ],
+   "about": "Arbitrator's fee",
+   "pages": [],
+   "importance": "minor"
+  }
+ ],
+ "tables": [
+  {
+   "what": "Schedule 1 remuneration",
+   "pages": [],
+   "rows": [
+    {
+     "cells": [
+      "First year",
+      "669600"
+     ]
+    },
+    {
+     "cells": [
+      "Second year",
+      "1620000"
+     ]
+    },
+    {
+     "cells": [
+      "Third year",
+      "2700000"
+     ]
+    }
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "facts": [
+    "k17",
+    "k18"
+   ],
+   "why": "Para 12 says the thirty days from service expired on 11.12.2025, the same day the notice was served"
+  },
+  {
+   "facts": [
+    "k38",
+    "k39"
+   ],
+   "why": "The list of dates says the Section 21 notice proposed three names; para 11 says it proposed a name"
+  }
+ ],
+ "not_facts": [
+  {
+   "value": "S.B. ARBITRATION APPLICATION NO. ________ / 2026",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "____.12.2025",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "____.____.2025",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "____.____.2026",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "..2025",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Annex. 1",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Annex. 7",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "An application to the Rajasthan High Court at Jodhpur under Section 11(5) and (6) of the Arbitration and Conciliation Act for appointment of a sole arbitrator, with index, list of dates and affidavit. It is a draft: the application number, several dates, the applicant's advocate and the deponent's age are blank. Typed, no page lines, so pages are []. Not an order. The Agreement commenced on 20.03.2024, two weeks before it was signed on 03.04.2024. The heading 'F. Other statements' repeats the letter of ground F. The monthly figure at resignation is the second-year annual figure divided by twelve, and the notice-period claim is six months of it. The parties' office and home addresses are not facts of this matter."
+}

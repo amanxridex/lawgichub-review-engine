@@ -1,0 +1,673 @@
+{
+ "file_id": "P20",
+ "file_kind": "judgment/order",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "Dr. K.R. Prasanna Kumar",
+   "accept": [
+    "Dr.K.R Prasanna Kumar",
+    "K.R. Prasannakumar",
+    "Prasannakumar"
+   ],
+   "about": "Appellant; complainant in the trial; party in person; s/o Late K.M Sanna Rudrappa; of Guddarangapura, Kudligi taluk",
+   "pages": [
+    1,
+    5,
+    6,
+    7,
+    10
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "Hanumayya s/o Golara Kotreshappa",
+   "accept": [
+    "Hanumayya",
+    "Gollar Hanumayya"
+   ],
+   "about": "Respondent No. 1; accused No. 1 acquitted at trial; of Kenchanahatti, Kudligi taluk",
+   "pages": [
+    1,
+    7,
+    10,
+    11
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "Golara Bhimayya @ Golara Sanna Bhimayya s/o Golara Kari Bhimayya",
+   "accept": [
+    "Golara Bhimayya",
+    "Golara Sanna Bhimayya"
+   ],
+   "about": "Respondent No. 2 in the appeal; accused No. 2 acquitted at trial",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "Superintendent of Police, Bellary",
+   "accept": [
+    "Superintendent of Police, Ballari",
+    "SP Ballari"
+   ],
+   "about": "Respondent in the s.91 applications; asked to produce the e-mailed complaint",
+   "pages": [
+    7,
+    8,
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "PSI, Kudlige PS",
+   "accept": [
+    "PSI, Kudlige PS"
+   ],
+   "about": "Respondent in the s.91 applications; asked to produce the case diary",
+   "pages": [
+    7,
+    8,
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k6",
+   "kind": "party",
+   "normalised": "State of Karnataka",
+   "accept": [
+    "Public Prosecutor"
+   ],
+   "about": "Not impleaded at first despite directions; represented by the Public Prosecutor, who objected",
+   "pages": [
+    9,
+    14,
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k7",
+   "kind": "party",
+   "normalised": "Sri H R Prabhudeva",
+   "accept": [
+    "H R PRABHUDEVA"
+   ],
+   "about": "I Additional District and Sessions Judge, Ballari, who passed the order",
+   "pages": [
+    10
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k8",
+   "kind": "party",
+   "normalised": "Sri Sudhakar",
+   "accept": [
+    "Sudhakar"
+   ],
+   "about": "Investigating officer, who did not admit the presence of the ASI and constable at the spot",
+   "pages": [
+    8,
+    12,
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k9",
+   "kind": "party",
+   "normalised": "Pramod H.R.",
+   "accept": [
+    "ಪ್ರಮೋದ್ ಎಚ್.ಆರ್"
+   ],
+   "about": "Public Prosecutor who signed the objection",
+   "pages": [
+    9
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k10",
+   "kind": "party",
+   "normalised": "Sri Kiran.M., Sri Basavaraj.T., Sri Naveen.K.P.",
+   "accept": [
+    "KM and BT Law Chambers"
+   ],
+   "about": "Appellant's counsel at filing",
+   "pages": [
+    1
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k11",
+   "kind": "party",
+   "normalised": "S.V.T. Advocate",
+   "accept": [
+    "Sri. S.V.T. Advocate"
+   ],
+   "about": "Advocate for respondents 2 and 3 in the applications",
+   "pages": [
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k12",
+   "kind": "number",
+   "normalised": "Crl. Appeal No.21/2015",
+   "accept": [
+    "CRIMINAL APPEAL No. 21 / 2015",
+    "CRL.A/21/2015"
+   ],
+   "about": "The appeal against acquittal",
+   "pages": [
+    1,
+    5,
+    6,
+    10,
+    11
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k13",
+   "kind": "number",
+   "normalised": "CC No.418/2011",
+   "accept": [
+    "Criminal Case No.418/2011",
+    "CC 418/2011"
+   ],
+   "about": "Trial case in which the accused were acquitted",
+   "pages": [
+    2,
+    4,
+    7,
+    12,
+    14
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k14",
+   "kind": "number",
+   "normalised": "KABL010008352015",
+   "accept": [],
+   "about": "CNR of the appeal",
+   "pages": [
+    10
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k15",
+   "kind": "event",
+   "normalised": "2015-01-09",
+   "accept": [
+    "09-01-2015"
+   ],
+   "about": "Trial court's judgment acquitting the accused",
+   "pages": [
+    2,
+    4,
+    6,
+    14
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k16",
+   "kind": "event",
+   "normalised": "2015-04-20",
+   "accept": [
+    "20-04-2015"
+   ],
+   "about": "Appeal presented and registered",
+   "pages": [
+    4,
+    5,
+    10
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k17",
+   "kind": "event",
+   "normalised": "2015-04-22",
+   "accept": [
+    "22-04-2015",
+    "22.4.2015"
+   ],
+   "about": "Affidavit for condonation of delay sworn before the notary",
+   "pages": [
+    6
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k18",
+   "kind": "event",
+   "normalised": "2011-03-22",
+   "accept": [
+    "22-03-2011"
+   ],
+   "about": "Incident at Guddarangapura; the appellant e-mailed his complaint to the SP at 9.30 PM",
+   "pages": [
+    7,
+    8,
+    11,
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k19",
+   "kind": "event",
+   "normalised": "2011-03-23",
+   "accept": [
+    "23-03-2011"
+   ],
+   "about": "Second case-diary date sought",
+   "pages": [
+    8,
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k20",
+   "kind": "event",
+   "normalised": "2021-03-21",
+   "accept": [
+    "21-03-2021"
+   ],
+   "about": "Date of the e-mail as printed in the order (page 12)",
+   "pages": [
+    12
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k21",
+   "kind": "event",
+   "normalised": "2020-07-06",
+   "accept": [
+    "06-07-2020"
+   ],
+   "about": "Appellant's two applications under s.91 CrPC",
+   "pages": [
+    7,
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k22",
+   "kind": "event",
+   "normalised": "2020-09-10",
+   "accept": [
+    "10-09-2020"
+   ],
+   "about": "Prosecutor's objection",
+   "pages": [
+    9
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k23",
+   "kind": "event",
+   "normalised": "2021-07-05",
+   "accept": [
+    "05-07-2021",
+    "5th day of July, 2021"
+   ],
+   "about": "Order rejecting the s.91 applications",
+   "pages": [
+    10,
+    18
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k24",
+   "kind": "deadline",
+   "normalised": "46 days",
+   "accept": [
+    "delay of 46 days"
+   ],
+   "about": "Delay in filing the appeal, per IA-I",
+   "pages": [
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k25",
+   "kind": "deadline",
+   "normalised": "48 days",
+   "accept": [
+    "delay of 48 days"
+   ],
+   "about": "Delay in filing the appeal, per the affidavit",
+   "pages": [
+    6
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k26",
+   "kind": "law",
+   "normalised": "CrPC 378",
+   "accept": [
+    "SECTION 378 OF THE CRIMINAL PROCEDURE CODE"
+   ],
+   "about": "Appeal against acquittal",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k27",
+   "kind": "law",
+   "normalised": "Limitation Act 1963 s.5",
+   "accept": [
+    "SECTION 5 OF THE INDIAN LIMITATION ACT"
+   ],
+   "about": "Condonation of delay",
+   "pages": [
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k28",
+   "kind": "law",
+   "normalised": "CrPC 91",
+   "accept": [
+    "section 91 of Cr.P.C."
+   ],
+   "about": "Applications to summon the case diary and the e-mail",
+   "pages": [
+    7,
+    8,
+    11
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k29",
+   "kind": "law",
+   "normalised": "Evidence Act 65B",
+   "accept": [
+    "section 65B of Indian Evidence act"
+   ],
+   "about": "Certificate sought with the e-mail copy",
+   "pages": [
+    7,
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k30",
+   "kind": "law",
+   "normalised": "IPC 323, 504, 506 read with 34",
+   "accept": [
+    "U/sec.323,504,506 R/w Sec.34"
+   ],
+   "about": "Offences tried",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k31",
+   "kind": "law",
+   "normalised": "AIR 1999 SC 2161",
+   "accept": [
+    "Crl. Appeal No.761/1993"
+   ],
+   "about": "Authority cited by the appellant; held not applicable",
+   "pages": [
+    13
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k32",
+   "kind": "law",
+   "normalised": "2005 Crl. L.J.4621 (Karnataka High Court)",
+   "accept": [
+    "Crl. P.No.1268/2004"
+   ],
+   "about": "Authority cited by the appellant; held not applicable",
+   "pages": [
+    13
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k33",
+   "kind": "law",
+   "normalised": "2004 Crl. L.J.721 (Madhya Pradesh High Court)",
+   "accept": [
+    "Crl. Rev.No.2010/2003"
+   ],
+   "about": "Authority cited by the appellant; held not applicable",
+   "pages": [
+    13
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k34",
+   "kind": "law",
+   "normalised": "KIC 14613 PTN 2010 (Karnataka Information Commission)",
+   "accept": [],
+   "about": "Authority cited by the appellant; held not applicable",
+   "pages": [
+    13
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k35",
+   "kind": "court_case",
+   "normalised": "I Additional District and Sessions Judge, Ballari, Crl. Appeal No.21/2015",
+   "accept": [
+    "I ADDL DISTRICT AND SESSIONS JUDGE AT BALLARI"
+   ],
+   "about": "Forum (the appeal was filed before the Principal District and Sessions Judge)",
+   "pages": [
+    1,
+    7,
+    10
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k36",
+   "kind": "court_case",
+   "normalised": "Applications under s.91 CrPC rejected; the case diary may be summoned after hearing the appeal on merits if needed",
+   "accept": [
+    "The applications filed by the appellant U/s. 91 of Cr.P.C are rejected"
+   ],
+   "about": "Operative order",
+   "pages": [
+    17,
+    18
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k37",
+   "kind": "court_case",
+   "normalised": "Trial court acquitted the accused giving benefit of doubt",
+   "accept": [
+    "acquitted the accused"
+   ],
+   "about": "Decision under appeal",
+   "pages": [
+    2,
+    12,
+    15
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k38",
+   "kind": "statement",
+   "normalised": "The ASI and a constable were at the spot and the DVD shows it, but the investigating officer denied their presence",
+   "accept": [],
+   "about": "Appellant's case for the case diary",
+   "pages": [
+    8,
+    11,
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k39",
+   "kind": "statement",
+   "normalised": "The DVD already produced is enough to consider his contention; the case diary is not relevant now",
+   "accept": [
+    "The DVD produced by the appellant is sufficient to appreciate his contention"
+   ],
+   "about": "Court's reason",
+   "pages": [
+    17
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k40",
+   "kind": "statement",
+   "normalised": "The appellant has already filed a copy of the e-mail, so the SP need not produce it",
+   "accept": [],
+   "about": "Court's reason",
+   "pages": [
+    17
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k41",
+   "kind": "statement",
+   "normalised": "The documents are not part of the investigation papers and the case diary is not a public document",
+   "accept": [],
+   "about": "Prosecutor's objection",
+   "pages": [
+    9,
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k42",
+   "kind": "statement",
+   "normalised": "The trial court highlighted the delay in lodging the FIR",
+   "accept": [
+    "The delay caused in filing FIR"
+   ],
+   "about": "Appellant's application",
+   "pages": [
+    7,
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k43",
+   "kind": "statement",
+   "normalised": "The applications were filed only to drag the proceedings",
+   "accept": [],
+   "about": "Counsel for the accused",
+   "pages": [
+    16
+   ],
+   "importance": "minor"
+  }
+ ],
+ "tables": [],
+ "conflicts": [
+  {
+   "facts": [
+    "k24",
+    "k25"
+   ],
+   "why": "Delay given as 46 days in IA-I and 48 days in the affidavit"
+  },
+  {
+   "facts": [
+    "k18",
+    "k20"
+   ],
+   "why": "The e-mail to the SP is dated 22-03-2011 in the application and 21-03-2021 in the order"
+  }
+ ],
+ "not_facts": [
+  {
+   "value": "14-04-15",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "17 2015",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "CAO PDJ",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "CXO PDJ",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "20.8.22",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "23.9.22",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "12.9.22",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "pkumar.krudrappa",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "pkumar.krudrapa",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "# 412/3A",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "21/2010",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "A bundle from the appeal against acquittal: appeal memo (pages 1-4), delay application and affidavit (5-6), two s.91 applications (7-8), the prosecutor's objection in Kannada (9), and the order on the applications (10-18). The appeal itself is not decided here. The order calls the appellant a practising advocate; the memo calls him a doctor. The Kannada objection gives the appeal year as 2010, a slip. The appellant's e-mail address is not a fact of this matter. Cited authorities' citations and dates are law, not facts of this matter."
+}

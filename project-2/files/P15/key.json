@@ -1,0 +1,2175 @@
+{
+ "file_id": "P15",
+ "file_kind": "judgment/order",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "विमल वसंत कासार",
+   "accept": [
+    "Vimal Vasant Kasar",
+    "विमल कासार"
+   ],
+   "about": "Applicant no. 1 in revision प्र.क्र.८९; widow of Vasant Harilal Kasar; with him bought the land from Mahadev Surve",
+   "pages": [
+    1,
+    4,
+    5,
+    13
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "मनोहर वसंत कासार",
+   "accept": [
+    "Manohar Vasant Kasar"
+   ],
+   "about": "Applicant no. 2 in revision प्र.क्र.८९; son of applicant no. 1",
+   "pages": [
+    1,
+    4,
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "गिरीश वसंत कासार",
+   "accept": [
+    "गिरिश वसंत कासार",
+    "Girish Vasant Kasar"
+   ],
+   "about": "Applicant no. 3 in revision प्र.क्र.८९ (deceased son), through his heirs 3.1 to 3.3",
+   "pages": [
+    1,
+    5,
+    13
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "स्वाती गिरीश शिर्के",
+   "accept": [
+    "स्वाति गिरीश शिर्के",
+    "स्वाति गिरीश कासार",
+    "Swati Girish Shirke"
+   ],
+   "about": "Heir 3.1 of Girish; acts for heirs 3.2 and 3.3",
+   "pages": [
+    1,
+    4,
+    5
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "रिया गिरीश शिर्के",
+   "accept": [
+    "रियिा गिरीश शिर्के",
+    "सिया गिरीश कासार",
+    "Riya Girish Shirke"
+   ],
+   "about": "Heir 3.2 of Girish",
+   "pages": [
+    1,
+    4,
+    5
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k6",
+   "kind": "party",
+   "normalised": "सानिका गिरीश शिर्के",
+   "accept": [
+    "सायली गिरीश कासार",
+    "Sanika Girish Shirke"
+   ],
+   "about": "Heir 3.3 of Girish (Sayali on page 4)",
+   "pages": [
+    1,
+    4,
+    5
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k7",
+   "kind": "party",
+   "normalised": "वसंत हरिलाल कासार",
+   "accept": [
+    "Vasant Harilal Kasar",
+    "वसंत कासार"
+   ],
+   "about": "Deceased husband of applicant no. 1; co-purchaser of the land",
+   "pages": [
+    8,
+    13,
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k8",
+   "kind": "party",
+   "normalised": "भालचंद्र विठ्ठल पवार",
+   "accept": [
+    "Bhalchandra Vitthal Pawar"
+   ],
+   "about": "Applicant no. 1 in revision प्र.क्र.४२; bought Gat 486/C from Firoz Mistry; had the respondents' civil suit rejected under Order 7 Rule 11(d)",
+   "pages": [
+    2,
+    3,
+    8,
+    17
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k9",
+   "kind": "party",
+   "normalised": "प्रशांत महादेव सुर्वे",
+   "accept": [
+    "Prashant Mahadev Surve"
+   ],
+   "about": "Applicant no. 2 in revision प्र.क्र.४२; son and heir of Mahadev Surve",
+   "pages": [
+    1,
+    3,
+    7,
+    15
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k10",
+   "kind": "party",
+   "normalised": "दगड्या धोंडू सुर्वे",
+   "accept": [
+    "दगडया धोंडू सुर्वे",
+    "Dagdya Dhondu Surve"
+   ],
+   "about": "Respondent no. 1 in revision 42 (no. 4 in revision 89); son of Dhondu; with respondents 1 to 14 challenged the mutation entries",
+   "pages": [
+    1,
+    3,
+    5,
+    10,
+    14
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k11",
+   "kind": "party",
+   "normalised": "धोंडू तान्या सुर्वे",
+   "accept": [
+    "धोंडु ताना सुर्वे",
+    "धोंडु ताम्या सुर्वे",
+    "धोंडू ताग्या सुर्वे",
+    "धोंडू ताऱ्या सुर्वे",
+    "Dhondu Tanya Surve"
+   ],
+   "about": "Deceased ancestor of respondents 1 to 14; tenant on Tillers' Day who became owner and bought the lands",
+   "pages": [
+    7,
+    10,
+    11,
+    13,
+    14,
+    15
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k12",
+   "kind": "party",
+   "normalised": "महादेव तान्या सुर्वे",
+   "accept": [
+    "महादेव ताम्या सुर्वे",
+    "महादेव सुर्वे",
+    "Mahadev Tanya Surve"
+   ],
+   "about": "Dhondu's brother (respondents: no heir and no right in the land); his name entered by entries 612 and 254; sold the lands; ancestor of applicant Prashant and respondents 15 to 21",
+   "pages": [
+    7,
+    8,
+    10,
+    11,
+    14,
+    16
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k13",
+   "kind": "party",
+   "normalised": "महिपत धोंडू सुर्वे",
+   "accept": [
+    "महीपत धोंडू सुर्वे",
+    "Mahipat Dhondu Surve"
+   ],
+   "about": "Son of Dhondu entered as head of the family; the land was divided between him and Mahadev by entry 254",
+   "pages": [
+    7,
+    10,
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k14",
+   "kind": "party",
+   "normalised": "शेवंती आत्माराम पवार",
+   "accept": [
+    "Shevanti Atmaram Pawar"
+   ],
+   "about": "Daughter of Dhondu; respondent; added as heir by entry 274",
+   "pages": [
+    1,
+    3,
+    10
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k15",
+   "kind": "party",
+   "normalised": "ठकु विठ्ठल सुर्वे",
+   "accept": [
+    "ठकूबाई",
+    "Thaku Vitthal Surve"
+   ],
+   "about": "Daughter of Dhondu added as heir by entry 274",
+   "pages": [
+    10,
+    14
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k16",
+   "kind": "party",
+   "normalised": "शालिनी प्रकाश सुर्वे",
+   "accept": [
+    "Shalini Prakash Surve"
+   ],
+   "about": "Respondent no. 6 in revision 89 as listed on page 1",
+   "pages": [
+    1
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k17",
+   "kind": "party",
+   "normalised": "शालिनी विठ्ठल सुर्वे",
+   "accept": [
+    "Shalini Vitthal Surve"
+   ],
+   "about": "The same respondent as listed on pages 3 and 5",
+   "pages": [
+    3,
+    5
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k18",
+   "kind": "party",
+   "normalised": "प्रज्ञा विनोद लिमये",
+   "accept": [
+    "Pradnya Vinod Limaye"
+   ],
+   "about": "Respondent; bought from Mahadev in 1984 and sold to Firoz Mistry in 2005",
+   "pages": [
+    2,
+    4,
+    8,
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k19",
+   "kind": "party",
+   "normalised": "फिरोज जहांगीर मिस्त्री",
+   "accept": [
+    "फिरोज जहांगिन मिस्त्री",
+    "फिरोज्ञ जहांगीर मिस्त्री",
+    "Firoz Jahangir Mistry"
+   ],
+   "about": "Respondent; bought from Limaye and sold Gat 486/C to Bhalchandra Pawar",
+   "pages": [
+    2,
+    4,
+    8,
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k20",
+   "kind": "party",
+   "normalised": "कुसुमबाई शंकर धुरी",
+   "accept": [
+    "कुसुम शंकर धुरी",
+    "Kusumbai Shankar Dhuri"
+   ],
+   "about": "Respondent; bought Gat 471/3 through Mahadev's power-of-attorney holders",
+   "pages": [
+    4,
+    8
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k21",
+   "kind": "party",
+   "normalised": "आत्माराम सुर्वे",
+   "accept": [
+    "आत्माराम सुंर्वे",
+    "यमुनाबाई आत्माराम सुर्वे",
+    "Atmaram Surve"
+   ],
+   "about": "Power-of-attorney holders (with Yamunabai) through whom Gat 471 was sold",
+   "pages": [
+    8,
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k22",
+   "kind": "party",
+   "normalised": "दिनकर मुळ्ये",
+   "accept": [
+    "Dinkar Mulye"
+   ],
+   "about": "Owner from whom Dhondu bought by deed 87 of 1957 (respondents' account)",
+   "pages": [
+    13
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k23",
+   "kind": "party",
+   "normalised": "अतिरिक्त विभागीय आयुक्त, कोकण विभाग",
+   "accept": [
+    "Additional Divisional Commissioner, Konkan Division"
+   ],
+   "about": "Respondent; passed the revision order set aside here",
+   "pages": [
+    1,
+    5,
+    11,
+    20
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k24",
+   "kind": "party",
+   "normalised": "अपर जिल्हाधिकारी, रत्नागिरी",
+   "accept": [
+    "Additional Collector, Ratnagiri"
+   ],
+   "about": "Respondent; decided the second appeal; that order is restored here",
+   "pages": [
+    5,
+    10,
+    20
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k25",
+   "kind": "party",
+   "normalised": "उपविभागीय अधिकारी, रत्नागिरी",
+   "accept": [
+    "Sub-Divisional Officer, Ratnagiri",
+    "SDO Ratnagiri"
+   ],
+   "about": "Respondent; refused to condone delay in the respondents' appeal",
+   "pages": [
+    1,
+    9,
+    10
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k26",
+   "kind": "party",
+   "normalised": "रघुवीर तांबोळकर",
+   "accept": [
+    "Raghuvir Tambolkar"
+   ],
+   "about": "Minister (Revenue), Maharashtra, who heard and decided both revisions",
+   "pages": [
+    3,
+    13,
+    20
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k27",
+   "kind": "party",
+   "normalised": "अविनाश ढमाले",
+   "accept": [
+    "Avinash Dhamale"
+   ],
+   "about": "Under Secretary, Revenue and Forest Department, who forwarded the order",
+   "pages": [
+    2
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k28",
+   "kind": "number",
+   "normalised": "आरटीएस-३१अ२३/४१८/प्र.क्र.४२/ल-७ब",
+   "accept": [
+    "RTS-31A23/418/Pr.Kr.42/L-7B",
+    "प्र.क्र.४२"
+   ],
+   "about": "Revision of Bhalchandra Pawar and Prashant Surve",
+   "pages": [
+    3,
+    7,
+    8,
+    15
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k29",
+   "kind": "number",
+   "normalised": "आरटीएस-३२२३/३०७/प्र.क्र.८९/ल-७ब",
+   "accept": [
+    "RTS-3223/307/Pr.Kr.89/L-7B",
+    "प्र.क्र.८९"
+   ],
+   "about": "Revision of the Kasar family",
+   "pages": [
+    3,
+    13
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k30",
+   "kind": "number",
+   "normalised": "दिवाणी दावा क्र.६३/२०१७",
+   "accept": [
+    "रे.नं.६३/२०१७",
+    "Regular Civil Suit 63/2017",
+    "RCS 63/2017"
+   ],
+   "about": "Respondents' suit for declaration of joint ownership and cancellation of the deeds, Civil Judge Senior Division, Ratnagiri",
+   "pages": [
+    8,
+    9,
+    17,
+    18
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k31",
+   "kind": "number",
+   "normalised": "आर.सी.ए.२६/२०१८",
+   "accept": [
+    "RCA 26/2018"
+   ],
+   "about": "Respondents' appeal against the rejection of the suit, Additional District Judge, Ratnagiri",
+   "pages": [
+    9,
+    17,
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k32",
+   "kind": "number",
+   "normalised": "अर्ज क्र.३४/२०१८",
+   "accept": [
+    "Application 34/2018",
+    "आर.जी/आरटीएस/वि.मा./अर्ज क्र.३४/२०१८"
+   ],
+   "about": "Respondents' appeal with a delay application before the SDO, Ratnagiri",
+   "pages": [
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k33",
+   "kind": "number",
+   "normalised": "पुनरीक्षण नं.०७/२०२०",
+   "accept": [
+    "नं.७/२०",
+    "Revision 07/2020"
+   ],
+   "about": "Second appeal decided by the Additional Collector, Ratnagiri",
+   "pages": [
+    10,
+    20
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k34",
+   "kind": "number",
+   "normalised": "रिव्ही/२७४/२०२२",
+   "accept": [
+    "RTS/Rev/274/2022",
+    "Revision 274/2022"
+   ],
+   "about": "Revision decided by the Additional Divisional Commissioner, Konkan",
+   "pages": [
+    11,
+    20
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k35",
+   "kind": "number",
+   "normalised": "रिट याचिका नं.४३१७/२०२२",
+   "accept": [
+    "Writ Petition 4317/2022",
+    "WP 4317/2022"
+   ],
+   "about": "Applicants' writ petition in the Bombay High Court",
+   "pages": [
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k36",
+   "kind": "number",
+   "normalised": "आरटीएस क्र.५८/२०२२",
+   "accept": [
+    "RTS 58/2022"
+   ],
+   "about": "Respondents' revision under s.257 before the Additional Commissioner, as the applicants describe it",
+   "pages": [
+    12
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k37",
+   "kind": "number",
+   "normalised": "खरेदीखत क्र.८७/१९५७",
+   "accept": [
+    "दस्त क्र. ८७",
+    "deed 87/1957"
+   ],
+   "about": "Dhondu's purchase deed for old S.Nos. 31/4K and 19/2B",
+   "pages": [
+    7,
+    13,
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k38",
+   "kind": "number",
+   "normalised": "हुकुम नं. ५४८",
+   "accept": [
+    "हुकूम नं.५४८",
+    "order no. 548"
+   ],
+   "about": "Tenancy Act purchase order for old S.Nos. 19/5, 46/1 and 47",
+   "pages": [
+    7,
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k39",
+   "kind": "number",
+   "normalised": "दस्त क्र.३६७/१९८४",
+   "accept": [
+    "deed 367/1984"
+   ],
+   "about": "Mahadev's sale to Pradnya Limaye",
+   "pages": [
+    8,
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k40",
+   "kind": "number",
+   "normalised": "अ.क्र.५१२/२००५",
+   "accept": [
+    "deed 512/2005"
+   ],
+   "about": "Limaye's sale to Firoz Mistry",
+   "pages": [
+    8,
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k41",
+   "kind": "number",
+   "normalised": "अ.क्र.४८२४/२००८",
+   "accept": [
+    "४८२१/२००८",
+    "deed 4824/2008"
+   ],
+   "about": "Mistry's sale of Gat 486/C to Bhalchandra Pawar (4821/2008 on page 16)",
+   "pages": [
+    8,
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k42",
+   "kind": "number",
+   "normalised": "खरेदीदस्त क्र.२०३६/२००१",
+   "accept": [
+    "२४३६",
+    "२४८८/२००१",
+    "दत्त क्र.४८८",
+    "deed 2036/2001"
+   ],
+   "about": "Mahadev's sale deed to Vimal and Vasant Kasar (printed 2036/2001, 2436, 2488/2001 and 488)",
+   "pages": [
+    8,
+    13,
+    14,
+    16
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k43",
+   "kind": "number",
+   "normalised": "खरेदीदस्त क्र.३१५२/२००१",
+   "accept": [
+    "३१२/२००१",
+    "deed 3152/2001"
+   ],
+   "about": "Sale of Gat 471/3 to Kusum Dhuri (312/2001 on page 16)",
+   "pages": [
+    8,
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k44",
+   "kind": "number",
+   "normalised": "फेरफार नोंद क्र.६१२",
+   "accept": [
+    "६१३",
+    "mutation entry 612",
+    "M.E. 612"
+   ],
+   "about": "Heirship entry after Dhondu's death that added Mahadev's name; the entry challenged after about 49 years (613 on page 16)",
+   "pages": [
+    7,
+    9,
+    10,
+    11,
+    14,
+    15,
+    18,
+    19
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k45",
+   "kind": "number",
+   "normalised": "फेरफार नोंद क्र.२५४",
+   "accept": [
+    "९५४",
+    "६५४",
+    "mutation entry 254"
+   ],
+   "about": "Partition entry between Mahipat and Mahadev entering Mahadev's name on Gats 486, 471, 475 and 519 (954, 654 on some pages)",
+   "pages": [
+    8,
+    9,
+    10,
+    13,
+    14
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k46",
+   "kind": "number",
+   "normalised": "फेरफार नोंद क्र.२७४",
+   "accept": [
+    "mutation entry 274"
+   ],
+   "about": "Entry adding Dagdya and Dhondu's daughters as common heirs, on Dagdya's application",
+   "pages": [
+    10,
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k47",
+   "kind": "number",
+   "normalised": "फेरफार नोंद क्र.६२३",
+   "accept": [
+    "६२३३",
+    "mutation entry 623"
+   ],
+   "about": "Entry for the Kasars' purchase (6233 on page 8)",
+   "pages": [
+    8,
+    13,
+    14,
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k48",
+   "kind": "number",
+   "normalised": "फेरफार नोंद क्र.४१८",
+   "accept": [
+    "४१३",
+    "४१९",
+    "mutation entry 418"
+   ],
+   "about": "Entry for Dhondu's 1957 purchase (413 on page 15, 419 on page 11)",
+   "pages": [
+    7,
+    11,
+    13,
+    15
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k49",
+   "kind": "number",
+   "normalised": "फेरफार नोंद क्र.४३७",
+   "accept": [
+    "mutation entry 437"
+   ],
+   "about": "Entry recording Dhondu as owner after the tenancy purchase",
+   "pages": [
+    7,
+    14,
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k50",
+   "kind": "number",
+   "normalised": "फेरफार नोंद क्र.५८६",
+   "accept": [
+    "mutation entry 586"
+   ],
+   "about": "Entry for the Tenancy Act purchase order",
+   "pages": [
+    7,
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k51",
+   "kind": "number",
+   "normalised": "फेरफार नोंद क्र.८६१",
+   "accept": [
+    "८२१",
+    "mutation entry 861"
+   ],
+   "about": "Heirship entry after Mahadev's death (821 on page 16)",
+   "pages": [
+    8,
+    14,
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k52",
+   "kind": "number",
+   "normalised": "फेरफार नोंद क्र.३४६",
+   "accept": [
+    "mutation entry 346"
+   ],
+   "about": "Entry for Mahadev's 1984 sale to Limaye",
+   "pages": [
+    8,
+    9,
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k53",
+   "kind": "number",
+   "normalised": "फेरफार नोंद क्र.८०३",
+   "accept": [
+    "mutation entry 803"
+   ],
+   "about": "Entry for Limaye's sale to Mistry",
+   "pages": [
+    8,
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k54",
+   "kind": "number",
+   "normalised": "फेरफार नोंद क्र.८१९",
+   "accept": [
+    "mutation entry 819"
+   ],
+   "about": "Entry for Mistry's sale to Bhalchandra Pawar",
+   "pages": [
+    8,
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k55",
+   "kind": "number",
+   "normalised": "फेरफार नोंद क्र.६५७",
+   "accept": [
+    "६५२",
+    "mutation entry 657"
+   ],
+   "about": "Entry for the sale to Kusum Dhuri (652 on page 16)",
+   "pages": [
+    8,
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k56",
+   "kind": "number",
+   "normalised": "फेरफार नोंद क्र.६४१",
+   "accept": [
+    "७१५",
+    "mutation entry 641"
+   ],
+   "about": "Entry for Vasant Kasar's heirs (715 on page 14)",
+   "pages": [
+    8,
+    14
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k57",
+   "kind": "property",
+   "normalised": "स.नं. ४८१/२/ब/१, मौजे कोळंबे, ता. रत्नागिरी, ०.३६.० हे.आर",
+   "accept": [
+    "४८१/२/ब/१",
+    "S.No. 481/2/B/1, Kolambe",
+    "०.३६.० हे.आर"
+   ],
+   "about": "Subject land of the Kasars' revision as given in the subject line and pages 13 and 14",
+   "pages": [
+    2,
+    13,
+    14
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k58",
+   "kind": "property",
+   "normalised": "ग.नं.४८६/२/ब/१, ०-३६-०",
+   "accept": [
+    "४८६/२/ब/१",
+    "Gat 486/2/B/1"
+   ],
+   "about": "The same land as numbered in the table and on page 8 (482/2/1 on page 16)",
+   "pages": [
+    7,
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k59",
+   "kind": "property",
+   "normalised": "ग.क्र.४८६/क",
+   "accept": [
+    "४८६/२/क",
+    "४८२/२/क",
+    "Gat 486/C"
+   ],
+   "about": "Land Bhalchandra Pawar bought from Mistry (482/2/C on page 16)",
+   "pages": [
+    7,
+    8,
+    16
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k60",
+   "kind": "property",
+   "normalised": "ग.क्र.४८६, ४७१, ४७५ व ५१९",
+   "accept": [
+    "Gats 486, 471, 475 and 519"
+   ],
+   "about": "Lands on which Mahadev's name was entered by entry 254",
+   "pages": [
+    7,
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k61",
+   "kind": "property",
+   "normalised": "स.नं.५१९ ०-१४-२, स.नं.४८६ ७-७-३, स.नं.४७१ ०-९-१, स.नं.४७५ ०-१८-० हे.आर",
+   "accept": [
+    "०-१४-२",
+    "७-७-३",
+    "०-९-१",
+    "०-१८-०"
+   ],
+   "about": "Areas entered in Mahadev's name by entry 254 (respondents' account)",
+   "pages": [
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k62",
+   "kind": "property",
+   "normalised": "सं.नं.३१/४क आणि १९/२ब",
+   "accept": [
+    "31/4K and 19/2B"
+   ],
+   "about": "Old survey numbers Dhondu bought by deed 87/1957",
+   "pages": [
+    7,
+    15
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k63",
+   "kind": "property",
+   "normalised": "ग.नं.४७१/३",
+   "accept": [
+    "४७१/३",
+    "Gat 471/3"
+   ],
+   "about": "Land sold to Kusum Dhuri",
+   "pages": [
+    7,
+    8
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k64",
+   "kind": "event",
+   "normalised": "2023-06-09",
+   "accept": [
+    "०९.०६.२०२३"
+   ],
+   "about": "The Minister's final order, as dated in the forwarding letter",
+   "pages": [
+    2
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k65",
+   "kind": "event",
+   "normalised": "2002-05-10",
+   "accept": [
+    "10/05/2002"
+   ],
+   "about": "Date printed at the foot of the order itself",
+   "pages": [
+    20
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k66",
+   "kind": "event",
+   "normalised": "2023-06-16",
+   "accept": [
+    "१६ जून, २०२३"
+   ],
+   "about": "Forwarding letter of the Revenue and Forest Department",
+   "pages": [
+    1
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k67",
+   "kind": "event",
+   "normalised": "2022-11-21",
+   "accept": [
+    "२१.११.२०२२"
+   ],
+   "about": "Additional Commissioner's order partly allowing the respondents' revision (set aside here)",
+   "pages": [
+    11,
+    12,
+    15,
+    18,
+    20
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k68",
+   "kind": "event",
+   "normalised": "2022-11-11",
+   "accept": [
+    "११.११.२०२२"
+   ],
+   "about": "The same order as dated on page 11",
+   "pages": [
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k69",
+   "kind": "event",
+   "normalised": "2025-11-20",
+   "accept": [
+    "२०.११.२०२५"
+   ],
+   "about": "The same order as dated on page 13",
+   "pages": [
+    13
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k70",
+   "kind": "event",
+   "normalised": "2020-07-21",
+   "accept": [
+    "२१.०७.२०२०"
+   ],
+   "about": "Additional Collector's order dismissing the second appeal (restored here)",
+   "pages": [
+    10,
+    13,
+    17,
+    18,
+    20
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k71",
+   "kind": "event",
+   "normalised": "2020-07-11",
+   "accept": [
+    "११.०७.२०२०"
+   ],
+   "about": "The same order as dated on page 11",
+   "pages": [
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k72",
+   "kind": "event",
+   "normalised": "2019-11-08",
+   "accept": [
+    "०८.११.२०१९"
+   ],
+   "about": "SDO's order refusing to condone delay",
+   "pages": [
+    10,
+    17,
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k73",
+   "kind": "event",
+   "normalised": "2019-11-16",
+   "accept": [
+    "१६.११.२०१९"
+   ],
+   "about": "The SDO's order as dated on pages 9 and 13",
+   "pages": [
+    9,
+    13
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k74",
+   "kind": "event",
+   "normalised": "2019-10-09",
+   "accept": [
+    "०९.१०.२०१९"
+   ],
+   "about": "The SDO's order as dated on page 11",
+   "pages": [
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k75",
+   "kind": "event",
+   "normalised": "2018-03-16",
+   "accept": [
+    "१६.०३.२०१८"
+   ],
+   "about": "Civil court's order allowing the Order 7 Rule 11(d) application (as dated on page 8)",
+   "pages": [
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k76",
+   "kind": "event",
+   "normalised": "2018-03-26",
+   "accept": [
+    "२६.०३.२०१८"
+   ],
+   "about": "The same civil court order as dated on pages 17 and 18",
+   "pages": [
+    17,
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k77",
+   "kind": "event",
+   "normalised": "2018-04-23",
+   "accept": [
+    "२३.०४.२०१८"
+   ],
+   "about": "Appeal RCA 26/2018 filed",
+   "pages": [
+    9,
+    17
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k78",
+   "kind": "event",
+   "normalised": "2019-11-28",
+   "accept": [
+    "२८.११.२०१९"
+   ],
+   "about": "Additional District Judge dismissed the appeal (as dated on page 9)",
+   "pages": [
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k79",
+   "kind": "event",
+   "normalised": "2019-12-06",
+   "accept": [
+    "०६.१२.२०१९"
+   ],
+   "about": "The same appellate order as dated on page 17",
+   "pages": [
+    17
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k80",
+   "kind": "event",
+   "normalised": "2017-12-05",
+   "accept": [
+    "०५.१२.२०१७"
+   ],
+   "about": "The same appellate order as dated on page 18",
+   "pages": [
+    18
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k81",
+   "kind": "event",
+   "normalised": "2023-10-21",
+   "accept": [
+    "२१.१०.२०२३"
+   ],
+   "about": "Bombay High Court order letting the applicants go to the Revenue Minister",
+   "pages": [
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k82",
+   "kind": "event",
+   "normalised": "2012-06-12",
+   "accept": [
+    "१२.०६.२०१२"
+   ],
+   "about": "Respondents obtained the documents for their suit under the Right to Information Act",
+   "pages": [
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k83",
+   "kind": "event",
+   "normalised": "1982-02-16",
+   "accept": [
+    "१६.०२.१९८२"
+   ],
+   "about": "Entry 254: land divided between Mahipat and Mahadev; respondents held to know of it from 1982",
+   "pages": [
+    10
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k84",
+   "kind": "event",
+   "normalised": "1985-04-02",
+   "accept": [
+    "०२.०४.१९८५"
+   ],
+   "about": "Entry 274 adding Dagdya and the daughters as heirs",
+   "pages": [
+    10
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k85",
+   "kind": "event",
+   "normalised": "1969-03-18",
+   "accept": [
+    "१८.०३.१९६९"
+   ],
+   "about": "Entry 612 (heirship after Dhondu, with Mahadev's name) as dated on pages 7 and 16",
+   "pages": [
+    7,
+    16
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k86",
+   "kind": "event",
+   "normalised": "1977-03-10",
+   "accept": [
+    "१०.०३.१९७७"
+   ],
+   "about": "Entry 612 as dated on page 14 (the SDO says it was approved in 1977)",
+   "pages": [
+    9,
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k87",
+   "kind": "event",
+   "normalised": "1957-07-24",
+   "accept": [
+    "२४.०७.१९५७"
+   ],
+   "about": "Dhondu's purchase deed 87/1957",
+   "pages": [
+    7,
+    13,
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k88",
+   "kind": "event",
+   "normalised": "1960-09-14",
+   "accept": [
+    "१४.०९.१९६०"
+   ],
+   "about": "Tenancy Act purchase order 548 (page 7)",
+   "pages": [
+    7
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k89",
+   "kind": "event",
+   "normalised": "1960-09-12",
+   "accept": [
+    "१२.०९.१९६०"
+   ],
+   "about": "The same order as dated on page 16",
+   "pages": [
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k90",
+   "kind": "event",
+   "normalised": "1984-07-13",
+   "accept": [
+    "१३.०७.१९८४"
+   ],
+   "about": "Mahadev's sale to Limaye, deed 367/1984",
+   "pages": [
+    8,
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k91",
+   "kind": "event",
+   "normalised": "2005-09-19",
+   "accept": [
+    "१९.०९.२००५"
+   ],
+   "about": "Limaye's sale to Mistry",
+   "pages": [
+    8,
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k92",
+   "kind": "event",
+   "normalised": "2008-10-16",
+   "accept": [
+    "१६.१०.२००८"
+   ],
+   "about": "Mistry's sale of Gat 486/C to Bhalchandra Pawar",
+   "pages": [
+    8,
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k93",
+   "kind": "event",
+   "normalised": "2001-09-19",
+   "accept": [
+    "१९.०९.२००१"
+   ],
+   "about": "Mahadev's sale deed to Vimal and Vasant Kasar",
+   "pages": [
+    8,
+    14,
+    16
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k94",
+   "kind": "event",
+   "normalised": "2001-09-29",
+   "accept": [
+    "२९.०९.२००१"
+   ],
+   "about": "The same sale deed as dated on page 13",
+   "pages": [
+    13
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k95",
+   "kind": "event",
+   "normalised": "2001-12-20",
+   "accept": [
+    "२०.१२.२००१"
+   ],
+   "about": "Sale of Gat 471/3 to Kusum Dhuri",
+   "pages": [
+    8,
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k96",
+   "kind": "event",
+   "normalised": "2002-04-28",
+   "accept": [
+    "२८.०४.२००२"
+   ],
+   "about": "Entry 623 certified in the Kasars' favour",
+   "pages": [
+    13
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k97",
+   "kind": "event",
+   "normalised": "2006-09-11",
+   "accept": [
+    "११.०९.२००६"
+   ],
+   "about": "Mahadev Surve died",
+   "pages": [
+    8,
+    14,
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k98",
+   "kind": "event",
+   "normalised": "2009-02",
+   "accept": [
+    "फेब्रुवारी २००९"
+   ],
+   "about": "Construction on the land began; dispute arose; respondents say they first learnt of the entries",
+   "pages": [
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k99",
+   "kind": "event",
+   "normalised": "1968",
+   "accept": [
+    "सन १९६८"
+   ],
+   "about": "Dhondu died about this year",
+   "pages": [
+    14
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k100",
+   "kind": "event",
+   "normalised": "2024-01-31",
+   "accept": [
+    "31/01/2024"
+   ],
+   "about": "Certified copy applied for",
+   "pages": [
+    20
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k101",
+   "kind": "event",
+   "normalised": "2024-04-15",
+   "accept": [
+    "15/04/2024"
+   ],
+   "about": "Certified copy issued",
+   "pages": [
+    20
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k102",
+   "kind": "amount",
+   "normalised": "210000",
+   "accept": [
+    "रु.२,१०,०००/-",
+    "Rs 2,10,000"
+   ],
+   "about": "Price the Kasars paid Mahadev Surve for the land",
+   "pages": [
+    13
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k103",
+   "kind": "amount",
+   "normalised": "420",
+   "accept": [
+    "रु. 420/-"
+   ],
+   "about": "Fee for the certified copy",
+   "pages": [
+    20
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k104",
+   "kind": "law",
+   "normalised": "Maharashtra Land Revenue Code 1966 s.257",
+   "accept": [
+    "महाराष्ट्र जमीन महसूल संहिता १९६६ कलम २५७",
+    "MLRC 257"
+   ],
+   "about": "Revision: the respondents' revision before the Additional Commissioner and these revisions",
+   "pages": [
+    10,
+    12
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k105",
+   "kind": "law",
+   "normalised": "Maharashtra Land Revenue Code 1966 s.250",
+   "accept": [
+    "कलम २५०",
+    "MLRC 250"
+   ],
+   "about": "Sixty days to appeal against an officer below the Collector (SDO's reasoning; applicants with Appendix E)",
+   "pages": [
+    9,
+    19
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k106",
+   "kind": "law",
+   "normalised": "Maharashtra Land Revenue Code 1966 s.251",
+   "accept": [
+    "कलम २५१",
+    "MLRC 251"
+   ],
+   "about": "Appeal after the limitation period with delay condonation",
+   "pages": [
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k107",
+   "kind": "law",
+   "normalised": "Maharashtra Land Revenue Code 1966 s.247",
+   "accept": [
+    "कलम २४७",
+    "MLRC 247"
+   ],
+   "about": "Second appeal to the Additional Collector",
+   "pages": [
+    10
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k108",
+   "kind": "law",
+   "normalised": "Maharashtra Land Revenue Code 1966 Appendix E",
+   "accept": [
+    "परिशिष्ट ई"
+   ],
+   "about": "Appeal periods, read with s.250",
+   "pages": [
+    19
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k109",
+   "kind": "law",
+   "normalised": "Maharashtra Land Revenue Code 1966 s.255",
+   "accept": [
+    "कलम २५५"
+   ],
+   "about": "Heading on the scrambled page 6",
+   "pages": [
+    6
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k110",
+   "kind": "law",
+   "normalised": "Tenancy Act s.32(1), 32-G and 32-M",
+   "accept": [
+    "कुळ कायदा कलम ३२ (१)",
+    "३२-ग व ३२-म",
+    "Bombay Tenancy and Agricultural Lands Act 32G 32M"
+   ],
+   "about": "Dhondu's purchase of the lands as tenant",
+   "pages": [
+    7,
+    11,
+    14,
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k111",
+   "kind": "law",
+   "normalised": "Limitation Act 1963 s.17",
+   "accept": [
+    "मुदतीचा कायदा सन १९६३ चे कलम १७"
+   ],
+   "about": "Relied on by the Additional Commissioner to condone delay",
+   "pages": [
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k112",
+   "kind": "law",
+   "normalised": "CPC Order 7 Rule 11(d)",
+   "accept": [
+    "आदेश ७ नियम ११ (ड)"
+   ],
+   "about": "Rejection of the respondents' civil suit as time-barred",
+   "pages": [
+    8,
+    17
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k113",
+   "kind": "law",
+   "normalised": "SLP 27714/2016",
+   "accept": [
+    "स्ले.ली.पि.क्र.२७७१४/२०१६"
+   ],
+   "about": "Supreme Court order the Kasars say the Additional Commissioner ignored when condoning 49 years' delay",
+   "pages": [
+    13
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k114",
+   "kind": "law",
+   "normalised": "Brijesh Kumar v. State of Haryana, SLP 6609/2014, 24.03.2014",
+   "accept": [
+    "ब्रिजेशकुमार व इतर विरुद्ध हरियाना सरकार"
+   ],
+   "about": "Delay cannot be condoned without sufficient cause (applicants)",
+   "pages": [
+    19
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k115",
+   "kind": "law",
+   "normalised": "Esha Bhattacharjee v. Managing Committee of Raghunathpur Nafar Academy",
+   "accept": [
+    "इशा भट्टाचार्य विरुद्ध व्यवस्थापकीय संचालक रघुनाथपूर"
+   ],
+   "about": "Relied on by the applicants on delay",
+   "pages": [
+    19
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k116",
+   "kind": "law",
+   "normalised": "Santoshkumar Shivgonda Patil v. Balasaheb Tukaram Shevale",
+   "accept": [
+    "संतोषकुमार शिवगोडा पाटील विरुद्ध बाळासाहेब तुकाराम शेवाळे"
+   ],
+   "about": "Three years at most to challenge an order (applicants)",
+   "pages": [
+    19
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k117",
+   "kind": "court_case",
+   "normalised": "मा. मंत्री (महसूल) महाराष्ट्र राज्य, revisions प्र.क्र.४२ and प्र.क्र.८९ heard together",
+   "accept": [
+    "Minister (Revenue), Maharashtra"
+   ],
+   "about": "Forum: quasi-judicial revision before the Revenue Minister, Mantralaya, Mumbai; one common order",
+   "pages": [
+    3,
+    12
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k118",
+   "kind": "court_case",
+   "normalised": "Revision allowed; Additional Commissioner's order of 21.11.2022 set aside; Additional Collector's order of 21.07.2020 upheld",
+   "accept": [
+    "फेरतपासणी अर्ज मंजूर"
+   ],
+   "about": "Operative order",
+   "pages": [
+    20
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k119",
+   "kind": "court_case",
+   "normalised": "Civil suit 63/2017 rejected as time-barred under Order 7 Rule 11(d)",
+   "accept": [
+    "दावा फेटाळण्यात आला"
+   ],
+   "about": "Civil Judge Senior Division, Ratnagiri, on Bhalchandra Pawar's application",
+   "pages": [
+    8,
+    17,
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k120",
+   "kind": "court_case",
+   "normalised": "Appeal RCA 26/2018 dismissed by the Additional District Judge, Ratnagiri",
+   "accept": [
+    "अतिरिक्त जिल्हा न्यायाधीश यांनी जाबदार यांचे अपील फेटाळले"
+   ],
+   "about": "Held the respondents knew of entry 254 in 1982 and sued in 2017",
+   "pages": [
+    9,
+    17,
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k121",
+   "kind": "court_case",
+   "normalised": "SDO Ratnagiri refused to condone the delay and dismissed the appeal",
+   "accept": [
+    "उपविभागीय अधिकारी अपील विलंबमाफीच्या मुद्दयावर फेटाळले"
+   ],
+   "about": "First revenue appeal against the entries",
+   "pages": [
+    9,
+    17
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k122",
+   "kind": "court_case",
+   "normalised": "Additional Collector Ratnagiri dismissed the second appeal and upheld the SDO",
+   "accept": [
+    "अपर जिल्हाधिकारी यांचे अपील अमान्य करून उपविभागीय अधिकारी यांचे आदेश कायम केले"
+   ],
+   "about": "Second revenue appeal",
+   "pages": [
+    10,
+    17
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k123",
+   "kind": "court_case",
+   "normalised": "Additional Commissioner Konkan partly allowed the revision, condoned the delay and directed the SDO to review entry 612 and the entries after it",
+   "accept": [
+    "फेरतपाणी अर्ज अंशतः मान्य करून आदेश रद्द केले"
+   ],
+   "about": "Order challenged in these revisions",
+   "pages": [
+    11,
+    18
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k124",
+   "kind": "deadline",
+   "normalised": "60 days",
+   "accept": [
+    "६० दिवस"
+   ],
+   "about": "Time to appeal under s.250 MLRC",
+   "pages": [
+    9,
+    19
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k125",
+   "kind": "deadline",
+   "normalised": "49 years",
+   "accept": [
+    "४९ वर्षे",
+    "४९ वर्षाचा विलंब"
+   ],
+   "about": "Delay in challenging entry 612",
+   "pages": [
+    9,
+    10,
+    13
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k126",
+   "kind": "deadline",
+   "normalised": "4 years 45 days",
+   "accept": [
+    "४ वर्षे ४५ दिवस"
+   ],
+   "about": "Delay the applicants attribute to the respondents' revision before the Additional Commissioner",
+   "pages": [
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k127",
+   "kind": "deadline",
+   "normalised": "35 years",
+   "accept": [
+    "३५ वर्षांच्या"
+   ],
+   "about": "Gap between the respondents' knowledge (1982) and their suit (2017), per the appellate court",
+   "pages": [
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k128",
+   "kind": "deadline",
+   "normalised": "3 years",
+   "accept": [
+    "३ वर्षांची मुदत"
+   ],
+   "about": "Maximum time to challenge an order (applicants, citing a precedent)",
+   "pages": [
+    19
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k129",
+   "kind": "statement",
+   "normalised": "Respondents say the lands were Dhondu's self-acquired property and Mahadev's name was wrongly entered as his brother by entry 612",
+   "accept": [
+    "स्वकष्टार्जित"
+   ],
+   "about": "Respondents' case",
+   "pages": [
+    11,
+    14,
+    15
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k130",
+   "kind": "statement",
+   "normalised": "The civil courts held the respondents knew of the partition entry in 1982 and the claim was time-barred",
+   "accept": [
+    "सन १९८२ मध्ये माहिती होती"
+   ],
+   "about": "Applicants rely on it",
+   "pages": [
+    9,
+    10,
+    18
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k131",
+   "kind": "statement",
+   "normalised": "Additional Commissioner held the lands self-acquired and condoned the delay on merits under s.17 of the Limitation Act",
+   "accept": [
+    "मिळकती स्वकष्टार्जित विलंब माफ करता येतो"
+   ],
+   "about": "Reasoning set aside here",
+   "pages": [
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k132",
+   "kind": "statement",
+   "normalised": "Applicants say the Additional Commissioner decided ex parte without notice to them",
+   "accept": [
+    "एकतर्फापणे"
+   ],
+   "about": "Applicants' grievance",
+   "pages": [
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k133",
+   "kind": "statement",
+   "normalised": "Only the civil court can decide title; condoning delay after the civil courts rejected the claim as time-barred exceeds the revenue courts' jurisdiction",
+   "accept": [
+    "मालकीहक्क निश्चित करण्याचे अधिकार केवळ आणि केवळ मा.दिवाणी न्यायालय यांना आहेत"
+   ],
+   "about": "Minister's reasoning",
+   "pages": [
+    19
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k134",
+   "kind": "statement",
+   "normalised": "The Kasars bought for value and respondents 19 to 22 also signed their sale deed",
+   "accept": [
+    "खरेदीखतात जावबदार क्र.१९ ते २२ यांचे देखील स्वाक्षरी आहे"
+   ],
+   "about": "Kasars' case",
+   "pages": [
+    13
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k135",
+   "kind": "statement",
+   "normalised": "Dagdya was only 7 years old when entry 612 was made",
+   "accept": [
+    "७ वर्ष वयाचे"
+   ],
+   "about": "Respondents' case",
+   "pages": [
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k136",
+   "kind": "statement",
+   "normalised": "The respondents say they first learnt of the entries when construction began in February 2009",
+   "accept": [
+    "बाधकामास सुरुवात केल्याने प्रथमःच माहिती झालेमुळे"
+   ],
+   "about": "Respondents' explanation for the delay",
+   "pages": [
+    14
+   ],
+   "importance": "important"
+  }
+ ],
+ "tables": [
+  {
+   "what": "Disputed lands at Kolambe, Ta. Ratnagiri: gat, old survey numbers, area (H.R.)",
+   "pages": [
+    7
+   ],
+   "rows": [
+    {
+     "cells": [
+      "४८६/२/क",
+      "३१/४क, १९/२ब, २८/१अ",
+      "०-१-३०"
+     ]
+    },
+    {
+     "cells": [
+      "४८६/२/ब/१",
+      "१९/२ब",
+      "०-३६-०"
+     ]
+    },
+    {
+     "cells": [
+      "४८६/२/क",
+      "३१/४क",
+      "०-३१-०"
+     ]
+    },
+    {
+     "cells": [
+      "४७१/३",
+      "५४/३",
+      "०-६४-६०"
+     ]
+    },
+    {
+     "cells": [
+      "४७५",
+      "४६/१",
+      "०-१९-०"
+     ]
+    },
+    {
+     "cells": [
+      "५१९",
+      "४१/३/ब",
+      "०-१५-०"
+     ]
+    }
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "facts": [
+    "k64",
+    "k65"
+   ],
+   "why": "Final order dated 09.06.2023 in the forwarding letter but 10/05/2002 at the foot of the order"
+  },
+  {
+   "facts": [
+    "k67",
+    "k68",
+    "k69"
+   ],
+   "why": "Additional Commissioner's order dated 21.11.2022, 11.11.2022 (page 11) and 20.11.2025 (page 13)"
+  },
+  {
+   "facts": [
+    "k70",
+    "k71"
+   ],
+   "why": "Additional Collector's order dated 21.07.2020, but 11.07.2020 on page 11"
+  },
+  {
+   "facts": [
+    "k72",
+    "k73",
+    "k74"
+   ],
+   "why": "SDO's order dated 08.11.2019, 16.11.2019 and 09.10.2019 on different pages"
+  },
+  {
+   "facts": [
+    "k75",
+    "k76"
+   ],
+   "why": "Civil court's order dated 16.03.2018 on page 8 and 26.03.2018 on pages 17-18"
+  },
+  {
+   "facts": [
+    "k78",
+    "k79",
+    "k80"
+   ],
+   "why": "Appellate order dated 28.11.2019, 06.12.2019 and 05.12.2017 (the last is before the appeal was filed)"
+  },
+  {
+   "facts": [
+    "k85",
+    "k86"
+   ],
+   "why": "Entry 612 dated 18.03.1969 on pages 7 and 16 but 10.03.1977 on page 14"
+  },
+  {
+   "facts": [
+    "k88",
+    "k89"
+   ],
+   "why": "Tenancy purchase order dated 14.09.1960 on page 7 and 12.09.1960 on page 16"
+  },
+  {
+   "facts": [
+    "k93",
+    "k94"
+   ],
+   "why": "The Kasars' sale deed dated 19.09.2001 but 29.09.2001 on page 13; its number is also printed four ways"
+  },
+  {
+   "facts": [
+    "k57",
+    "k58"
+   ],
+   "why": "Subject land numbered 481/2/B/1 (subject line, pages 13-14), 486/2/B/1 (pages 7-8) and 482/2/1 (page 16)"
+  },
+  {
+   "facts": [
+    "k16",
+    "k17"
+   ],
+   "why": "Respondent Shalini named as wife or daughter of Prakash on page 1 and of Vitthal on pages 3 and 5"
+  }
+ ],
+ "not_facts": [
+  {
+   "value": "kaksha.l7b@mantralaya-karyalay.in",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "९८७६५ ४३८१७",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "४०० ०३२",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "4917300",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "13.4.24",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "आर.आर.सी.३७६/२०२१",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "०६/०४/२०२२",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "नि.क्र.३",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "स्वातंत्र्याचा अमृत महोत्सव",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "Order of the Maharashtra Revenue Minister deciding two revisions under s.257 of the Maharashtra Land Revenue Code in one order (pages 3-20), with the Revenue and Forest Department's forwarding letter (pages 1-2). Marathi throughout and a poor scan. Page 6 is a scrambled block of names and headings; its date and RRC number are not facts. Case numbers in the page footers are printed in many broken forms; the two revisions are प्र.क्र.४२ and प्र.क्र.८९. Mutation entry numbers also vary between pages (418/413/419, 254/954/654, 612/613, 623/6233, 861/821, 657/652, 641/715): one entry each. The list on page 4 names Vasant Kasar as the deceased whose heirs follow, where pages 1 and 5 name Girish. The High Court's order (21.10.2023) is dated after the Minister's order (09.06.2023) although it sent the applicants to the Minister: an inconsistency in the file. The Department's address, email and telephone are not facts of this matter. Cited precedents' citations and dates are law, not facts of this matter."
+}

@@ -1,0 +1,890 @@
+{
+ "file_id": "P16",
+ "file_kind": "pleading",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "M/s. Velugurayi Facades",
+   "accept": [
+    "Velugurayi Facades"
+   ],
+   "about": "Claimant; façade contractor under the Work Order; respondent to the counter-claim",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "M/s. Navakshiti Infra Private Limited",
+   "accept": [
+    "Navakshiti Infra Pvt. Ltd.",
+    "NIPL"
+   ],
+   "about": "Respondent and counter-claimant; employer who issued the Work Order; owner of the project",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "Justice Peddireddy Satyavardhan (Retd.)",
+   "accept": [
+    "Peddireddy Satyavardhan"
+   ],
+   "about": "Sole arbitrator",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "Raghavendra Nallamothu",
+   "accept": [],
+   "about": "Managing Director and authorised signatory of the respondent; verifies the pleading",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "GWMC",
+   "accept": [],
+   "about": "Municipal corporation from which the respondent could not obtain the Occupation Certificate",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k6",
+   "kind": "number",
+   "normalised": "NIPL/WO-23/2018-19",
+   "accept": [
+    "Work Order No. NIPL/WO-23/2018-19"
+   ],
+   "about": "The Work Order for the façade package",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k7",
+   "kind": "number",
+   "normalised": "RA Bill No. 7",
+   "accept": [
+    "RA Bill 7"
+   ],
+   "about": "Running bill the claimant says it handed over (Claim No. 2); respondent says never measured or certified",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k8",
+   "kind": "number",
+   "normalised": "RA Bills 1 to 6",
+   "accept": [],
+   "about": "Running bills behind Claim No. 1",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k9",
+   "kind": "event",
+   "normalised": "2018-06-08",
+   "accept": [
+    "08.06.2018"
+   ],
+   "about": "Letter of Intent",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k10",
+   "kind": "event",
+   "normalised": "2018-07-25",
+   "accept": [
+    "25.07.2018"
+   ],
+   "about": "Work Order issued",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k11",
+   "kind": "event",
+   "normalised": "2018-07-30",
+   "accept": [
+    "30.07.2018"
+   ],
+   "about": "First amendment to the Work Order",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k12",
+   "kind": "event",
+   "normalised": "2019-01-22",
+   "accept": [
+    "22.01.2019"
+   ],
+   "about": "Second amendment to the Work Order",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k13",
+   "kind": "deadline",
+   "normalised": "2018-12-02",
+   "accept": [
+    "2 December 2018",
+    "31.05.2020"
+   ],
+   "about": "Contractual completion date (Clause 6), unchanged by the value enhancement",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k14",
+   "kind": "event",
+   "normalised": "2020-09",
+   "accept": [
+    "September 2020"
+   ],
+   "about": "By then work executed and accepted was only about Rs 6.3 crores",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k15",
+   "kind": "event",
+   "normalised": "2020-10-09",
+   "accept": [
+    "09.10.2020"
+   ],
+   "about": "Claimant's computation circulated (outstanding Rs 96,28,310) and future activities to 16.12.2020",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k16",
+   "kind": "event",
+   "normalised": "2020-10-16",
+   "accept": [
+    "16 October 2020"
+   ],
+   "about": "Respondent released a payment relying on the claimant's assurance to resume and complete",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k17",
+   "kind": "deadline",
+   "normalised": "2020-12-01",
+   "accept": [
+    "1 December 2020"
+   ],
+   "about": "Completion date the claimant reconfirmed as a final opportunity",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k18",
+   "kind": "deadline",
+   "normalised": "2020-12-16",
+   "accept": [
+    "16.12.2020"
+   ],
+   "about": "End of the future activities in the claimant's 09.10.2020 correspondence",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k19",
+   "kind": "event",
+   "normalised": "2021-02-13",
+   "accept": [
+    "13 February 2021"
+   ],
+   "about": "Last communication from the claimant (2.38 p.m.): glass received in Warangal for 56 panels; then it stopped responding",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k20",
+   "kind": "event",
+   "normalised": "2021-06",
+   "accept": [
+    "June 2021"
+   ],
+   "about": "Property physically completed; Occupation Certificate not obtained; respondent's interest claim runs from here",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k21",
+   "kind": "event",
+   "normalised": "2022-05-10",
+   "accept": [
+    "10.05.2022"
+   ],
+   "about": "Respondent's conditional offer to recommence work; not an acknowledgment of debt",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k22",
+   "kind": "event",
+   "normalised": "2023-11-25",
+   "accept": [
+    "25.11.2023"
+   ],
+   "about": "Notice invoking arbitration",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k23",
+   "kind": "event",
+   "normalised": "2025-01-17",
+   "accept": [
+    "17.01.2025"
+   ],
+   "about": "Order appointing the arbitrator under Section 11",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k24",
+   "kind": "event",
+   "normalised": "2025-04-02",
+   "accept": [
+    "02.04.2025"
+   ],
+   "about": "Claimant's Statement of Claim",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k25",
+   "kind": "event",
+   "normalised": "2020-09-30",
+   "accept": [
+    "30.09.2020"
+   ],
+   "about": "Email relied on",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k26",
+   "kind": "event",
+   "normalised": "2020-10-01",
+   "accept": [
+    "01.10.2020"
+   ],
+   "about": "Email relied on",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k27",
+   "kind": "event",
+   "normalised": "2020-10-05",
+   "accept": [
+    "05.10.2020"
+   ],
+   "about": "Email relied on",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k28",
+   "kind": "amount",
+   "normalised": "60577113",
+   "accept": [
+    "Rs. 6,05,77,113/-"
+   ],
+   "about": "Original Work Order value, excluding GST",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k29",
+   "kind": "amount",
+   "normalised": "87821381",
+   "accept": [
+    "Rs. 8,78,21,381/-",
+    "Rs. 8.78 Crores"
+   ],
+   "about": "Enhanced contract value, excluding GST",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k30",
+   "kind": "amount",
+   "normalised": "63000000",
+   "accept": [
+    "Rs. 6.3 Crores"
+   ],
+   "about": "About the value of work executed and accepted by September 2020",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k31",
+   "kind": "amount",
+   "normalised": "17089821",
+   "accept": [
+    "Rs.1,70,89,821/-"
+   ],
+   "about": "Claim No. 1: balance under RA Bills 1 to 6 (denied)",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k32",
+   "kind": "amount",
+   "normalised": "55789818",
+   "accept": [
+    "Rs.5,57,89,818/-"
+   ],
+   "about": "Total certified value in the claimant's table",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k33",
+   "kind": "amount",
+   "normalised": "38700000",
+   "accept": [
+    "Rs.3,87,00,000/-",
+    "Rs.3.87 crores"
+   ],
+   "about": "Payments made by the respondent (admitted, subject to verification)",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k34",
+   "kind": "amount",
+   "normalised": "11246893",
+   "accept": [
+    "Rs.1,12,46,893/-"
+   ],
+   "about": "Claim No. 2: RA Bill No. 7 (denied)",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k35",
+   "kind": "amount",
+   "normalised": "28336710",
+   "accept": [
+    "Rs.2,83,36,710/-"
+   ],
+   "about": "Claimant's later demand",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k36",
+   "kind": "amount",
+   "normalised": "9628310",
+   "accept": [
+    "Rs.96,28,310/-"
+   ],
+   "about": "Outstanding in the claimant's own 09.10.2020 computation",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k37",
+   "kind": "amount",
+   "normalised": "3911224",
+   "accept": [
+    "Rs.39,11,224/-"
+   ],
+   "about": "Amount the respondent's representative was to verify",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k38",
+   "kind": "amount",
+   "normalised": "1800000",
+   "accept": [
+    "Rs.18,00,000/-"
+   ],
+   "about": "Raw-material price escalation claimed (barred by the firm-rate clause)",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k39",
+   "kind": "amount",
+   "normalised": "900000",
+   "accept": [
+    "Rs.9,00,000/-"
+   ],
+   "about": "Escalation the claimant says the respondent agreed to pay (denied)",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k40",
+   "kind": "amount",
+   "normalised": "31361395",
+   "accept": [
+    "Rs.3,13,61,395/-"
+   ],
+   "about": "MSMED interest claimed (first figure)",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k41",
+   "kind": "amount",
+   "normalised": "17946887",
+   "accept": [
+    "Rs.1,79,46,887/-"
+   ],
+   "about": "MSMED interest claimed (second figure)",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k42",
+   "kind": "amount",
+   "normalised": "587700000",
+   "accept": [
+    "Rs.58,77,00,000/-"
+   ],
+   "about": "Counter-claim principal",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k43",
+   "kind": "amount",
+   "normalised": "450000000",
+   "accept": [
+    "Rs.45,00,00,000/-"
+   ],
+   "about": "Counter-claim: lost opportunity to monetise the property",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k44",
+   "kind": "amount",
+   "normalised": "72000000",
+   "accept": [
+    "Rs.7,20,00,000/-"
+   ],
+   "about": "Counter-claim: estimated cost of completing the unfinished works",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k45",
+   "kind": "amount",
+   "normalised": "61200000",
+   "accept": [
+    "Rs.6,12,00,000/-"
+   ],
+   "about": "Counter-claim: loss of capital invested for the works",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k46",
+   "kind": "amount",
+   "normalised": "4500000",
+   "accept": [
+    "Rs.45,00,000/-"
+   ],
+   "about": "Counter-claim: litigation costs to date",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k47",
+   "kind": "amount",
+   "normalised": "460080000",
+   "accept": [
+    "Rs.46,00,80,000/-"
+   ],
+   "about": "Interest figure in the factual note, not adopted as a final claim",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k48",
+   "kind": "amount",
+   "normalised": "18%",
+   "accept": [
+    "18% simple"
+   ],
+   "about": "Interest rate in the factual note, from June 2021",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k49",
+   "kind": "amount",
+   "normalised": "5%",
+   "accept": [
+    "5% retention"
+   ],
+   "about": "Retention from running bills (Clause 11)",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k50",
+   "kind": "amount",
+   "normalised": "0.5% per week",
+   "accept": [
+    "0.5% per week, max 5%",
+    "0.5% of package value per week",
+    "maximum of 5%"
+   ],
+   "about": "Liquidated damages for delay (Clause 16)",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k51",
+   "kind": "deadline",
+   "normalised": "10 days",
+   "accept": [
+    "ten days"
+   ],
+   "about": "Running bills payable within ten days of certification (Clause 9)",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k52",
+   "kind": "deadline",
+   "normalised": "12 months",
+   "accept": [],
+   "about": "Defects liability period after final completion before retention is released (Clause 11)",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k53",
+   "kind": "law",
+   "normalised": "Arbitration and Conciliation Act 1996 s.23(2A)",
+   "accept": [
+    "Section 23(2A)"
+   ],
+   "about": "Counter-claim before the tribunal",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k54",
+   "kind": "law",
+   "normalised": "Arbitration and Conciliation Act 1996 s.11",
+   "accept": [
+    "Section 11"
+   ],
+   "about": "Appointment of the arbitrator",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k55",
+   "kind": "law",
+   "normalised": "MSMED Act",
+   "accept": [
+    "MSMED"
+   ],
+   "about": "Statutory interest the claimant claims; applicability denied",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k56",
+   "kind": "law",
+   "normalised": "Work Order Clause 3.1",
+   "accept": [
+    "Clause 3.1"
+   ],
+   "about": "Payment on actual, jointly measured and certified quantities",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k57",
+   "kind": "law",
+   "normalised": "Work Order Clause 4",
+   "accept": [
+    "Clause 4"
+   ],
+   "about": "Certification only by the employer's nominated representative or Engineer-in-Charge",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k58",
+   "kind": "law",
+   "normalised": "Work Order Clause 6",
+   "accept": [
+    "Clause 6"
+   ],
+   "about": "Completion of the entire work by the completion date",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k59",
+   "kind": "law",
+   "normalised": "Work Order Clause 9",
+   "accept": [
+    "Clause 9"
+   ],
+   "about": "Running bills supported by documents, payable within ten days of certification",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k60",
+   "kind": "law",
+   "normalised": "Work Order Clause 11",
+   "accept": [
+    "Clause 11"
+   ],
+   "about": "Retention of 5%, released after the defects liability period",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k61",
+   "kind": "law",
+   "normalised": "Work Order Clause 16",
+   "accept": [
+    "Clause 16"
+   ],
+   "about": "Liquidated damages for delay",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k62",
+   "kind": "law",
+   "normalised": "Work Order Clauses 17 to 19",
+   "accept": [
+    "Clauses 17 to 19"
+   ],
+   "about": "Firm rates, no escalation, written approval for extra items, joint measurement",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k63",
+   "kind": "court_case",
+   "normalised": "Arbitration before the sole arbitrator, Warangal, Telangana, Arbitration Case No. [blank] of 2025",
+   "accept": [
+    "ARBITRATION CASE NO. [arbitration case number] OF 2025"
+   ],
+   "about": "Forum and proceeding; case number not filled in",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k64",
+   "kind": "statement",
+   "normalised": "The claimant failed to complete the works by the completion date and abandoned them after its last communication",
+   "accept": [
+    "abandonment or refusal to proceed with the balance works"
+   ],
+   "about": "Respondent's main defence",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k65",
+   "kind": "statement",
+   "normalised": "The Occupation Certificate could not be obtained from GWMC because the façade works were incomplete",
+   "accept": [],
+   "about": "Basis of the counter-claim",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k66",
+   "kind": "statement",
+   "normalised": "The respondent decided to cancel the balance works, then changed its decision on the claimant's assurance to complete",
+   "accept": [],
+   "about": "Respondent's account",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k67",
+   "kind": "statement",
+   "normalised": "RA Bill No. 7 was never jointly measured, verified or certified; factory-held panels are not payable",
+   "accept": [],
+   "about": "Defence to Claim No. 2",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k68",
+   "kind": "statement",
+   "normalised": "Escalation is barred by the firm-rate and no-escalation clause",
+   "accept": [],
+   "about": "Defence to the escalation claim",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k69",
+   "kind": "statement",
+   "normalised": "Limitation must be examined bill by bill; the 10.05.2022 communication was not an acknowledgment",
+   "accept": [
+    "did not acknowledge any specific sum as presently due"
+   ],
+   "about": "Limitation defence",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k70",
+   "kind": "statement",
+   "normalised": "The claimant's own computation is irreconcilable with its later demand and its claim",
+   "accept": [
+    "irreconcilable with the later demand"
+   ],
+   "about": "Respondent's attack on the claim",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k71",
+   "kind": "statement",
+   "normalised": "Payments of Rs 3.87 crores are admitted, subject to verification of TDS, retention and adjustments",
+   "accept": [],
+   "about": "Respondent's admission",
+   "pages": [],
+   "importance": "important"
+  }
+ ],
+ "tables": [
+  {
+   "what": "Claimant's computation circulated on 09.10.2020",
+   "pages": [],
+   "rows": [
+    {
+     "cells": [
+      "Completed taxable work",
+      "43166646"
+     ]
+    },
+    {
+     "cells": [
+      "GST",
+      "7769996"
+     ]
+    },
+    {
+     "cells": [
+      "Gross value",
+      "50936642"
+     ]
+    },
+    {
+     "cells": [
+      "Payments received",
+      "38700000"
+     ]
+    },
+    {
+     "cells": [
+      "Retention",
+      "2158332"
+     ]
+    },
+    {
+     "cells": [
+      "Withholding",
+      "450000"
+     ]
+    },
+    {
+     "cells": [
+      "Stated outstanding",
+      "9628310"
+     ]
+    }
+   ]
+  },
+  {
+   "what": "Respondent's counter-claim",
+   "pages": [],
+   "rows": [
+    {
+     "cells": [
+      "Lost opportunity to monetise the property",
+      "450000000"
+     ]
+    },
+    {
+     "cells": [
+      "Estimated cost of completion of unfinished works",
+      "72000000"
+     ]
+    },
+    {
+     "cells": [
+      "Loss of capital invested for the works",
+      "61200000"
+     ]
+    },
+    {
+     "cells": [
+      "Litigation costs to date",
+      "4500000"
+     ]
+    },
+    {
+     "cells": [
+      "Total",
+      "587700000"
+     ]
+    }
+   ]
+  }
+ ],
+ "conflicts": [],
+ "not_facts": [
+  {
+   "value": "506009",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Plot No.127",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Street No.3",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "2.38 p.m.",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "paragraphs 1 to 72",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "[arbitration case number]",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "The respondent's Statement of Defence and Counter-Claim, not an order or judgment. Typed, no page lines. The SOC table's certified value less payments differs from Claim No. 1 by Rs 3, and Claim No. 1 plus RA Bill No. 7 differs from the later demand by Rs 4: small differences in the file, not conflicts. The claimant's 09.10.2020 computation adds up (taxable work plus 18% GST; 5% retention). The counter-claim heads add up to the principal. The respondent's address is not a fact of this matter."
+}

@@ -1,0 +1,961 @@
+{
+ "file_id": "P18",
+ "file_kind": "report/record",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "State by Kudligi Police",
+   "accept": [
+    "Kudligi Police"
+   ],
+   "about": "Complainant, through the Assistant Public Prosecutor",
+   "pages": [
+    2,
+    3
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "Hanumaiah s/o Gollara Kotreshappa",
+   "accept": [
+    "Hanumaiah"
+   ],
+   "about": "Accused No. 1; 40, agriculturist, of Kenchanahatti, Kudligi taluk; President of the village panchayat",
+   "pages": [
+    2,
+    3,
+    11,
+    22
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "Gollara Bheemaiah @ Gollara Sannabheemaiah s/o Gollara Kari Bheemaiah",
+   "accept": [
+    "Gollara Bheemaiah",
+    "Gollara Sannabheemaiah"
+   ],
+   "about": "Accused No. 2; 60, agriculturist, of Gudderangapura; former President of the Taluk Panchayat",
+   "pages": [
+    2,
+    3,
+    11,
+    22
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "Dr. Prasanna Kumar s/o Sanna Rudrappa",
+   "accept": [
+    "Prasanna Kumar",
+    "ಡಾ: ಪ್ರಸನ್ನಕುಮಾರ್"
+   ],
+   "about": "CW-1 / PW-1; first informant; doctor practising at Hosapete and farmer, 49, of Gudderangapura; RTI applicant",
+   "pages": [
+    4,
+    11,
+    21
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "Gangamma",
+   "accept": [
+    "ಗಂಗಮ್ಮ"
+   ],
+   "about": "CW-5 / PW-3; 60, coolie; partly hostile witness",
+   "pages": [
+    6,
+    8,
+    10
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k6",
+   "kind": "party",
+   "normalised": "M.R.Hegde",
+   "accept": [],
+   "about": "Civil Judge and JMFC, Kudligi, who framed the charge",
+   "pages": [
+    4
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k7",
+   "kind": "party",
+   "normalised": "Sri K.M.B.",
+   "accept": [
+    "Sri.KMB",
+    "ಶ್ರೀ ಕೆ ಎಂ ಬಿ"
+   ],
+   "about": "Advocate for the accused",
+   "pages": [
+    4,
+    14,
+    27,
+    34
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k8",
+   "kind": "party",
+   "normalised": "H.M.Shivakumar",
+   "accept": [
+    "ಹೆಚ್.ಎಂ. ಶಿವಕುಮಾರ",
+    "N.M.Shivakumar"
+   ],
+   "about": "Nodal Officer of the Zilla Panchayat who called CW-1 to the panchayat and was present",
+   "pages": [
+    11,
+    22,
+    23
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k9",
+   "kind": "party",
+   "normalised": "Manjunath",
+   "accept": [
+    "ಮಂಜುನಾಥ"
+   ],
+   "about": "Zilla Panchayat official who videographed the incident on the Zilla Panchayat's direction",
+   "pages": [
+    12,
+    23,
+    25
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k10",
+   "kind": "party",
+   "normalised": "Kotraiah @ Kotreshappa s/o Mariyappa",
+   "accept": [
+    "ಕೊಟ್ರಯ್ಯ ಯಾನೆ ಕೊಟ್ರೇಶಪ್ಪ ಬಿನ್ ಮರಿಯಪ್ಪ"
+   ],
+   "about": "Mahazar witness",
+   "pages": [
+    12,
+    24
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k11",
+   "kind": "party",
+   "normalised": "Sharadamma w/o Eeranna",
+   "accept": [
+    "ಶಾರದಮ್ಮ ಗಂಡ ಈರಣ್ಣ",
+    "Sharádamma"
+   ],
+   "about": "Mahazar witness",
+   "pages": [
+    12,
+    24
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k12",
+   "kind": "party",
+   "normalised": "Santhosh Kumar s/o S.B.Mallappa",
+   "accept": [
+    "ಸಂತೋಷಕುಮಾರ್"
+   ],
+   "about": "Pacified the quarrel",
+   "pages": [
+    14,
+    26
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k13",
+   "kind": "party",
+   "normalised": "Umesh",
+   "accept": [
+    "ಉಮೇಶ"
+   ],
+   "about": "Second Division Assistant of the Zilla Panchayat who said how Ex-P5 was prepared",
+   "pages": [
+    14,
+    26
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k14",
+   "kind": "party",
+   "normalised": "Chennaiah",
+   "accept": [
+    "ಚನ್ನಯ್ಯ"
+   ],
+   "about": "Snatched CW-1's bag with accused No. 1; named in the complaint",
+   "pages": [
+    17,
+    32
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k15",
+   "kind": "party",
+   "normalised": "Kenchamma",
+   "accept": [
+    "ಕೆಂಚಮ್ಮ"
+   ],
+   "about": "Village panchayat President before accused No. 1; CW-1 petitioned the High Court against her and accused No. 1",
+   "pages": [
+    15,
+    29
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k16",
+   "kind": "party",
+   "normalised": "Durgappa",
+   "accept": [
+    "ದುರ್ಗಪ್ಪ"
+   ],
+   "about": "PDO of the village panchayat at the time; not named in the complaint",
+   "pages": [
+    16,
+    30
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k17",
+   "kind": "party",
+   "normalised": "Shivalingappa",
+   "accept": [
+    "ಶಿವಲಿಂಗಪ್ಪ"
+   ],
+   "about": "Defence says CW-1 complained at his instigation; also in CW-1's list of those who threatened him",
+   "pages": [
+    13,
+    18,
+    25,
+    35
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k18",
+   "kind": "party",
+   "normalised": "Chidanand",
+   "accept": [
+    "ಚಿದಾನಂದ"
+   ],
+   "about": "Defence suggestion: CW-1 sold a house to him and his wife filed an atrocity case (denied)",
+   "pages": [
+    14,
+    27
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k19",
+   "kind": "number",
+   "normalised": "C.C.No.418/2011",
+   "accept": [
+    "C.C. 418/2011",
+    "ಸಿ. ಸಿ. ನಂ. 418811",
+    "418:11"
+   ],
+   "about": "The criminal case",
+   "pages": [
+    2,
+    3,
+    6,
+    8,
+    11,
+    21
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k20",
+   "kind": "number",
+   "normalised": "M2U00014-171MB",
+   "accept": [
+    "M2U00014"
+   ],
+   "about": "First video file on the DVD (Ex-P5)",
+   "pages": [
+    13,
+    26
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k21",
+   "kind": "number",
+   "normalised": "M2U0013-148GB",
+   "accept": [
+    "M2U0013-148 GB",
+    "M2U0013"
+   ],
+   "about": "Second video file on the DVD",
+   "pages": [
+    13,
+    26
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k22",
+   "kind": "event",
+   "normalised": "2011-03-22",
+   "accept": [
+    "22/03/2011",
+    "22-03-2011"
+   ],
+   "about": "Incident at about noon at the Gudderangapura village panchayat office",
+   "pages": [
+    4,
+    6,
+    9,
+    11,
+    22
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k23",
+   "kind": "event",
+   "normalised": "2011-03-21",
+   "accept": [
+    "21/03/2011",
+    "21-03-2011"
+   ],
+   "about": "Nodal Officer directed CW-1 to come to the village panchayat",
+   "pages": [
+    11,
+    22
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k24",
+   "kind": "event",
+   "normalised": "2011-03-24",
+   "accept": [
+    "24/03/2011",
+    "24-03-2011"
+   ],
+   "about": "SP, Ballari, said the complaint would be received (police at Kudligi had not taken it on the day)",
+   "pages": [
+    12,
+    16,
+    24,
+    30
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k25",
+   "kind": "event",
+   "normalised": "2011-03-25",
+   "accept": [
+    "25/03/2011",
+    "25-03-2011"
+   ],
+   "about": "CW-1 lodged the complaint (Ex-P1)",
+   "pages": [
+    12,
+    24
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k26",
+   "kind": "event",
+   "normalised": "2011-03-28",
+   "accept": [
+    "28/03/2011",
+    "28-03-2011"
+   ],
+   "about": "Police drew the spot mahazar (Ex-P2) at the panchayat, about 5.45 to 6.45 PM",
+   "pages": [
+    12,
+    24
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k27",
+   "kind": "event",
+   "normalised": "2012-02-13",
+   "accept": [
+    "13/02/2012",
+    "13-02-"
+   ],
+   "about": "Zilla Panchayat letter directing CW-1 to pay for the DVD (Ex-P4)",
+   "pages": [
+    13,
+    26
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k28",
+   "kind": "event",
+   "normalised": "2012-09-13",
+   "accept": [
+    "13 ನೇ ದಿವಸ ಸೆಪ್ಟೆಂಬರ್ ಮಾಹೆ, 2012"
+   ],
+   "about": "Charge framed",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k29",
+   "kind": "event",
+   "normalised": "2013-02-12",
+   "accept": [
+    "12/02/2013",
+    "12-02-2013"
+   ],
+   "about": "Complaint about NAREGA misappropriation at Gudderangapura to the Taluk Panchayat; accused No. 1 is accused No. 4 there",
+   "pages": [
+    14,
+    27
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k30",
+   "kind": "event",
+   "normalised": "2013-07-05",
+   "accept": [
+    "05/07/2013",
+    "5-7-2013"
+   ],
+   "about": "PW-1's chief examination",
+   "pages": [
+    11,
+    21
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k31",
+   "kind": "event",
+   "normalised": "2013-08-03",
+   "accept": [
+    "03/08/2013",
+    "03-08-2013"
+   ],
+   "about": "PW-1 further cross-examined",
+   "pages": [
+    18,
+    34
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k32",
+   "kind": "event",
+   "normalised": "2013-09-25",
+   "accept": [
+    "25-09-2013"
+   ],
+   "about": "PW-1 further cross-examined on the mahazar",
+   "pages": [
+    20
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k33",
+   "kind": "event",
+   "normalised": "2013-10-17",
+   "accept": [
+    "17/10/2013",
+    "17-10-2013"
+   ],
+   "about": "PW-3's deposition",
+   "pages": [
+    6,
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k34",
+   "kind": "event",
+   "normalised": "2011-01",
+   "accept": [
+    "January and February 2011",
+    "2011ರ ಜನವರಿ ಮತ್ತು ಫೆಬ್ರವರಿ"
+   ],
+   "about": "CW-1 sought M.B. bills and employment guarantee records",
+   "pages": [
+    15,
+    28
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k35",
+   "kind": "amount",
+   "normalised": "30000000",
+   "accept": [
+    "Rs.3 Crores",
+    "Rs. 3 crores"
+   ],
+   "about": "Misappropriation CW-1 says happened under the employment guarantee scheme (English translation)",
+   "pages": [
+    32
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k36",
+   "kind": "statement",
+   "normalised": "Rs 3-4 crores misappropriated",
+   "accept": [
+    "3-4 ಕೋಟಿ",
+    "3-4 crores"
+   ],
+   "about": "The same misappropriation as given in the Kannada deposition",
+   "pages": [
+    17
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k37",
+   "kind": "law",
+   "normalised": "IPC 504",
+   "accept": [
+    "section 504"
+   ],
+   "about": "Intentional insult: abusing CW-1 in filthy language",
+   "pages": [
+    4
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k38",
+   "kind": "law",
+   "normalised": "IPC 323",
+   "accept": [
+    "section 323"
+   ],
+   "about": "Voluntarily causing hurt: accused No. 1 assaulted CW-1 (charge)",
+   "pages": [
+    4
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k39",
+   "kind": "law",
+   "normalised": "IPC 506",
+   "accept": [
+    "section 506",
+    "ಕಲಂ 506"
+   ],
+   "about": "Criminal intimidation: threat to CW-1's life",
+   "pages": [
+    1,
+    5
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k40",
+   "kind": "law",
+   "normalised": "IPC 34",
+   "accept": [
+    "section 34",
+    "ಕಲಂ 34"
+   ],
+   "about": "Common intention, read with the charged sections",
+   "pages": [
+    1,
+    4
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k41",
+   "kind": "law",
+   "normalised": "IPC 14 (as printed)",
+   "accept": [
+    "section 14 of IPC"
+   ],
+   "about": "The English charge reads 504 and 506 with 'section 14', a misprint for 34",
+   "pages": [
+    4,
+    5
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k42",
+   "kind": "law",
+   "normalised": "Right to Information Act",
+   "accept": [
+    "ಮಾಹಿತಿ ಹಕ್ಕು"
+   ],
+   "about": "CW-1's applications for panchayat records and for the DVD",
+   "pages": [
+    11,
+    22,
+    25
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k43",
+   "kind": "law",
+   "normalised": "NAREGA employment guarantee scheme",
+   "accept": [
+    "NAREGA",
+    "ನರೇಗಾ"
+   ],
+   "about": "Scheme whose records CW-1 sought",
+   "pages": [
+    14,
+    27,
+    28
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k44",
+   "kind": "court_case",
+   "normalised": "Civil Judge and JMFC, Kudligi, C.C.No.418/2011: trial; prosecution evidence (PW-1's cross-examination deferred to view the DVD)",
+   "accept": [
+    "JMFC, Kudligi"
+   ],
+   "about": "Forum and stage",
+   "pages": [
+    2,
+    17,
+    33
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k45",
+   "kind": "court_case",
+   "normalised": "Charge framed against both accused under IPC 504, 323 and 506 read with 34",
+   "accept": [],
+   "about": "Charge",
+   "pages": [
+    1,
+    4,
+    5
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k46",
+   "kind": "statement",
+   "normalised": "Accused No. 1 refused the information and abused CW-1 in filthy language",
+   "accept": [
+    "accused No.1 abused me in filthy language"
+   ],
+   "about": "PW-1",
+   "pages": [
+    12,
+    23
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k47",
+   "kind": "statement",
+   "normalised": "Accused No. 2 abused CW-1, slapped him on the right cheek and threatened his life",
+   "accept": [
+    "slapped on the right chin"
+   ],
+   "about": "PW-1",
+   "pages": [
+    12,
+    23
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k48",
+   "kind": "statement",
+   "normalised": "About 12 of the accused's men abused, threatened and showed a gesture of assault",
+   "accept": [
+    "About 12 henchmen"
+   ],
+   "about": "PW-1",
+   "pages": [
+    12,
+    23
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k49",
+   "kind": "statement",
+   "normalised": "Accused No. 1 assaulted CW-1 with his hands",
+   "accept": [
+    "accused No.1 assaulted CW-1 with his hands"
+   ],
+   "about": "Charge",
+   "pages": [
+    4
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k50",
+   "kind": "statement",
+   "normalised": "The incident was videographed and CW-1 got the DVD under the RTI Act",
+   "accept": [
+    "Videography DVD is downloaded through computer"
+   ],
+   "about": "PW-1; Ex-P3 to Ex-P10",
+   "pages": [
+    13,
+    25,
+    26
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k51",
+   "kind": "statement",
+   "normalised": "PW-3 watched from the panchayat door, could not see who assaulted, but admitted the accused threatened to kill CW-1",
+   "accept": [
+    "It is true that, accused threatened to kill him"
+   ],
+   "about": "PW-3, partly hostile",
+   "pages": [
+    6,
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k52",
+   "kind": "statement",
+   "normalised": "The Kudligi police did not take the complaint on the day; CW-1 went to the SP, Ballari",
+   "accept": [
+    "my complaint was not received by Kudligi police"
+   ],
+   "about": "PW-1",
+   "pages": [
+    12,
+    24
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k53",
+   "kind": "statement",
+   "normalised": "CW-1 did not name the videographer in the complaint and did not produce his RTI applications",
+   "accept": [
+    "I have not mentioned the name and designation of the person who recorded video"
+   ],
+   "about": "PW-1 in cross-examination",
+   "pages": [
+    15,
+    16,
+    28,
+    30
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k54",
+   "kind": "statement",
+   "normalised": "Defence: CW-1 complained at Shivalingappa's instigation; the meeting was about NAREGA only; nobody abused or attacked him",
+   "accept": [],
+   "about": "Suggestions denied by PW-1",
+   "pages": [
+    18,
+    35
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k55",
+   "kind": "statement",
+   "normalised": "An atrocity case against CW-1 is pending trial",
+   "accept": [
+    "One atrocity case is pending trial against me"
+   ],
+   "about": "PW-1 in cross-examination",
+   "pages": [
+    14,
+    27
+   ],
+   "importance": "minor"
+  }
+ ],
+ "tables": [
+  {
+   "what": "Persons CW-1 names as having threatened him",
+   "pages": [
+    13,
+    24,
+    25
+   ],
+   "rows": [
+    {
+     "cells": [
+      "K.H.Ramesha @ Rameshanna s/o Bevvera Chennaiah"
+     ]
+    },
+    {
+     "cells": [
+      "Gaviyappa @ Moti Gaviyappa s/o Siddappa"
+     ]
+    },
+    {
+     "cells": [
+      "Kerekatte Kotraiah s/o Kotreshappa"
+     ]
+    },
+    {
+     "cells": [
+      "Huligeppa s/o Gollara Kotreshappa"
+     ]
+    },
+    {
+     "cells": [
+      "Dodda Bheemaiah s/o Kari Bheemaiah"
+     ]
+    },
+    {
+     "cells": [
+      "Revanna s/o Kotraiah"
+     ]
+    },
+    {
+     "cells": [
+      "Shivalingappa s/o Kenchappa"
+     ]
+    },
+    {
+     "cells": [
+      "Kanavihalli Mahantesh s/o Doddabharamappanavara Shekhar"
+     ]
+    },
+    {
+     "cells": [
+      "Bhoomanna s/o Hampanna"
+     ]
+    },
+    {
+     "cells": [
+      "Yallappa s/o Kotraiah"
+     ]
+    },
+    {
+     "cells": [
+      "Bandi Kotreshappa s/o Gowdara Ramappa"
+     ]
+    }
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "facts": [
+    "k35",
+    "k36"
+   ],
+   "why": "Misappropriation given as Rs 3 crores in the English translation and 3-4 crores in the Kannada deposition"
+  },
+  {
+   "facts": [
+    "k40",
+    "k41"
+   ],
+   "why": "The Kannada charge reads section 506 with 34; the English translation reads 504 and 506 with 'section 14'"
+  }
+ ],
+ "not_facts": [
+  {
+   "value": "DCRSR68",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Ex-P1(a)",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Ex-P2(a)",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Ex-P3(a)",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "18/1/10",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "17/2/10",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "01/2/10",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "19/1/15",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "18/2/15",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "02/2/15",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "23/1/15",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "3/8/13",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "17/10/13",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "4 feet",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "30 persons",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "A bundle annexed to some later filing (pages carry annexure page numbers 26 to 46): the end of the Kannada charge, its English translation, and the depositions of PW-3 and PW-1, each in Kannada followed by the English translation. Not a judgment: FILE_KIND report/record. The English translation has slips: the RTI application is 'marked as Ex-P1' where the Kannada says Ex-P3, the DVD is Ex-D5 where it means Ex-P5, the RTI period reads '2013 to 2013' where the Kannada says 2003 to 2013, the mahazar witness's husband appears as 'Gudda Eeranna', and the previous President's village differs from the Kannada. The village is spelled Gudderangapura, Guddarangapura and Gudderangahalli: one village. The short dates at page feet are copying-section dates."
+}

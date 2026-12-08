@@ -1,0 +1,1421 @@
+{
+ "file_id": "P12",
+ "file_kind": "pleading",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "Ruposhi Agencies (India)",
+   "accept": [],
+   "about": "Petitioner no. 1; registered partnership firm; allottee of the plot",
+   "pages": [
+    1,
+    3,
+    40
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "Ruposhi Elastotech Private Limited",
+   "accept": [
+    "Ruposhi Elastech Pvt Ltd"
+   ],
+   "about": "Petitioner no. 2; company incorporated by the partners of petitioner no. 1; proposed transferee of the plot",
+   "pages": [
+    2,
+    21,
+    22,
+    40
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "Rohit Khanna",
+   "accept": [
+    "Rohit Khanna, son of Surendra Kumar Khanna"
+   ],
+   "about": "Petitioner no. 3; partner of petitioner no. 1 and director of petitioner no. 2; deponent, aged about 36",
+   "pages": [
+    1,
+    2,
+    41
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "West Bengal Industrial Development Corporation Limited",
+   "accept": [
+    "WBIDC"
+   ],
+   "about": "Respondent no. 1; government company; State's nodal industrial agency; lessor of the park land",
+   "pages": [
+    2,
+    3,
+    4
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "Eastern Bengal Rubber and Polymers Park",
+   "accept": [
+    "East Bengal Rubber & Polymers Park"
+   ],
+   "about": "Respondent no. 2; Section 25 company setting up the rubber and polymer park; allotter of the plot",
+   "pages": [
+    3,
+    5,
+    12
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k6",
+   "kind": "party",
+   "normalised": "Ananya Sen Majumdar",
+   "accept": [],
+   "about": "Advocate for the petitioners",
+   "pages": [
+    40
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k7",
+   "kind": "party",
+   "normalised": "Sowmik Pal",
+   "accept": [],
+   "about": "Commissioner for oaths before whom the affidavit was sworn",
+   "pages": [
+    41
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k8",
+   "kind": "event",
+   "normalised": "2024-09-09",
+   "accept": [],
+   "about": "Date of the petition; affidavit affirmed at Calcutta",
+   "pages": [
+    1,
+    41
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k9",
+   "kind": "event",
+   "normalised": "2000-07-17",
+   "accept": [],
+   "about": "Notification proposing the industrial park",
+   "pages": [
+    6
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k10",
+   "kind": "event",
+   "normalised": "2000-08-15",
+   "accept": [],
+   "about": "Petitioner no. 1 applied for allotment of about 36 cottahs",
+   "pages": [
+    6
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k11",
+   "kind": "event",
+   "normalised": "2001-11-16",
+   "accept": [],
+   "about": "Respondent no. 2 asked applicants to pay 30% of the land value",
+   "pages": [
+    6
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k12",
+   "kind": "event",
+   "normalised": "2001-12-14",
+   "accept": [],
+   "about": "Petitioner no. 1 paid Rs 2,19,960 by cheque on UCO Bank",
+   "pages": [
+    6
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k13",
+   "kind": "event",
+   "normalised": "2001-07-21",
+   "accept": [],
+   "about": "Predecessor's letter to the rubber industries association about the park",
+   "pages": [
+    7
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k14",
+   "kind": "event",
+   "normalised": "2004-10-20",
+   "accept": [],
+   "about": "Respondent no. 2 said it could allot only 26.40 kathas, for Rs 7,34,045",
+   "pages": [
+    7,
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k15",
+   "kind": "event",
+   "normalised": "2004-11-16",
+   "accept": [],
+   "about": "Petitioner no. 1's letter enclosing cheques for the 1st instalment and a post-dated cheque",
+   "pages": [
+    7,
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k16",
+   "kind": "event",
+   "normalised": "2005-07-12",
+   "accept": [],
+   "about": "Respondent no. 2 proposed 25.9 kathas against 36 applied for, with a payment schedule",
+   "pages": [
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k17",
+   "kind": "event",
+   "normalised": "2008-07-09",
+   "accept": [],
+   "about": "Development fee of Rs 3,250 per cottah imposed",
+   "pages": [
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k18",
+   "kind": "event",
+   "normalised": "2009-12-23",
+   "accept": [],
+   "about": "Petitioner no. 1 paid the final instalment of Rs 9,45,880 by cheque",
+   "pages": [
+    9,
+    10
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k19",
+   "kind": "event",
+   "normalised": "2010-03-27",
+   "accept": [],
+   "about": "Petitioner no. 1 asked for immediate possession and sent its data sheet",
+   "pages": [
+    10,
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k20",
+   "kind": "event",
+   "normalised": "2010-11-10",
+   "accept": [],
+   "about": "Respondent no. 2 demanded Rs 1,30,000 per cottah for extra land",
+   "pages": [
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k21",
+   "kind": "event",
+   "normalised": "2010-08-27",
+   "accept": [],
+   "about": "Petitioner no. 1 sought about 8 more cottahs and paid Rs 2,60,000",
+   "pages": [
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k22",
+   "kind": "event",
+   "normalised": "2011-05-11",
+   "accept": [],
+   "about": "Notice of provisional allotment of 94.35 cottahs (plot 27K4), demanding Rs 29,15,879",
+   "pages": [
+    11,
+    12
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k23",
+   "kind": "event",
+   "normalised": "2011-04-05",
+   "accept": [],
+   "about": "Review meeting chaired by the Principal Secretary approving the provisional allotment",
+   "pages": [
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k24",
+   "kind": "event",
+   "normalised": "2011-06-04",
+   "accept": [],
+   "about": "Part payment of Rs 3,90,000",
+   "pages": [
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k25",
+   "kind": "event",
+   "normalised": "2012-02-15",
+   "accept": [],
+   "about": "Part payment of Rs 13,00,000",
+   "pages": [
+    7,
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k26",
+   "kind": "event",
+   "normalised": "2013-12-16",
+   "accept": [],
+   "about": "Respondent no. 2's letter citing land issues with the Government and asking 25% of dues",
+   "pages": [
+    12
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k27",
+   "kind": "event",
+   "normalised": "2012-07-18",
+   "accept": [],
+   "about": "Office memorandum allowing respondent no. 2 to hold 86.4 acres; 57.38 acres settled on salami",
+   "pages": [
+    13
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k28",
+   "kind": "event",
+   "normalised": "2012-09-24",
+   "accept": [],
+   "about": "Letter saying the project was held up by pending final payments",
+   "pages": [
+    13
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k29",
+   "kind": "event",
+   "normalised": "2013-12-06",
+   "accept": [],
+   "about": "Registered deed of lease between respondents 1 and 2",
+   "pages": [
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k30",
+   "kind": "event",
+   "normalised": "2013-09-20",
+   "accept": [],
+   "about": "Part payment of Rs 2,60,000 by cheque on IndusInd Bank, Park Street",
+   "pages": [
+    7,
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k31",
+   "kind": "event",
+   "normalised": "2015-12-15",
+   "accept": [],
+   "about": "Provisional allotment of plot 27K4 (61.48 cottahs) to petitioner no. 1",
+   "pages": [
+    14,
+    19,
+    33,
+    37
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k32",
+   "kind": "event",
+   "normalised": "2016-09-03",
+   "accept": [],
+   "about": "Petitioner no. 1's letter asking for the allotment letter and registration",
+   "pages": [
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k33",
+   "kind": "event",
+   "normalised": "2017-03-27",
+   "accept": [],
+   "about": "Respondent no. 2 asked allottees to register assignment deeds",
+   "pages": [
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k34",
+   "kind": "event",
+   "normalised": "2021-08-18",
+   "accept": [],
+   "about": "Petitioner no. 1 intimated payment of Rs 3,31,682 assignment rent and interest",
+   "pages": [
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k35",
+   "kind": "event",
+   "normalised": "2022-07-27",
+   "accept": [],
+   "about": "Respondent no. 2 said provisional allotment is not ownership until the assignment deed",
+   "pages": [
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k36",
+   "kind": "event",
+   "normalised": "2022-07-21",
+   "accept": [],
+   "about": "Board resolution: no transfer or assignment until the primary assignment deed is registered",
+   "pages": [
+    18,
+    19,
+    31,
+    34,
+    39
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k37",
+   "kind": "event",
+   "normalised": "2023-03-18",
+   "accept": [],
+   "about": "Last date for registration fixed by the Board (cut-off relied on to suspend)",
+   "pages": [
+    19,
+    20,
+    31,
+    34
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k38",
+   "kind": "event",
+   "normalised": "2023-02-07",
+   "accept": [],
+   "about": "Respondent no. 2's email reminding completion of the assignment deed",
+   "pages": [
+    17
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k39",
+   "kind": "event",
+   "normalised": "2023-02-09",
+   "accept": [],
+   "about": "Petitioner no. 1's email asking to surrender the plot and for a refund",
+   "pages": [
+    17,
+    20
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k40",
+   "kind": "event",
+   "normalised": "2023-06-15",
+   "accept": [],
+   "about": "Petitioner no. 1 asked the procedure to sell, or offered to surrender for consideration",
+   "pages": [
+    17,
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k41",
+   "kind": "event",
+   "normalised": "2023-06-26",
+   "accept": [],
+   "about": "Petitioner no. 1's reminder letter, received but not answered",
+   "pages": [
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k42",
+   "kind": "event",
+   "normalised": "2024-06-05",
+   "accept": [],
+   "about": "Petitioner no. 1's letter asking the procedure to transfer or sell the plot to a third party",
+   "pages": [
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k43",
+   "kind": "event",
+   "normalised": "2024-06-05",
+   "accept": [],
+   "about": "Respondent no. 2's email suspending the provisional allotment (the impugned communication)",
+   "pages": [
+    18,
+    19,
+    20,
+    33,
+    36,
+    39
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k44",
+   "kind": "event",
+   "normalised": "2024-06-10",
+   "accept": [],
+   "about": "Respondent no. 2's email: proposal placed before the Board and under consideration",
+   "pages": [
+    21,
+    23,
+    30,
+    32
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k45",
+   "kind": "event",
+   "normalised": "2024-08-01",
+   "accept": [],
+   "about": "Petitioner no. 1 asked that the plot be registered in petitioner no. 2's name",
+   "pages": [
+    21,
+    22
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k46",
+   "kind": "event",
+   "normalised": "2010-10-14",
+   "accept": [],
+   "about": "Date of a letter among the payment records",
+   "pages": [
+    7
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k47",
+   "kind": "event",
+   "normalised": "2020-10-14",
+   "accept": [],
+   "about": "Same letter's date as given in the next sentence",
+   "pages": [
+    7
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k48",
+   "kind": "deadline",
+   "normalised": "2011-06-03",
+   "accept": [],
+   "about": "Last date to pay Rs 29,15,879 for the provisional allotment",
+   "pages": [
+    12
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k49",
+   "kind": "deadline",
+   "normalised": "2017-05-02",
+   "accept": [],
+   "about": "Last date given to register the assignment deeds",
+   "pages": [
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k50",
+   "kind": "amount",
+   "normalised": "11304560",
+   "accept": [],
+   "about": "Total paid by petitioner no. 1 for the plot; refund sought",
+   "pages": [
+    15,
+    24,
+    32,
+    37,
+    38
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k51",
+   "kind": "amount",
+   "normalised": "26000",
+   "accept": [],
+   "about": "Application money paid",
+   "pages": [
+    6
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k52",
+   "kind": "amount",
+   "normalised": "219960",
+   "accept": [],
+   "about": "30% of the land value paid on 14.12.2001",
+   "pages": [
+    6
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k53",
+   "kind": "amount",
+   "normalised": "734045",
+   "accept": [],
+   "about": "Price demanded for 26.40 kathas",
+   "pages": [
+    7
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k54",
+   "kind": "amount",
+   "normalised": "183511",
+   "accept": [
+    "183511.25"
+   ],
+   "about": "1st instalment paid by two cheques",
+   "pages": [
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k55",
+   "kind": "amount",
+   "normalised": "741000",
+   "accept": [],
+   "about": "Post-dated cheque towards the application money",
+   "pages": [
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k56",
+   "kind": "amount",
+   "normalised": "3250",
+   "accept": [],
+   "about": "Development fee per cottah",
+   "pages": [
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k57",
+   "kind": "amount",
+   "normalised": "945880",
+   "accept": [],
+   "about": "Final instalment paid on 23.12.2009",
+   "pages": [
+    9,
+    10
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k58",
+   "kind": "amount",
+   "normalised": "130000",
+   "accept": [],
+   "about": "Extra price per cottah for extra land",
+   "pages": [
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k59",
+   "kind": "amount",
+   "normalised": "260000",
+   "accept": [],
+   "about": "Paid with the letter of 27.08.2010 for about 8 more cottahs",
+   "pages": [
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k60",
+   "kind": "amount",
+   "normalised": "2915879",
+   "accept": [],
+   "about": "Demanded for the provisional allotment of 94.35 cottahs",
+   "pages": [
+    12
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k61",
+   "kind": "amount",
+   "normalised": "390000",
+   "accept": [],
+   "about": "Part payment on 04.06.2011",
+   "pages": [
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k62",
+   "kind": "amount",
+   "normalised": "1300000",
+   "accept": [],
+   "about": "Part payment on 15.02.2012",
+   "pages": [
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k63",
+   "kind": "amount",
+   "normalised": "22194301",
+   "accept": [],
+   "about": "Reduced salami for long-term settlement of 57.38 acres to respondent no. 2",
+   "pages": [
+    13
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k64",
+   "kind": "amount",
+   "normalised": "260000",
+   "accept": [],
+   "about": "Part payment on 20.09.2013",
+   "pages": [
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k65",
+   "kind": "amount",
+   "normalised": "331682",
+   "accept": [],
+   "about": "Assignment rent and interest paid in 2021",
+   "pages": [
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k66",
+   "kind": "number",
+   "normalised": "PLOT 27K4",
+   "accept": [],
+   "about": "Plot provisionally allotted to petitioner no. 1",
+   "pages": [
+    12,
+    14,
+    18,
+    32,
+    37,
+    38
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k67",
+   "kind": "number",
+   "normalised": "CHEQUE 418763",
+   "accept": [],
+   "about": "Karnataka Bank cheque for Rs 9,45,880",
+   "pages": [
+    10
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k68",
+   "kind": "number",
+   "normalised": "CHEQUE 529147",
+   "accept": [],
+   "about": "Karnataka Bank cheque for Rs 2,60,000 (2010)",
+   "pages": [
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k69",
+   "kind": "number",
+   "normalised": "CHEQUE 61329",
+   "accept": [],
+   "about": "IndusInd Bank cheque for Rs 2,60,000 (2013)",
+   "pages": [
+    14
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k70",
+   "kind": "law",
+   "normalised": "CONSTITUTION ART 226",
+   "accept": [],
+   "about": "Writ jurisdiction invoked",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k71",
+   "kind": "law",
+   "normalised": "CONSTITUTION ART 12",
+   "accept": [],
+   "about": "Respondents said to be State",
+   "pages": [
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k72",
+   "kind": "law",
+   "normalised": "CONSTITUTION ART 14",
+   "accept": [],
+   "about": "Arbitrariness and discrimination",
+   "pages": [
+    24,
+    26,
+    28,
+    33
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k73",
+   "kind": "law",
+   "normalised": "CONSTITUTION ART 19(1)(g)",
+   "accept": [],
+   "about": "Right to carry on business",
+   "pages": [
+    24,
+    26,
+    27,
+    30,
+    33
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k74",
+   "kind": "law",
+   "normalised": "CONSTITUTION ART 21",
+   "accept": [],
+   "about": "Invoked in ground XVI",
+   "pages": [
+    35
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k75",
+   "kind": "law",
+   "normalised": "CONSTITUTION ART 300A",
+   "accept": [],
+   "about": "Deprivation of property by keeping both land and money",
+   "pages": [
+    25,
+    28
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k76",
+   "kind": "law",
+   "normalised": "COMPANIES ACT 1956 25",
+   "accept": [
+    "SECTION 25 COMPANY"
+   ],
+   "about": "Respondent no. 2 is a Section 25 company",
+   "pages": [
+    4,
+    5
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k77",
+   "kind": "law",
+   "normalised": "PARTNERSHIP ACT 1932",
+   "accept": [],
+   "about": "Petitioner no. 1 registered under it",
+   "pages": [
+    1,
+    3
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k78",
+   "kind": "court_case",
+   "normalised": "High Court at Calcutta, Constitutional Writ Jurisdiction, Original Side",
+   "accept": [
+    "High Court at Calcutta"
+   ],
+   "about": "Forum",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k79",
+   "kind": "court_case",
+   "normalised": "W.P.O. of 2024, number left blank",
+   "accept": [
+    "W.P.O. No. of 2024"
+   ],
+   "about": "Writ petition number not yet given",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k80",
+   "kind": "court_case",
+   "normalised": "Addressed to Acting Chief Justice Subhendu Lahiri and companion justices",
+   "accept": [
+    "Subhendu Lahiri"
+   ],
+   "about": "Addressee of the petition",
+   "pages": [
+    3
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k81",
+   "kind": "court_case",
+   "normalised": "Certiorari to quash the communication of 05.06.2024 and the Board decision, and refund of Rs 1,13,04,560 with other charges",
+   "accept": [
+    "quash communication refund entire amount"
+   ],
+   "about": "Prayer (a)",
+   "pages": [
+    36,
+    37
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k82",
+   "kind": "court_case",
+   "normalised": "Mandamus to accept surrender of plot 27K4 and refund Rs 1,13,04,560",
+   "accept": [
+    "accept the surrender refund"
+   ],
+   "about": "Prayer (b)",
+   "pages": [
+    38
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k83",
+   "kind": "court_case",
+   "normalised": "Alternatively mandamus to recognise the allotment and execute and register the assignment in favour of petitioner no. 2",
+   "accept": [
+    "recognise allotment transfer to petitioner no. 2"
+   ],
+   "about": "Prayer (c)",
+   "pages": [
+    38,
+    39
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k84",
+   "kind": "court_case",
+   "normalised": "Injunction restraining adverse steps against the petitioners pending the petition",
+   "accept": [
+    "injunction restraining the respondents"
+   ],
+   "about": "Prayer (e)",
+   "pages": [
+    39
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k85",
+   "kind": "property",
+   "normalised": "Plot 27K4 measuring 61.48 cottahs in the rubber park at Kalyani, Nadia",
+   "accept": [
+    "plot no. 27K4 61.48 cottahs"
+   ],
+   "about": "Subject plot",
+   "pages": [
+    14
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k86",
+   "kind": "property",
+   "normalised": "Provisional allotment of 94.35 cottahs at the Rubber Park, Kalyani, Nadia",
+   "accept": [
+    "94.35 cottahs"
+   ],
+   "about": "2011 allotment",
+   "pages": [
+    11,
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k87",
+   "kind": "property",
+   "normalised": "Industrial park on 88 acres at Kalyani, Nadia",
+   "accept": [
+    "88 acres of land at Kalyani"
+   ],
+   "about": "The project",
+   "pages": [
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k88",
+   "kind": "property",
+   "normalised": "86.4 acres allowed to respondent no. 2; 57.38 acres of vested land settled",
+   "accept": [
+    "86.4 acres",
+    "57.38 acres"
+   ],
+   "about": "Land of the park",
+   "pages": [
+    13
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k89",
+   "kind": "statement",
+   "normalised": "Petitioner no. 2 is owned and controlled by the same persons as petitioner no. 1; a family-owned group",
+   "accept": [
+    "owned and controlled by the same persons"
+   ],
+   "about": "Petitioners' case",
+   "pages": [
+    4,
+    22
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k90",
+   "kind": "statement",
+   "normalised": "Respondent no. 2 is an alter ego of respondent no. 1, whose managing director chairs it; both are State under Article 12",
+   "accept": [
+    "alter-ego of the respondent no. 1"
+   ],
+   "about": "Maintainability",
+   "pages": [
+    5
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k91",
+   "kind": "statement",
+   "normalised": "Industrial park still not completed and no registration done in the petitioners' favour",
+   "accept": [
+    "industrial park has not been completed"
+   ],
+   "about": "Petitioners' case",
+   "pages": [
+    6
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k92",
+   "kind": "statement",
+   "normalised": "Petitioner no. 1 paid every demand; the respondents hold the entire consideration",
+   "accept": [
+    "entire consideration"
+   ],
+   "about": "Petitioners' case",
+   "pages": [
+    16,
+    22,
+    24
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k93",
+   "kind": "statement",
+   "normalised": "Allotment suspended for failure to register by the cut-off under the Board resolution",
+   "accept": [
+    "provisional allotment stands suspended"
+   ],
+   "about": "Respondent no. 2's email of 05.06.2024",
+   "pages": [
+    18,
+    19
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k94",
+   "kind": "statement",
+   "normalised": "A later resolution cannot add conditions not in the allotment letter of 15.12.2015; retrospective and arbitrary",
+   "accept": [
+    "retrospectively superimpose a condition"
+   ],
+   "about": "Main ground",
+   "pages": [
+    19,
+    20,
+    33,
+    34
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k95",
+   "kind": "statement",
+   "normalised": "Respondent no. 2 said the proposal was before the Board and likely to be resolved at the next meeting",
+   "accept": [
+    "under consideration ensuing board meeting"
+   ],
+   "about": "Respondent no. 2's email of 10.06.2024",
+   "pages": [
+    21,
+    23
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k96",
+   "kind": "statement",
+   "normalised": "Offer to surrender has lapsed for want of response; other plots were transferred without registration or charges",
+   "accept": [
+    "offer to surrender the plot has lapsed"
+   ],
+   "about": "Petitioners' reply email",
+   "pages": [
+    21
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k97",
+   "kind": "statement",
+   "normalised": "Petitioner no. 1 cannot use the plot and is financially stricken",
+   "accept": [
+    "financially stricken state"
+   ],
+   "about": "Petitioners' case",
+   "pages": [
+    17,
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k98",
+   "kind": "statement",
+   "normalised": "Provisional allotment is not ownership until the assignment deed is executed",
+   "accept": [
+    "provisional allotment would not amount to ownership"
+   ],
+   "about": "Respondent no. 2's letter of 27.07.2022",
+   "pages": [
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k99",
+   "kind": "statement",
+   "normalised": "Transfer to petitioner no. 2 is not to a stranger: it is the firm's corporate alter ego",
+   "accept": [
+    "corporate alter-ego and extension of the petitioner no. 1"
+   ],
+   "about": "Petitioners' case",
+   "pages": [
+    22,
+    23
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k100",
+   "kind": "statement",
+   "normalised": "Similarly placed allottees were allowed to assign or surrender their plots",
+   "accept": [
+    "allowed to either assign/nominate or surrender"
+   ],
+   "about": "Discrimination ground",
+   "pages": [
+    26,
+    30
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k101",
+   "kind": "statement",
+   "normalised": "Delay over two decades, no infrastructure and no handing over of possession",
+   "accept": [
+    "inordinate delay over two decades"
+   ],
+   "about": "Ground",
+   "pages": [
+    25,
+    28
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k102",
+   "kind": "statement",
+   "normalised": "No other efficacious remedy; no other forum approached",
+   "accept": [
+    "no other available alternate efficacious remedies"
+   ],
+   "about": "Maintainability",
+   "pages": [
+    35
+   ],
+   "importance": "important"
+  }
+ ],
+ "tables": [
+  {
+   "what": "Payments by petitioner no. 1 to respondent no. 2 stated in the petition",
+   "pages": [
+    6,
+    8,
+    9,
+    11,
+    12,
+    14,
+    15,
+    16
+   ],
+   "rows": [
+    {
+     "cells": [
+      "",
+      "Application money",
+      "26000"
+     ]
+    },
+    {
+     "cells": [
+      "2001-12-14",
+      "30% of land value",
+      "219960"
+     ]
+    },
+    {
+     "cells": [
+      "2004-11-16",
+      "1st instalment (two cheques)",
+      "183511"
+     ]
+    },
+    {
+     "cells": [
+      "2004-11-16",
+      "Post-dated cheque",
+      "741000"
+     ]
+    },
+    {
+     "cells": [
+      "2009-12-23",
+      "Final instalment",
+      "945880"
+     ]
+    },
+    {
+     "cells": [
+      "2010-08-27",
+      "For about 8 more cottahs",
+      "260000"
+     ]
+    },
+    {
+     "cells": [
+      "2011-06-04",
+      "Part payment",
+      "390000"
+     ]
+    },
+    {
+     "cells": [
+      "2012-02-15",
+      "Part payment",
+      "1300000"
+     ]
+    },
+    {
+     "cells": [
+      "2013-09-20",
+      "Part payment",
+      "260000"
+     ]
+    },
+    {
+     "cells": [
+      "2021",
+      "Assignment rent and interest",
+      "331682"
+     ]
+    },
+    {
+     "cells": [
+      "",
+      "Total paid",
+      "11304560"
+     ]
+    }
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "facts": [
+    "k46",
+    "k47"
+   ],
+   "why": "The same letter is dated 14.10.2010 and, a line later, 14.10.2020"
+  }
+ ],
+ "not_facts": [
+  {
+   "value": "700017",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "700019",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "700001",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "J.S.",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "20",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "P.T",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "PIG",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "B24",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "P-26",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "034",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "829",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Annexure 'P/28'",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "The petition lists many letters; key dates are the ones the case turns on (2015 allotment, 2022 resolution, 2023 cut-off, the June 2024 emails, the August 2024 request). The 13 letters of 2015-2016 on page 15 and the money-receipt dates on page 7 are fair to list but not keyed. Rs 2,60,000 is two different payments. The second petitioner is spelled 'Elastotech' in the cause title and body and 'Elastech' in the signature block: one party. Page footers and stamp fragments (P.10, PIG, B24, 829) are not facts. WBIDC's office address is not a fact of this matter; the sums the petition says were paid do not add up to the total from the figures given, since several instalments are only listed by receipt date."
+}

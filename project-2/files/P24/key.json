@@ -1,0 +1,1041 @@
+{
+ "file_id": "P24",
+ "file_kind": "agreement/deed",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "Shri Javed Ansari s/o Munawar Ansari",
+   "accept": [
+    "JAVED ANSARI",
+    "MUNAWAR ANSARI",
+    "Javaid Ansari"
+   ],
+   "about": "Vendor, licensor and executant of the GPA; occupant of Room No. 218, Haji Yakub Imli Chawl",
+   "pages": [
+    1,
+    4,
+    5,
+    14,
+    16,
+    19,
+    22
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "Smt. Noorjahan Shaikh Mohd. Saleem",
+   "accept": [
+    "NOORJAHAN SHAIKH MOHD. SALEEM",
+    "Noorjehan S.M. Salim",
+    "NOORJAHAN SHAIKH MOHD SALEEM"
+   ],
+   "about": "Purchaser, licensee and attorney under the GPA; later records the room in her name",
+   "pages": [
+    1,
+    5,
+    17,
+    20,
+    21,
+    22
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "Pathan Noorjahann",
+   "accept": [
+    "PATHAN NOORJAHANN",
+    "Noorjahann Shaikh"
+   ],
+   "about": "The purchaser's name as on her Aadhaar; she declares both names are hers",
+   "pages": [
+    29,
+    30,
+    31,
+    32
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "Mohd Salim Shaikh",
+   "accept": [
+    "Mohd Salim",
+    "मोहम्मद सलीम"
+   ],
+   "about": "Purchaser's husband (ration cards, Aadhaar)",
+   "pages": [
+    24,
+    25,
+    32
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "Haji Rasheed Ahmed Yusuf Ahmed",
+   "accept": [
+    "HAJI RASHEED AHMED YUSUF AHMED"
+   ],
+   "about": "Landlord of the chawl; gives no-objection letters for the electricity meter and the ration card",
+   "pages": [
+    21,
+    22,
+    23
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k6",
+   "kind": "party",
+   "normalised": "Mr. K.D. Trivedi, Advocate High Court",
+   "accept": [
+    "K. D. TRIVEDI",
+    "K.D. TRIVEDI",
+    "TRIVEDI \"LAW\" POINT"
+   ],
+   "about": "Advocate who drew up and identified the agreement of sale and the GPA",
+   "pages": [
+    1,
+    4,
+    7,
+    19
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k7",
+   "kind": "party",
+   "normalised": "Dr. Harish K. Doshi, Advocate & Notary",
+   "accept": [
+    "Harish K. Doshi"
+   ],
+   "about": "Notary before whom the agreement of sale was signed",
+   "pages": [
+    4,
+    10
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k8",
+   "kind": "party",
+   "normalised": "S. N. Pandey, Advocate High Court",
+   "accept": [
+    "S. N. PANDEY"
+   ],
+   "about": "Advocate on the leave and licence agreement's stamp papers",
+   "pages": [
+    5,
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k9",
+   "kind": "party",
+   "normalised": "A. R. Kazi, Advocate High Court",
+   "accept": [
+    "A. R. Kazi",
+    "MAH / 3817 / 2013"
+   ],
+   "about": "Advocate who identified the 2025 affidavit",
+   "pages": [
+    30
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k10",
+   "kind": "party",
+   "normalised": "Rakesh Chandra Dubey, Notary",
+   "accept": [
+    "RAKESH CHANDRA DUBEY",
+    "Reg. No. 17836"
+   ],
+   "about": "Notary for the 2025 affidavit",
+   "pages": [
+    29,
+    30
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k11",
+   "kind": "party",
+   "normalised": "Witnesses: Abdul Latif Momin, Barkat Hussain, Iqbal Sayyed",
+   "accept": [
+    "Abdul Latif Momin",
+    "Barkat Hussain",
+    "इकबाल सय्यद"
+   ],
+   "about": "Witnesses to the agreements and receipts",
+   "pages": [
+    4,
+    14,
+    15
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k12",
+   "kind": "property",
+   "normalised": "Room No. 218, Haji Yakub Imli Chawl, Block No. 3, next to Gulshan Talkies, opp. Shalimar Bakery, Behrambaug, Jogeshwari (West), Mumbai 400 102; 10' x 24' = 240 sq ft",
+   "accept": [
+    "Room No. 218",
+    "240 sq. ft."
+   ],
+   "about": "The room transferred",
+   "pages": [
+    1,
+    2,
+    3,
+    16,
+    17
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k13",
+   "kind": "property",
+   "normalised": "Room No. 118, Haji Yakub Imli Chawl",
+   "accept": [
+    "Room No.118",
+    "Room No. 118"
+   ],
+   "about": "Room number in the leave and licence recital",
+   "pages": [
+    5,
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k14",
+   "kind": "property",
+   "normalised": "Purchaser's earlier home: Plot No. 16, Room No. 42, Gate No. 2, New Municipal Compound, Behrambaug",
+   "accept": [
+    "Plot No. 16, Room No. 42"
+   ],
+   "about": "Address in the agreement of sale",
+   "pages": [
+    1,
+    7
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k15",
+   "kind": "property",
+   "normalised": "Purchaser's earlier home: Plot No. 42, Room No. 16, Gate No. 2, NMC",
+   "accept": [
+    "Plot No. 42, Room No. 16"
+   ],
+   "about": "Address in the landlord's ration-card letter",
+   "pages": [
+    23
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k16",
+   "kind": "property",
+   "normalised": "Purchaser's address in the licence: Room No. 1215, Gate No. 1, Behrambaug",
+   "accept": [
+    "Room No. 1215"
+   ],
+   "about": "Address in the leave and licence agreement",
+   "pages": [
+    5,
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k17",
+   "kind": "event",
+   "normalised": "2001-09-19",
+   "accept": [
+    "19th day of September 2001",
+    "19 SEP 2001"
+   ],
+   "about": "Agreement of sale signed before the notary; full consideration said to be received in cash; possession handed over",
+   "pages": [
+    1,
+    4,
+    7,
+    17
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k18",
+   "kind": "event",
+   "normalised": "2001-09-18",
+   "accept": [
+    "18/09/2001"
+   ],
+   "about": "Advocate identifies and explains the agreement of sale and the GPA",
+   "pages": [
+    4,
+    10,
+    19
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k19",
+   "kind": "event",
+   "normalised": "2001-07-31",
+   "accept": [
+    "31st day of July 2001",
+    "31/07/2001"
+   ],
+   "about": "Leave and licence agreement for eleven months from 31.07.2001; deposit received",
+   "pages": [
+    6,
+    12,
+    15
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k20",
+   "kind": "deadline",
+   "normalised": "2002-06-30",
+   "accept": [
+    "30th day of June 2002"
+   ],
+   "about": "End of the eleven-month licence",
+   "pages": [
+    6,
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k21",
+   "kind": "deadline",
+   "normalised": "2001-10-31",
+   "accept": [
+    "31st October 2001"
+   ],
+   "about": "Date by which the balance of Rs 1,56,000 was to be paid",
+   "pages": [
+    15
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k22",
+   "kind": "event",
+   "normalised": "2001-09-19",
+   "accept": [
+    "19ᵗʰ day of September, 2001"
+   ],
+   "about": "Irrevocable general power of attorney by the vendor to the purchaser",
+   "pages": [
+    19
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k23",
+   "kind": "event",
+   "normalised": "2002-01-18",
+   "accept": [
+    "January 18, 2002"
+   ],
+   "about": "Vendor asks the landlord to transfer the room to the purchaser",
+   "pages": [
+    22
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k24",
+   "kind": "event",
+   "normalised": "2002-01-31",
+   "accept": [
+    "31.01.2002"
+   ],
+   "about": "Landlord's no-objection letters (electricity meter and ration card)",
+   "pages": [
+    21,
+    23
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k25",
+   "kind": "event",
+   "normalised": "2002-03-26",
+   "accept": [
+    "March 26, 2002"
+   ],
+   "about": "Purchaser asks BSES to change the name on the electricity bill",
+   "pages": [
+    20
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k26",
+   "kind": "event",
+   "normalised": "2002-04-27",
+   "accept": [
+    "27-04-2002"
+   ],
+   "about": "BSES bill for MAR-2002 with arrears notice (due 13-05-2002)",
+   "pages": [
+    27
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k27",
+   "kind": "event",
+   "normalised": "2025-05-22",
+   "accept": [
+    "22/05/2025"
+   ],
+   "about": "Purchaser's declaration affidavit on her correct name",
+   "pages": [
+    30
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k28",
+   "kind": "event",
+   "normalised": "1969-09-08",
+   "accept": [
+    "08/09/1969"
+   ],
+   "about": "Purchaser's date of birth on her Aadhaar",
+   "pages": [
+    31,
+    32
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k29",
+   "kind": "amount",
+   "normalised": "300000",
+   "accept": [
+    "Rs.3,00,000/- (Rupees Three lakhs Only)"
+   ],
+   "about": "Consideration for the room",
+   "pages": [
+    2,
+    4,
+    14
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k30",
+   "kind": "amount",
+   "normalised": "144000",
+   "accept": [
+    "Rs. 1,44,000/-"
+   ],
+   "about": "Security deposit received under the licence, counted towards the price",
+   "pages": [
+    6,
+    14,
+    15
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k31",
+   "kind": "amount",
+   "normalised": "156000",
+   "accept": [
+    "Rs. 1,56,000/-"
+   ],
+   "about": "Balance of the price due by 31.10.2001",
+   "pages": [
+    15
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k32",
+   "kind": "amount",
+   "normalised": "1800",
+   "accept": [
+    "@Rs. 1800/-"
+   ],
+   "about": "Monthly compensation the vendor may deduct from the deposit if the balance is not paid",
+   "pages": [
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k33",
+   "kind": "amount",
+   "normalised": "43200",
+   "accept": [
+    "रु. ४३,२००/-"
+   ],
+   "about": "Family's yearly income on the old ration card",
+   "pages": [
+    24
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k34",
+   "kind": "amount",
+   "normalised": "516.00",
+   "accept": [
+    "516 00",
+    "516.00"
+   ],
+   "about": "BSES bill amount payable (MAR-2002)",
+   "pages": [
+    27
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k35",
+   "kind": "amount",
+   "normalised": "303.97",
+   "accept": [
+    "Rs. 303.97"
+   ],
+   "about": "Arrears in the BSES disconnection notice",
+   "pages": [
+    27
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k36",
+   "kind": "amount",
+   "normalised": "180.00",
+   "accept": [
+    "Rs. 180.00"
+   ],
+   "about": "Reliance Energy bill amount (FEB-2004)",
+   "pages": [
+    28
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k37",
+   "kind": "number",
+   "normalised": "K09362718",
+   "accept": [
+    "Consumer No. K09362718"
+   ],
+   "about": "Electricity consumer number",
+   "pages": [
+    3,
+    17,
+    20,
+    27,
+    28
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k38",
+   "kind": "number",
+   "normalised": "LF1 3815064",
+   "accept": [
+    "Electric Meter No LF1 3815064"
+   ],
+   "about": "Electricity meter number",
+   "pages": [
+    3,
+    17
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k39",
+   "kind": "number",
+   "normalised": "7342 5089 1627",
+   "accept": [],
+   "about": "Purchaser's Aadhaar number",
+   "pages": [
+    29,
+    31,
+    32
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k40",
+   "kind": "number",
+   "normalised": "SD No. 641937",
+   "accept": [
+    "641937"
+   ],
+   "about": "Ration card number",
+   "pages": [
+    24,
+    26
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k41",
+   "kind": "statement",
+   "normalised": "The vendor hands over vacant and peaceful possession on execution",
+   "accept": [
+    "vacant and peaceful possession"
+   ],
+   "about": "Clause 1 of the agreement of sale",
+   "pages": [
+    2,
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k42",
+   "kind": "statement",
+   "normalised": "The room is free from encumbrances and not subject to any suit; the vendor indemnifies the purchaser",
+   "accept": [
+    "free from all encumbrances"
+   ],
+   "about": "Clause 3",
+   "pages": [
+    3,
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k43",
+   "kind": "statement",
+   "normalised": "The vendor has no objection to BSES transferring the meter and consumer number to the purchaser",
+   "accept": [
+    "No objection if the B.S.E.S. Ltd., transfers the Electric"
+   ],
+   "about": "Clause 7",
+   "pages": [
+    3,
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k44",
+   "kind": "statement",
+   "normalised": "The vendor is the absolute occupier and possessor of the room and transfers it",
+   "accept": [
+    "absolute Occupier, Possessor"
+   ],
+   "about": "Agreement of sale and GPA",
+   "pages": [
+    2,
+    16,
+    17
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k45",
+   "kind": "statement",
+   "normalised": "The vendor writes that he is a tenant with no right, title or interest in the room",
+   "accept": [
+    "I have no right, title interest"
+   ],
+   "about": "Vendor's letter to the landlord",
+   "pages": [
+    22
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k46",
+   "kind": "statement",
+   "normalised": "The licence is rent-free; the licensee pays water and electricity; no tenancy is created; no subletting",
+   "accept": [
+    "without charging rent/monthly compensation",
+    "no tenancy is been created"
+   ],
+   "about": "Leave and licence terms",
+   "pages": [
+    13
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k47",
+   "kind": "statement",
+   "normalised": "If the balance is not paid by 31.10.2001 the vendor may deduct compensation from the deposit, sell to others and end the licence",
+   "accept": [
+    "full right to sell the above said room"
+   ],
+   "about": "Second receipt",
+   "pages": [
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k48",
+   "kind": "statement",
+   "normalised": "The GPA lets the purchaser transfer the room, deal with rationing, BSES and water, repair, sell or license, sue and appoint advocates; irrevocable",
+   "accept": [
+    "This power of Attorney shall always be irrevocable"
+   ],
+   "about": "Powers granted",
+   "pages": [
+    17,
+    18,
+    19
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k49",
+   "kind": "statement",
+   "normalised": "The purchaser declares her name was wrongly recorded in old documents and both names are hers, to publish the change in the Maharashtra government gazette",
+   "accept": [
+    "wrongly recorded",
+    "Maharashtra government gazette"
+   ],
+   "about": "2025 affidavit",
+   "pages": [
+    29,
+    30
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k50",
+   "kind": "statement",
+   "normalised": "Purchaser aged about 56 in the affidavit",
+   "accept": [
+    "aged about 56 years"
+   ],
+   "about": "Affidavit",
+   "pages": [
+    29
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k51",
+   "kind": "statement",
+   "normalised": "Old ration card: head of family aged 27",
+   "accept": [
+    "वय २७"
+   ],
+   "about": "Old ration card header",
+   "pages": [
+    24
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k52",
+   "kind": "statement",
+   "normalised": "Old ration card: head of family listed aged 20, husband 32, son 10, daughter 7, son 5",
+   "accept": [
+    "स्वता"
+   ],
+   "about": "Old ration card members",
+   "pages": [
+    25
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k53",
+   "kind": "law",
+   "normalised": "B.N.S., 2023",
+   "accept": [
+    "B.N.S., 2023"
+   ],
+   "about": "Liability for a false affidavit",
+   "pages": [
+    30
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k54",
+   "kind": "law",
+   "normalised": "Indian Electricity Act 1910 s.24(1)",
+   "accept": [
+    "Indian Electricity Act, 1910"
+   ],
+   "about": "Disconnection for arrears",
+   "pages": [
+    27
+   ],
+   "importance": "minor"
+  }
+ ],
+ "tables": [
+  {
+   "what": "BSES bill for MAR-2002 (Rs.)",
+   "pages": [
+    27
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Total electricity charge",
+      "174.24"
+     ]
+    },
+    {
+     "cells": [
+      "Fuel adjustment charge",
+      "4.68"
+     ]
+    },
+    {
+     "cells": [
+      "Govt. duty",
+      "21.47"
+     ]
+    },
+    {
+     "cells": [
+      "Total meter rent",
+      "2.40"
+     ]
+    },
+    {
+     "cells": [
+      "Maharashtra tax on sale of electricity",
+      "18.54"
+     ]
+    },
+    {
+     "cells": [
+      "Sub total",
+      "221.33"
+     ]
+    },
+    {
+     "cells": [
+      "Current month's bill",
+      "221.33"
+     ]
+    },
+    {
+     "cells": [
+      "Previous total bill amount",
+      "903.97"
+     ]
+    },
+    {
+     "cells": [
+      "Payment received",
+      "600.00"
+     ]
+    },
+    {
+     "cells": [
+      "Net brought forward",
+      "303.97"
+     ]
+    },
+    {
+     "cells": [
+      "Total bill amount",
+      "516.90"
+     ]
+    },
+    {
+     "cells": [
+      "Round sum payable",
+      "516.00"
+     ]
+    }
+   ]
+  },
+  {
+   "what": "Old ration card: members",
+   "pages": [
+    25
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Name",
+      "Age",
+      "Relation"
+     ]
+    },
+    {
+     "cells": [
+      "नुरजहान",
+      "20",
+      "self"
+     ]
+    },
+    {
+     "cells": [
+      "मोहम्मद सलीम",
+      "32",
+      "husband"
+     ]
+    },
+    {
+     "cells": [
+      "मोहम्मद आरिफ",
+      "10",
+      "son"
+     ]
+    },
+    {
+     "cells": [
+      "शबनम बेगम",
+      "7",
+      "daughter"
+     ]
+    },
+    {
+     "cells": [
+      "मोहम्मद नदीम",
+      "5",
+      "son"
+     ]
+    }
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "facts": [
+    "k12",
+    "k13"
+   ],
+   "why": "The leave and licence recital names Room No. 118 where every other paper has Room No. 218"
+  },
+  {
+   "facts": [
+    "k14",
+    "k15"
+   ],
+   "why": "The purchaser's earlier home is Plot 16, Room 42 in the agreement but Plot 42, Room 16 in the landlord's letter"
+  },
+  {
+   "facts": [
+    "k44",
+    "k45"
+   ],
+   "why": "The vendor sells as absolute occupier and possessor, but tells the landlord he is a tenant with no right, title or interest"
+  },
+  {
+   "facts": [
+    "k51",
+    "k52"
+   ],
+   "why": "The old ration card gives the head of family's age as 27 in the header and 20 in the list"
+  },
+  {
+   "facts": [
+    "k50",
+    "k28"
+   ],
+   "why": "Aged about 56 in the affidavit of 22.05.2025, but the Aadhaar date of birth makes her 55"
+  }
+ ],
+ "not_facts": [
+  {
+   "value": "1912",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "1947",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "7827",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Post Bag No. 6808",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Nagin Mahal, 82 Veer Nariman Road",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Electricity House",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "163",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "227",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "584",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "842",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "47",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "5287",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "117362",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "87CD 364915",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "JNMjnsari",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "x Moby",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "CHAKORK",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "8453 2971 6048 3125",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Exp. 3/09/2028",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Exp. 4/09/2028",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "A bundle for the transfer of a chawl room in a Mumbai suburb: two copies of the agreement of sale with the advocate's identification and notary stamps (pages 1-4 and 7-10), two copies of the leave and licence agreement with deposit receipts and a second receipt tying the deposit to the sale price (5-6 and 11-15), an irrevocable GPA (16-19), the purchaser's letter to BSES, the landlord's two no-objection letters and the vendor's request to the landlord (20-23), old and current ration cards (24-26), a BSES and a Reliance Energy bill (27-28), and a 2025 name affidavit with two Aadhaar cards (29-32). The deposit plus the balance equals the price. The stamp-paper vendor stamps, franking numbers and signature scrawls are not facts. The electricity companies' own office addresses, helpline short codes and tariff notices are not facts of this matter. The BSES bill's total is printed Rs 8.40 below its two lines' sum; the round sum follows the printed total. The ration card's other members' ages and the illegible rows are as printed. Pronouns for the parties switch between his and her in the agreements."
+}

@@ -1,0 +1,776 @@
+{
+ "file_id": "P14",
+ "file_kind": "notice/reply",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "Pranali",
+   "accept": [
+    "Mrs. Pranali W/o Nilesh Purohit",
+    "Pranali D/o S Kolte"
+   ],
+   "about": "Addressee; wife of client no. 1; sent the legal notice being replied to; R/o Station Road, Pusad, Dist. Yavatmal",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "Nilesh Rameshwar Purohit",
+   "accept": [
+    "Nilesh Purohit",
+    "Nilesh"
+   ],
+   "about": "Client no. 1; husband of the addressee",
+   "pages": [
+    1,
+    6
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "Rameshwar Gopilal Purohit",
+   "accept": [],
+   "about": "Client no. 2; father-in-law; father of client no. 1",
+   "pages": [
+    1,
+    7
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "Kamlabai Rameshwar Purohit",
+   "accept": [],
+   "about": "Client no. 3; mother-in-law",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "Sonal Rameshwar Purohit",
+   "accept": [
+    "Sonal"
+   ],
+   "about": "Client no. 4; sister-in-law; bank transfers from the wife's family went to her account",
+   "pages": [
+    1,
+    7
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k6",
+   "kind": "party",
+   "normalised": "Kavita Rameshwar Purohit",
+   "accept": [],
+   "about": "Client no. 5; sister-in-law",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k7",
+   "kind": "party",
+   "normalised": "Sachin Rameshwar Purohit",
+   "accept": [],
+   "about": "Client no. 6; brother-in-law; reply says his relationship is wrongly stated and he lived separately",
+   "pages": [
+    1,
+    2,
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k8",
+   "kind": "party",
+   "normalised": "Sarika Sachin Purohit",
+   "accept": [],
+   "about": "Client no. 7; wife of client no. 6; lived separately",
+   "pages": [
+    1,
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k9",
+   "kind": "party",
+   "normalised": "Vikram S. Gaikwad",
+   "accept": [
+    "V.S. Gaikwad",
+    "R. D. Gaikwad and Associates"
+   ],
+   "about": "Advocate who issued the reply for clients 1 to 7, Kolhapur",
+   "pages": [
+    1,
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k10",
+   "kind": "party",
+   "normalised": "Rahulkumar D. Ingle",
+   "accept": [
+    "Advocate Rahulkumar D. Ingle"
+   ],
+   "about": "Advocate at Amravati through whom the wife's notice was sent",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k11",
+   "kind": "event",
+   "normalised": "2024-11-11",
+   "accept": [],
+   "about": "Date of this notice reply",
+   "pages": [
+    1,
+    11
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k12",
+   "kind": "event",
+   "normalised": "2024-10-16",
+   "accept": [],
+   "about": "Date of the wife's legal notice",
+   "pages": [
+    2
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k13",
+   "kind": "event",
+   "normalised": "2024-10-25",
+   "accept": [],
+   "about": "Wife's notice posted",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k14",
+   "kind": "event",
+   "normalised": "2024-10-28",
+   "accept": [],
+   "about": "Wife's notice received by the clients",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k15",
+   "kind": "event",
+   "normalised": "2023-02-24",
+   "accept": [],
+   "about": "Engagement of the wife and client no. 1",
+   "pages": [
+    6
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k16",
+   "kind": "event",
+   "normalised": "2023-12-08",
+   "accept": [],
+   "about": "Marriage solemnized at Kolhapur",
+   "pages": [
+    6,
+    7
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k17",
+   "kind": "event",
+   "normalised": "2023-12-09",
+   "accept": [],
+   "about": "Day after the marriage: wife said she was not interested and married under family pressure",
+   "pages": [
+    7
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k18",
+   "kind": "event",
+   "normalised": "2023-12-12",
+   "accept": [],
+   "about": "Wife went to Pusad after the marriage",
+   "pages": [
+    8
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k19",
+   "kind": "event",
+   "normalised": "2023-12-14",
+   "accept": [],
+   "about": "Wife came to Kolhapur; stayed about 30-34 days, up to Sankrant",
+   "pages": [
+    8
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k20",
+   "kind": "event",
+   "normalised": "2024-02-05",
+   "accept": [],
+   "about": "Wife came back to Kolhapur and stayed about 20 days",
+   "pages": [
+    8
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k21",
+   "kind": "event",
+   "normalised": "2024-02-26",
+   "accept": [],
+   "about": "Wife went to Pusad for Gangour Mataji Puja and did not return (desertion, per the reply)",
+   "pages": [
+    8
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k22",
+   "kind": "event",
+   "normalised": "2024-02-25",
+   "accept": [],
+   "about": "Date in the wife's notice (para 12) on which she says she left after about two and a half months",
+   "pages": [
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k23",
+   "kind": "event",
+   "normalised": "2024-02-26",
+   "accept": [],
+   "about": "Date from which the wife's notice says she has been residing at her parental home",
+   "pages": [
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k24",
+   "kind": "amount",
+   "normalised": "300000",
+   "accept": [],
+   "about": "Dowry the wife's notice says her family gave the clients (denied)",
+   "pages": [
+    3
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k25",
+   "kind": "amount",
+   "normalised": "42000",
+   "accept": [],
+   "about": "Demand by client no. 1 alleged in the wife's notice para 11(d); also the additional dowry the clients deny demanding",
+   "pages": [
+    5,
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k26",
+   "kind": "amount",
+   "normalised": "300000",
+   "accept": [],
+   "about": "Engagement expenses (about) borne by client no. 1's parents",
+   "pages": [
+    6
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k27",
+   "kind": "amount",
+   "normalised": "1100000",
+   "accept": [],
+   "about": "Marriage expenses (about) borne by client no. 1's parents",
+   "pages": [
+    6
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k28",
+   "kind": "amount",
+   "normalised": "477200",
+   "accept": [],
+   "about": "Total price of clothes and jewellery bought by client no. 1's parents, said to be in the wife's custody",
+   "pages": [
+    6
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k29",
+   "kind": "amount",
+   "normalised": "212000",
+   "accept": [],
+   "about": "Gold mangalsutra of 15 gms (in the wife's custody)",
+   "pages": [
+    6
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k30",
+   "kind": "amount",
+   "normalised": "41000",
+   "accept": [],
+   "about": "Gold ring of 3 gm",
+   "pages": [
+    6
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k31",
+   "kind": "amount",
+   "normalised": "64000",
+   "accept": [],
+   "about": "Gold earrings, 2 pairs (5 gms)",
+   "pages": [
+    6
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k32",
+   "kind": "amount",
+   "normalised": "128000",
+   "accept": [],
+   "about": "Cash given by the wife's family to client no. 2 as help for the marriage",
+   "pages": [
+    7
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k33",
+   "kind": "amount",
+   "normalised": "42000",
+   "accept": [],
+   "about": "Each of two bank transfers by the wife's family into client no. 4's account",
+   "pages": [
+    7
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k34",
+   "kind": "amount",
+   "normalised": "21000",
+   "accept": [],
+   "about": "Third bank transfer by the wife's family into client no. 4's account",
+   "pages": [
+    7
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k35",
+   "kind": "amount",
+   "normalised": "17000",
+   "accept": [],
+   "about": "Sent by the wife to client no. 1 by online transfer for her house-loan instalment; reply says it is not dowry",
+   "pages": [
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k36",
+   "kind": "amount",
+   "normalised": "1400000",
+   "accept": [],
+   "about": "Engagement and marriage expenses the reply demands from the wife (Rupees Fourteen Lakhs)",
+   "pages": [
+    11
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k37",
+   "kind": "amount",
+   "normalised": "12500",
+   "accept": [],
+   "about": "Notice reply charges claimed",
+   "pages": [
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k38",
+   "kind": "deadline",
+   "normalised": "15 days",
+   "accept": [],
+   "about": "Time from receipt of the reply to comply with the demands, failing which legal action",
+   "pages": [
+    11
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k39",
+   "kind": "court_case",
+   "normalised": "Family Court at Kolhapur",
+   "accept": [
+    "Hon'ble Family Court at Kolhapur"
+   ],
+   "about": "Forum where the husband offers divorce documents be filed",
+   "pages": [
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k40",
+   "kind": "statement",
+   "normalised": "Clients deny that the wife's family gave Rs 3,00,000 as dowry or that any dowry was demanded or paid",
+   "accept": [
+    "never demanded any amount towards dowry"
+   ],
+   "about": "Reply's denial",
+   "pages": [
+    3,
+    7
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k41",
+   "kind": "statement",
+   "normalised": "Clients deny the allegations of mental harassment, physical violence, breach of dignity and dowry demand in notice para 11",
+   "accept": [
+    "mental harassment physical violence denied"
+   ],
+   "about": "Reply's denial",
+   "pages": [
+    4,
+    5
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k42",
+   "kind": "statement",
+   "normalised": "Marriage not consummated; wife refused matrimonial relations with client no. 1",
+   "accept": [
+    "marriage is not consummated",
+    "refused to have matrimonial relations"
+   ],
+   "about": "Husband's case",
+   "pages": [
+    8,
+    9
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k43",
+   "kind": "statement",
+   "normalised": "Wife said she was not interested and married client no. 1 only under force of her family",
+   "accept": [
+    "not interested to marry",
+    "due to force"
+   ],
+   "about": "Husband's case",
+   "pages": [
+    7,
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k44",
+   "kind": "statement",
+   "normalised": "Wife deserted client no. 1 without cogent reason and refused to return to Kolhapur",
+   "accept": [
+    "deserted my client without any cogent reason"
+   ],
+   "about": "Husband's case",
+   "pages": [
+    8,
+    10
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k45",
+   "kind": "statement",
+   "normalised": "Client nos. 6 and 7 lived separately with their children and never with the wife",
+   "accept": [
+    "residing alongwith their children seperately"
+   ],
+   "about": "Reply's case",
+   "pages": [
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k46",
+   "kind": "statement",
+   "normalised": "Parents of client no. 1 bore all engagement and marriage expenses because the wife's mother is a widow",
+   "accept": [
+    "bourne all the expenses for engagement and marriage"
+   ],
+   "about": "Reply's case",
+   "pages": [
+    6
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k47",
+   "kind": "statement",
+   "normalised": "All the ornaments, jewellery and items bought for the marriage are in the wife's custody",
+   "accept": [
+    "ornaments and items are in your custody"
+   ],
+   "about": "Reply's case on the articles claimed",
+   "pages": [
+    7,
+    10
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k48",
+   "kind": "statement",
+   "normalised": "Wife has MCA and Diploma of Pharmacy and was branch operation head at ICICI bank Pusad branch before marriage",
+   "accept": [
+    "MCA Diploma of Pharmacy branch operation head"
+   ],
+   "about": "Relevant to maintenance and compensation",
+   "pages": [
+    10
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k49",
+   "kind": "statement",
+   "normalised": "Wife took a loan in her name for construction of her parental house",
+   "accept": [
+    "loan for contruction of your parental house"
+   ],
+   "about": "Reply's explanation of the Rs 17,000",
+   "pages": [
+    9
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k50",
+   "kind": "statement",
+   "normalised": "Husband ready to cohabit if the wife returns to Kolhapur with an unconditional undertaking to behave properly",
+   "accept": [
+    "ready to have matrimonial relations",
+    "unconditional undertaking"
+   ],
+   "about": "Demand (a)",
+   "pages": [
+    10
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k51",
+   "kind": "statement",
+   "normalised": "Alternatively husband ready to give divorce by documents before the Family Court without paying compensation, damages or maintenance",
+   "accept": [
+    "ready to give divorce without paying any amount"
+   ],
+   "about": "Demand (b)",
+   "pages": [
+    11
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k52",
+   "kind": "statement",
+   "normalised": "Wife asked to withdraw her notice and apologise for the false allegations",
+   "accept": [
+    "withdraw your notice and furnish apology"
+   ],
+   "about": "Demand (d)",
+   "pages": [
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k53",
+   "kind": "statement",
+   "normalised": "Wife busy chatting on WhatsApp through the day and up to 3 to 4 am and did no household work",
+   "accept": [
+    "whatsapp chatting"
+   ],
+   "about": "Husband's allegation of her conduct",
+   "pages": [
+    8,
+    9
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k54",
+   "kind": "statement",
+   "normalised": "Wife's notice wrongly states the relationship of client no. 6",
+   "accept": [
+    "relationship of my client Sachin Rameshwar Purohit"
+   ],
+   "about": "Reply para 1",
+   "pages": [
+    2
+   ],
+   "importance": "minor"
+  }
+ ],
+ "tables": [
+  {
+   "what": "Items bought by client no. 1's parents for the marriage, said to be in the wife's custody",
+   "pages": [
+    6
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Ghagra for engagement",
+      "9500"
+     ]
+    },
+    {
+     "cells": [
+      "Ghagra for marriage ceremony",
+      "21000"
+     ]
+    },
+    {
+     "cells": [
+      "Sarees and dresses",
+      "93000"
+     ]
+    },
+    {
+     "cells": [
+      "Gold Mangalsutra (wedlock) of 15 gms",
+      "212000"
+     ]
+    },
+    {
+     "cells": [
+      "Gold Ring (3 gm)",
+      "41000"
+     ]
+    },
+    {
+     "cells": [
+      "Gold Earrings, 2 paris (5 gms)",
+      "64000"
+     ]
+    },
+    {
+     "cells": [
+      "Silver Painjan",
+      "5000"
+     ]
+    },
+    {
+     "cells": [
+      "Silver Jodve",
+      "1700"
+     ]
+    },
+    {
+     "cells": [
+      "Artifical Jewellery",
+      "30000"
+     ]
+    },
+    {
+     "cells": [
+      "Total amount",
+      "477200"
+     ]
+    }
+   ]
+  }
+ ],
+ "conflicts": [],
+ "not_facts": [
+  {
+   "value": "9876547642",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "9876544238",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Reg. No. 517/2014",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "517/2014",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Chamber No. 214",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Office No. 214",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Building No. 1",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "416008",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Sr. No.",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "Advocate's reply to a wife's legal notice; the wife's notice itself is not in the file, only quoted in part. Two 3,00,000 figures are different things (alleged dowry; engagement expenses, given as 'about rupees 3 lakhs'). 42,000 appears as the alleged demand (pages 5 and 9) and as two bank transfers (page 7): two facts. 26.02.2024 is two facts (the notice's date of leaving to the parental home; the reply's date she went for the puja). The engagement and marriage figures (3 + 11 lakhs) add up to the 14 lakhs demanded. No Act or section is cited."
+}
