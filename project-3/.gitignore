@@ -1,0 +1,10 @@
+# Project files that the repository's top-level rules would otherwise skip
+!BRIEF.md
+!FORMAT.md
+
+# Local only
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
