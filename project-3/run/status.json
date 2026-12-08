@@ -1,0 +1,96 @@
+{
+  "run_id": "tribunal_ocr_2026_12_09",
+  "state": "completed_cached_plus_sample",
+  "completed_at": "2026-12-08T23:52:19.834855+00:00",
+  "elapsed_seconds": 212.44,
+  "workers": 8,
+  "upstream_manifest_total": 139679,
+  "processed_total": 114495,
+  "pending_unarchived_raw_pdfs": {
+    "count": 25184,
+    "range": "manifest indices 1..25000 (atfp/pdf/delhi inside ocr-section-2.zip; missing json_1-25000.zip upstream; PyMuPDF fallback verified on 7 SAMPLE PDFs)"
+  },
+  "kept_loaded": 13169,
+  "duplicates_collapsed": 4031,
+  "dropped_total": 97295,
+  "partition_files": 92,
+  "manifest_parquet_written": true,
+  "output_size_mb": 122.1,
+  "body_counts_loaded": {
+    "ATFP": 2312,
+    "CCI": 2018,
+    "MAHARERA": 3627,
+    "SEBI": 3959,
+    "TDSAT": 1252,
+    "SAT": 1
+  },
+  "order_type_counts": {
+    "final": 12632,
+    "interim": 471,
+    "review": 66
+  },
+  "blank_dates_on_loaded": {
+    "ATFP": 8,
+    "CCI": 195,
+    "MAHARERA": 223,
+    "SAT": 0,
+    "SEBI": 26,
+    "TDSAT": 93
+  },
+  "status_summary": {
+    "loaded": 13169,
+    "duplicates_collapsed": 4031,
+    "dropped:procedural_order": 69451,
+    "dropped:adjournment": 23329,
+    "dropped:withdrawn": 1336,
+    "dropped:settled": 1239,
+    "held:no_title": 591,
+    "dropped:unreasoned_order": 408,
+    "dropped:infructuous": 317,
+    "dropped:routine_approval": 313,
+    "dropped:dismissed_for_default": 218,
+    "dropped:corrigendum": 91,
+    "dropped:empty_or_illegible": 1,
+    "dropped:non_english": 1
+  },
+  "top_duplicate_clusters": {
+    "tribunal://rera/maharashtra/CC006000000193695": 77,
+    "tribunal://rera/maharashtra/CC006000000395489": 58,
+    "tribunal://rera/maharashtra/CC006000000591007": 55,
+    "tribunal://rera/maharashtra/CC006000000195071": 42,
+    "tribunal://rera/maharashtra/CC006000000396982": 42,
+    "tribunal://rera/maharashtra/CC006000000199212": 41,
+    "tribunal://rera/maharashtra/CC006000000194409": 40,
+    "tribunal://rera/maharashtra/CC006000000397145": 35,
+    "tribunal://rera/maharashtra/CC006000000292802": 34,
+    "tribunal://rera/maharashtra/CC006000000292811": 31,
+    "tribunal://rera/maharashtra/CC006000000194080": 29,
+    "tribunal://rera/maharashtra/CC12500821": 29,
+    "tribunal://atfp/delhi/Judgement_073HXSRJWL_710202432020PM": 28,
+    "tribunal://rera/maharashtra/CC006000000192392": 27,
+    "tribunal://tdsat/delhi/569": 19
+  },
+  "validation_benchmark": {
+    "dataset": "project-3/labelled_validation_set.json",
+    "total_docs": 165,
+    "sample_overlap": 0,
+    "sort_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "order_type_accuracy": 1.0,
+    "date_accuracy": 0.9939,
+    "case_numbers_recall": 0.973,
+    "parties_accuracy": 0.9333,
+    "doc_bench_accuracy": 0.9697,
+    "victim_check_accuracy": 1.0,
+    "actual_body_accuracy": 1.0
+  },
+  "sample_200_run": {
+    "total_processed": 200,
+    "kept_loaded": 137,
+    "duplicates_collapsed": 2,
+    "dropped_total": 61,
+    "held_no_title": 0,
+    "elapsed_seconds": 19.04
+  }
+}

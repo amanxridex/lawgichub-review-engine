@@ -1,0 +1,36 @@
+{
+  "completed_at": "2026-12-08T23:49:41.634411+00:00",
+  "total_processed": 200,
+  "kept_loaded": 137,
+  "duplicates_collapsed": 2,
+  "dropped_total": 61,
+  "partition_files": 49,
+  "manifest_parquet_written": true,
+  "manifest_csv_gz": "manifest.csv.gz",
+  "status_breakdown": {
+    "loaded": 137,
+    "dropped:procedural_order": 30,
+    "dropped:adjournment": 10,
+    "dropped:routine_approval": 7,
+    "dropped:withdrawn": 5,
+    "dropped:infructuous": 4,
+    "dropped:settled": 3,
+    "duplicate of tribunal://rera/maharashtra/CC006000000220883": 1,
+    "duplicate of tribunal://tdsat/delhi/921": 1,
+    "dropped:unreasoned_order": 1,
+    "dropped:dismissed_for_default": 1
+  },
+  "body_counts_loaded": {
+    "ATFP": 2,
+    "CCI": 30,
+    "MAHARERA": 31,
+    "SEBI": 36,
+    "TDSAT": 38
+  },
+  "order_type_counts": {
+    "final": 132,
+    "interim": 4,
+    "review": 1
+  },
+  "elapsed_seconds": 19.04
+}
