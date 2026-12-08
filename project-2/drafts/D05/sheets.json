@@ -1,0 +1,1245 @@
+[
+ {
+  "file_id": "P05",
+  "what_it_is": "answer-key sheet",
+  "documents": [],
+  "tables": [],
+  "conflicts": [],
+  "unreadable_pages": [],
+  "could_not_read": null,
+  "checked": {},
+  "facts": [
+   {
+    "id": "k1",
+    "kind": "party",
+    "value": "Mamoni Bora",
+    "normalised": "Mamoni Bora",
+    "about": "Claimant and PW-1; sister of the deceased; aged about 23; unmarried; daughter of late Dhiren Bora",
+    "page": 1,
+    "other_pages": [
+     4,
+     5,
+     21
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k2",
+    "kind": "party",
+    "value": "Bikash Bora @ Bikas @ Babu",
+    "normalised": "Bikash Bora @ Bikas @ Babu",
+    "about": "Deceased; pillion rider; brother of the claimant and son of OP No. 1; aged 26; worked as a cook",
+    "page": 2,
+    "other_pages": [
+     4,
+     6
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k3",
+    "kind": "party",
+    "value": "Minati Bora",
+    "normalised": "Minati Bora",
+    "about": "OP No. 1; mother of the deceased and the claimant; registered owner and insured of the motorcycle; held a dependant",
+    "page": 1,
+    "other_pages": [
+     6
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k4",
+    "kind": "party",
+    "value": "Pranjal Saikia",
+    "normalised": "Pranjal Saikia",
+    "about": "OP No. 2; rider of the offending motorcycle; chargesheeted for rash and negligent riding",
+    "page": 6,
+    "other_pages": [
+     8
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k5",
+    "kind": "party",
+    "value": "The Dhansiri Assurance Co. Ltd.",
+    "normalised": "The Dhansiri Assurance Co. Ltd.",
+    "about": "OP No. 3; insurer of the motorcycle; directed to deposit the award",
+    "page": 1,
+    "other_pages": [
+     2,
+     3,
+     19
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k6",
+    "kind": "party",
+    "value": "Dhiren Bora",
+    "normalised": "Dhiren Bora",
+    "about": "Late father of the claimant and the deceased; late husband of OP No. 1",
+    "page": 1,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k7",
+    "kind": "party",
+    "value": "Pituraj Gogoi",
+    "normalised": "Pituraj Gogoi",
+    "about": "Advocates for the claimant (with D. Ralita)",
+    "page": 2,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k8",
+    "kind": "party",
+    "value": "R.K. Baruah",
+    "normalised": "R.K. Baruah",
+    "about": "Advocates for OP No. 3, the insurer (with P. Agarwala)",
+    "page": 2,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k9",
+    "kind": "event",
+    "value": "2017-12-29",
+    "normalised": "2017-12-29",
+    "about": "Accident at about 11:20 PM at Uttarbihaguri near Jalilar Dukan, Tezpur PS: motorcycle hit an electric pole; victim died on the spot",
+    "page": 2,
+    "other_pages": [
+     4,
+     6,
+     8
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k10",
+    "kind": "event",
+    "value": "2017-12-29",
+    "normalised": "2017-12-29",
+    "about": "Date of death per the Death Certificate (Ext.3)",
+    "page": 7,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k11",
+    "kind": "event",
+    "value": "2018-02-12",
+    "normalised": "2018-02-12",
+    "about": "Date of death as stated in the funeral-expenses paragraph (inconsistent)",
+    "page": 16,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k12",
+    "kind": "event",
+    "value": "2017-12-30",
+    "normalised": "2017-12-30",
+    "about": "Post-mortem at TMCH (PMR No. 2914/2017; report Ext.13)",
+    "page": 7,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k13",
+    "kind": "event",
+    "value": "2018-01-29",
+    "normalised": "2018-01-29",
+    "about": "FIR lodged (Ext.9), about a month after the accident",
+    "page": 6,
+    "other_pages": [
+     8
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k14",
+    "kind": "event",
+    "value": "2018-04-20",
+    "normalised": "2018-04-20",
+    "about": "Claim petition presented and registered; interest runs from this date",
+    "page": 1,
+    "other_pages": [
+     18,
+     19
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k15",
+    "kind": "event",
+    "value": "2024-08-16",
+    "normalised": "2024-08-16",
+    "about": "Tribunal closed OP No. 3's evidence after it led no evidence",
+    "page": 5,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k16",
+    "kind": "event",
+    "value": "2025-09-24",
+    "normalised": "2025-09-24",
+    "about": "Judgment and award decided and pronounced",
+    "page": 1,
+    "other_pages": [
+     20,
+     21
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k17",
+    "kind": "event",
+    "value": "2024-09-24",
+    "normalised": "2024-09-24",
+    "about": "Delivery date as printed under the heading JUDGMENT (inconsistent)",
+    "page": 2,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k18",
+    "kind": "event",
+    "value": "1991-04-21",
+    "normalised": "1991-04-21",
+    "about": "Deceased's date of birth per his PAN card (Ext.5)",
+    "page": 13,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k19",
+    "kind": "event",
+    "value": "2011-02-12",
+    "normalised": "2011-02-12",
+    "about": "Date of the deceased's appointment letter (Ext.4) from the Superintendent of TMCH",
+    "page": 21,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k20",
+    "kind": "event",
+    "value": "2019-05-21",
+    "normalised": "2019-05-21",
+    "about": "Deputy Labour Commissioner's letter revising minimum wages",
+    "page": 14,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k21",
+    "kind": "event",
+    "value": "2018-04-28",
+    "normalised": "2018-04-28",
+    "about": "Minimum wages relied on effective from this date",
+    "page": 14,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k22",
+    "kind": "deadline",
+    "value": "30 days",
+    "normalised": "30 days",
+    "about": "OP No. 3 to deposit the compensation with the Tribunal within 30 days",
+    "page": 19,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k23",
+    "kind": "deadline",
+    "value": "3 years",
+    "normalised": "3 years",
+    "about": "Period of the fixed deposit of Rs 1,75,000",
+    "page": 19,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k24",
+    "kind": "deadline",
+    "value": "seven days",
+    "normalised": "seven days",
+    "about": "Free copies to be supplied within seven days (s.168(2))",
+    "page": 20,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k25",
+    "kind": "amount",
+    "value": "4303000",
+    "normalised": "4303000",
+    "about": "Compensation claimed in the petition (Rs 43,03,000)",
+    "page": 2,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k26",
+    "kind": "amount",
+    "value": "13200",
+    "normalised": "13200",
+    "about": "Deceased's monthly income from catering per PW-1's cross-examination",
+    "page": 6,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k27",
+    "kind": "amount",
+    "value": "16000",
+    "normalised": "16000",
+    "about": "Deceased's monthly income as a cook per PW-1's examination-in-chief",
+    "page": 13,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k28",
+    "kind": "amount",
+    "value": "62",
+    "normalised": "62",
+    "about": "Daily wage per the appointment letter at TMCH",
+    "page": 14,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k29",
+    "kind": "amount",
+    "value": "10474",
+    "normalised": "10474",
+    "about": "Monthly minimum wage of a skilled worker adopted as income",
+    "page": 14,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k30",
+    "kind": "amount",
+    "value": "125688",
+    "normalised": "125688",
+    "about": "Annual income (10,474 x 12)",
+    "page": 14,
+    "other_pages": [
+     18
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k31",
+    "kind": "amount",
+    "value": "50275",
+    "normalised": "50275",
+    "about": "Future prospects at 40%",
+    "page": 15,
+    "other_pages": [
+     18
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k32",
+    "kind": "amount",
+    "value": "87982",
+    "normalised": "87982",
+    "about": "Deduction of 50% for personal expenses (bachelor)",
+    "page": 15,
+    "other_pages": [
+     16,
+     18
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k33",
+    "kind": "amount",
+    "value": "87981",
+    "normalised": "87981",
+    "about": "Annual loss of dependency",
+    "page": 16,
+    "other_pages": [
+     18
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k34",
+    "kind": "amount",
+    "value": "1495677",
+    "normalised": "1495677",
+    "about": "Total loss of dependency (87,981 x 17)",
+    "page": 16,
+    "other_pages": [
+     18
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k35",
+    "kind": "amount",
+    "value": "9000",
+    "normalised": "9000",
+    "about": "Conveyance (medical expenses head), judicial guess",
+    "page": 16,
+    "other_pages": [
+     18
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k36",
+    "kind": "amount",
+    "value": "40000",
+    "normalised": "40000",
+    "about": "Consortium (filial/parental)",
+    "page": 17,
+    "other_pages": [
+     18
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k37",
+    "kind": "amount",
+    "value": "15000",
+    "normalised": "15000",
+    "about": "Funeral expenses",
+    "page": 16,
+    "other_pages": [
+     18
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k38",
+    "kind": "amount",
+    "value": "15000",
+    "normalised": "15000",
+    "about": "Loss of estate",
+    "page": 16,
+    "other_pages": [
+     18
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k39",
+    "kind": "amount",
+    "value": "13000",
+    "normalised": "13000",
+    "about": "Cost of litigation awarded suo motu",
+    "page": 17,
+    "other_pages": [
+     18
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k40",
+    "kind": "amount",
+    "value": "1587677",
+    "normalised": "1587677",
+    "about": "Total compensation awarded",
+    "page": 18,
+    "other_pages": [
+     19
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k41",
+    "kind": "amount",
+    "value": "9% per annum",
+    "normalised": "9% per annum",
+    "about": "Interest from the date of filing (20.04.2018) till realisation, including on future prospects",
+    "page": 18,
+    "other_pages": [
+     19
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k42",
+    "kind": "amount",
+    "value": "175000",
+    "normalised": "175000",
+    "about": "Part of the award to be kept in fixed deposit for 3 years for the claimant and OP No. 1",
+    "page": 19,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k43",
+    "kind": "number",
+    "value": "MAC CASE 175/2018",
+    "normalised": "MAC CASE 175/2018",
+    "about": "This claim case",
+    "page": 1,
+    "other_pages": [
+     2,
+     4,
+     5,
+     7,
+     8
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k44",
+    "kind": "number",
+    "value": "CNR ASSN090001912018",
+    "normalised": "CNR ASSN090001912018",
+    "about": "CNR of the case",
+    "page": 1,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k45",
+    "kind": "number",
+    "value": "VEHICLE AS12R/7152",
+    "normalised": "VEHICLE AS12R/7152",
+    "about": "Offending motorcycle",
+    "page": 2,
+    "other_pages": [
+     4,
+     7
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k46",
+    "kind": "number",
+    "value": "POLICY 52130031170150009826",
+    "normalised": "POLICY 52130031170150009826",
+    "about": "Insurance policy of the motorcycle (covers pillion rider)",
+    "page": 3,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k47",
+    "kind": "number",
+    "value": "PS CASE 61/18",
+    "normalised": "PS CASE 61/18",
+    "about": "Tezpur PS case u/s 279/304(A) IPC (printed as 61118)",
+    "page": 3,
+    "other_pages": [
+     7
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k48",
+    "kind": "number",
+    "value": "DL AS1220150049217",
+    "normalised": "DL AS1220150049217",
+    "about": "Rider's driving licence (printed t220150049217)",
+    "page": 3,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k49",
+    "kind": "number",
+    "value": "PMR 2914/2017",
+    "normalised": "PMR 2914/2017",
+    "about": "Post-mortem report number",
+    "page": 7,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k50",
+    "kind": "number",
+    "value": "GDE 21",
+    "normalised": "GDE 21",
+    "about": "GD entries 21 and 24 of Dolabari OP, not produced",
+    "page": 6,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k51",
+    "kind": "law",
+    "value": "MVA 166",
+    "normalised": "MVA 166",
+    "about": "Claim petition under Section 166, Motor Vehicles Act, 1988",
+    "page": 2,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k52",
+    "kind": "law",
+    "value": "MVA 147",
+    "normalised": "MVA 147",
+    "about": "Insurer's defence",
+    "page": 4,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k53",
+    "kind": "law",
+    "value": "MVA 149(2)",
+    "normalised": "MVA 149(2)",
+    "about": "Insurer's defence",
+    "page": 4,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k54",
+    "kind": "law",
+    "value": "MVA 170",
+    "normalised": "MVA 170",
+    "about": "Insurer's petition to contest",
+    "page": 4,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k55",
+    "kind": "law",
+    "value": "MVA 168(2)",
+    "normalised": "MVA 168(2)",
+    "about": "Free copy of the award",
+    "page": 20,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k56",
+    "kind": "law",
+    "value": "INSURANCE ACT 64VB",
+    "normalised": "INSURANCE ACT 64VB",
+    "about": "Insurer's plea of protection",
+    "page": 3,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k57",
+    "kind": "law",
+    "value": "IPC 279",
+    "normalised": "IPC 279",
+    "about": "Section of the police case and chargesheet against the rider",
+    "page": 3,
+    "other_pages": [
+     7
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k58",
+    "kind": "law",
+    "value": "IPC 304A",
+    "normalised": "IPC 304A",
+    "about": "Section of the police case and chargesheet against the rider",
+    "page": 3,
+    "other_pages": [
+     7
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k59",
+    "kind": "law",
+    "value": "2025 SCC Online SC 497",
+    "normalised": "2025 SCC Online SC 497",
+    "about": "Ranjeet v. Abdul Kayam Neb: chargesheet enough to prove negligence",
+    "page": 8,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k60",
+    "kind": "law",
+    "value": "(2007) 10 SCC 643",
+    "normalised": "(2007) 10 SCC 643",
+    "about": "Manjuri Bera v. Oriental Insurance (cited by the insurer)",
+    "page": 9,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k61",
+    "kind": "law",
+    "value": "(2020) 11 SCC 356",
+    "normalised": "(2020) 11 SCC 356",
+    "about": "National Insurance v. Birender (cited by the insurer)",
+    "page": 9,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k62",
+    "kind": "law",
+    "value": "(2014) 1 TAC 970 (SC)",
+    "normalised": "(2014) 1 TAC 970 (SC)",
+    "about": "Montford Brothers of St. Gabriel v. United India Insurance (cited by the claimant)",
+    "page": 9,
+    "other_pages": [
+     10
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k63",
+    "kind": "law",
+    "value": "(2015) 3 TAC 501 (HP)",
+    "normalised": "(2015) 3 TAC 501 (HP)",
+    "about": "United India Insurance v. Kulwant Kaur (cited by the claimant)",
+    "page": 10,
+    "other_pages": [
+     11
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k64",
+    "kind": "law",
+    "value": "(2009) 6 SCC 121",
+    "normalised": "(2009) 6 SCC 121",
+    "about": "Sarla Verma v. DTC: multiplier 17 for age 26-30",
+    "page": 13,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k65",
+    "kind": "law",
+    "value": "(2017) 16 SCC 680",
+    "normalised": "(2017) 16 SCC 680",
+    "about": "National Insurance v. Pranay Sethi: future prospects, deduction, conventional heads",
+    "page": 15,
+    "other_pages": [
+     16
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k66",
+    "kind": "law",
+    "value": "(2018) 18 SCC 130",
+    "normalised": "(2018) 18 SCC 130",
+    "about": "Magma General Insurance v. Nanu Ram: consortium",
+    "page": 17,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k67",
+    "kind": "law",
+    "value": "2022(1) TAC 24",
+    "normalised": "2022(1) TAC 24",
+    "about": "Rasmita Biswal v. National Insurance: consortium",
+    "page": 17,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k68",
+    "kind": "law",
+    "value": "MANU/SC/1493/2022",
+    "normalised": "MANU/SC/1493/2022",
+    "about": "Sidram v. United India Insurance: cost of litigation",
+    "page": 17,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k69",
+    "kind": "law",
+    "value": "MANU/SC/1320/2022",
+    "normalised": "MANU/SC/1320/2022",
+    "about": "Meena Devi v. Nunu Chand Mahto: costs suo motu",
+    "page": 18,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k70",
+    "kind": "law",
+    "value": "2025 INSC 822",
+    "normalised": "2025 INSC 822",
+    "about": "New India Assurance v. Niru @ Niharika: interest on the whole sum including future prospects",
+    "page": 19,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k71",
+    "kind": "court_case",
+    "value": "Motor Accident Claims Tribunal, Sonitpur at Tezpur",
+    "normalised": "Motor Accident Claims Tribunal, Sonitpur at Tezpur",
+    "about": "Forum",
+    "page": 1,
+    "other_pages": [
+     20
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k72",
+    "kind": "court_case",
+    "value": "Member, MACT: M. Phukan, AJS",
+    "normalised": "Member, MACT: M. Phukan, AJS",
+    "about": "Presiding officer who signed the award",
+    "page": 20,
+    "other_pages": [
+     21
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k73",
+    "kind": "court_case",
+    "value": "Tezpur Police Station",
+    "normalised": "Tezpur Police Station",
+    "about": "Police station where the case was registered",
+    "page": 2,
+    "other_pages": [
+     7
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k74",
+    "kind": "court_case",
+    "value": "Claim allowed: Rs 15,87,677 with 9% interest from 20.04.2018 to the claimant and OP No. 1; insurer to deposit within 30 days; Rs 1,75,000 in fixed deposit for 3 years",
+    "normalised": "Claim allowed: Rs 15,87,677 with 9% interest from 20.04.2018 to the claimant and OP No. 1; insurer to deposit within 30 days; Rs 1,75,000 in fixed deposit for 3 years",
+    "about": "Operative order",
+    "page": 19,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k75",
+    "kind": "statement",
+    "value": "Accident caused by the rash and negligent riding of OP No. 2; chargesheet against him proves negligence",
+    "normalised": "Accident caused by the rash and negligent riding of OP No. 2; chargesheet against him proves negligence",
+    "about": "Finding on issues (i) and (ii)",
+    "page": 7,
+    "other_pages": [
+     8
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k76",
+    "kind": "statement",
+    "value": "OP No. 1, the mother, is the registered owner of the motorcycle and has a dual role as owner and dependant",
+    "normalised": "OP No. 1, the mother, is the registered owner of the motorcycle and has a dual role as owner and dependant",
+    "about": "Finding",
+    "page": 6,
+    "other_pages": [
+     12
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k77",
+    "kind": "statement",
+    "value": "Both the claimant and OP No. 1 are treated as dependants of the deceased",
+    "normalised": "Both the claimant and OP No. 1 are treated as dependants of the deceased",
+    "about": "Finding",
+    "page": 13,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k78",
+    "kind": "statement",
+    "value": "Deceased was a third party under the policy, which covers third-party liability and PA cover for the owner",
+    "normalised": "Deceased was a third party under the policy, which covers third-party liability and PA cover for the owner",
+    "about": "Finding on cover",
+    "page": 12,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k79",
+    "kind": "statement",
+    "value": "Insurer led no evidence and proved no breach of policy terms; it must indemnify OP No. 1",
+    "normalised": "Insurer led no evidence and proved no breach of policy terms; it must indemnify OP No. 1",
+    "about": "Finding on liability",
+    "page": 5,
+    "other_pages": [
+     19
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k80",
+    "kind": "statement",
+    "value": "Insurer argued the claimant was not dependent, the mother was employed at TMCH and was not joined; rejected",
+    "normalised": "Insurer argued the claimant was not dependent, the mother was employed at TMCH and was not joined; rejected",
+    "about": "Insurer's argument and the finding",
+    "page": 9,
+    "other_pages": [
+     11
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k81",
+    "kind": "statement",
+    "value": "No reliable income proof; Ext.8 income certificate not considered; minimum wage of a skilled worker applied",
+    "normalised": "No reliable income proof; Ext.8 income certificate not considered; minimum wage of a skilled worker applied",
+    "about": "Basis of income",
+    "page": 14,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k82",
+    "kind": "statement",
+    "value": "Deceased aged 26; multiplier 17",
+    "normalised": "Deceased aged 26; multiplier 17",
+    "about": "Basis of the computation",
+    "page": 13,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k83",
+    "kind": "statement",
+    "value": "Deceased was a bachelor, so 50% deducted for personal expenses; 40% future prospects added",
+    "normalised": "Deceased was a bachelor, so 50% deducted for personal expenses; 40% future prospects added",
+    "about": "Basis of the computation",
+    "page": 15,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k84",
+    "kind": "statement",
+    "value": "Paragraph 25 calls the deceased an 18-year-old tea garden labourer (copied text)",
+    "normalised": "Paragraph 25 calls the deceased an 18-year-old tea garden labourer (copied text)",
+    "about": "Inconsistent recital",
+    "page": 15,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k85",
+    "kind": "statement",
+    "value": "Cause of death: coma from ante-mortem head injury caused by blunt force",
+    "normalised": "Cause of death: coma from ante-mortem head injury caused by blunt force",
+    "about": "Medical evidence (Ext.2, Ext.13)",
+    "page": 7,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k86",
+    "kind": "statement",
+    "value": "PW-1 denied that the deceased was riding; insurer suggested the rider was implanted in the FIR as the deceased had no licence",
+    "normalised": "PW-1 denied that the deceased was riding; insurer suggested the rider was implanted in the FIR as the deceased had no licence",
+    "about": "Defence suggestion, denied",
+    "page": 6,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k87",
+    "kind": "statement",
+    "value": "PW-1 admitted the deceased was unmarried and she filed no proof of his bank account or income",
+    "normalised": "PW-1 admitted the deceased was unmarried and she filed no proof of his bank account or income",
+    "about": "Admissions in cross-examination",
+    "page": 6,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k88",
+    "kind": "statement",
+    "value": "OP No. 1 admitted the rider held a valid licence and the vehicle was insured with pillion cover",
+    "normalised": "OP No. 1 admitted the rider held a valid licence and the vehicle was insured with pillion cover",
+    "about": "OP No. 1's written statement",
+    "page": 3,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   }
+  ]
+ }
+]

@@ -1,0 +1,1516 @@
+[
+ {
+  "file_id": "P17",
+  "what_it_is": "answer-key sheet",
+  "documents": [],
+  "tables": [],
+  "conflicts": [],
+  "unreadable_pages": [],
+  "could_not_read": null,
+  "checked": {},
+  "facts": [
+   {
+    "id": "k1",
+    "kind": "party",
+    "value": "Smt. Thatikonda Padmavathi",
+    "normalised": "Smt. Thatikonda Padmavathi",
+    "about": "Plaintiff (PW-1); mother of the defendant; widow of Venkataiah; retired government employee, 64; owner of the suit house",
+    "page": 1,
+    "other_pages": [
+     14,
+     15
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k2",
+    "kind": "party",
+    "value": "Thatikonda Ravikiran",
+    "normalised": "Thatikonda Ravikiran",
+    "about": "Defendant (DW-1); son of the plaintiff, 41; collects the first-floor rents and runs the shop bought in his name",
+    "page": 1,
+    "other_pages": [
+     14,
+     15
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k3",
+    "kind": "party",
+    "value": "Venkataiah",
+    "normalised": "Venkataiah",
+    "about": "Plaintiff's deceased husband, who bought the plot; Assistant Accounts Officer in the Electricity Department",
+    "page": 1,
+    "other_pages": [
+     15
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k4",
+    "kind": "party",
+    "value": "Smt. P. Vasundhara",
+    "normalised": "Smt. P. Vasundhara",
+    "about": "Presiding judge, III Additional Junior Civil Judge, Karimnagar",
+    "page": 1,
+    "other_pages": [
+     15
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k5",
+    "kind": "party",
+    "value": "Sri P.S.N. Murali Krishna",
+    "normalised": "Sri P.S.N. Murali Krishna",
+    "about": "Advocate for the plaintiff",
+    "page": 1,
+    "other_pages": [
+     15
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k6",
+    "kind": "party",
+    "value": "Sri G. Mahender Reddy",
+    "normalised": "Sri G. Mahender Reddy",
+    "about": "Advocate for the defendant",
+    "page": 1,
+    "other_pages": [
+     15
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k7",
+    "kind": "party",
+    "value": "The plaintiff's two daughters",
+    "normalised": "The plaintiff's two daughters",
+    "about": "Each gifted 90 square yards out of the 412 square yards; the gifts started the dispute",
+    "page": 2,
+    "other_pages": [
+     4,
+     13
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k8",
+    "kind": "number",
+    "value": "O.S.No. 614 OF 2014",
+    "normalised": "O.S.No. 614 OF 2014",
+    "about": "The suit",
+    "page": 1,
+    "other_pages": [
+     2,
+     15
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k9",
+    "kind": "number",
+    "value": "P.L.C. No.6342/2007",
+    "normalised": "P.L.C. No.6342/2007",
+    "about": "Plaintiff's complaint against the defendant and his wife before the Legal Services Authority, closed (as given in the plaint)",
+    "page": 4,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k10",
+    "kind": "number",
+    "value": "PLC No.6342/2013",
+    "normalised": "PLC No.6342/2013",
+    "about": "The same complaint as numbered by DW-1 in cross-examination",
+    "page": 8,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k11",
+    "kind": "number",
+    "value": "PLC No.1906/2014",
+    "normalised": "PLC No.1906/2014",
+    "about": "Defendant's complaint against the plaintiff before the Legal Services Authority, pending",
+    "page": 4,
+    "other_pages": [
+     9
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k12",
+    "kind": "number",
+    "value": "H.No.7-4-115",
+    "normalised": "H.No.7-4-115",
+    "about": "Municipal number of the suit house",
+    "page": 1,
+    "other_pages": [
+     2,
+     6,
+     16
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k13",
+    "kind": "property",
+    "value": "Ground floor of residential building, Municipal No.7-4-115, ground and first floor, 232.00 square yards or 193.98 square meters, Bhagathnagar, Mukarampura, Karimnagar",
+    "normalised": "Ground floor of residential building, Municipal No.7-4-115, ground and first floor, 232.00 square yards or 193.98 square meters, Bhagathnagar, Mukarampura, Karimnagar",
+    "about": "Suit schedule property",
+    "page": 1,
+    "other_pages": [
+     16
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k14",
+    "kind": "property",
+    "value": "East: 33' Feet Wide Road; West: House of Lalitha and Sarada; North: House of Mallaiah; South: House of Ravinder",
+    "normalised": "East: 33' Feet Wide Road; West: House of Lalitha and Sarada; North: House of Mallaiah; South: House of Ravinder",
+    "about": "Boundaries of the suit property",
+    "page": 1,
+    "other_pages": [
+     16
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k15",
+    "kind": "property",
+    "value": "412 square yards",
+    "normalised": "412 square yards",
+    "about": "Whole plot bought by the plaintiff's husband, out of which 90 square yards each was gifted to the daughters",
+    "page": 2,
+    "other_pages": [
+     3,
+     4,
+     8
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k16",
+    "kind": "property",
+    "value": "Commercial shop of 72 square yards opposite the gate of Satavahana University",
+    "normalised": "Commercial shop of 72 square yards opposite the gate of Satavahana University",
+    "about": "Shop bought by the plaintiff in the defendant's name",
+    "page": 2,
+    "other_pages": [
+     9,
+     12
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k17",
+    "kind": "event",
+    "value": "2017-04-24",
+    "normalised": "2017-04-24",
+    "about": "Judgment and decree: suit decreed with costs",
+    "page": 1,
+    "other_pages": [
+     14,
+     15
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k18",
+    "kind": "event",
+    "value": "2014-12-05",
+    "normalised": "2014-12-05",
+    "about": "Suit numbered",
+    "page": 15,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k19",
+    "kind": "event",
+    "value": "2014-11-18",
+    "normalised": "2014-11-18",
+    "about": "Last cause of action: defendant threatened to dispossess the plaintiff by force",
+    "page": 4,
+    "other_pages": [
+     15
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k20",
+    "kind": "event",
+    "value": "1987",
+    "normalised": "1987",
+    "about": "House constructed by the plaintiff with her husband",
+    "page": 2,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k21",
+    "kind": "event",
+    "value": "2002",
+    "normalised": "2002",
+    "about": "Plaintiff's husband died",
+    "page": 2,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k22",
+    "kind": "event",
+    "value": "2004",
+    "normalised": "2004",
+    "about": "Defendant's marriage, performed by the plaintiff",
+    "page": 2,
+    "other_pages": [
+     8
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k23",
+    "kind": "event",
+    "value": "2007",
+    "normalised": "2007",
+    "about": "Plaintiff gifted 90 square yards each to her daughters",
+    "page": 2,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k24",
+    "kind": "event",
+    "value": "2009-01",
+    "normalised": "2009-01",
+    "about": "Plaintiff retired; then bought the shop for the defendant",
+    "page": 2,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k25",
+    "kind": "event",
+    "value": "2012-01",
+    "normalised": "2012-01",
+    "about": "Defendant's harassment over the pension",
+    "page": 3,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k26",
+    "kind": "event",
+    "value": "2013-02",
+    "normalised": "2013-02",
+    "about": "Defendant demanded a document for the whole property",
+    "page": 3,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k27",
+    "kind": "event",
+    "value": "2013-03-29",
+    "normalised": "2013-03-29",
+    "about": "Defendant threatened the plaintiff; next day drove her out; she stayed five months with her second daughter",
+    "page": 3,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k28",
+    "kind": "event",
+    "value": "2013-07-31",
+    "normalised": "2013-07-31",
+    "about": "Defendant demanded Rs 1,20,000",
+    "page": 3,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k29",
+    "kind": "event",
+    "value": "2014-06-28",
+    "normalised": "2014-06-28",
+    "about": "Document by which the plaintiff restricted herself to two rooms (written statement)",
+    "page": 5,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k30",
+    "kind": "event",
+    "value": "2016-06-27",
+    "normalised": "2016-06-27",
+    "about": "Undertaking by the plaintiff admitting the defendant's exclusive rights over 232 square yards (her cross-examination)",
+    "page": 7,
+    "other_pages": [
+     8
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k31",
+    "kind": "event",
+    "value": "2016-06-29",
+    "normalised": "2016-06-29",
+    "about": "Plaintiff's complaint to the Commissioner of Police, Karimnagar",
+    "page": 9,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k32",
+    "kind": "event",
+    "value": "2016-07-02",
+    "normalised": "2016-07-02",
+    "about": "Complaint forwarded to P.S. Mukarampura",
+    "page": 9,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k33",
+    "kind": "event",
+    "value": "2016-06-24",
+    "normalised": "2016-06-24",
+    "about": "DW-1's cross-examination, admitting the plaintiff lived with his family in the suit house",
+    "page": 10,
+    "other_pages": [
+     11
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k34",
+    "kind": "event",
+    "value": "2006-03-10",
+    "normalised": "2006-03-10",
+    "about": "Ex.A-1: K.M.C. mutation proceedings in the plaintiff's name",
+    "page": 6,
+    "other_pages": [
+     14
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k35",
+    "kind": "event",
+    "value": "2011-10-10",
+    "normalised": "2011-10-10",
+    "about": "Ex.A-2: special notice of property tax assessment in the plaintiff's name",
+    "page": 6,
+    "other_pages": [
+     14
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k36",
+    "kind": "event",
+    "value": "2013-06-20",
+    "normalised": "2013-06-20",
+    "about": "Ex.A-3: property tax statement bill",
+    "page": 6,
+    "other_pages": [
+     14
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k37",
+    "kind": "event",
+    "value": "2014-09-12",
+    "normalised": "2014-09-12",
+    "about": "Ex.A-4: cash receipt in the plaintiff's name",
+    "page": 6,
+    "other_pages": [
+     14
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k38",
+    "kind": "event",
+    "value": "2014-06-06",
+    "normalised": "2014-06-06",
+    "about": "Ex.A-5: DLSA notice to the plaintiff",
+    "page": 6,
+    "other_pages": [
+     14
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k39",
+    "kind": "amount",
+    "value": "1320000",
+    "normalised": "1320000",
+    "about": "Plaintiff's money used to buy the shop in the defendant's name",
+    "page": 2,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k40",
+    "kind": "amount",
+    "value": "12000",
+    "normalised": "12000",
+    "about": "Monthly rent on the shop and on the first floor, collected by the defendant; also the suit valuation",
+    "page": 2,
+    "other_pages": [
+     3,
+     9,
+     15
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k41",
+    "kind": "amount",
+    "value": "10800",
+    "normalised": "10800",
+    "about": "Monthly rent on the first floor and suit property",
+    "page": 3,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k42",
+    "kind": "amount",
+    "value": "120000",
+    "normalised": "120000",
+    "about": "Sum the defendant demanded (denied by him)",
+    "page": 3,
+    "other_pages": [
+     4,
+     5
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k43",
+    "kind": "amount",
+    "value": "943",
+    "normalised": "943",
+    "about": "Court fee paid",
+    "page": 15,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k44",
+    "kind": "amount",
+    "value": "6981",
+    "normalised": "6981",
+    "about": "Costs awarded to the plaintiff",
+    "page": 15,
+    "other_pages": [
+     16
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k45",
+    "kind": "law",
+    "value": "CPC Section 26 read with Order IV Rule 1",
+    "normalised": "CPC Section 26 read with Order IV Rule 1",
+    "about": "Provision under which the suit was filed",
+    "page": 15,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k46",
+    "kind": "law",
+    "value": "A.P. Court Fees and Suits Valuation Act s.26(c)",
+    "normalised": "A.P. Court Fees and Suits Valuation Act s.26(c)",
+    "about": "Court fee on the injunction suit",
+    "page": 15,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k47",
+    "kind": "law",
+    "value": "Dolla Subba Rao v. Eeda Amrutha Rao, S.A. No. 961/2016, 30.01.2017",
+    "normalised": "Dolla Subba Rao v. Eeda Amrutha Rao, S.A. No. 961/2016, 30.01.2017",
+    "about": "Relied on by the defendant: a party seeking injunction must prove possession; held not relevant on facts",
+    "page": 10,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k48",
+    "kind": "court_case",
+    "value": "III Additional Junior Civil Judge, Karimnagar",
+    "normalised": "III Additional Junior Civil Judge, Karimnagar",
+    "about": "Forum",
+    "page": 1,
+    "other_pages": [
+     15
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k49",
+    "kind": "court_case",
+    "value": "Suit decreed with costs; permanent injunction restraining the defendant and his family, workers and agents from interfering with the plaintiff's possession",
+    "normalised": "Suit decreed with costs; permanent injunction restraining the defendant and his family, workers and agents from interfering with the plaintiff's possession",
+    "about": "Operative order",
+    "page": 14,
+    "other_pages": [
+     15
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k50",
+    "kind": "court_case",
+    "value": "The injunction does not curtail the defendant's possessory right to live in the house with the plaintiff",
+    "normalised": "The injunction does not curtail the defendant's possessory right to live in the house with the plaintiff",
+    "about": "Observation in the judgment",
+    "page": 12,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k51",
+    "kind": "court_case",
+    "value": "Issues 1 and 2 (lawful possession on the date of suit; entitlement to injunction) answered for the plaintiff",
+    "normalised": "Issues 1 and 2 (lawful possession on the date of suit; entitlement to injunction) answered for the plaintiff",
+    "about": "Findings",
+    "page": 5,
+    "other_pages": [
+     13
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k52",
+    "kind": "statement",
+    "value": "The plaintiff was out of the house for five months before the suit, but short absence does not defeat possession",
+    "normalised": "The plaintiff was out of the house for five months before the suit, but short absence does not defeat possession",
+    "about": "Court's finding on possession",
+    "page": 7,
+    "other_pages": [
+     11,
+     13
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k53",
+    "kind": "statement",
+    "value": "DW-1 admitted the plaintiff lives in two rooms (kitchen and hall) of the ground floor and Ex. A-1 to A-9 are correct",
+    "normalised": "DW-1 admitted the plaintiff lives in two rooms (kitchen and hall) of the ground floor and Ex. A-1 to A-9 are correct",
+    "about": "Admission relied on by the court",
+    "page": 10,
+    "other_pages": [
+     11
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k54",
+    "kind": "statement",
+    "value": "The defendant's electricity bills (Ex. B-1) are all post-suit documents",
+    "normalised": "The defendant's electricity bills (Ex. B-1) are all post-suit documents",
+    "about": "Court's reason for rejecting his possession evidence",
+    "page": 8,
+    "other_pages": [
+     11
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k55",
+    "kind": "statement",
+    "value": "The dispute began when the plaintiff gifted land to her daughters against the defendant's wish",
+    "normalised": "The dispute began when the plaintiff gifted land to her daughters against the defendant's wish",
+    "about": "Admitted by DW-1",
+    "page": 9,
+    "other_pages": [
+     10,
+     13
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k56",
+    "kind": "statement",
+    "value": "The defendant says the plaintiff restricted herself to two rooms and the first floor is let by him to tenants",
+    "normalised": "The defendant says the plaintiff restricted herself to two rooms and the first floor is let by him to tenants",
+    "about": "Written statement",
+    "page": 5,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   }
+  ]
+ },
+ {
+  "file_id": "P19",
+  "what_it_is": "answer-key sheet",
+  "documents": [],
+  "tables": [],
+  "conflicts": [],
+  "unreadable_pages": [],
+  "could_not_read": null,
+  "checked": {},
+  "facts": [
+   {
+    "id": "k1",
+    "kind": "party",
+    "value": "Thalikonda Ravikiran",
+    "normalised": "Thalikonda Ravikiran",
+    "about": "Appellant / defendant; son of the respondent, 41, business; collects the first-floor rents and the shop rent",
+    "page": 1,
+    "other_pages": [
+     2
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k2",
+    "kind": "party",
+    "value": "Thalikonda Padmavathi",
+    "normalised": "Thalikonda Padmavathi",
+    "about": "Respondent / plaintiff; mother of the appellant, 64, retired employee; owner in possession of the suit house",
+    "page": 1,
+    "other_pages": [
+     2
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k3",
+    "kind": "party",
+    "value": "Late Venkataiah",
+    "normalised": "Late Venkataiah",
+    "about": "Plaintiff's husband and the defendant's father, who bought the 412 square yards",
+    "page": 1,
+    "other_pages": [
+     19,
+     23
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k4",
+    "kind": "party",
+    "value": "Smt. D. Hemalatha Devi",
+    "normalised": "Smt. D. Hemalatha Devi",
+    "about": "Chairperson, Land Reforms Appellate Tribunal-cum-I Additional District Judge, Karimnagar",
+    "page": 1,
+    "other_pages": [
+     25
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k5",
+    "kind": "party",
+    "value": "Sri G. Mahender Reddy",
+    "normalised": "Sri G. Mahender Reddy",
+    "about": "Counsel for the appellant / defendant",
+    "page": 2,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k6",
+    "kind": "party",
+    "value": "Sri P.S.N. Murali Krishna",
+    "normalised": "Sri P.S.N. Murali Krishna",
+    "about": "Counsel for the respondent / plaintiff",
+    "page": 2,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k7",
+    "kind": "party",
+    "value": "The plaintiff's two daughters",
+    "normalised": "The plaintiff's two daughters",
+    "about": "Each gifted 90 square yards; the gifts started the dispute",
+    "page": 4,
+    "other_pages": [
+     17,
+     20
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k8",
+    "kind": "number",
+    "value": "A.S.NO.57 OF 2020",
+    "normalised": "A.S.NO.57 OF 2020",
+    "about": "The first appeal",
+    "page": 1,
+    "other_pages": [
+     2
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k9",
+    "kind": "number",
+    "value": "A.S.NO.103 OF 2017",
+    "normalised": "A.S.NO.103 OF 2017",
+    "about": "Old number of the appeal",
+    "page": 1,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k10",
+    "kind": "number",
+    "value": "O.S.No.614/2014",
+    "normalised": "O.S.No.614/2014",
+    "about": "Suit decided by the trial court",
+    "page": 1,
+    "other_pages": [
+     2,
+     3,
+     8,
+     13
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k11",
+    "kind": "number",
+    "value": "P.L.C.No.6342/2007",
+    "normalised": "P.L.C.No.6342/2007",
+    "about": "Plaintiff's complaint before the Legal Services Authority (plaint summary)",
+    "page": 7,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k12",
+    "kind": "number",
+    "value": "PLC No.6342/2013",
+    "normalised": "PLC No.6342/2013",
+    "about": "The same complaint as numbered in the findings",
+    "page": 21,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k13",
+    "kind": "number",
+    "value": "PLC No.1906/2014",
+    "normalised": "PLC No.1906/2014",
+    "about": "Defendant's complaint against the plaintiff before the Legal Services Authority",
+    "page": 7,
+    "other_pages": [
+     21
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k14",
+    "kind": "number",
+    "value": "H.No. 7-4-115",
+    "normalised": "H.No. 7-4-115",
+    "about": "Number of the suit house",
+    "page": 1,
+    "other_pages": [
+     3
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k15",
+    "kind": "property",
+    "value": "Ground floor of residential building, Municipal No. 7-4-115, ground and first floor, 232.00 square yards or 193.98 square meters, Bhagathnagar, Mukarampura, Karimnagar",
+    "normalised": "Ground floor of residential building, Municipal No. 7-4-115, ground and first floor, 232.00 square yards or 193.98 square meters, Bhagathnagar, Mukarampura, Karimnagar",
+    "about": "Schedule property",
+    "page": 3,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k16",
+    "kind": "property",
+    "value": "East: 33’ Feet Wide Road; West: House of Lalitha and Sarada; North: House of Mallaiah; South: House of Ravinder",
+    "normalised": "East: 33’ Feet Wide Road; West: House of Lalitha and Sarada; North: House of Mallaiah; South: House of Ravinder",
+    "about": "Boundaries of the schedule property",
+    "page": 3,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k17",
+    "kind": "property",
+    "value": "412 square yards",
+    "normalised": "412 square yards",
+    "about": "Plot bought by the husband; 90 square yards each gifted to the daughters",
+    "page": 4,
+    "other_pages": [
+     19,
+     20
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k18",
+    "kind": "property",
+    "value": "Commercial Mulgi of 72 square yards opposite the gate of Satavahana University",
+    "normalised": "Commercial Mulgi of 72 square yards opposite the gate of Satavahana University",
+    "about": "Shop bought by the plaintiff in the defendant's name",
+    "page": 5,
+    "other_pages": [
+     17,
+     20
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k19",
+    "kind": "event",
+    "value": "2022-12-13",
+    "normalised": "2022-12-13",
+    "about": "Appeal dismissed",
+    "page": 1,
+    "other_pages": [
+     25
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k20",
+    "kind": "event",
+    "value": "2017-04-24",
+    "normalised": "2017-04-24",
+    "about": "Trial court's judgment and decree under appeal",
+    "page": 1,
+    "other_pages": [
+     2
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k21",
+    "kind": "event",
+    "value": "2014-12-05",
+    "normalised": "2014-12-05",
+    "about": "Suit filed",
+    "page": 23,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k22",
+    "kind": "event",
+    "value": "2014-11-18",
+    "normalised": "2014-11-18",
+    "about": "Defendant threatening to dispossess the plaintiff from this date (cause of action)",
+    "page": 8,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k23",
+    "kind": "event",
+    "value": "2002",
+    "normalised": "2002",
+    "about": "Plaintiff's husband died (plaint and findings)",
+    "page": 4,
+    "other_pages": [
+     19
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k24",
+    "kind": "event",
+    "value": "2004",
+    "normalised": "2004",
+    "about": "Death of the husband as listed among the undisputed facts; also the year of the defendant's marriage",
+    "page": 4,
+    "other_pages": [
+     17
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k25",
+    "kind": "event",
+    "value": "2007",
+    "normalised": "2007",
+    "about": "Gift deeds of 90 square yards each to the daughters",
+    "page": 4,
+    "other_pages": [
+     17,
+     20
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k26",
+    "kind": "event",
+    "value": "2009-01",
+    "normalised": "2009-01",
+    "about": "Plaintiff retired; then bought the shop for the defendant",
+    "page": 4,
+    "other_pages": [
+     17,
+     20
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k27",
+    "kind": "event",
+    "value": "2013-03-29",
+    "normalised": "2013-03-29",
+    "about": "Defendant threatened the plaintiff; next day drove her out for five months",
+    "page": 6,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k28",
+    "kind": "event",
+    "value": "2013-07-31",
+    "normalised": "2013-07-31",
+    "about": "Defendant demanded Rs 1,20,000",
+    "page": 6,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k29",
+    "kind": "event",
+    "value": "2014-06-28",
+    "normalised": "2014-06-28",
+    "about": "Document by which the plaintiff restricted herself to two rooms (written statement)",
+    "page": 9,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k30",
+    "kind": "event",
+    "value": "2014-06-01",
+    "normalised": "2014-06-01",
+    "about": "Undertaking by the plaintiff admitting the defendant's exclusive rights; not filed in court",
+    "page": 21,
+    "other_pages": [
+     24
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k31",
+    "kind": "event",
+    "value": "2006-03-10",
+    "normalised": "2006-03-10",
+    "about": "Ex.A1: K.M.C. mutation proceedings in the plaintiff's name",
+    "page": 11,
+    "other_pages": [
+     19
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k32",
+    "kind": "event",
+    "value": "2016-06-29",
+    "normalised": "2016-06-29",
+    "about": "Plaintiff's complaint against the defendant's wife",
+    "page": 24,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k33",
+    "kind": "event",
+    "value": "2016-06-24",
+    "normalised": "2016-06-24",
+    "about": "DW-1's cross-examination admitting the plaintiff lives in the ground floor",
+    "page": 24,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k34",
+    "kind": "event",
+    "value": "2014-09",
+    "normalised": "2014-09",
+    "about": "Exs. A2 to A4 show the plaintiff's possession until then",
+    "page": 23,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k35",
+    "kind": "amount",
+    "value": "1320000",
+    "normalised": "1320000",
+    "about": "Price of the shop bought in the defendant's name",
+    "page": 4,
+    "other_pages": [
+     17
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k36",
+    "kind": "amount",
+    "value": "12000",
+    "normalised": "12000",
+    "about": "Monthly rent on the shop collected by the defendant",
+    "page": 5,
+    "other_pages": [
+     6,
+     18,
+     22
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k37",
+    "kind": "amount",
+    "value": "10800",
+    "normalised": "10800",
+    "about": "Monthly rent on the first floor and suit property",
+    "page": 7,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k38",
+    "kind": "amount",
+    "value": "120000",
+    "normalised": "120000",
+    "about": "Sum the defendant demanded (denied)",
+    "page": 6,
+    "other_pages": [
+     7,
+     9
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k39",
+    "kind": "law",
+    "value": "CPC Section 107",
+    "normalised": "CPC Section 107",
+    "about": "Powers of the appellate court, extracted",
+    "page": 18,
+    "other_pages": [
+     19
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k40",
+    "kind": "court_case",
+    "value": "Land Reforms Appellate Tribunal-cum-I Additional District Judge, Karimnagar",
+    "normalised": "Land Reforms Appellate Tribunal-cum-I Additional District Judge, Karimnagar",
+    "about": "Forum of the appeal",
+    "page": 1,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k41",
+    "kind": "court_case",
+    "value": "Appeal suit dismissed without costs; trial court's injunction decree upheld",
+    "normalised": "Appeal suit dismissed without costs; trial court's injunction decree upheld",
+    "about": "Operative order",
+    "page": 25,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k42",
+    "kind": "court_case",
+    "value": "Trial court (III Additional Junior Civil Judge, Karimnagar) decreed the suit: plaintiff proved possession and interference",
+    "normalised": "Trial court (III Additional Junior Civil Judge, Karimnagar) decreed the suit: plaintiff proved possession and interference",
+    "about": "Decision under appeal",
+    "page": 2,
+    "other_pages": [
+     12,
+     13
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k43",
+    "kind": "statement",
+    "value": "Being away from the house for five months before the suit after being driven out does not mean the plaintiff lost possession",
+    "normalised": "Being away from the house for five months before the suit after being driven out does not mean the plaintiff lost possession",
+    "about": "Appellate court's finding",
+    "page": 22,
+    "other_pages": [
+     23
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k44",
+    "kind": "statement",
+    "value": "The defendant's electricity bills and photographs are later than the suit and do not show his possession",
+    "normalised": "The defendant's electricity bills and photographs are later than the suit and do not show his possession",
+    "about": "Appellate court's finding",
+    "page": 23,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k45",
+    "kind": "statement",
+    "value": "The undertaking was not filed, so the plaintiff's admission does not help the defendant",
+    "normalised": "The undertaking was not filed, so the plaintiff's admission does not help the defendant",
+    "about": "Appellate court's finding",
+    "page": 21,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k46",
+    "kind": "statement",
+    "value": "Grounds: the trial court ignored the plaintiff's admissions of lack of possession and the joint rights of the son as class one heir",
+    "normalised": "Grounds: the trial court ignored the plaintiff's admissions of lack of possession and the joint rights of the son as class one heir",
+    "about": "Appellant's grounds of appeal",
+    "page": 13,
+    "other_pages": [
+     14,
+     15
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k47",
+    "kind": "statement",
+    "value": "The plaintiff's mutation (Ex.A1) was never challenged by the defendant",
+    "normalised": "The plaintiff's mutation (Ex.A1) was never challenged by the defendant",
+    "about": "Appellate court's finding on title",
+    "page": 19,
+    "other_pages": [
+     20
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   }
+  ]
+ }
+]

@@ -1,0 +1,1490 @@
+[
+ {
+  "file_id": "P18",
+  "what_it_is": "answer-key sheet",
+  "documents": [],
+  "tables": [],
+  "conflicts": [],
+  "unreadable_pages": [],
+  "could_not_read": null,
+  "checked": {},
+  "facts": [
+   {
+    "id": "k1",
+    "kind": "party",
+    "value": "State by Kudligi Police",
+    "normalised": "State by Kudligi Police",
+    "about": "Complainant, through the Assistant Public Prosecutor",
+    "page": 2,
+    "other_pages": [
+     3
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k2",
+    "kind": "party",
+    "value": "Hanumaiah s/o Gollara Kotreshappa",
+    "normalised": "Hanumaiah s/o Gollara Kotreshappa",
+    "about": "Accused No. 1; 40, agriculturist, of Kenchanahatti, Kudligi taluk; President of the village panchayat",
+    "page": 2,
+    "other_pages": [
+     3,
+     11,
+     22
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k3",
+    "kind": "party",
+    "value": "Gollara Bheemaiah @ Gollara Sannabheemaiah s/o Gollara Kari Bheemaiah",
+    "normalised": "Gollara Bheemaiah @ Gollara Sannabheemaiah s/o Gollara Kari Bheemaiah",
+    "about": "Accused No. 2; 60, agriculturist, of Gudderangapura; former President of the Taluk Panchayat",
+    "page": 2,
+    "other_pages": [
+     3,
+     11,
+     22
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k4",
+    "kind": "party",
+    "value": "Dr. Prasanna Kumar s/o Sanna Rudrappa",
+    "normalised": "Dr. Prasanna Kumar s/o Sanna Rudrappa",
+    "about": "CW-1 / PW-1; first informant; doctor practising at Hosapete and farmer, 49, of Gudderangapura; RTI applicant",
+    "page": 4,
+    "other_pages": [
+     11,
+     21
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k5",
+    "kind": "party",
+    "value": "Gangamma",
+    "normalised": "Gangamma",
+    "about": "CW-5 / PW-3; 60, coolie; partly hostile witness",
+    "page": 6,
+    "other_pages": [
+     8,
+     10
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k6",
+    "kind": "party",
+    "value": "M.R.Hegde",
+    "normalised": "M.R.Hegde",
+    "about": "Civil Judge and JMFC, Kudligi, who framed the charge",
+    "page": 4,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k7",
+    "kind": "party",
+    "value": "Sri K.M.B.",
+    "normalised": "Sri K.M.B.",
+    "about": "Advocate for the accused",
+    "page": 4,
+    "other_pages": [
+     14,
+     27,
+     34
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k8",
+    "kind": "party",
+    "value": "H.M.Shivakumar",
+    "normalised": "H.M.Shivakumar",
+    "about": "Nodal Officer of the Zilla Panchayat who called CW-1 to the panchayat and was present",
+    "page": 11,
+    "other_pages": [
+     22,
+     23
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k9",
+    "kind": "party",
+    "value": "Manjunath",
+    "normalised": "Manjunath",
+    "about": "Zilla Panchayat official who videographed the incident on the Zilla Panchayat's direction",
+    "page": 12,
+    "other_pages": [
+     23,
+     25
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k10",
+    "kind": "party",
+    "value": "Kotraiah @ Kotreshappa s/o Mariyappa",
+    "normalised": "Kotraiah @ Kotreshappa s/o Mariyappa",
+    "about": "Mahazar witness",
+    "page": 12,
+    "other_pages": [
+     24
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k11",
+    "kind": "party",
+    "value": "Sharadamma w/o Eeranna",
+    "normalised": "Sharadamma w/o Eeranna",
+    "about": "Mahazar witness",
+    "page": 12,
+    "other_pages": [
+     24
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k12",
+    "kind": "party",
+    "value": "Santhosh Kumar s/o S.B.Mallappa",
+    "normalised": "Santhosh Kumar s/o S.B.Mallappa",
+    "about": "Pacified the quarrel",
+    "page": 14,
+    "other_pages": [
+     26
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k13",
+    "kind": "party",
+    "value": "Umesh",
+    "normalised": "Umesh",
+    "about": "Second Division Assistant of the Zilla Panchayat who said how Ex-P5 was prepared",
+    "page": 14,
+    "other_pages": [
+     26
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k14",
+    "kind": "party",
+    "value": "Chennaiah",
+    "normalised": "Chennaiah",
+    "about": "Snatched CW-1's bag with accused No. 1; named in the complaint",
+    "page": 17,
+    "other_pages": [
+     32
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k15",
+    "kind": "party",
+    "value": "Kenchamma",
+    "normalised": "Kenchamma",
+    "about": "Village panchayat President before accused No. 1; CW-1 petitioned the High Court against her and accused No. 1",
+    "page": 15,
+    "other_pages": [
+     29
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k16",
+    "kind": "party",
+    "value": "Durgappa",
+    "normalised": "Durgappa",
+    "about": "PDO of the village panchayat at the time; not named in the complaint",
+    "page": 16,
+    "other_pages": [
+     30
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k17",
+    "kind": "party",
+    "value": "Shivalingappa",
+    "normalised": "Shivalingappa",
+    "about": "Defence says CW-1 complained at his instigation; also in CW-1's list of those who threatened him",
+    "page": 13,
+    "other_pages": [
+     18,
+     25,
+     35
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k18",
+    "kind": "party",
+    "value": "Chidanand",
+    "normalised": "Chidanand",
+    "about": "Defence suggestion: CW-1 sold a house to him and his wife filed an atrocity case (denied)",
+    "page": 14,
+    "other_pages": [
+     27
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k19",
+    "kind": "number",
+    "value": "C.C.No.418/2011",
+    "normalised": "C.C.No.418/2011",
+    "about": "The criminal case",
+    "page": 2,
+    "other_pages": [
+     3,
+     6,
+     8,
+     11,
+     21
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k20",
+    "kind": "number",
+    "value": "M2U00014-171MB",
+    "normalised": "M2U00014-171MB",
+    "about": "First video file on the DVD (Ex-P5)",
+    "page": 13,
+    "other_pages": [
+     26
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k21",
+    "kind": "number",
+    "value": "M2U0013-148GB",
+    "normalised": "M2U0013-148GB",
+    "about": "Second video file on the DVD",
+    "page": 13,
+    "other_pages": [
+     26
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k22",
+    "kind": "event",
+    "value": "2011-03-22",
+    "normalised": "2011-03-22",
+    "about": "Incident at about noon at the Gudderangapura village panchayat office",
+    "page": 4,
+    "other_pages": [
+     6,
+     9,
+     11,
+     22
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k23",
+    "kind": "event",
+    "value": "2011-03-21",
+    "normalised": "2011-03-21",
+    "about": "Nodal Officer directed CW-1 to come to the village panchayat",
+    "page": 11,
+    "other_pages": [
+     22
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k24",
+    "kind": "event",
+    "value": "2011-03-24",
+    "normalised": "2011-03-24",
+    "about": "SP, Ballari, said the complaint would be received (police at Kudligi had not taken it on the day)",
+    "page": 12,
+    "other_pages": [
+     16,
+     24,
+     30
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k25",
+    "kind": "event",
+    "value": "2011-03-25",
+    "normalised": "2011-03-25",
+    "about": "CW-1 lodged the complaint (Ex-P1)",
+    "page": 12,
+    "other_pages": [
+     24
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k26",
+    "kind": "event",
+    "value": "2011-03-28",
+    "normalised": "2011-03-28",
+    "about": "Police drew the spot mahazar (Ex-P2) at the panchayat, about 5.45 to 6.45 PM",
+    "page": 12,
+    "other_pages": [
+     24
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k27",
+    "kind": "event",
+    "value": "2012-02-13",
+    "normalised": "2012-02-13",
+    "about": "Zilla Panchayat letter directing CW-1 to pay for the DVD (Ex-P4)",
+    "page": 13,
+    "other_pages": [
+     26
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k28",
+    "kind": "event",
+    "value": "2012-09-13",
+    "normalised": "2012-09-13",
+    "about": "Charge framed",
+    "page": 1,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k29",
+    "kind": "event",
+    "value": "2013-02-12",
+    "normalised": "2013-02-12",
+    "about": "Complaint about NAREGA misappropriation at Gudderangapura to the Taluk Panchayat; accused No. 1 is accused No. 4 there",
+    "page": 14,
+    "other_pages": [
+     27
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k30",
+    "kind": "event",
+    "value": "2013-07-05",
+    "normalised": "2013-07-05",
+    "about": "PW-1's chief examination",
+    "page": 11,
+    "other_pages": [
+     21
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k31",
+    "kind": "event",
+    "value": "2013-08-03",
+    "normalised": "2013-08-03",
+    "about": "PW-1 further cross-examined",
+    "page": 18,
+    "other_pages": [
+     34
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k32",
+    "kind": "event",
+    "value": "2013-09-25",
+    "normalised": "2013-09-25",
+    "about": "PW-1 further cross-examined on the mahazar",
+    "page": 20,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k33",
+    "kind": "event",
+    "value": "2013-10-17",
+    "normalised": "2013-10-17",
+    "about": "PW-3's deposition",
+    "page": 6,
+    "other_pages": [
+     8
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k34",
+    "kind": "event",
+    "value": "2011-01",
+    "normalised": "2011-01",
+    "about": "CW-1 sought M.B. bills and employment guarantee records",
+    "page": 15,
+    "other_pages": [
+     28
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k35",
+    "kind": "amount",
+    "value": "30000000",
+    "normalised": "30000000",
+    "about": "Misappropriation CW-1 says happened under the employment guarantee scheme (English translation)",
+    "page": 32,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k36",
+    "kind": "statement",
+    "value": "Rs 3-4 crores misappropriated",
+    "normalised": "Rs 3-4 crores misappropriated",
+    "about": "The same misappropriation as given in the Kannada deposition",
+    "page": 17,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k37",
+    "kind": "law",
+    "value": "IPC 504",
+    "normalised": "IPC 504",
+    "about": "Intentional insult: abusing CW-1 in filthy language",
+    "page": 4,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k38",
+    "kind": "law",
+    "value": "IPC 323",
+    "normalised": "IPC 323",
+    "about": "Voluntarily causing hurt: accused No. 1 assaulted CW-1 (charge)",
+    "page": 4,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k39",
+    "kind": "law",
+    "value": "IPC 506",
+    "normalised": "IPC 506",
+    "about": "Criminal intimidation: threat to CW-1's life",
+    "page": 1,
+    "other_pages": [
+     5
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k40",
+    "kind": "law",
+    "value": "IPC 34",
+    "normalised": "IPC 34",
+    "about": "Common intention, read with the charged sections",
+    "page": 1,
+    "other_pages": [
+     4
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k41",
+    "kind": "law",
+    "value": "IPC 14 (as printed)",
+    "normalised": "IPC 14 (as printed)",
+    "about": "The English charge reads 504 and 506 with 'section 14', a misprint for 34",
+    "page": 4,
+    "other_pages": [
+     5
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k42",
+    "kind": "law",
+    "value": "Right to Information Act",
+    "normalised": "Right to Information Act",
+    "about": "CW-1's applications for panchayat records and for the DVD",
+    "page": 11,
+    "other_pages": [
+     22,
+     25
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k43",
+    "kind": "law",
+    "value": "NAREGA employment guarantee scheme",
+    "normalised": "NAREGA employment guarantee scheme",
+    "about": "Scheme whose records CW-1 sought",
+    "page": 14,
+    "other_pages": [
+     27,
+     28
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k44",
+    "kind": "court_case",
+    "value": "Civil Judge and JMFC, Kudligi, C.C.No.418/2011: trial; prosecution evidence (PW-1's cross-examination deferred to view the DVD)",
+    "normalised": "Civil Judge and JMFC, Kudligi, C.C.No.418/2011: trial; prosecution evidence (PW-1's cross-examination deferred to view the DVD)",
+    "about": "Forum and stage",
+    "page": 2,
+    "other_pages": [
+     17,
+     33
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k45",
+    "kind": "court_case",
+    "value": "Charge framed against both accused under IPC 504, 323 and 506 read with 34",
+    "normalised": "Charge framed against both accused under IPC 504, 323 and 506 read with 34",
+    "about": "Charge",
+    "page": 1,
+    "other_pages": [
+     4,
+     5
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k46",
+    "kind": "statement",
+    "value": "Accused No. 1 refused the information and abused CW-1 in filthy language",
+    "normalised": "Accused No. 1 refused the information and abused CW-1 in filthy language",
+    "about": "PW-1",
+    "page": 12,
+    "other_pages": [
+     23
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k47",
+    "kind": "statement",
+    "value": "Accused No. 2 abused CW-1, slapped him on the right cheek and threatened his life",
+    "normalised": "Accused No. 2 abused CW-1, slapped him on the right cheek and threatened his life",
+    "about": "PW-1",
+    "page": 12,
+    "other_pages": [
+     23
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k48",
+    "kind": "statement",
+    "value": "About 12 of the accused's men abused, threatened and showed a gesture of assault",
+    "normalised": "About 12 of the accused's men abused, threatened and showed a gesture of assault",
+    "about": "PW-1",
+    "page": 12,
+    "other_pages": [
+     23
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k49",
+    "kind": "statement",
+    "value": "Accused No. 1 assaulted CW-1 with his hands",
+    "normalised": "Accused No. 1 assaulted CW-1 with his hands",
+    "about": "Charge",
+    "page": 4,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k50",
+    "kind": "statement",
+    "value": "The incident was videographed and CW-1 got the DVD under the RTI Act",
+    "normalised": "The incident was videographed and CW-1 got the DVD under the RTI Act",
+    "about": "PW-1; Ex-P3 to Ex-P10",
+    "page": 13,
+    "other_pages": [
+     25,
+     26
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k51",
+    "kind": "statement",
+    "value": "PW-3 watched from the panchayat door, could not see who assaulted, but admitted the accused threatened to kill CW-1",
+    "normalised": "PW-3 watched from the panchayat door, could not see who assaulted, but admitted the accused threatened to kill CW-1",
+    "about": "PW-3, partly hostile",
+    "page": 6,
+    "other_pages": [
+     9
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k52",
+    "kind": "statement",
+    "value": "The Kudligi police did not take the complaint on the day; CW-1 went to the SP, Ballari",
+    "normalised": "The Kudligi police did not take the complaint on the day; CW-1 went to the SP, Ballari",
+    "about": "PW-1",
+    "page": 12,
+    "other_pages": [
+     24
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k53",
+    "kind": "statement",
+    "value": "CW-1 did not name the videographer in the complaint and did not produce his RTI applications",
+    "normalised": "CW-1 did not name the videographer in the complaint and did not produce his RTI applications",
+    "about": "PW-1 in cross-examination",
+    "page": 15,
+    "other_pages": [
+     16,
+     28,
+     30
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k54",
+    "kind": "statement",
+    "value": "Defence: CW-1 complained at Shivalingappa's instigation; the meeting was about NAREGA only; nobody abused or attacked him",
+    "normalised": "Defence: CW-1 complained at Shivalingappa's instigation; the meeting was about NAREGA only; nobody abused or attacked him",
+    "about": "Suggestions denied by PW-1",
+    "page": 18,
+    "other_pages": [
+     35
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k55",
+    "kind": "statement",
+    "value": "An atrocity case against CW-1 is pending trial",
+    "normalised": "An atrocity case against CW-1 is pending trial",
+    "about": "PW-1 in cross-examination",
+    "page": 14,
+    "other_pages": [
+     27
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   }
+  ]
+ },
+ {
+  "file_id": "P20",
+  "what_it_is": "answer-key sheet",
+  "documents": [],
+  "tables": [],
+  "conflicts": [],
+  "unreadable_pages": [],
+  "could_not_read": null,
+  "checked": {},
+  "facts": [
+   {
+    "id": "k1",
+    "kind": "party",
+    "value": "Dr. K.R. Prasanna Kumar",
+    "normalised": "Dr. K.R. Prasanna Kumar",
+    "about": "Appellant; complainant in the trial; party in person; s/o Late K.M Sanna Rudrappa; of Guddarangapura, Kudligi taluk",
+    "page": 1,
+    "other_pages": [
+     5,
+     6,
+     7,
+     10
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k2",
+    "kind": "party",
+    "value": "Hanumayya s/o Golara Kotreshappa",
+    "normalised": "Hanumayya s/o Golara Kotreshappa",
+    "about": "Respondent No. 1; accused No. 1 acquitted at trial; of Kenchanahatti, Kudligi taluk",
+    "page": 1,
+    "other_pages": [
+     7,
+     10,
+     11
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k3",
+    "kind": "party",
+    "value": "Golara Bhimayya @ Golara Sanna Bhimayya s/o Golara Kari Bhimayya",
+    "normalised": "Golara Bhimayya @ Golara Sanna Bhimayya s/o Golara Kari Bhimayya",
+    "about": "Respondent No. 2 in the appeal; accused No. 2 acquitted at trial",
+    "page": 1,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k4",
+    "kind": "party",
+    "value": "Superintendent of Police, Bellary",
+    "normalised": "Superintendent of Police, Bellary",
+    "about": "Respondent in the s.91 applications; asked to produce the e-mailed complaint",
+    "page": 7,
+    "other_pages": [
+     8,
+     11
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k5",
+    "kind": "party",
+    "value": "PSI, Kudlige PS",
+    "normalised": "PSI, Kudlige PS",
+    "about": "Respondent in the s.91 applications; asked to produce the case diary",
+    "page": 7,
+    "other_pages": [
+     8,
+     11
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k6",
+    "kind": "party",
+    "value": "State of Karnataka",
+    "normalised": "State of Karnataka",
+    "about": "Not impleaded at first despite directions; represented by the Public Prosecutor, who objected",
+    "page": 9,
+    "other_pages": [
+     14,
+     16
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k7",
+    "kind": "party",
+    "value": "Sri H R Prabhudeva",
+    "normalised": "Sri H R Prabhudeva",
+    "about": "I Additional District and Sessions Judge, Ballari, who passed the order",
+    "page": 10,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k8",
+    "kind": "party",
+    "value": "Sri Sudhakar",
+    "normalised": "Sri Sudhakar",
+    "about": "Investigating officer, who did not admit the presence of the ASI and constable at the spot",
+    "page": 8,
+    "other_pages": [
+     12,
+     15
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k9",
+    "kind": "party",
+    "value": "Pramod H.R.",
+    "normalised": "Pramod H.R.",
+    "about": "Public Prosecutor who signed the objection",
+    "page": 9,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k10",
+    "kind": "party",
+    "value": "Sri Kiran.M., Sri Basavaraj.T., Sri Naveen.K.P.",
+    "normalised": "Sri Kiran.M., Sri Basavaraj.T., Sri Naveen.K.P.",
+    "about": "Appellant's counsel at filing",
+    "page": 1,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k11",
+    "kind": "party",
+    "value": "S.V.T. Advocate",
+    "normalised": "S.V.T. Advocate",
+    "about": "Advocate for respondents 2 and 3 in the applications",
+    "page": 11,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k12",
+    "kind": "number",
+    "value": "Crl. Appeal No.21/2015",
+    "normalised": "Crl. Appeal No.21/2015",
+    "about": "The appeal against acquittal",
+    "page": 1,
+    "other_pages": [
+     5,
+     6,
+     10,
+     11
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k13",
+    "kind": "number",
+    "value": "CC No.418/2011",
+    "normalised": "CC No.418/2011",
+    "about": "Trial case in which the accused were acquitted",
+    "page": 2,
+    "other_pages": [
+     4,
+     7,
+     12,
+     14
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k14",
+    "kind": "number",
+    "value": "KABL010008352015",
+    "normalised": "KABL010008352015",
+    "about": "CNR of the appeal",
+    "page": 10,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k15",
+    "kind": "event",
+    "value": "2015-01-09",
+    "normalised": "2015-01-09",
+    "about": "Trial court's judgment acquitting the accused",
+    "page": 2,
+    "other_pages": [
+     4,
+     6,
+     14
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k16",
+    "kind": "event",
+    "value": "2015-04-20",
+    "normalised": "2015-04-20",
+    "about": "Appeal presented and registered",
+    "page": 4,
+    "other_pages": [
+     5,
+     10
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k17",
+    "kind": "event",
+    "value": "2015-04-22",
+    "normalised": "2015-04-22",
+    "about": "Affidavit for condonation of delay sworn before the notary",
+    "page": 6,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k18",
+    "kind": "event",
+    "value": "2011-03-22",
+    "normalised": "2011-03-22",
+    "about": "Incident at Guddarangapura; the appellant e-mailed his complaint to the SP at 9.30 PM",
+    "page": 7,
+    "other_pages": [
+     8,
+     11,
+     15
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k19",
+    "kind": "event",
+    "value": "2011-03-23",
+    "normalised": "2011-03-23",
+    "about": "Second case-diary date sought",
+    "page": 8,
+    "other_pages": [
+     11
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k20",
+    "kind": "event",
+    "value": "2021-03-21",
+    "normalised": "2021-03-21",
+    "about": "Date of the e-mail as printed in the order (page 12)",
+    "page": 12,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k21",
+    "kind": "event",
+    "value": "2020-07-06",
+    "normalised": "2020-07-06",
+    "about": "Appellant's two applications under s.91 CrPC",
+    "page": 7,
+    "other_pages": [
+     8
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k22",
+    "kind": "event",
+    "value": "2020-09-10",
+    "normalised": "2020-09-10",
+    "about": "Prosecutor's objection",
+    "page": 9,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k23",
+    "kind": "event",
+    "value": "2021-07-05",
+    "normalised": "2021-07-05",
+    "about": "Order rejecting the s.91 applications",
+    "page": 10,
+    "other_pages": [
+     18
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k24",
+    "kind": "deadline",
+    "value": "46 days",
+    "normalised": "46 days",
+    "about": "Delay in filing the appeal, per IA-I",
+    "page": 5,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k25",
+    "kind": "deadline",
+    "value": "48 days",
+    "normalised": "48 days",
+    "about": "Delay in filing the appeal, per the affidavit",
+    "page": 6,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k26",
+    "kind": "law",
+    "value": "CrPC 378",
+    "normalised": "CrPC 378",
+    "about": "Appeal against acquittal",
+    "page": 1,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k27",
+    "kind": "law",
+    "value": "Limitation Act 1963 s.5",
+    "normalised": "Limitation Act 1963 s.5",
+    "about": "Condonation of delay",
+    "page": 5,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k28",
+    "kind": "law",
+    "value": "CrPC 91",
+    "normalised": "CrPC 91",
+    "about": "Applications to summon the case diary and the e-mail",
+    "page": 7,
+    "other_pages": [
+     8,
+     11
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k29",
+    "kind": "law",
+    "value": "Evidence Act 65B",
+    "normalised": "Evidence Act 65B",
+    "about": "Certificate sought with the e-mail copy",
+    "page": 7,
+    "other_pages": [
+     14
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k30",
+    "kind": "law",
+    "value": "IPC 323, 504, 506 read with 34",
+    "normalised": "IPC 323, 504, 506 read with 34",
+    "about": "Offences tried",
+    "page": 2,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k31",
+    "kind": "law",
+    "value": "AIR 1999 SC 2161",
+    "normalised": "AIR 1999 SC 2161",
+    "about": "Authority cited by the appellant; held not applicable",
+    "page": 13,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k32",
+    "kind": "law",
+    "value": "2005 Crl. L.J.4621 (Karnataka High Court)",
+    "normalised": "2005 Crl. L.J.4621 (Karnataka High Court)",
+    "about": "Authority cited by the appellant; held not applicable",
+    "page": 13,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k33",
+    "kind": "law",
+    "value": "2004 Crl. L.J.721 (Madhya Pradesh High Court)",
+    "normalised": "2004 Crl. L.J.721 (Madhya Pradesh High Court)",
+    "about": "Authority cited by the appellant; held not applicable",
+    "page": 13,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k34",
+    "kind": "law",
+    "value": "KIC 14613 PTN 2010 (Karnataka Information Commission)",
+    "normalised": "KIC 14613 PTN 2010 (Karnataka Information Commission)",
+    "about": "Authority cited by the appellant; held not applicable",
+    "page": 13,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k35",
+    "kind": "court_case",
+    "value": "I Additional District and Sessions Judge, Ballari, Crl. Appeal No.21/2015",
+    "normalised": "I Additional District and Sessions Judge, Ballari, Crl. Appeal No.21/2015",
+    "about": "Forum (the appeal was filed before the Principal District and Sessions Judge)",
+    "page": 1,
+    "other_pages": [
+     7,
+     10
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k36",
+    "kind": "court_case",
+    "value": "Applications under s.91 CrPC rejected; the case diary may be summoned after hearing the appeal on merits if needed",
+    "normalised": "Applications under s.91 CrPC rejected; the case diary may be summoned after hearing the appeal on merits if needed",
+    "about": "Operative order",
+    "page": 17,
+    "other_pages": [
+     18
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k37",
+    "kind": "court_case",
+    "value": "Trial court acquitted the accused giving benefit of doubt",
+    "normalised": "Trial court acquitted the accused giving benefit of doubt",
+    "about": "Decision under appeal",
+    "page": 2,
+    "other_pages": [
+     12,
+     15
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k38",
+    "kind": "statement",
+    "value": "The ASI and a constable were at the spot and the DVD shows it, but the investigating officer denied their presence",
+    "normalised": "The ASI and a constable were at the spot and the DVD shows it, but the investigating officer denied their presence",
+    "about": "Appellant's case for the case diary",
+    "page": 8,
+    "other_pages": [
+     11,
+     14
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k39",
+    "kind": "statement",
+    "value": "The DVD already produced is enough to consider his contention; the case diary is not relevant now",
+    "normalised": "The DVD already produced is enough to consider his contention; the case diary is not relevant now",
+    "about": "Court's reason",
+    "page": 17,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k40",
+    "kind": "statement",
+    "value": "The appellant has already filed a copy of the e-mail, so the SP need not produce it",
+    "normalised": "The appellant has already filed a copy of the e-mail, so the SP need not produce it",
+    "about": "Court's reason",
+    "page": 17,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k41",
+    "kind": "statement",
+    "value": "The documents are not part of the investigation papers and the case diary is not a public document",
+    "normalised": "The documents are not part of the investigation papers and the case diary is not a public document",
+    "about": "Prosecutor's objection",
+    "page": 9,
+    "other_pages": [
+     15
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k42",
+    "kind": "statement",
+    "value": "The trial court highlighted the delay in lodging the FIR",
+    "normalised": "The trial court highlighted the delay in lodging the FIR",
+    "about": "Appellant's application",
+    "page": 7,
+    "other_pages": [
+     12
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k43",
+    "kind": "statement",
+    "value": "The applications were filed only to drag the proceedings",
+    "normalised": "The applications were filed only to drag the proceedings",
+    "about": "Counsel for the accused",
+    "page": 16,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   }
+  ]
+ }
+]

@@ -1,0 +1,627 @@
+[
+ {
+  "file_id": "P26",
+  "what_it_is": "answer-key sheet",
+  "documents": [],
+  "tables": [],
+  "conflicts": [],
+  "unreadable_pages": [],
+  "could_not_read": null,
+  "checked": {},
+  "facts": [
+   {
+    "id": "k1",
+    "kind": "party",
+    "value": "Muthukumar",
+    "normalised": "Muthukumar",
+    "about": "Writer of the reply; attorney of the flat owner under a registered GPA; son of Selvam; about 47; of No. 14/22, Bharathi Nagar, 1st Street, Saligramam, Chennai 600093",
+    "page": 4,
+    "other_pages": [
+     6,
+     12,
+     13,
+     19
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k2",
+    "kind": "party",
+    "value": "Daniel Fernandez",
+    "normalised": "Daniel Fernandez",
+    "about": "Owner of the flat; Singapore citizen; son of Selvaraj Arokiasamy; about 59; principal under the GPA",
+    "page": 1,
+    "other_pages": [
+     4,
+     6,
+     11,
+     17
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k3",
+    "kind": "party",
+    "value": "Meadowbrook Owners United Association",
+    "normalised": "Meadowbrook Owners United Association",
+    "about": "Association that sent the legal notice; Reg. No. 94/2014, re-registered No. 7/2025 under the Tamil Nadu Apartment Ownership Act 2022; office at No. 31, NH-4 Highway, Agaram, Vellavedu Post, Poonamallee Taluk 600124",
+    "page": 1,
+    "other_pages": [
+     3,
+     19,
+     20
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k4",
+    "kind": "party",
+    "value": "S. Raphael",
+    "normalised": "S. Raphael",
+    "about": "Advocate who sent the legal notice for the Association (Tamil Legal Aid Forum, Chromepet, Chennai 600044)",
+    "page": 1,
+    "other_pages": [
+     19,
+     22
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k5",
+    "kind": "party",
+    "value": "District Registrar (Administration), Tiruvallur",
+    "normalised": "District Registrar (Administration), Tiruvallur",
+    "about": "Authority that issued the show cause notice to the Association on the joint complaint",
+    "page": 1,
+    "other_pages": [
+     4,
+     19,
+     20,
+     23
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k6",
+    "kind": "party",
+    "value": "Kannan Ramasamy",
+    "normalised": "Kannan Ramasamy",
+    "about": "Notary Public, Singapore, who notarised the GPA",
+    "page": 1,
+    "other_pages": [
+     6,
+     17
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k7",
+    "kind": "party",
+    "value": "Revathi",
+    "normalised": "Revathi",
+    "about": "Identifying witness 1 at registration; wife of the attorney",
+    "page": 12,
+    "other_pages": [
+     14
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k8",
+    "kind": "party",
+    "value": "Gerald A",
+    "normalised": "Gerald A",
+    "about": "Identifying witness 2 at registration; son of Antony",
+    "page": 12,
+    "other_pages": [
+     15
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k9",
+    "kind": "party",
+    "value": "Mrs. Kalaiselvi",
+    "normalised": "Mrs. Kalaiselvi",
+    "about": "Association staff to whom the owner says documents were handed over",
+    "page": 24,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k10",
+    "kind": "event",
+    "value": "2025-11-25",
+    "normalised": "2025-11-25",
+    "about": "Date of the reply",
+    "page": 1,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k11",
+    "kind": "event",
+    "value": "2025-11-17",
+    "normalised": "2025-11-17",
+    "about": "Legal notice (Ref. LGNTC/NOV/2025/021) to the attorney",
+    "page": 1,
+    "other_pages": [
+     4,
+     19
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k12",
+    "kind": "event",
+    "value": "2025-11-20",
+    "normalised": "2025-11-20",
+    "about": "Legal notice received by the attorney",
+    "page": 1,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k13",
+    "kind": "event",
+    "value": "2025-11-03",
+    "normalised": "2025-11-03",
+    "about": "Show Cause Notice Na.Ka.No. 6113/E1/2025 of the District Registrar to the Association",
+    "page": 1,
+    "other_pages": [
+     4,
+     19,
+     20,
+     23
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k14",
+    "kind": "number",
+    "value": "6113/E1/2025",
+    "normalised": "6113/E1/2025",
+    "about": "Show cause notice number",
+    "page": 1,
+    "other_pages": [
+     4,
+     19,
+     20,
+     23
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k15",
+    "kind": "event",
+    "value": "2025-08-28",
+    "normalised": "2025-08-28",
+    "about": "Joint complaint/petition against the Association's bye-laws, which the attorney joined",
+    "page": 1,
+    "other_pages": [
+     3,
+     20,
+     22
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k16",
+    "kind": "event",
+    "value": "2025-04-14",
+    "normalised": "2025-04-14",
+    "about": "GPA signed and sealed at Singapore (14th day of April 2025)",
+    "page": 10,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k17",
+    "kind": "event",
+    "value": "2025-04-24",
+    "normalised": "2025-04-24",
+    "about": "GPA notarised in Singapore; notarial certificate says the owner signed in the notary's presence that day",
+    "page": 1,
+    "other_pages": [
+     17
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k18",
+    "kind": "event",
+    "value": "2025-04-28",
+    "normalised": "2025-04-28",
+    "about": "GPA apostilled by the Singapore Academy of Law",
+    "page": 1,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k19",
+    "kind": "event",
+    "value": "2025-05-26",
+    "normalised": "2025-05-26",
+    "about": "GPA endorsed by the High Commission of India, Singapore",
+    "page": 1,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k20",
+    "kind": "event",
+    "value": "2025-07-11",
+    "normalised": "2025-07-11",
+    "about": "GPA registered at the Sub-Registrar Office, Poonamallee, as Document No. 214/2025 on payment of stamp duty",
+    "page": 1,
+    "other_pages": [
+     12
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k21",
+    "kind": "number",
+    "value": "ADJ/Poonamallee/214/2025",
+    "normalised": "ADJ/Poonamallee/214/2025",
+    "about": "Registration number of the GPA",
+    "page": 1,
+    "other_pages": [
+     4,
+     5,
+     12
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k22",
+    "kind": "event",
+    "value": "2025-07-18",
+    "normalised": "2025-07-18",
+    "about": "Certified copy of the registered GPA issued (Application CCA/Online/172406958/2025)",
+    "page": 1,
+    "other_pages": [
+     5
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k23",
+    "kind": "amount",
+    "value": "5832",
+    "normalised": "5832",
+    "about": "Stamp duty paid on the GPA",
+    "page": 1,
+    "other_pages": [
+     12
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k24",
+    "kind": "amount",
+    "value": "100",
+    "normalised": "100",
+    "about": "Stamp duty for the online certified copy",
+    "page": 5,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k25",
+    "kind": "property",
+    "value": "Flat No. B, Third Floor, Tower No. 2, 'Meadowbrook' (T2-3B), with car park No. 187, 352.40 sq ft undivided share and 698 sq ft built-up area, at Agaram, Nemam Village, Poonamallee Taluk, Tiruvallur District",
+    "normalised": "Flat No. B, Third Floor, Tower No. 2, 'Meadowbrook' (T2-3B), with car park No. 187, 352.40 sq ft undivided share and 698 sq ft built-up area, at Agaram, Nemam Village, Poonamallee Taluk, Tiruvallur District",
+    "about": "The owner's flat (GPA Schedules B and C)",
+    "page": 1,
+    "other_pages": [
+     6,
+     10
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k26",
+    "kind": "property",
+    "value": "Schedule A land: Paimash No. 147, S.No. 263/1 part (patta 263/18, 263/19, 263/17): 1 acre 42 cents, 1 acre 91 cents and 88,862 sq ft, total 5 acres 37 cents, of which 23,462.15 sq ft gifted to the Panchayat as open space reservation",
+    "normalised": "Schedule A land: Paimash No. 147, S.No. 263/1 part (patta 263/18, 263/19, 263/17): 1 acre 42 cents, 1 acre 91 cents and 88,862 sq ft, total 5 acres 37 cents, of which 23,462.15 sq ft gifted to the Panchayat as open space reservation",
+    "about": "Land under the complex",
+    "page": 9,
+    "other_pages": [
+     10
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k27",
+    "kind": "statement",
+    "value": "GPA powers: legal proceedings and appearing before authorities and offices (clauses 1, 2, 7), signing documents (15), possession and maintenance (16), repairs and safety (17), all necessary acts (18), with ratification",
+    "normalised": "GPA powers: legal proceedings and appearing before authorities and offices (clauses 1, 2, 7), signing documents (15), possession and maintenance (16), repairs and safety (17), all necessary acts (18), with ratification",
+    "about": "Authority relied on",
+    "page": 2,
+    "other_pages": [
+     6,
+     7,
+     8
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k28",
+    "kind": "statement",
+    "value": "Notice demands within 7 days: withdraw from the complaint of 28.08.2025; cease projecting himself as owner/member; furnish the registered PoA and the owner's written authorisation",
+    "normalised": "Notice demands within 7 days: withdraw from the complaint of 28.08.2025; cease projecting himself as owner/member; furnish the registered PoA and the owner's written authorisation",
+    "about": "Legal notice demands",
+    "page": 22,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k29",
+    "kind": "statement",
+    "value": "Reply: withdrawal declined; cease and desist declined; certified copy of the registered PoA furnished without prejudice",
+    "normalised": "Reply: withdrawal declined; cease and desist declined; certified copy of the registered PoA furnished without prejudice",
+    "about": "Responses to the demands",
+    "page": 3,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k30",
+    "kind": "statement",
+    "value": "Reply requires within 7 days: withdrawal of allegations and written assurance of no action; registration certificate, bye-laws and the resolution authorising the notice; membership-register entry and dues statement for the flat; recording of the PoA",
+    "normalised": "Reply requires within 7 days: withdrawal of allegations and written assurance of no action; registration certificate, bye-laws and the resolution authorising the notice; membership-register entry and dues statement for the flat; recording of the PoA",
+    "about": "Counter-demands",
+    "page": 3,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k31",
+    "kind": "statement",
+    "value": "Attorney admits he is not the title-holder and joined the complaint only as attorney; the show cause notice's copy list describes him as attorney-holder for the owner",
+    "normalised": "Attorney admits he is not the title-holder and joined the complaint only as attorney; the show cause notice's copy list describes him as attorney-holder for the owner",
+    "about": "No misrepresentation",
+    "page": 2,
+    "other_pages": [
+     20
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k32",
+    "kind": "statement",
+    "value": "Owner's email: tenants of the flat were forcibly vacated on 13 April 2025 though documents had been handed over; the attorney handles matters from 2014",
+    "normalised": "Owner's email: tenants of the flat were forcibly vacated on 13 April 2025 though documents had been handed over; the attorney handles matters from 2014",
+    "about": "Owner's communication to the Association",
+    "page": 24,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k33",
+    "kind": "law",
+    "value": "Bharatiya Nyaya Sanhita 2023 217, 212, 318, 356, 61",
+    "normalised": "Bharatiya Nyaya Sanhita 2023 217, 212, 318, 356, 61",
+    "about": "Offences threatened in the notice",
+    "page": 2,
+    "other_pages": [
+     21
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k34",
+    "kind": "law",
+    "value": "Bharatiya Nagarik Suraksha Sanhita 2023 215",
+    "normalised": "Bharatiya Nagarik Suraksha Sanhita 2023 215",
+    "about": "Complaint by the public servant needed for false information offences",
+    "page": 2,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k35",
+    "kind": "law",
+    "value": "Bharatiya Nagarik Suraksha Sanhita 2023 173",
+    "normalised": "Bharatiya Nagarik Suraksha Sanhita 2023 173",
+    "about": "Police complaint threatened",
+    "page": 21,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k36",
+    "kind": "law",
+    "value": "Specific Relief Act 1963 34, 38",
+    "normalised": "Specific Relief Act 1963 34, 38",
+    "about": "Declaration and injunction threatened",
+    "page": 21,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k37",
+    "kind": "law",
+    "value": "Code of Civil Procedure 1908 9, 26",
+    "normalised": "Code of Civil Procedure 1908 9, 26",
+    "about": "Suit for damages threatened",
+    "page": 21,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k38",
+    "kind": "law",
+    "value": "Constitution of India 226, 19(1)(c), 300A",
+    "normalised": "Constitution of India 226, 19(1)(c), 300A",
+    "about": "Writ and association rights",
+    "page": 3,
+    "other_pages": [
+     20,
+     21
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k39",
+    "kind": "law",
+    "value": "Tamil Nadu Apartment Ownership Act 2022",
+    "normalised": "Tamil Nadu Apartment Ownership Act 2022",
+    "about": "Association's registration and membership",
+    "page": 2,
+    "other_pages": [
+     19,
+     20
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k40",
+    "kind": "law",
+    "value": "Indian Stamp Act 1899 32",
+    "normalised": "Indian Stamp Act 1899 32",
+    "about": "Certificate of stamp duty paid",
+    "page": 12,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k41",
+    "kind": "number",
+    "value": "S1745203H",
+    "normalised": "S1745203H",
+    "about": "Owner's Singapore identity card number",
+    "page": 6,
+    "other_pages": [
+     11,
+     17
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   }
+  ]
+ }
+]

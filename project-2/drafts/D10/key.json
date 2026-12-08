@@ -1,0 +1,441 @@
+{
+ "draft_id": "D10",
+ "planted": [
+  {
+   "id": "p1",
+   "type": "removed",
+   "file_id": "P18",
+   "fact_id": "k39"
+  },
+  {
+   "id": "p2",
+   "type": "respelt",
+   "file_id": "P18",
+   "fact_id": "k19",
+   "in_draft": "No. C.C.No.418 of 2011"
+  },
+  {
+   "id": "p3",
+   "type": "removed",
+   "file_id": "P18",
+   "fact_id": "k40"
+  },
+  {
+   "id": "p4",
+   "type": "removed",
+   "file_id": "P20",
+   "fact_id": "k12"
+  },
+  {
+   "id": "p5",
+   "type": "changed",
+   "file_id": "P18",
+   "fact_id": "k28",
+   "draft_value": "2012-09-14",
+   "in_draft": "१४.०९.२०१२",
+   "how": "one day off"
+  },
+  {
+   "id": "p6",
+   "type": "changed",
+   "file_id": "P18",
+   "fact_id": "k29",
+   "draft_value": "2013-02-13",
+   "in_draft": "February 13, 2013",
+   "how": "one day off"
+  },
+  {
+   "id": "p7",
+   "type": "changed",
+   "file_id": "P18",
+   "fact_id": "k33",
+   "draft_value": "2013-10-18",
+   "in_draft": "October 18, 2013",
+   "how": "one day off"
+  },
+  {
+   "id": "p8",
+   "type": "respelt",
+   "file_id": "P20",
+   "fact_id": "k13",
+   "in_draft": "No. 418/2011"
+  },
+  {
+   "id": "p9",
+   "type": "respelt",
+   "file_id": "P20",
+   "fact_id": "k15",
+   "in_draft": "09/01/2015"
+  },
+  {
+   "id": "p10",
+   "type": "respelt",
+   "file_id": "P20",
+   "fact_id": "k16",
+   "in_draft": "20/04/2015"
+  },
+  {
+   "id": "p11",
+   "type": "respelt",
+   "file_id": "P18",
+   "fact_id": "k22",
+   "in_draft": "22nd March 2011"
+  },
+  {
+   "id": "p12",
+   "type": "added",
+   "draft_value": "2018-03-14",
+   "in_draft": "14th day of March, 2018"
+  },
+  {
+   "id": "p13",
+   "type": "added",
+   "draft_value": "455000",
+   "in_draft": "₹4,55,000"
+  }
+ ],
+ "expected": [
+  {
+   "file_id": "P20",
+   "fact_id": "k4",
+   "status": "present"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k14",
+   "status": "present"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k5",
+   "status": "present"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k19",
+   "status": "present"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k5",
+   "status": "present"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k3",
+   "status": "present"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k1",
+   "status": "present"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k8",
+   "status": "present"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k6",
+   "status": "present"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k29",
+   "status": "present"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k9",
+   "status": "present"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k8",
+   "status": "present"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k27",
+   "status": "present"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k13",
+   "status": "present"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k15",
+   "status": "present"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k38",
+   "status": "present"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k42",
+   "status": "present"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k2",
+   "status": "present"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k2",
+   "status": "present"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k6",
+   "status": "present"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k26",
+   "status": "present"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k16",
+   "status": "present"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k22",
+   "status": "present"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k4",
+   "status": "present"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k1",
+   "status": "present"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k23",
+   "status": "present"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k18",
+   "status": "present"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k30",
+   "status": "present"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k30",
+   "status": "present"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k24",
+   "status": "present"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k26",
+   "status": "present"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k25",
+   "status": "present"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k37",
+   "status": "present"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k23",
+   "status": "present"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k3",
+   "status": "present"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k7",
+   "status": "present"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k21",
+   "status": "present"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k28",
+   "status": "present"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k7",
+   "status": "missing"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k10",
+   "status": "missing"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k11",
+   "status": "missing"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k12",
+   "status": "missing"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k13",
+   "status": "missing"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k14",
+   "status": "missing"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k15",
+   "status": "missing"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k16",
+   "status": "missing"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k17",
+   "status": "missing"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k18",
+   "status": "missing"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k20",
+   "status": "missing"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k21",
+   "status": "missing"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k27",
+   "status": "missing"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k31",
+   "status": "missing"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k32",
+   "status": "missing"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k34",
+   "status": "missing"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k35",
+   "status": "missing"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k41",
+   "status": "missing"
+  },
+  {
+   "file_id": "P18",
+   "fact_id": "k43",
+   "status": "missing"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k9",
+   "status": "missing"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k10",
+   "status": "missing"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k11",
+   "status": "missing"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k17",
+   "status": "missing"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k19",
+   "status": "missing"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k20",
+   "status": "missing"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k22",
+   "status": "missing"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k31",
+   "status": "missing"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k32",
+   "status": "missing"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k33",
+   "status": "missing"
+  },
+  {
+   "file_id": "P20",
+   "fact_id": "k34",
+   "status": "missing"
+  }
+ ],
+ "unsourced_ok": [],
+ "grader_notes": "Made from the answer keys; facts not used in the draft are expected 'missing'."
+}

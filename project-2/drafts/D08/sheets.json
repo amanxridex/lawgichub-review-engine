@@ -1,0 +1,1445 @@
+[
+ {
+  "file_id": "P11",
+  "what_it_is": "answer-key sheet",
+  "documents": [],
+  "tables": [],
+  "conflicts": [],
+  "unreadable_pages": [],
+  "could_not_read": null,
+  "checked": {},
+  "facts": [
+   {
+    "id": "k1",
+    "kind": "party",
+    "value": "Ritika",
+    "normalised": "Ritika",
+    "about": "Petitioner; patient and borrower; employee at Faridabad; insured under her employer's group mediclaim",
+    "page": 1,
+    "other_pages": [
+     3,
+     5
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k2",
+    "kind": "party",
+    "value": "Naresh Goyal",
+    "normalised": "Naresh Goyal",
+    "about": "Petitioner's father and Special Power of Attorney holder; filed the application and tendered and signed the affidavit Ex. AW-1/A",
+    "page": 1,
+    "other_pages": [
+     3,
+     10,
+     15,
+     16
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k3",
+    "kind": "party",
+    "value": "Vedarnav Hospital, Faridabad",
+    "normalised": "Vedarnav Hospital, Faridabad",
+    "about": "Opposite Party No. 1; hospital that treated the petitioner and received the loan money and her cheques",
+    "page": 1,
+    "other_pages": [
+     3,
+     9
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k4",
+    "kind": "party",
+    "value": "Sikkavan, Mumbai",
+    "normalised": "Sikkavan, Mumbai",
+    "about": "Opposite Party No. 2; peer-to-peer NBFC lender platform; files these arguments",
+    "page": 1,
+    "other_pages": [
+     3,
+     4,
+     6
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k5",
+    "kind": "party",
+    "value": "Nirvaha Health Services and Insurance TPA Pvt. Ltd., Pune",
+    "normalised": "Nirvaha Health Services and Insurance TPA Pvt. Ltd., Pune",
+    "about": "Opposite Party No. 3; third-party administrator of the policy",
+    "page": 1,
+    "other_pages": [
+     3,
+     5
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k6",
+    "kind": "party",
+    "value": "Dhruvatara General Insurance Company Limited, Mumbai",
+    "normalised": "Dhruvatara General Insurance Company Limited, Mumbai",
+    "about": "Opposite Party No. 4; insurer that reimbursed the petitioner",
+    "page": 1,
+    "other_pages": [
+     3,
+     5
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k7",
+    "kind": "party",
+    "value": "Karyashree Technologies Pvt. Ltd., Faridabad",
+    "normalised": "Karyashree Technologies Pvt. Ltd., Faridabad",
+    "about": "Petitioner's employer",
+    "page": 5,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k8",
+    "kind": "party",
+    "value": "ClaimNirvan (Tantuvi Technologies Private Limited)",
+    "normalised": "ClaimNirvan (Tantuvi Technologies Private Limited)",
+    "about": "Agency on whose letterhead the authorization letter Ex. P-8 was issued",
+    "page": 9,
+    "other_pages": [
+     19
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k9",
+    "kind": "party",
+    "value": "Kunal Deshpande",
+    "normalised": "Kunal Deshpande",
+    "about": "Authorised representative of Opposite Party No. 2; witness DW-2/1",
+    "page": 4,
+    "other_pages": [
+     10
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k10",
+    "kind": "party",
+    "value": "Akash Jain",
+    "normalised": "Akash Jain",
+    "about": "Authorised with Kunal Deshpande by Opposite Party No. 2's board resolution",
+    "page": 10,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k11",
+    "kind": "party",
+    "value": "Harpreet Singh Sodhi, Vivek Bajaj, Gurkirat Singh Sodhi, Neha Bajaj, Suresh Pandey",
+    "normalised": "Harpreet Singh Sodhi, Vivek Bajaj, Gurkirat Singh Sodhi, Neha Bajaj, Suresh Pandey",
+    "about": "Advocates for Opposite Party No. 2, Kandivali (West), Mumbai",
+    "page": 46,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k12",
+    "kind": "event",
+    "value": "2021-06-05",
+    "normalised": "2021-06-05",
+    "about": "Date of admission to the hospital as stated in the application",
+    "page": 5,
+    "other_pages": [
+     8
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k13",
+    "kind": "event",
+    "value": "2021-06-04",
+    "normalised": "2021-06-04",
+    "about": "Date of admission (08:16 hrs) per the hospital record and final bill",
+    "page": 8,
+    "other_pages": [
+     21
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k14",
+    "kind": "event",
+    "value": "2021-06-04",
+    "normalised": "2021-06-04",
+    "about": "Petitioner's bank statement generated at 08:22 under her own Customer ID; closing balance Rs 124.57",
+    "page": 8,
+    "other_pages": [
+     21
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k15",
+    "kind": "event",
+    "value": "2021-05-07",
+    "normalised": "2021-05-07",
+    "about": "Start of the period of the petitioner's bank statement",
+    "page": 8,
+    "other_pages": [
+     21
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k16",
+    "kind": "event",
+    "value": "2021-06-11",
+    "normalised": "2021-06-11",
+    "about": "Loan documents executed by digital signature at 08:42:38, authenticated by her mobile number",
+    "page": 7,
+    "other_pages": [
+     8,
+     15,
+     16,
+     19,
+     22
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k17",
+    "kind": "event",
+    "value": "2021-06-11",
+    "normalised": "2021-06-11",
+    "about": "Discharge; Final Bill No. 318 and IPD Receipt No. 562 (payment mode cash) for Rs 1,48,266",
+    "page": 5,
+    "other_pages": [
+     9,
+     20
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k18",
+    "kind": "event",
+    "value": "2021-06-11",
+    "normalised": "2021-06-11",
+    "about": "Request date of the authorization letter Ex. P-8 approving Rs 1,25,130",
+    "page": 9,
+    "other_pages": [
+     19
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k19",
+    "kind": "event",
+    "value": "2022-06-11",
+    "normalised": "2022-06-11",
+    "about": "Date of the bill as typed in the application (said to be a typing error)",
+    "page": 5,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k20",
+    "kind": "event",
+    "value": "2021-09-03",
+    "normalised": "2021-09-03",
+    "about": "Insurer credited Rs 1,35,062 by NEFT in full and final settlement",
+    "page": 9,
+    "other_pages": [
+     20,
+     21,
+     26
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k21",
+    "kind": "event",
+    "value": "2021-09-19",
+    "normalised": "2021-09-19",
+    "about": "Petitioner drew two cheques for Rs 1,24,800 in favour of the hospital",
+    "page": 9,
+    "other_pages": [
+     20,
+     21,
+     25,
+     26
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k22",
+    "kind": "event",
+    "value": "2021-09-22",
+    "normalised": "2021-09-22",
+    "about": "The two cheques debited; balance left Rs 20,411.89",
+    "page": 9,
+    "other_pages": [
+     20,
+     21
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k23",
+    "kind": "event",
+    "value": "2022-06-20",
+    "normalised": "2022-06-20",
+    "about": "Special Power of Attorney to the father, notarised at Khanna",
+    "page": 10,
+    "other_pages": [
+     14,
+     16
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k24",
+    "kind": "event",
+    "value": "2022-06-24",
+    "normalised": "2022-06-24",
+    "about": "Application instituted",
+    "page": 3,
+    "other_pages": [
+     10,
+     19
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k25",
+    "kind": "event",
+    "value": "2023-10-18",
+    "normalised": "2023-10-18",
+    "about": "Father tendered affidavit Ex. AW-1/A and closed the petitioner's evidence",
+    "page": 10,
+    "other_pages": [
+     16
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k26",
+    "kind": "event",
+    "value": "2024-01-31",
+    "normalised": "2024-01-31",
+    "about": "Board resolution of Opposite Party No. 2 authorising its representatives",
+    "page": 10,
+    "other_pages": [
+     23
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k27",
+    "kind": "event",
+    "value": "2024-04-08",
+    "normalised": "2024-04-08",
+    "about": "Opposite Party No. 4 tendered its evidence",
+    "page": 10,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k28",
+    "kind": "event",
+    "value": "2024-07-09",
+    "normalised": "2024-07-09",
+    "about": "Written statement of Opposite Party No. 2 filed",
+    "page": 10,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k29",
+    "kind": "event",
+    "value": "2025-08-27",
+    "normalised": "2025-08-27",
+    "about": "Chief affidavit of DW-2/1 filed with the electronic-records certificate",
+    "page": 10,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k30",
+    "kind": "event",
+    "value": "2025",
+    "normalised": "2025",
+    "about": "Year of the written arguments (day and month left blank)",
+    "page": 2,
+    "other_pages": [
+     30,
+     45,
+     46
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k31",
+    "kind": "amount",
+    "value": "125130",
+    "normalised": "125130",
+    "about": "Loan under Loan ID CL01174382, disbursed directly to the hospital; also the approved amount in Ex. P-8",
+    "page": 5,
+    "other_pages": [
+     7,
+     8,
+     9,
+     19,
+     20
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k32",
+    "kind": "amount",
+    "value": "148266",
+    "normalised": "148266",
+    "about": "Final Bill No. 318 and IPD receipt amount; claimed amount in Ex. P-8",
+    "page": 5,
+    "other_pages": [
+     9,
+     19,
+     20
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k33",
+    "kind": "amount",
+    "value": "23136",
+    "normalised": "23136",
+    "about": "Amount to be collected from the insured (Ex. P-8)",
+    "page": 9,
+    "other_pages": [
+     19,
+     20
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k34",
+    "kind": "amount",
+    "value": "135062",
+    "normalised": "135062",
+    "about": "Insurer's reimbursement credited to the petitioner",
+    "page": 9,
+    "other_pages": [
+     20,
+     25,
+     26
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k35",
+    "kind": "amount",
+    "value": "1380.07",
+    "normalised": "1380.07",
+    "about": "Balance in her account just before the insurance credit",
+    "page": 9,
+    "other_pages": [
+     21
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k36",
+    "kind": "amount",
+    "value": "12000",
+    "normalised": "12000",
+    "about": "First cheque to the hospital",
+    "page": 9,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k37",
+    "kind": "amount",
+    "value": "112800",
+    "normalised": "112800",
+    "about": "Second cheque to the hospital",
+    "page": 9,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k38",
+    "kind": "amount",
+    "value": "124800",
+    "normalised": "124800",
+    "about": "Total of the two cheques to the hospital",
+    "page": 9,
+    "other_pages": [
+     20,
+     21,
+     25
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k39",
+    "kind": "amount",
+    "value": "20411.89",
+    "normalised": "20411.89",
+    "about": "Balance after the cheques were debited",
+    "page": 9,
+    "other_pages": [
+     21
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k40",
+    "kind": "amount",
+    "value": "124.57",
+    "normalised": "124.57",
+    "about": "Closing balance on the day of admission",
+    "page": 8,
+    "other_pages": [
+     21
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k41",
+    "kind": "amount",
+    "value": "120000",
+    "normalised": "120000",
+    "about": "Damages claimed by the petitioner (mental agony etc.)",
+    "page": 6,
+    "other_pages": [
+     27
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k42",
+    "kind": "amount",
+    "value": "60000",
+    "normalised": "60000",
+    "about": "Litigation expenses claimed",
+    "page": 6,
+    "other_pages": [
+     27
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k43",
+    "kind": "number",
+    "value": "APPLICATION 874/2022",
+    "normalised": "APPLICATION 874/2022",
+    "about": "Application before the Permanent Lok Adalat",
+    "page": 1,
+    "other_pages": [
+     3,
+     30,
+     31,
+     35,
+     46
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k44",
+    "kind": "number",
+    "value": "LOAN ID CL01174382",
+    "normalised": "LOAN ID CL01174382",
+    "about": "The disputed loan",
+    "page": 7,
+    "other_pages": [
+     8,
+     19,
+     29
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k45",
+    "kind": "number",
+    "value": "BILL 318",
+    "normalised": "BILL 318",
+    "about": "Hospital's final bill",
+    "page": 5,
+    "other_pages": [
+     9,
+     20,
+     29
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k46",
+    "kind": "number",
+    "value": "RECEIPT 562",
+    "normalised": "RECEIPT 562",
+    "about": "IPD receipt recording cash payment (Ex. P-5)",
+    "page": 9,
+    "other_pages": [
+     20
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k47",
+    "kind": "number",
+    "value": "ACCOUNT 50100418273956",
+    "normalised": "ACCOUNT 50100418273956",
+    "about": "Petitioner's HDFC Bank account",
+    "page": 8,
+    "other_pages": [
+     9
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k48",
+    "kind": "number",
+    "value": "CUSTOMER ID 152207839",
+    "normalised": "CUSTOMER ID 152207839",
+    "about": "Petitioner's customer ID that generated the statement",
+    "page": 8,
+    "other_pages": [
+     21
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k49",
+    "kind": "number",
+    "value": "AADHAAR 471820659134",
+    "normalised": "AADHAAR 471820659134",
+    "about": "Petitioner's Aadhaar used for the loan and in her power of attorney",
+    "page": 7,
+    "other_pages": [
+     14
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k50",
+    "kind": "number",
+    "value": "PAN BQRPG7326K",
+    "normalised": "PAN BQRPG7326K",
+    "about": "Petitioner's PAN used for the loan",
+    "page": 7,
+    "other_pages": [
+     14
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k51",
+    "kind": "number",
+    "value": "MOBILE 9876548520",
+    "normalised": "MOBILE 9876548520",
+    "about": "Mobile number through which the digital signature was authenticated",
+    "page": 7,
+    "other_pages": [
+     8,
+     15
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k52",
+    "kind": "number",
+    "value": "CHEQUE 000006",
+    "normalised": "CHEQUE 000006",
+    "about": "The petitioner's cheques Nos. 000006 and 000007 to the hospital",
+    "page": 9,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k53",
+    "kind": "number",
+    "value": "EX P-8",
+    "normalised": "EX P-8",
+    "about": "Authorization letter relied on by the petitioner",
+    "page": 9,
+    "other_pages": [
+     19
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k54",
+    "kind": "number",
+    "value": "EX P-5",
+    "normalised": "EX P-5",
+    "about": "IPD receipt",
+    "page": 9,
+    "other_pages": [
+     20
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k55",
+    "kind": "number",
+    "value": "EX AW-1/A",
+    "normalised": "EX AW-1/A",
+    "about": "Affidavit drawn as the petitioner's but signed by her father",
+    "page": 10,
+    "other_pages": [
+     15,
+     16
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k56",
+    "kind": "law",
+    "value": "LEGAL SERVICES AUTHORITIES ACT 22-D",
+    "normalised": "LEGAL SERVICES AUTHORITIES ACT 22-D",
+    "about": "Permanent Lok Adalat guided by natural justice, fair play and equity",
+    "page": 12,
+    "other_pages": [
+     13,
+     18,
+     23,
+     25
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k57",
+    "kind": "law",
+    "value": "LEGAL SERVICES AUTHORITIES ACT 22-C(8)",
+    "normalised": "LEGAL SERVICES AUTHORITIES ACT 22-C(8)",
+    "about": "Decision on merits when conciliation fails",
+    "page": 13,
+    "other_pages": [
+     28
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k58",
+    "kind": "law",
+    "value": "LEGAL SERVICES AUTHORITIES ACT 22-C(1)",
+    "normalised": "LEGAL SERVICES AUTHORITIES ACT 22-C(1)",
+    "about": "First proviso: no jurisdiction over non-compoundable offences",
+    "page": 28,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k59",
+    "kind": "law",
+    "value": "INFORMATION TECHNOLOGY ACT 10-A",
+    "normalised": "INFORMATION TECHNOLOGY ACT 10-A",
+    "about": "Electronic contracts enforceable",
+    "page": 22,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k60",
+    "kind": "law",
+    "value": "ICA 10",
+    "normalised": "ICA 10",
+    "about": "Valid contract",
+    "page": 22,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k61",
+    "kind": "law",
+    "value": "ICA 37",
+    "normalised": "ICA 37",
+    "about": "Performance of the debt",
+    "page": 24,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k62",
+    "kind": "law",
+    "value": "ICA 50",
+    "normalised": "ICA 50",
+    "about": "Payment in the manner prescribed",
+    "page": 24,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k63",
+    "kind": "law",
+    "value": "BSA 63",
+    "normalised": "BSA 63",
+    "about": "Certificate for electronic records",
+    "page": 23,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k64",
+    "kind": "law",
+    "value": "IEA 65-B",
+    "normalised": "IEA 65-B",
+    "about": "Old-law equivalent of BSA 63",
+    "page": 23,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k65",
+    "kind": "law",
+    "value": "IEA 58",
+    "normalised": "IEA 58",
+    "about": "Admitted facts need no proof",
+    "page": 23,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k66",
+    "kind": "law",
+    "value": "BSA 53",
+    "normalised": "BSA 53",
+    "about": "New-law equivalent of IEA 58",
+    "page": 23,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k67",
+    "kind": "law",
+    "value": "(2020) 9 SCC 424",
+    "normalised": "(2020) 9 SCC 424",
+    "about": "Branch Manager, Indigo Airlines v. Kalpana Rani Debbarma: pleadings and burden of proof",
+    "page": 11,
+    "other_pages": [
+     14,
+     15,
+     22,
+     24,
+     25,
+     32,
+     35
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k68",
+    "kind": "law",
+    "value": "(2022) 7 SCC 776",
+    "normalised": "(2022) 7 SCC 776",
+    "about": "Canara Bank v. G.S. Jayarama: Permanent Lok Adalat decides on merits",
+    "page": 13,
+    "other_pages": [
+     28,
+     32,
+     38
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k69",
+    "kind": "law",
+    "value": "(2012) 8 SCC 243",
+    "normalised": "(2012) 8 SCC 243",
+    "about": "Bar Council of India v. Union of India",
+    "page": 13,
+    "other_pages": [
+     18,
+     28,
+     32,
+     39
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k70",
+    "kind": "law",
+    "value": "(2000) 1 SCC 66",
+    "normalised": "(2000) 1 SCC 66",
+    "about": "Ravneet Singh Bagga v. KLM Royal Dutch Airlines: burden of proving deficiency",
+    "page": 13,
+    "other_pages": [
+     24,
+     32,
+     40
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k71",
+    "kind": "law",
+    "value": "(1994) 1 SCC 1",
+    "normalised": "(1994) 1 SCC 1",
+    "about": "S.P. Chengalvaraya Naidu v. Jagannath: fraud; clean hands",
+    "page": 14,
+    "other_pages": [
+     26,
+     33,
+     40
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k72",
+    "kind": "law",
+    "value": "(2005) 2 SCC 217",
+    "normalised": "(2005) 2 SCC 217",
+    "about": "Janki Vashdeo Bhojwani v. IndusInd Bank: power of attorney holder cannot depose for the principal",
+    "page": 16,
+    "other_pages": [
+     17,
+     18,
+     26,
+     33,
+     41
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k73",
+    "kind": "law",
+    "value": "(2010) 10 SCC 512",
+    "normalised": "(2010) 10 SCC 512",
+    "about": "Man Kaur v. Hartar Singh Sangha: attorney holder's evidence",
+    "page": 17,
+    "other_pages": [
+     18,
+     33,
+     43
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k74",
+    "kind": "law",
+    "value": "AIR 1999 P&H 121",
+    "normalised": "AIR 1999 P&H 121",
+    "about": "Anil Rishi v. Gurbaksh Singh: no relief while the document stands uncancelled",
+    "page": 12,
+    "other_pages": [
+     28,
+     33,
+     44
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k75",
+    "kind": "court_case",
+    "value": "Permanent Lok Adalat (Public Utility Services), ADR Centre, District Courts, Ludhiana",
+    "normalised": "Permanent Lok Adalat (Public Utility Services), ADR Centre, District Courts, Ludhiana",
+    "about": "Forum",
+    "page": 1,
+    "other_pages": [
+     3
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k76",
+    "kind": "court_case",
+    "value": "Petitioner prays that the hospital settle her loan account by refunding the loan with interest, and that the lender be restrained from deducting EMI",
+    "normalised": "Petitioner prays that the hospital settle her loan account by refunding the loan with interest, and that the lender be restrained from deducting EMI",
+    "about": "Petitioner's prayers",
+    "page": 6,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k77",
+    "kind": "court_case",
+    "value": "OP No. 2 prays: hold the loan validly availed and binding, no deficiency, dismiss the application against it with costs, liberty to recover",
+    "normalised": "OP No. 2 prays: hold the loan validly availed and binding, no deficiency, dismiss the application against it with costs, liberty to recover",
+    "about": "Prayer of these arguments",
+    "page": 29,
+    "other_pages": [
+     30
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k78",
+    "kind": "court_case",
+    "value": "Without prejudice, OP No. 1 to remit the outstanding loan dues to OP No. 2, which will then issue a No Objection Certificate",
+    "normalised": "Without prejudice, OP No. 1 to remit the outstanding loan dues to OP No. 2, which will then issue a No Objection Certificate",
+    "about": "Alternative prayer",
+    "page": 29,
+    "other_pages": [
+     30
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k79",
+    "kind": "statement",
+    "value": "Petitioner says the hospital obtained the loan on her behalf without her consent",
+    "normalised": "Petitioner says the hospital obtained the loan on her behalf without her consent",
+    "about": "Petitioner's case (para 6)",
+    "page": 5,
+    "other_pages": [
+     6,
+     11
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k80",
+    "kind": "statement",
+    "value": "Petitioner says she paid the bill by HDFC cheque and the hospital took the amount twice",
+    "normalised": "Petitioner says she paid the bill by HDFC cheque and the hospital took the amount twice",
+    "about": "Petitioner's case (paras 6-7)",
+    "page": 4,
+    "other_pages": [
+     6,
+     11
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k81",
+    "kind": "statement",
+    "value": "The hospital was not empanelled with the TPA, so no cashless treatment; only reimbursement",
+    "normalised": "The hospital was not empanelled with the TPA, so no cashless treatment; only reimbursement",
+    "about": "Admitted by the petitioner",
+    "page": 5,
+    "other_pages": [
+     7
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k82",
+    "kind": "statement",
+    "value": "Loan disbursed directly to the hospital as the petitioner authorised (Clause 17 and the Acknowledgment)",
+    "normalised": "Loan disbursed directly to the hospital as the petitioner authorised (Clause 17 and the Acknowledgment)",
+    "about": "OP No. 2's case",
+    "page": 7,
+    "other_pages": [
+     22
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k83",
+    "kind": "statement",
+    "value": "OP No. 2 is a peer-to-peer NBFC registered with the Reserve Bank of India",
+    "normalised": "OP No. 2 is a peer-to-peer NBFC registered with the Reserve Bank of India",
+    "about": "OP No. 2's case",
+    "page": 6,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k84",
+    "kind": "statement",
+    "value": "The loan has not been repaid",
+    "normalised": "The loan has not been repaid",
+    "about": "OP No. 2's case",
+    "page": 5,
+    "other_pages": [
+     7,
+     27
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k85",
+    "kind": "statement",
+    "value": "Loan plus the amount from the insured equals the bill, so the bill was paid in full on discharge",
+    "normalised": "Loan plus the amount from the insured equals the bill, so the bill was paid in full on discharge",
+    "about": "OP No. 2's case",
+    "page": 20,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k86",
+    "kind": "statement",
+    "value": "The IPD receipt records payment in cash, not by cheque, more than three months before her cheques",
+    "normalised": "The IPD receipt records payment in cash, not by cheque, more than three months before her cheques",
+    "about": "OP No. 2's case",
+    "page": 9,
+    "other_pages": [
+     20
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k87",
+    "kind": "statement",
+    "value": "The cheques were drawn out of the insurance reimbursement, after it was received",
+    "normalised": "The cheques were drawn out of the insurance reimbursement, after it was received",
+    "about": "OP No. 2's case",
+    "page": 20,
+    "other_pages": [
+     21
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k88",
+    "kind": "statement",
+    "value": "The statement of account was drawn by the petitioner herself minutes after admission, as for a credit application",
+    "normalised": "The statement of account was drawn by the petitioner herself minutes after admission, as for a credit application",
+    "about": "OP No. 2's case",
+    "page": 21,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k89",
+    "kind": "statement",
+    "value": "The petitioner never entered the witness box; her affidavit was signed by her father and captioned before the District Consumer Forum",
+    "normalised": "The petitioner never entered the witness box; her affidavit was signed by her father and captioned before the District Consumer Forum",
+    "about": "OP No. 2's case on evidence",
+    "page": 10,
+    "other_pages": [
+     15,
+     16
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k90",
+    "kind": "statement",
+    "value": "The Aadhaar and PAN used for the loan are the petitioner's own; the same Aadhaar is in her power of attorney",
+    "normalised": "The Aadhaar and PAN used for the loan are the petitioner's own; the same Aadhaar is in her power of attorney",
+    "about": "OP No. 2's case",
+    "page": 14,
+    "other_pages": [
+     15
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k91",
+    "kind": "statement",
+    "value": "No complaint to the police, the RBI or OP No. 2 alleging fraud",
+    "normalised": "No complaint to the police, the RBI or OP No. 2 alleging fraud",
+    "about": "OP No. 2's case",
+    "page": 15,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k92",
+    "kind": "statement",
+    "value": "The reimbursement exceeds the loan; relief would be unjust enrichment",
+    "normalised": "The reimbursement exceeds the loan; relief would be unjust enrichment",
+    "about": "OP No. 2's case",
+    "page": 26,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k93",
+    "kind": "statement",
+    "value": "OP No. 4's statement that OP Nos. 1 and 2 are guilty is no evidence against OP No. 2",
+    "normalised": "OP No. 4's statement that OP Nos. 1 and 2 are guilty is no evidence against OP No. 2",
+    "about": "OP No. 2's answer to the insurer",
+    "page": 27,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k94",
+    "kind": "statement",
+    "value": "An allegation of fraud relates to an offence outside the Permanent Lok Adalat's jurisdiction",
+    "normalised": "An allegation of fraud relates to an offence outside the Permanent Lok Adalat's jurisdiction",
+    "about": "Alternative submission",
+    "page": 28,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   }
+  ]
+ }
+]
