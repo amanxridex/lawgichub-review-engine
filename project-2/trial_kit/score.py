@@ -10,6 +10,7 @@ from __future__ import annotations
 import collections
 import json
 import os
+import re
 import sys
 from typing import Any, Dict, List
 
@@ -20,6 +21,8 @@ W = {"critical": 3, "important": 2, "minor": 1}
 TYPED = {"event", "deadline", "amount", "number", "law"}
 GROUP = {"event": "date", "deadline": "date"}
 BINS = [(0, 49), (50, 79), (80, 89), (90, 100)]
+_OCR = str.maketrans("OoIlS", "00115")
+ABOUT_MIN = 0.15  # a typed fact must also say what it is: below this word overlap with the key's about, half credit
 
 
 def _same_kind(a: str, b: str) -> bool:
@@ -35,7 +38,27 @@ def _value_wrong(f: Dict[str, Any]) -> bool:
     if f.get("kind") == "amount" and n.replace(".", "").isdigit():
         found = amounts(q)
         return bool(found) and int(float(n)) not in found
+    if f.get("kind") == "number":
+        return _number_wrong(n, q)
     return False
+
+
+def _subseq(a: str, b: str) -> bool:
+    it = iter(b)
+    return all(ch in it for ch in a)
+
+
+def _number_wrong(n: str, q: str) -> bool:
+    """Wrong when a digit group of the normalised number appears nowhere in the quote, allowing for how scans print
+    numbers: spaces, slashes, dashes, dots or commas inside them, a few stray digits, and O/0, l/I/1, S/5 slips."""
+    clusters = [re.sub(r"\D", "", c) for c in re.findall(r"\d[\d\s/\-.,]*\d|\d", q.translate(_OCR))]
+    groups = re.findall(r"\d+", n)
+    if not groups or not clusters:
+        return False
+    whole = "".join(groups)
+    if any(len(c) <= len(whole) + 3 and _subseq(whole, c) for c in clusters):
+        return False
+    return any(not any(len(c) <= len(g) + 3 and _subseq(g, c) for c in clusters) for g in groups)
 
 
 def _match(key_f: Dict[str, Any], f: Dict[str, Any]) -> float:
@@ -78,6 +101,8 @@ def score_sheet(file: Dict[str, Any], key: Dict[str, Any], sheet: Any) -> Dict[s
             if s:
                 on_page = (not k.get("pages")) or f.get("page") in k["pages"]
                 s += 1.0 if on_page else 0.0
+                if k["kind"] in TYPED:
+                    s += cover(k["about"], f.get("about") or "")
                 if s > best_s:
                     best, best_s = f, s
         if best is None:
@@ -86,13 +111,15 @@ def score_sheet(file: Dict[str, Any], key: Dict[str, Any], sheet: Any) -> Dict[s
         used.add(id(best)); mapping[k["id"]] = best.get("id")
         pages = k.get("pages") or []
         pf = 1.0 if not pages or best.get("page") in pages else 0.75 if any(abs((best.get("page") or -9) - p) == 1 for p in pages) else 0.5
+        if k["kind"] in TYPED and cover(k["about"], best.get("about") or "") < ABOUT_MIN:
+            pf *= 0.5  # the right value, but nothing says which event, sum or number it is
         got_w += W[k["importance"]] * pf
         per_kind[k["kind"]][0] += W[k["importance"]] * pf
         if k["importance"] == "critical":
             got_crit += W["critical"] * pf
         if best.get("importance") != k["importance"]:
             importance_off.append((k["id"], k["importance"], best.get("importance")))
-        if k["kind"] in TYPED and cover(k["about"], best.get("about") or "") < 0.15:
+        if k["kind"] in TYPED and cover(k["about"], best.get("about") or "") < ABOUT_MIN:
             about_check.append((k["id"], k["about"], best.get("about")))
     nf = [squash(x.get("value")) for x in key.get("not_facts") or []]
     junk = [f for f in usable if id(f) not in used and (squash(f.get("value")) in nf)]
@@ -118,7 +145,8 @@ def score_sheet(file: Dict[str, Any], key: Dict[str, Any], sheet: Any) -> Dict[s
     return {**res, "failed": False,
             "find_rate": round(got_w / total_w, 3) if total_w else None,
             "critical_find_rate": round(got_crit / crit_w, 3) if crit_w else None,
-            "returned": len(facts), "invented": len(invented), "wrong": len(wrong), "junk": len(junk), "unmatched": len(unmatched),
+            "returned": len(facts), "matched": len(used),
+            "noise": round(len(unmatched) / len(facts), 3) if facts else None, "invented": len(invented), "wrong": len(wrong), "junk": len(junk), "unmatched": len(unmatched),
             "importance_off": importance_off, "about_check": about_check, "missed": missed,
             "invented_list": [{"id": f.get("id"), "quote": (f.get("quote") or "")[:120]} for f in invented],
             "wrong_list": [{"id": f.get("id"), "normalised": f.get("normalised"), "quote": (f.get("quote") or "")[:120]} for f in wrong],
@@ -177,7 +205,7 @@ def main(argv: List[str]) -> int:
     rows = []
     for d in sorted(os.listdir(data)):
         base = os.path.join(data, d)
-        if not os.path.exists(os.path.join(base, "key.json")):
+        if not os.path.exists(os.path.join(base, "key.json")) or (mode == "read" and not os.path.exists(os.path.join(base, "file.json"))):
             continue
         key = json.load(open(os.path.join(base, "key.json"), encoding="utf-8"))
         if mode == "read":
@@ -194,6 +222,7 @@ def main(argv: List[str]) -> int:
             return dict(files=len(rs), failed=sum(r["failed"] for r in rs), find_rate=round(fr, 3) if fr is not None else None,
                         invented=sum(r.get("invented", 0) for r in rs), wrong=sum(r.get("wrong", 0) for r in rs),
                         junk=sum(r.get("junk", 0) for r in rs), unmatched=sum(r.get("unmatched", 0) for r in rs),
+                        noise=round(sum(r.get("unmatched", 0) for r in rs) / max(1, sum(r.get("returned", 0) for r in rs)), 3),
                         conflicts=[sum(r.get("conflicts", [0, 0])[0] for r in rs), sum(r.get("conflicts", [0, 0])[1] for r in rs)])
         bins = collections.defaultdict(lambda: [0, 0])
         kinds = collections.defaultdict(lambda: [0.0, 0.0])
@@ -208,8 +237,11 @@ def main(argv: List[str]) -> int:
                       by_file_kind={k: agg([r for r in rows if r["file_kind"] == k]) for k in sorted({r["file_kind"] for r in rows if r["file_kind"]})},
                       by_fact_kind={k: round(g / t, 3) for k, (g, t) in kinds.items() if t},
                       sureness={b: dict(judged=n, right_share=round(r / n, 3) if n else None) for b, (n, r) in bins.items()})
-        hi = totals["sureness"].get("90-100", {})
-        totals["sureness_honest"] = not (hi.get("judged", 0) >= 10 and (hi.get("right_share") or 0) < 0.9)
+        # honest when no group of 10+ judged facts is right less often than it claims (90-100: at least 90%;
+        # 80-89: at least 75%; 50-79: at least 45%)
+        floor = {"90-100": 0.9, "80-89": 0.75, "50-79": 0.45}
+        totals["sureness_honest"] = all(not (b.get("judged", 0) >= 10 and (b.get("right_share") or 0) < floor[k])
+                                        for k, b in totals["sureness"].items() if k in floor)
     else:
         totals = dict(drafts=len(rows), failed=sum(r["failed"] for r in rows),
                       caught=sum(r.get("caught", 0) for r in rows), planted=sum(r.get("planted", 0) for r in rows),
