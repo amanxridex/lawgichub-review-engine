@@ -1,0 +1,1340 @@
+{
+ "file_id": "P04",
+ "file_kind": "judgment/order",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "Reena",
+   "accept": [],
+   "about": "Appellant (in person); claimant; injured passenger; widow of Nandan Shet",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "Managing Director, Karnataka State Road Transport Corporation",
+   "accept": [
+    "KSRTC",
+    "Karnataka State Road Transport Corporation"
+   ],
+   "about": "Respondent No. 1; owner, operator and own insurer of the bus",
+   "pages": [
+    1,
+    3
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "Second Respondent, insurer of the Santro car (New India Assurance)",
+   "accept": [
+    "New India Assurance",
+    "insurer of the Santro car"
+   ],
+   "about": "Respondent No. 2; private car package policy on the Santro",
+   "pages": [
+    3,
+    8
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "Third Respondent, owner of the Santro car",
+   "accept": [
+    "owner of the Santro"
+   ],
+   "about": "Respondent No. 3; set ex parte before the MACT",
+   "pages": [
+    3
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "Nandan Shet",
+   "accept": [],
+   "about": "Deceased husband of the claimant; driver of the Santro; aged 30 years 11 months; engineer, MD of Geetha Technologies",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k6",
+   "kind": "party",
+   "normalised": "Geetha Shet",
+   "accept": [
+    "Geeta Shet"
+   ],
+   "about": "Deceased mother-in-law of the claimant",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k7",
+   "kind": "party",
+   "normalised": "Mahesh",
+   "accept": [],
+   "about": "Family friend who died; his dependents' claim is not in these appeals",
+   "pages": [
+    1
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k8",
+   "kind": "party",
+   "normalised": "Ramalingappa G. Poojari",
+   "accept": [
+    "R.G. Poojari"
+   ],
+   "about": "Driver of the KSRTC bus, RW1; acquitted on benefit of doubt",
+   "pages": [
+    1,
+    10
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k9",
+   "kind": "party",
+   "normalised": "Suresh",
+   "accept": [
+    "C. Suresh"
+   ],
+   "about": "Bus conductor sitting beside RW1; statement Exh. P-8; not examined by KSRTC",
+   "pages": [
+    4,
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k10",
+   "kind": "party",
+   "normalised": "Satish Raju",
+   "accept": [],
+   "about": "KSRTC Law Officer examined as RW2",
+   "pages": [
+    10
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k11",
+   "kind": "party",
+   "normalised": "Mahadevappa",
+   "accept": [],
+   "about": "Kunigal Depot Manager examined as RW3",
+   "pages": [
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k12",
+   "kind": "party",
+   "normalised": "Accenture Services Private Limited",
+   "accept": [
+    "Accenture"
+   ],
+   "about": "Insured named in the Santro's policy; also the claimant's employer",
+   "pages": [
+    3
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k13",
+   "kind": "party",
+   "normalised": "GE-Capital Transformation Financial Services Limited",
+   "accept": [
+    "GE Capital"
+   ],
+   "about": "Financier of the Santro car",
+   "pages": [
+    3
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k14",
+   "kind": "party",
+   "normalised": "Geetha Technologies",
+   "accept": [
+    "Geeta Technologies"
+   ],
+   "about": "Deceased's IT company (proprietorship)",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k15",
+   "kind": "party",
+   "normalised": "Artium Technologies",
+   "accept": [],
+   "about": "Company in which the deceased was a partner",
+   "pages": [
+    2
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k16",
+   "kind": "party",
+   "normalised": "Magma Solutions",
+   "accept": [],
+   "about": "Deceased's employer in 2001",
+   "pages": [
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k17",
+   "kind": "party",
+   "normalised": "Kiran Suri",
+   "accept": [],
+   "about": "Senior Counsel for Respondent No. 1",
+   "pages": [
+    7
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k18",
+   "kind": "event",
+   "normalised": "2005-10-14",
+   "accept": [],
+   "about": "Accident at 1:20 AM on NH-48 near Siddeshwara Petrol Bunk, opposite Sapthagiri Hospital, Kunigal",
+   "pages": [
+    1,
+    2,
+    3,
+    8,
+    15
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k19",
+   "kind": "event",
+   "normalised": "2025-01-10",
+   "accept": [],
+   "about": "Impugned common judgment of the High Court of Karnataka in MFA 5074-5076 of 2014",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k20",
+   "kind": "event",
+   "normalised": "2008-10-03",
+   "accept": [],
+   "about": "Criminal court acquitted the bus driver on benefit of doubt",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k21",
+   "kind": "event",
+   "normalised": "2004-12-23",
+   "accept": [],
+   "about": "Start of the Santro's insurance policy period",
+   "pages": [
+    3
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k22",
+   "kind": "event",
+   "normalised": "2005-12-22",
+   "accept": [],
+   "about": "End of the Santro's insurance policy period",
+   "pages": [
+    3
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k23",
+   "kind": "event",
+   "normalised": "2005-10-04",
+   "accept": [],
+   "about": "Invoice GT2005/81 for Rs 28,200 issued by Geetha Technologies, ten days before the accident",
+   "pages": [
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k24",
+   "kind": "event",
+   "normalised": "2026-08-19",
+   "accept": [],
+   "about": "Date of this Supreme Court judgment",
+   "pages": [
+    17
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k25",
+   "kind": "number",
+   "normalised": "CA 10755/2026",
+   "accept": [],
+   "about": "Civil Appeal against MFA 5074/2014 (death of the husband)",
+   "pages": [
+    1,
+    16,
+    17
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k26",
+   "kind": "number",
+   "normalised": "CA 10756/2026",
+   "accept": [],
+   "about": "Civil Appeal against MFA 5075/2014",
+   "pages": [
+    1,
+    17
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k27",
+   "kind": "number",
+   "normalised": "CA 10757/2026",
+   "accept": [],
+   "about": "Civil Appeal against MFA 5076/2014",
+   "pages": [
+    1,
+    17
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k28",
+   "kind": "number",
+   "normalised": "CA 10758/2026",
+   "accept": [],
+   "about": "Civil Appeal against the order in I.A. No. 1 of 2024 in MFA 5074/2014",
+   "pages": [
+    1,
+    17
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k29",
+   "kind": "number",
+   "normalised": "MFA 5074/2014",
+   "accept": [],
+   "about": "High Court appeal, death of the husband",
+   "pages": [
+    1,
+    4,
+    6,
+    15
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k30",
+   "kind": "number",
+   "normalised": "MFA 5075/2014",
+   "accept": [],
+   "about": "High Court appeal (from MVC 7829/2005)",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k31",
+   "kind": "number",
+   "normalised": "MFA 5076/2014",
+   "accept": [],
+   "about": "High Court appeal (from MVC 583/2006)",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k32",
+   "kind": "number",
+   "normalised": "MVC 7828/2005",
+   "accept": [],
+   "about": "Claim for the death of the husband (Rs 1.5 crore claimed)",
+   "pages": [
+    1,
+    2
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k33",
+   "kind": "number",
+   "normalised": "MVC 7829/2005",
+   "accept": [],
+   "about": "Claim for the death of the mother-in-law",
+   "pages": [
+    1,
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k34",
+   "kind": "number",
+   "normalised": "MVC 583/2006",
+   "accept": [],
+   "about": "Claim for the claimant's own injuries",
+   "pages": [
+    1,
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k35",
+   "kind": "number",
+   "normalised": "IA 1/2024",
+   "accept": [],
+   "about": "Application for additional evidence in MFA 5074/2014",
+   "pages": [
+    1,
+    6,
+    14,
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k36",
+   "kind": "number",
+   "normalised": "FIR 275/2005",
+   "accept": [],
+   "about": "FIR at Kunigal Police Station",
+   "pages": [
+    2
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k37",
+   "kind": "number",
+   "normalised": "CC 1002/2005",
+   "accept": [],
+   "about": "Criminal case against the bus driver, JMFC Kunigal",
+   "pages": [
+    2,
+    4,
+    10
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k38",
+   "kind": "number",
+   "normalised": "MVC 7916/2005",
+   "accept": [],
+   "about": "Mahesh's claim; held both drivers negligent",
+   "pages": [
+    8,
+    10,
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k39",
+   "kind": "number",
+   "normalised": "VEHICLE KA04MB2073",
+   "accept": [],
+   "about": "Hyundai Santro (light motor vehicle)",
+   "pages": [
+    1,
+    3,
+    8
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k40",
+   "kind": "number",
+   "normalised": "VEHICLE KA01F7846",
+   "accept": [],
+   "about": "KSRTC bus (heavy passenger vehicle)",
+   "pages": [
+    1,
+    3
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k41",
+   "kind": "number",
+   "normalised": "2026 INSC 889",
+   "accept": [],
+   "about": "Neutral citation of this judgment",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k42",
+   "kind": "number",
+   "normalised": "EXH P-8",
+   "accept": [
+    "P-8",
+    "EXH P8"
+   ],
+   "about": "Conductor's statement under Section 161 CrPC",
+   "pages": [
+    9,
+    10
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k43",
+   "kind": "number",
+   "normalised": "GT2005/81",
+   "accept": [],
+   "about": "Invoice number of Geetha Technologies",
+   "pages": [
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k44",
+   "kind": "amount",
+   "normalised": "15000000",
+   "accept": [],
+   "about": "Compensation claimed in MVC 7828/2005 for the husband's death",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k45",
+   "kind": "amount",
+   "normalised": "100000",
+   "accept": [],
+   "about": "Lower end of the husband's claimed monthly income",
+   "pages": [
+    2,
+    7,
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k46",
+   "kind": "amount",
+   "normalised": "150000",
+   "accept": [],
+   "about": "Upper end of the husband's claimed monthly income; also MACT award in MVC 7828 and in 7829",
+   "pages": [
+    2,
+    4,
+    7,
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k47",
+   "kind": "amount",
+   "normalised": "167000",
+   "accept": [],
+   "about": "MACT award in MVC 583/2006 (injuries)",
+   "pages": [
+    4,
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k48",
+   "kind": "amount",
+   "normalised": "1435267",
+   "accept": [],
+   "about": "High Court's compensation in MFA 5074/2014 before contributory negligence",
+   "pages": [
+    4
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k49",
+   "kind": "amount",
+   "normalised": "717634",
+   "accept": [],
+   "about": "High Court's award after 50% contributory negligence",
+   "pages": [
+    4
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k50",
+   "kind": "amount",
+   "normalised": "1380267",
+   "accept": [],
+   "about": "High Court's loss of dependency/estate for the husband",
+   "pages": [
+    4
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k51",
+   "kind": "amount",
+   "normalised": "20000",
+   "accept": [],
+   "about": "Notional monthly income fixed by the High Court",
+   "pages": [
+    4,
+    7,
+    16
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k52",
+   "kind": "amount",
+   "normalised": "40000",
+   "accept": [],
+   "about": "High Court's loss of consortium",
+   "pages": [
+    4,
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k53",
+   "kind": "amount",
+   "normalised": "15000",
+   "accept": [],
+   "about": "High Court's funeral and transportation expenses",
+   "pages": [
+    4,
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k54",
+   "kind": "amount",
+   "normalised": "92000",
+   "accept": [],
+   "about": "High Court's compensation for the claimant's injuries",
+   "pages": [
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k55",
+   "kind": "amount",
+   "normalised": "6% per annum",
+   "accept": [],
+   "about": "Interest: High Court and Supreme Court, from the claim petition till realisation",
+   "pages": [
+    4,
+    17
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k56",
+   "kind": "amount",
+   "normalised": "8% per annum",
+   "accept": [],
+   "about": "Interest awarded by the MACT",
+   "pages": [
+    4,
+    5
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k57",
+   "kind": "amount",
+   "normalised": "70000",
+   "accept": [],
+   "about": "Supreme Court's realistic monthly income of the deceased",
+   "pages": [
+    16
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k58",
+   "kind": "amount",
+   "normalised": "840000",
+   "accept": [],
+   "about": "Gross annual income (70,000 x 12)",
+   "pages": [
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k59",
+   "kind": "amount",
+   "normalised": "208440",
+   "accept": [],
+   "about": "Tax deductions",
+   "pages": [
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k60",
+   "kind": "amount",
+   "normalised": "631560",
+   "accept": [],
+   "about": "Net actual annual income",
+   "pages": [
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k61",
+   "kind": "amount",
+   "normalised": "252624",
+   "accept": [],
+   "about": "Future prospects at 40%",
+   "pages": [
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k62",
+   "kind": "amount",
+   "normalised": "884184",
+   "accept": [],
+   "about": "Net effective annual income",
+   "pages": [
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k63",
+   "kind": "amount",
+   "normalised": "294728",
+   "accept": [],
+   "about": "Annual savings to the estate (one third)",
+   "pages": [
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k64",
+   "kind": "amount",
+   "normalised": "5010376",
+   "accept": [],
+   "about": "Loss to estate (2,94,728 x 17)",
+   "pages": [
+    16
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k65",
+   "kind": "amount",
+   "normalised": "52000",
+   "accept": [],
+   "about": "Loss of spousal consortium (40,000 + 30%)",
+   "pages": [
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k66",
+   "kind": "amount",
+   "normalised": "19500",
+   "accept": [],
+   "about": "Funeral and transportation (15,000 + 30%)",
+   "pages": [
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k67",
+   "kind": "amount",
+   "normalised": "5081876",
+   "accept": [],
+   "about": "Total compensation awarded by the Supreme Court",
+   "pages": [
+    16,
+    17
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k68",
+   "kind": "amount",
+   "normalised": "7000",
+   "accept": [],
+   "about": "Deceased's monthly salary at Magma Solutions by March 2001",
+   "pages": [
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k69",
+   "kind": "amount",
+   "normalised": "30000",
+   "accept": [],
+   "about": "May 2003 quotation",
+   "pages": [
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k70",
+   "kind": "amount",
+   "normalised": "50000",
+   "accept": [],
+   "about": "August 2003 invoice",
+   "pages": [
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k71",
+   "kind": "amount",
+   "normalised": "52000",
+   "accept": [],
+   "about": "June 2004 purchase order (Exh. P15)",
+   "pages": [
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k72",
+   "kind": "amount",
+   "normalised": "28200",
+   "accept": [],
+   "about": "Invoice GT2005/81",
+   "pages": [
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k73",
+   "kind": "law",
+   "normalised": "MVA 166",
+   "accept": [],
+   "about": "Claim petitions: preponderance of probability",
+   "pages": [
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k74",
+   "kind": "law",
+   "normalised": "MVA 168",
+   "accept": [],
+   "about": "Just compensation",
+   "pages": [
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k75",
+   "kind": "law",
+   "normalised": "MVA 169",
+   "accept": [],
+   "about": "Tribunal's summary procedure",
+   "pages": [
+    15
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k76",
+   "kind": "law",
+   "normalised": "MVA 173",
+   "accept": [],
+   "about": "Appeals: marshal the evidence before reversing an award",
+   "pages": [
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k77",
+   "kind": "law",
+   "normalised": "CPC O41 R27(1)(b)",
+   "accept": [],
+   "about": "Additional evidence in appeal",
+   "pages": [
+    14
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k78",
+   "kind": "law",
+   "normalised": "CRPC 161",
+   "accept": [],
+   "about": "Conductor's statement recorded by police",
+   "pages": [
+    10
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k79",
+   "kind": "law",
+   "normalised": "CRPC 162(1)",
+   "accept": [],
+   "about": "High Court: statement to police only to contradict its maker",
+   "pages": [
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k80",
+   "kind": "law",
+   "normalised": "IPC 304A",
+   "accept": [],
+   "about": "Culpable rashness standard contrasted with civil negligence",
+   "pages": [
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k81",
+   "kind": "law",
+   "normalised": "CMVR 3",
+   "accept": [
+    "CENTRAL MOTOR VEHICLES RULES 3"
+   ],
+   "about": "Licence condition in the policy",
+   "pages": [
+    9
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k82",
+   "kind": "law",
+   "normalised": "(2025) 2 SCC 599",
+   "accept": [],
+   "about": "ICICI Lombard v. Rajani Sahoo: FIR and chargesheet are prima facie evidence; acquittal irrelevant",
+   "pages": [
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k83",
+   "kind": "law",
+   "normalised": "(2023) 13 SCC 510",
+   "accept": [],
+   "about": "Mathew Alexander v. Mohd. Shafi: criminal and MACT proceedings distinct",
+   "pages": [
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k84",
+   "kind": "law",
+   "normalised": "(2020) 13 SCC 486",
+   "accept": [],
+   "about": "Sunita v. RSRTC: sketch alone cannot found contributory negligence",
+   "pages": [
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k85",
+   "kind": "law",
+   "normalised": "(2018) 5 SCC 656",
+   "accept": [],
+   "about": "Mangla Ram v. Oriental Insurance: post-accident position not the collision spot",
+   "pages": [
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k86",
+   "kind": "law",
+   "normalised": "2024 SCC OnLine SC 3779",
+   "accept": [],
+   "about": "Geeta Dubey v. United India Insurance: preponderance of probability",
+   "pages": [
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k87",
+   "kind": "court_case",
+   "normalised": "Supreme Court of India, civil appeals",
+   "accept": [],
+   "about": "This court",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k88",
+   "kind": "court_case",
+   "normalised": "High Court of Karnataka",
+   "accept": [],
+   "about": "Court of the impugned judgment",
+   "pages": [
+    4
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k89",
+   "kind": "court_case",
+   "normalised": "Motor Accident Claims Tribunal (MACT)",
+   "accept": [
+    "Tribunal"
+   ],
+   "about": "Court of first instance for the claims",
+   "pages": [
+    3,
+    4
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k90",
+   "kind": "court_case",
+   "normalised": "Principal Civil Judge (Jr. Dn.) & JMFC, Kunigal",
+   "accept": [
+    "JMFC Kunigal"
+   ],
+   "about": "Criminal court that acquitted the bus driver",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k91",
+   "kind": "court_case",
+   "normalised": "Kunigal Police Station",
+   "accept": [],
+   "about": "Where the FIR was registered",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k92",
+   "kind": "court_case",
+   "normalised": "Bench: S.V.N. Bhatti and N.V. Anjaria JJ",
+   "accept": [
+    "S.V.N. Bhatti",
+    "N.V. Anjaria"
+   ],
+   "about": "Judges; Bhatti J wrote it",
+   "pages": [
+    1,
+    17
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k93",
+   "kind": "court_case",
+   "normalised": "Civil Appeals 10755 and 10758 allowed; Rs 50,81,876 with 6% interest from the claim petition",
+   "accept": [
+    "appeals allowed compensation 50,81,876"
+   ],
+   "about": "Operative order on the husband's death and the IA",
+   "pages": [
+    17
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k94",
+   "kind": "court_case",
+   "normalised": "Civil Appeals 10756 and 10757 disposed of; High Court amounts confirmed but payable only by KSRTC",
+   "accept": [
+    "payable exclusively by KSRTC"
+   ],
+   "about": "Operative order on the other two claims",
+   "pages": [
+    17
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k95",
+   "kind": "court_case",
+   "normalised": "I.A. No. 1 of 2024 allowed and additional evidence received",
+   "accept": [
+    "additional evidence received"
+   ],
+   "about": "Order on the IA",
+   "pages": [
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k96",
+   "kind": "statement",
+   "normalised": "High Court found 50% contributory negligence of the Santro driver from the scene sketch",
+   "accept": [
+    "contributory negligence 50%"
+   ],
+   "about": "Finding set aside",
+   "pages": [
+    4,
+    11
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k97",
+   "kind": "statement",
+   "normalised": "Supreme Court restored the Tribunal's finding: accident due to RW1's rash and negligent driving",
+   "accept": [
+    "RW1 rash and negligent driving restored"
+   ],
+   "about": "Finding",
+   "pages": [
+    14
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k98",
+   "kind": "statement",
+   "normalised": "Insurer's objection that the Santro was let for hire and reward held untenable",
+   "accept": [
+    "hire and reward untenable"
+   ],
+   "about": "Finding on the insurer",
+   "pages": [
+    8,
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k99",
+   "kind": "statement",
+   "normalised": "Tribunal held no loss of dependency because the claimant was employed at Accenture",
+   "accept": [
+    "claimant employed no loss of dependency"
+   ],
+   "about": "Tribunal's reasoning",
+   "pages": [
+    4
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k100",
+   "kind": "statement",
+   "normalised": "RW1 acquitted on benefit of doubt, not honourably",
+   "accept": [
+    "not acquitted honourably"
+   ],
+   "about": "Court's correction of the High Court",
+   "pages": [
+    13
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k101",
+   "kind": "statement",
+   "normalised": "Conductor said the bus dragged the car 50 to 60 feet to the left",
+   "accept": [
+    "dragged 50 to 60 feet"
+   ],
+   "about": "Conductor's statement Exh. P-8",
+   "pages": [
+    9,
+    10
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k102",
+   "kind": "statement",
+   "normalised": "Claimant married the deceased about three months before the accident",
+   "accept": [
+    "married three months before"
+   ],
+   "about": "Fact the High Court missed",
+   "pages": [
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k103",
+   "kind": "statement",
+   "normalised": "Litigation pending for 21 years",
+   "accept": [
+    "pending 21 years"
+   ],
+   "about": "Reason to receive the evidence",
+   "pages": [
+    15
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k104",
+   "kind": "statement",
+   "normalised": "Multiplier 17 for age 30 (High Court used 16)",
+   "accept": [
+    "multiplier 17"
+   ],
+   "about": "Basis of the computation",
+   "pages": [
+    16
+   ],
+   "importance": "important"
+  }
+ ],
+ "tables": [
+  {
+   "what": "Supreme Court's computation of compensation (Civil Appeal 10755 of 2026)",
+   "pages": [
+    16
+   ],
+   "rows": [
+    {
+     "cells": [
+      "70000"
+     ]
+    },
+    {
+     "cells": [
+      "840000"
+     ]
+    },
+    {
+     "cells": [
+      "208440"
+     ]
+    },
+    {
+     "cells": [
+      "631560"
+     ]
+    },
+    {
+     "cells": [
+      "252624"
+     ]
+    },
+    {
+     "cells": [
+      "884184"
+     ]
+    },
+    {
+     "cells": [
+      "294728"
+     ]
+    },
+    {
+     "cells": [
+      "5010376"
+     ]
+    },
+    {
+     "cells": [
+      "52000"
+     ]
+    },
+    {
+     "cells": [
+      "19500"
+     ]
+    },
+    {
+     "cells": [
+      "5081876"
+     ]
+    }
+   ]
+  }
+ ],
+ "conflicts": [],
+ "not_facts": [
+  {
+   "value": "Page 1 of 17",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "58",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "22.1",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "26.1",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "Public judgment. The amount 1,50,000 appears for three different things; one fact with a combined about is fair. Para 58 of the High Court quoted on page 8 is about Mahesh's matter: its MFA numbers are not this matter's facts. The two 52,000 values are two facts. Precedent principles on pages 11-13 are law, not facts."
+}

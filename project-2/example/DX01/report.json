@@ -1,0 +1,179 @@
+{
+ "draft_id": "DX01",
+ "facts": [
+  {
+   "file_id": "EX01",
+   "fact_id": "f1",
+   "importance": "critical",
+   "status": "present",
+   "in_draft": "Smt. Sunita V. Deshmukh",
+   "draft_value": "Sunita Deshmukh"
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f2",
+   "importance": "critical",
+   "status": "present",
+   "in_draft": "Shri Prakash R. Jagtap",
+   "draft_value": "Prakash Jagtap"
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f3",
+   "importance": "important",
+   "status": "present",
+   "in_draft": "Jagtap Agro Traders",
+   "draft_value": "Jagtap Agro Traders"
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f4",
+   "importance": "minor",
+   "status": "missing",
+   "in_draft": null,
+   "draft_value": null
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f5",
+   "importance": "critical",
+   "status": "present",
+   "in_draft": "notice dated 18.09.2026",
+   "draft_value": "2026-09-18"
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f6",
+   "importance": "critical",
+   "status": "present",
+   "in_draft": "2nd April 2026",
+   "draft_value": "2026-04-02"
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f7",
+   "importance": "critical",
+   "status": "present",
+   "in_draft": "Rs. 7,40,000/-",
+   "draft_value": "740000"
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f8",
+   "importance": "important",
+   "status": "missing",
+   "in_draft": null,
+   "draft_value": null
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f9",
+   "importance": "critical",
+   "status": "present",
+   "in_draft": "cheque No. 004512",
+   "draft_value": "CHEQUE 004512"
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f10",
+   "importance": "critical",
+   "status": "present",
+   "in_draft": "dated 25/08/2026",
+   "draft_value": "2026-08-25"
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f11",
+   "importance": "important",
+   "status": "not_compared",
+   "in_draft": null,
+   "draft_value": null
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f12",
+   "importance": "important",
+   "status": "missing",
+   "in_draft": null,
+   "draft_value": null
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f13",
+   "importance": "critical",
+   "status": "changed",
+   "in_draft": "memo dated 28.08.2026",
+   "draft_value": "2026-08-28",
+   "why": "one day off from 2026-08-29"
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f14",
+   "importance": "critical",
+   "status": "not_compared",
+   "in_draft": null,
+   "draft_value": null
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f15",
+   "importance": "critical",
+   "status": "present",
+   "in_draft": "1st September 2026",
+   "draft_value": "2026-09-01"
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f16",
+   "importance": "critical",
+   "status": "present",
+   "in_draft": "u/s 138 NI Act",
+   "draft_value": "NI ACT 138"
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f17",
+   "importance": "minor",
+   "status": "missing",
+   "in_draft": null,
+   "draft_value": null
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f18",
+   "importance": "critical",
+   "status": "present",
+   "in_draft": "within fifteen days",
+   "draft_value": "15 days"
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f19",
+   "importance": "important",
+   "status": "not_compared",
+   "in_draft": null,
+   "draft_value": null
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f20",
+   "importance": "minor",
+   "status": "missing",
+   "in_draft": null,
+   "draft_value": null
+  }
+ ],
+ "unsourced": [
+  {
+   "kind": "amount",
+   "in_draft": "Rs. 15,000/-",
+   "normalised": "15000",
+   "near": null,
+   "why": "in no sheet and not typed"
+  }
+ ],
+ "checked": {
+  "facts_checked": 20,
+  "seconds": 0.01
+ }
+}

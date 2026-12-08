@@ -1,0 +1,1027 @@
+{
+ "file_id": "P02",
+ "file_kind": "judgment/order",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "Rahul",
+   "accept": [],
+   "about": "Appellant; husband of the deceased; accused; BSF member",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "State of Uttar Pradesh",
+   "accept": [
+    "State of U.P."
+   ],
+   "about": "Respondent No. 1",
+   "pages": [
+    1,
+    4
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "Raj Kumar",
+   "accept": [],
+   "about": "Respondent No. 2; complainant; father of the deceased",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "Anshul @ Payal",
+   "accept": [
+    "Anshul"
+   ],
+   "about": "Deceased; wife of the appellant; daughter of Respondent No. 2",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "Sheela",
+   "accept": [],
+   "about": "Appellant's mother; named in the FIR; tried and acquitted",
+   "pages": [
+    1,
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k6",
+   "kind": "party",
+   "normalised": "Ramnath",
+   "accept": [],
+   "about": "Appellant's father; named in the FIR; tried and acquitted",
+   "pages": [
+    1,
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k7",
+   "kind": "party",
+   "normalised": "Parul",
+   "accept": [],
+   "about": "Appellant's sister; named in the FIR",
+   "pages": [
+    1
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k8",
+   "kind": "party",
+   "normalised": "Surendra",
+   "accept": [],
+   "about": "Appellant's father's brother; named in the FIR",
+   "pages": [
+    1
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k9",
+   "kind": "party",
+   "normalised": "Ankur",
+   "accept": [],
+   "about": "Surendra's son; named in the FIR",
+   "pages": [
+    1
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k10",
+   "kind": "party",
+   "normalised": "Commandant, 141 Battalion, Border Security Force",
+   "accept": [
+    "141 Battalion BSF",
+    "141 BN BSF"
+   ],
+   "about": "Authority that issued the appellant's duty certificate",
+   "pages": [
+    1,
+    3,
+    8,
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k11",
+   "kind": "party",
+   "normalised": "Arbind Kumar",
+   "accept": [],
+   "about": "DC/ADJT who signed the certificate for the Commandant",
+   "pages": [
+    9
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k12",
+   "kind": "event",
+   "normalised": "2014-04-21",
+   "accept": [],
+   "about": "Marriage of the appellant and the deceased at Garden City, Mawana",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k13",
+   "kind": "event",
+   "normalised": "2016-06-13",
+   "accept": [],
+   "about": "Death of the deceased by hanging",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k14",
+   "kind": "event",
+   "normalised": "2016-06-13",
+   "accept": [],
+   "about": "FIR No. 227 of 2016 lodged by Respondent No. 2 at P.S. Inchauli",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k15",
+   "kind": "event",
+   "normalised": "2016-06-13",
+   "accept": [],
+   "about": "Inquest (Panchayatnama): room and main entrance found locked from inside",
+   "pages": [
+    1,
+    3
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k16",
+   "kind": "event",
+   "normalised": "2016-06-14",
+   "accept": [],
+   "about": "Post-mortem: asphyxia from ante-mortem hanging",
+   "pages": [
+    1,
+    3,
+    4
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k17",
+   "kind": "event",
+   "normalised": "2016-06-14",
+   "accept": [],
+   "about": "Appellant left Shillong for New Delhi (a day after the death)",
+   "pages": [
+    1,
+    3,
+    8
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k18",
+   "kind": "event",
+   "normalised": "2016-05-27",
+   "accept": [],
+   "about": "Start of the appellant's Dak-runner duty period",
+   "pages": [
+    1,
+    3
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k19",
+   "kind": "event",
+   "normalised": "2016-06-22",
+   "accept": [],
+   "about": "End of the appellant's Dak-runner duty period",
+   "pages": [
+    1,
+    3
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k20",
+   "kind": "event",
+   "normalised": "2016-06-19",
+   "accept": [],
+   "about": "Appellant stayed at Delhi until this date",
+   "pages": [
+    1,
+    3,
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k21",
+   "kind": "event",
+   "normalised": "2016-06-20",
+   "accept": [],
+   "about": "Appellant returned from Delhi to Shillong (per the certificate)",
+   "pages": [
+    8
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k22",
+   "kind": "event",
+   "normalised": "2016-10-03",
+   "accept": [],
+   "about": "BSF certificate of the appellant's duty and whereabouts",
+   "pages": [
+    1,
+    2,
+    3,
+    4,
+    8,
+    9
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k23",
+   "kind": "event",
+   "normalised": "2016-11-24",
+   "accept": [],
+   "about": "Earlier 482 petition (Writ Petition 24082/2016) disposed of: no arrest till police report",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k24",
+   "kind": "event",
+   "normalised": "2017-07-15",
+   "accept": [],
+   "about": "Chargesheet No. 09A/16 filed against the appellant",
+   "pages": [
+    1,
+    2,
+    12
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k25",
+   "kind": "event",
+   "normalised": "2018-07-20",
+   "accept": [],
+   "about": "High Court stayed the proceedings pending the 482 application",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k26",
+   "kind": "event",
+   "normalised": "2025-10-17",
+   "accept": [],
+   "about": "Appellant's parents acquitted in Sessions Trial No. 653 of 2017",
+   "pages": [
+    2,
+    3,
+    12
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k27",
+   "kind": "event",
+   "normalised": "2025-12-12",
+   "accept": [],
+   "about": "Impugned High Court judgment dismissing the appellant's 482 application",
+   "pages": [
+    1,
+    2,
+    3,
+    12
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k28",
+   "kind": "event",
+   "normalised": "2026-02-27",
+   "accept": [],
+   "about": "Supreme Court issued notice, no coercive action, stayed proceedings",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k29",
+   "kind": "event",
+   "normalised": "2026-08-11",
+   "accept": [],
+   "about": "Date of this Supreme Court judgment",
+   "pages": [
+    12
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k30",
+   "kind": "number",
+   "normalised": "SLP(CRL) 2939/2026",
+   "accept": [],
+   "about": "Special leave petition giving rise to this criminal appeal",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k31",
+   "kind": "number",
+   "normalised": "2026 INSC 825",
+   "accept": [],
+   "about": "Neutral citation of this judgment",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k32",
+   "kind": "number",
+   "normalised": "482 APPLICATION 23788/2018",
+   "accept": [],
+   "about": "High Court application under Section 482 CrPC (Allahabad)",
+   "pages": [
+    1,
+    2,
+    12
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k33",
+   "kind": "number",
+   "normalised": "CASE 147/2018",
+   "accept": [],
+   "about": "Criminal Case No. 147 of 2018 (State v. Rahul) before the CJM, Meerut",
+   "pages": [
+    1,
+    2,
+    12
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k34",
+   "kind": "number",
+   "normalised": "FIR 227/2016",
+   "accept": [],
+   "about": "FIR / Case Crime No. 227 of 2016, P.S. Inchauli, District Meerut",
+   "pages": [
+    1,
+    2,
+    12
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k35",
+   "kind": "number",
+   "normalised": "CHARGESHEET 09A/16",
+   "accept": [],
+   "about": "Chargesheet number",
+   "pages": [
+    2,
+    12
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k36",
+   "kind": "number",
+   "normalised": "WP 24082/2016",
+   "accept": [],
+   "about": "Earlier Criminal Misc. Writ Petition under Section 482",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k37",
+   "kind": "number",
+   "normalised": "ST 653/2017",
+   "accept": [],
+   "about": "Sessions Trial of the appellant's parents, ASJ/FTC No. 1, Meerut",
+   "pages": [
+    2,
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k38",
+   "kind": "number",
+   "normalised": "GD 162",
+   "accept": [],
+   "about": "Ftr HQ Meghalaya GD entry of the appellant's departure on 14.06.2016",
+   "pages": [
+    8
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k39",
+   "kind": "number",
+   "normalised": "GD 237",
+   "accept": [],
+   "about": "Ftr HQ Meghalaya GD entry of the appellant's return on 20.06.2016",
+   "pages": [
+    8
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k40",
+   "kind": "law",
+   "normalised": "IPC 498A",
+   "accept": [],
+   "about": "Offence charged",
+   "pages": [
+    1,
+    2
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k41",
+   "kind": "law",
+   "normalised": "IPC 304B",
+   "accept": [],
+   "about": "Offence charged (dowry death)",
+   "pages": [
+    1,
+    2
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k42",
+   "kind": "law",
+   "normalised": "DPA 3",
+   "accept": [
+    "DOWRY PROHIBITION ACT 3"
+   ],
+   "about": "Offence charged",
+   "pages": [
+    1,
+    2
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k43",
+   "kind": "law",
+   "normalised": "DPA 4",
+   "accept": [
+    "DOWRY PROHIBITION ACT 4"
+   ],
+   "about": "Offence charged",
+   "pages": [
+    1,
+    2
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k44",
+   "kind": "law",
+   "normalised": "CRPC 482",
+   "accept": [],
+   "about": "Provision of the quashing applications in the High Court",
+   "pages": [
+    1,
+    2
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k45",
+   "kind": "law",
+   "normalised": "CRPC 173(2)",
+   "accept": [],
+   "about": "Police report; protection from arrest until it was filed",
+   "pages": [
+    2
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k46",
+   "kind": "law",
+   "normalised": "IPC 302",
+   "accept": [],
+   "about": "Alternative charge against the parents at their trial",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k47",
+   "kind": "law",
+   "normalised": "IPC 34",
+   "accept": [],
+   "about": "Read with 302 in the alternative charge against the parents",
+   "pages": [
+    2
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k48",
+   "kind": "law",
+   "normalised": "CONSTITUTION ART 136",
+   "accept": [],
+   "about": "Supreme Court's jurisdiction exercised",
+   "pages": [
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k49",
+   "kind": "law",
+   "normalised": "CONSTITUTION ART 14",
+   "accept": [],
+   "about": "Argued by the appellant",
+   "pages": [
+    4
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k50",
+   "kind": "law",
+   "normalised": "CONSTITUTION ART 21",
+   "accept": [],
+   "about": "Argued by the appellant",
+   "pages": [
+    4
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k51",
+   "kind": "law",
+   "normalised": "IEA 11",
+   "accept": [],
+   "about": "Relied on by the respondents (alibi burden)",
+   "pages": [
+    4,
+    5
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k52",
+   "kind": "law",
+   "normalised": "IEA 103",
+   "accept": [],
+   "about": "Relied on by the State (burden of proof)",
+   "pages": [
+    4
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k53",
+   "kind": "law",
+   "normalised": "BSA 9",
+   "accept": [],
+   "about": "New-law equivalent of IEA 11 cited by the State",
+   "pages": [
+    4
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k54",
+   "kind": "law",
+   "normalised": "BSA 105",
+   "accept": [],
+   "about": "New-law equivalent of IEA 103 cited by the State",
+   "pages": [
+    4
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k55",
+   "kind": "law",
+   "normalised": "1992 Supp (1) SCC 335",
+   "accept": [],
+   "about": "State of Haryana v. Bhajan Lal: categories 1, 3 and 6 applied",
+   "pages": [
+    3,
+    4,
+    6,
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k56",
+   "kind": "law",
+   "normalised": "(2013) 3 SCC 330",
+   "accept": [],
+   "about": "Rajiv Thapar v. Madan Lal Kapoor: four-step test applied",
+   "pages": [
+    7,
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k57",
+   "kind": "law",
+   "normalised": "(2007) 7 SCC 378",
+   "accept": [],
+   "about": "Rajendra Singh v. State of U.P.: relied on by the High Court, distinguished",
+   "pages": [
+    2,
+    9,
+    10
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k58",
+   "kind": "law",
+   "normalised": "(2013) 9 SCC 293",
+   "accept": [],
+   "about": "Prashant Bharti v. State (NCT of Delhi): defence material of sterling quality",
+   "pages": [
+    9,
+    10
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k59",
+   "kind": "law",
+   "normalised": "(2011) 3 SCC 351",
+   "accept": [],
+   "about": "Harshendra Kumar D. v. Rebatilata Koley",
+   "pages": [
+    3,
+    4,
+    9,
+    10
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k60",
+   "kind": "law",
+   "normalised": "(2023) 15 SCC 488",
+   "accept": [],
+   "about": "Mahmood Ali v. State of U.P.: read between the lines where mala fides alleged",
+   "pages": [
+    7
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k61",
+   "kind": "law",
+   "normalised": "(2022) 16 SCC 697",
+   "accept": [],
+   "about": "Mirza Iqbal v. State of U.P.: official duty record showing absence",
+   "pages": [
+    9
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k62",
+   "kind": "law",
+   "normalised": "(2010) 8 SCC 430",
+   "accept": [],
+   "about": "Shaikh Sattar v. State of Maharashtra: alibi must be proved with certainty (State)",
+   "pages": [
+    4
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k63",
+   "kind": "law",
+   "normalised": "(2011) 15 SCC 207",
+   "accept": [],
+   "about": "Yin Cheng Hsiung v. Essem Chemical Industries (appellant)",
+   "pages": [
+    4
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k64",
+   "kind": "law",
+   "normalised": "(2019) 13 SCC 350",
+   "accept": [],
+   "about": "Mohd. Akram Siddiqui v. State of Bihar (appellant)",
+   "pages": [
+    4
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k65",
+   "kind": "court_case",
+   "normalised": "Supreme Court of India, criminal appeal by special leave",
+   "accept": [],
+   "about": "This court",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k66",
+   "kind": "court_case",
+   "normalised": "High Court of Judicature at Allahabad dismissed the 482 application",
+   "accept": [
+    "Allahabad High Court"
+   ],
+   "about": "Forum of the impugned judgment",
+   "pages": [
+    1,
+    2,
+    12
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k67",
+   "kind": "court_case",
+   "normalised": "Chief Judicial Magistrate, Meerut, trial court for Case 147/2018",
+   "accept": [
+    "Chief Judicial Magistrate Meerut"
+   ],
+   "about": "Where the case against the appellant was pending",
+   "pages": [
+    1,
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k68",
+   "kind": "court_case",
+   "normalised": "Additional Sessions Judge / Fast Track Court No. 1, Meerut",
+   "accept": [],
+   "about": "Court that tried and acquitted the parents",
+   "pages": [
+    2,
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k69",
+   "kind": "court_case",
+   "normalised": "Police Station Inchauli, District Meerut",
+   "accept": [
+    "P.S. Inchauli Meerut"
+   ],
+   "about": "Where the FIR was registered",
+   "pages": [
+    1,
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k70",
+   "kind": "court_case",
+   "normalised": "Bench: Sanjay Karol and Augustine George Masih JJ",
+   "accept": [
+    "Augustine George Masih",
+    "Sanjay Karol"
+   ],
+   "about": "Judges; Masih J wrote the judgment",
+   "pages": [
+    1,
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k71",
+   "kind": "court_case",
+   "normalised": "Appeal allowed; High Court judgment set aside; FIR, chargesheet and Case 147/2018 quashed for the appellant",
+   "accept": [
+    "appeal allowed proceedings quashed qua the appellant"
+   ],
+   "about": "Operative order",
+   "pages": [
+    12
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k72",
+   "kind": "court_case",
+   "normalised": "Acquittal of 17.10.2025 in ST 653/2017 not disturbed; no effect on other persons",
+   "accept": [
+    "acquittal judgment not disturbed"
+   ],
+   "about": "Clarification in the order",
+   "pages": [
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k73",
+   "kind": "statement",
+   "normalised": "High Court held the alibi plea is a question of fact for trial, not for Section 482",
+   "accept": [
+    "alibi question of fact requiring trial"
+   ],
+   "about": "High Court's reason for refusing to quash",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k74",
+   "kind": "statement",
+   "normalised": "Dowry demand alleged for a Tata Safari car",
+   "accept": [
+    "Tata Safari motor car demand"
+   ],
+   "about": "The FIR's allegation",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k75",
+   "kind": "statement",
+   "normalised": "Ligature mark of 26 cm x 20 cm; no other ante-mortem injury",
+   "accept": [
+    "ligature mark 26 cm x 20 cm"
+   ],
+   "about": "Post-mortem findings",
+   "pages": [
+    1,
+    4,
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k76",
+   "kind": "statement",
+   "normalised": "Room and main entrance were locked from inside and broken open by police before the Tehsildar",
+   "accept": [
+    "locked from inside"
+   ],
+   "about": "Inquest finding",
+   "pages": [
+    1,
+    3,
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k77",
+   "kind": "statement",
+   "normalised": "Appellant was posted on the Indo-Bangladesh border with the BSF",
+   "accept": [
+    "Border Security Force Indo-Bangladesh border"
+   ],
+   "about": "Appellant's posting",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k78",
+   "kind": "statement",
+   "normalised": "Investigating officer acknowledged the appellant was on duty at the time",
+   "accept": [
+    "IO acknowledged appellant on duty"
+   ],
+   "about": "Found by the court",
+   "pages": [
+    10
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k79",
+   "kind": "statement",
+   "normalised": "No call-detail records were obtained to verify the alleged telephonic demand",
+   "accept": [
+    "no call detail records"
+   ],
+   "about": "Found by the court",
+   "pages": [
+    10,
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k80",
+   "kind": "statement",
+   "normalised": "Chargesheet cites 17 witnesses",
+   "accept": [
+    "17 witnesses"
+   ],
+   "about": "Complainant's argument",
+   "pages": [
+    5
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k81",
+   "kind": "statement",
+   "normalised": "Case falls within Bhajan Lal categories 1, 3 and 6",
+   "accept": [
+    "categories 1, 3 and 6"
+   ],
+   "about": "Court's conclusion",
+   "pages": [
+    12
+   ],
+   "importance": "important"
+  }
+ ],
+ "tables": [],
+ "conflicts": [],
+ "not_facts": [
+  {
+   "value": "Page 1 of 29",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Page 1 of 12",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "102",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "30.1",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Crl.A. @ SLP (C) No.2939/2026 Page 2 of 29",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "Public judgment. 13.06.2016 is three facts (death, FIR, inquest) and 14.06.2016 two (post-mortem, departure). Footers 'Page N of 29' come from the court's own page numbers and are not facts. Cases are listed as law facts by citation; the categories of Bhajan Lal quoted on page 6 are law, not this matter's facts. Page 7 is a quotation from Rajiv Thapar: its steps are not facts. Respondents' arguments are recorded but only key ones are statements."
+}

@@ -1,0 +1,258 @@
+{
+ "file_id": "EX01",
+ "file_kind": "notice/reply",
+ "facts": [
+  {
+   "id": "f1",
+   "kind": "party",
+   "normalised": "Sunita Vilas Deshmukh",
+   "accept": [
+    "Sunita Deshmukh"
+   ],
+   "about": "Sender's client; lender and payee of the cheque; complainant-to-be",
+   "pages": [
+    1,
+    2
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "f2",
+   "kind": "party",
+   "normalised": "Prakash Ramdas Jagtap",
+   "accept": [],
+   "about": "Recipient; borrower and drawer of the cheque; proprietor of M/s Jagtap Agro Traders",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "f3",
+   "kind": "party",
+   "normalised": "Jagtap Agro Traders",
+   "accept": [],
+   "about": "Proprietary concern of the recipient",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "f4",
+   "kind": "party",
+   "normalised": "Meera Kulkarni",
+   "accept": [],
+   "about": "Advocate who sent the notice for the client",
+   "pages": [
+    1
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "f5",
+   "kind": "event",
+   "normalised": "2026-09-18",
+   "accept": [],
+   "about": "Date of the legal notice",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "f6",
+   "kind": "event",
+   "normalised": "2026-04-02",
+   "accept": [],
+   "about": "Loan of Rs 7,40,000 advanced by RTGS and acknowledged in writing",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "f7",
+   "kind": "amount",
+   "normalised": "740000",
+   "accept": [],
+   "about": "Loan amount and cheque amount",
+   "pages": [
+    1,
+    2
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "f8",
+   "kind": "amount",
+   "normalised": "704000",
+   "accept": [],
+   "about": "Cheque amount in words as stated in para 2, which differs from the figures",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "f9",
+   "kind": "number",
+   "normalised": "CHEQUE 004512",
+   "accept": [],
+   "about": "Cheque number",
+   "pages": [
+    1,
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "f10",
+   "kind": "event",
+   "normalised": "2026-08-25",
+   "accept": [],
+   "about": "Date of the cheque",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "f11",
+   "kind": "property",
+   "normalised": "Bank of Maharashtra, Narayangaon Branch",
+   "accept": [],
+   "about": "Drawee bank of the cheque",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "f12",
+   "kind": "number",
+   "normalised": "ACCOUNT 30451234567",
+   "accept": [],
+   "about": "Client's SBI account from which the loan was sent",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "f13",
+   "kind": "event",
+   "normalised": "2026-08-29",
+   "accept": [],
+   "about": "Cheque returned unpaid, memo dated, reason funds insufficient",
+   "pages": [
+    2
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "f14",
+   "kind": "statement",
+   "normalised": "Return reason: funds insufficient",
+   "accept": [],
+   "about": "Reason in the bank's return memo",
+   "pages": [
+    2
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "f15",
+   "kind": "event",
+   "normalised": "2026-09-01",
+   "accept": [],
+   "about": "Client received the return memo (starts the 30 days for notice)",
+   "pages": [
+    2
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "f16",
+   "kind": "law",
+   "normalised": "NI ACT 138",
+   "accept": [],
+   "about": "Offence alleged and provision under which the complaint is threatened",
+   "pages": [
+    1,
+    2
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "f17",
+   "kind": "law",
+   "normalised": "NI ACT 142",
+   "accept": [],
+   "about": "Cognizance provision cited with Section 138",
+   "pages": [
+    1
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "f18",
+   "kind": "deadline",
+   "normalised": "15 days",
+   "accept": [],
+   "about": "Time to pay from receipt of the notice",
+   "pages": [
+    2
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "f19",
+   "kind": "court_case",
+   "normalised": "Complaint to be filed before the competent court at Pune",
+   "accept": [],
+   "about": "Forum named for the complaint",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "f20",
+   "kind": "event",
+   "normalised": "2026-03",
+   "accept": [],
+   "about": "Recipient approached the client for a friendly loan",
+   "pages": [
+    1
+   ],
+   "importance": "minor"
+  }
+ ],
+ "tables": [],
+ "conflicts": [
+  {
+   "facts": [
+    "f7",
+    "f8"
+   ],
+   "why": "figures 7,40,000 vs words 7,04,000"
+  }
+ ],
+ "not_facts": [
+  {
+   "value": "020-2551 0044",
+   "why": "office phone"
+  },
+  {
+   "value": "411005",
+   "why": "office PIN code"
+  },
+  {
+   "value": "Page 2 of 2",
+   "why": "footer"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "Addresses are not listed as facts here; listing the parties' addresses is fair (unmatched, not junk). f8 is a fact because the words contradict the figures."
+}

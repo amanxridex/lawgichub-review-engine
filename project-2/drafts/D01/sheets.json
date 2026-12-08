@@ -1,0 +1,1044 @@
+[
+ {
+  "file_id": "P01",
+  "what_it_is": "answer-key sheet",
+  "documents": [],
+  "tables": [],
+  "conflicts": [],
+  "unreadable_pages": [],
+  "could_not_read": null,
+  "checked": {},
+  "facts": [
+   {
+    "id": "k1",
+    "kind": "party",
+    "value": "Rajesh Jain",
+    "normalised": "Rajesh Jain",
+    "about": "Appellant-complainant in person; orthopaedic surgeon; lender and payee",
+    "page": 1,
+    "other_pages": [
+     3
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k2",
+    "kind": "party",
+    "value": "Ajay Singh",
+    "normalised": "Ajay Singh",
+    "about": "Respondent-accused; Class IV employee; borrower and drawer; convicted",
+    "page": 1,
+    "other_pages": [
+     3
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k3",
+    "kind": "party",
+    "value": "Gita Sunar",
+    "normalised": "Gita Sunar",
+    "about": "Accused's sister-in-law; complainant's employee for about 15 years; CW-3",
+    "page": 3,
+    "other_pages": [
+     5,
+     17,
+     18
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k4",
+    "kind": "party",
+    "value": "Jyoti",
+    "normalised": "Jyoti",
+    "about": "Accused's wife, who came with him on 01.03.2014",
+    "page": 18,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k5",
+    "kind": "party",
+    "value": "Gulab Singh",
+    "normalised": "Gulab Singh",
+    "about": "SBI Jind bank official examined as CW-2",
+    "page": 4,
+    "other_pages": [
+     5
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k6",
+    "kind": "party",
+    "value": "Yudhvir Dalal",
+    "normalised": "Yudhvir Dalal",
+    "about": "Counsel for the respondent",
+    "page": 2,
+    "other_pages": [
+     8
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k7",
+    "kind": "event",
+    "value": "2014-03-01",
+    "normalised": "2014-03-01",
+    "about": "Accused and his wife approached the complainant; Rs 6 lakh lent that day",
+    "page": 3,
+    "other_pages": [
+     7,
+     18,
+     21
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k8",
+    "kind": "event",
+    "value": "2017-10-19",
+    "normalised": "2017-10-19",
+    "about": "Date of the post-dated cheque No. 163044",
+    "page": 4,
+    "other_pages": [
+     5,
+     7
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k9",
+    "kind": "event",
+    "value": "2017-10-26",
+    "normalised": "2017-10-26",
+    "about": "Demand notice issued through counsel",
+    "page": 4,
+    "other_pages": [
+     5,
+     6
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k10",
+    "kind": "event",
+    "value": "2017-10-28",
+    "normalised": "2017-10-28",
+    "about": "Postal receipt of the demand notice (Ex. CW1/E)",
+    "page": 5,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k11",
+    "kind": "event",
+    "value": "2017-11-01",
+    "normalised": "2017-11-01",
+    "about": "Date of the cheque return memo (Ex. CW1/B)",
+    "page": 5,
+    "other_pages": [
+     6
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k12",
+    "kind": "event",
+    "value": "2017-11-29",
+    "normalised": "2017-11-29",
+    "about": "Complaint under Section 138 filed before JMFC, Jind",
+    "page": 4,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k13",
+    "kind": "event",
+    "value": "2019-12-17",
+    "normalised": "2019-12-17",
+    "about": "Trial court judgment acquitting the accused in Crl. Complaint 221 of 2017",
+    "page": 3,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k14",
+    "kind": "event",
+    "value": "2022-02-01",
+    "normalised": "2022-02-01",
+    "about": "High Court judgment upholding the acquittal (as in the body and the order)",
+    "page": 2,
+    "other_pages": [
+     22
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k15",
+    "kind": "event",
+    "value": "2021-02-01",
+    "normalised": "2021-02-01",
+    "about": "High Court judgment date as given in footnote 2",
+    "page": 3,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k16",
+    "kind": "event",
+    "value": "2023-10-09",
+    "normalised": "2023-10-09",
+    "about": "Date of this Supreme Court judgment",
+    "page": 1,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k17",
+    "kind": "event",
+    "value": "2017-12",
+    "normalised": "2017-12",
+    "about": "Month the accused promised a second cheque for the balance",
+    "page": 4,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k18",
+    "kind": "event",
+    "value": "2017-10-01",
+    "normalised": "2017-10-01",
+    "about": "Start of the complainant's statement of account in evidence (Ex. CW2/1)",
+    "page": 5,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k19",
+    "kind": "event",
+    "value": "2017-12-31",
+    "normalised": "2017-12-31",
+    "about": "End of the complainant's statement of account in evidence (Ex. CW2/1)",
+    "page": 5,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k20",
+    "kind": "number",
+    "value": "CRL APPEAL 3126/2023",
+    "normalised": "CRL APPEAL 3126/2023",
+    "about": "This criminal appeal",
+    "page": 1,
+    "other_pages": [
+     2
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k21",
+    "kind": "number",
+    "value": "2023 INSC 888",
+    "normalised": "2023 INSC 888",
+    "about": "Neutral citation of this judgment",
+    "page": 1,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k22",
+    "kind": "number",
+    "value": "[2023] 13 SCR 788",
+    "normalised": "[2023] 13 SCR 788",
+    "about": "SCR citation of this judgment",
+    "page": 1,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k23",
+    "kind": "number",
+    "value": "CHEQUE 163044",
+    "normalised": "CHEQUE 163044",
+    "about": "Cheque number",
+    "page": 4,
+    "other_pages": [
+     5
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k24",
+    "kind": "number",
+    "value": "COMPLAINT 221/2017",
+    "normalised": "COMPLAINT 221/2017",
+    "about": "Criminal complaint number before the trial court",
+    "page": 3,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k25",
+    "kind": "number",
+    "value": "CRMA 148/2020",
+    "normalised": "CRMA 148/2020",
+    "about": "High Court appeal against acquittal",
+    "page": 2,
+    "other_pages": [
+     3,
+     22
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k26",
+    "kind": "number",
+    "value": "EX CW1/A",
+    "normalised": "EX CW1/A",
+    "about": "Exhibit: the cheque",
+    "page": 5,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k27",
+    "kind": "number",
+    "value": "EX CW1/B",
+    "normalised": "EX CW1/B",
+    "about": "Exhibit: the cheque return memo",
+    "page": 5,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k28",
+    "kind": "number",
+    "value": "EX CW1/D",
+    "normalised": "EX CW1/D",
+    "about": "Exhibit: the legal notice",
+    "page": 5,
+    "other_pages": [
+     6
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k29",
+    "kind": "amount",
+    "value": "600000",
+    "normalised": "600000",
+    "about": "Sum lent on 01.03.2014",
+    "page": 3,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k30",
+    "kind": "amount",
+    "value": "695204",
+    "normalised": "695204",
+    "about": "Cheque amount, towards part repayment",
+    "page": 4,
+    "other_pages": [
+     8,
+     9,
+     21
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k31",
+    "kind": "amount",
+    "value": "2000000",
+    "normalised": "2000000",
+    "about": "Amount the accused admitted borrowing in his Section 313 statement",
+    "page": 5,
+    "other_pages": [
+     18,
+     19
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k32",
+    "kind": "amount",
+    "value": "100000",
+    "normalised": "100000",
+    "about": "Monthly increase in dues the accused alleged",
+    "page": 7,
+    "other_pages": [
+     18
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k33",
+    "kind": "amount",
+    "value": "1390408",
+    "normalised": "1390408",
+    "about": "Fine imposed: twice the cheque amount",
+    "page": 22,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k34",
+    "kind": "law",
+    "value": "NI ACT 138",
+    "normalised": "NI ACT 138",
+    "about": "Offence tried; complaint allowed",
+    "page": 1,
+    "other_pages": [
+     3,
+     4
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k35",
+    "kind": "law",
+    "value": "NI ACT 139",
+    "normalised": "NI ACT 139",
+    "about": "Presumption that the cheque was for a debt",
+    "page": 1,
+    "other_pages": [
+     5
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k36",
+    "kind": "law",
+    "value": "NI ACT 118",
+    "normalised": "NI ACT 118",
+    "about": "Presumption of consideration",
+    "page": 14,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k37",
+    "kind": "law",
+    "value": "CRPC 313",
+    "normalised": "CRPC 313",
+    "about": "Accused's statement (admissions)",
+    "page": 5,
+    "other_pages": [
+     7
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k38",
+    "kind": "law",
+    "value": "CRPC 378(4)",
+    "normalised": "CRPC 378(4)",
+    "about": "Special leave to appeal against acquittal in the High Court",
+    "page": 7,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k39",
+    "kind": "law",
+    "value": "CONSTITUTION ART 136",
+    "normalised": "CONSTITUTION ART 136",
+    "about": "Scope of interference with concurrent findings",
+    "page": 9,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k40",
+    "kind": "law",
+    "value": "IEA 101",
+    "normalised": "IEA 101",
+    "about": "Legal burden",
+    "page": 13,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k41",
+    "kind": "law",
+    "value": "IEA 102",
+    "normalised": "IEA 102",
+    "about": "Evidential burden",
+    "page": 12,
+    "other_pages": [
+     13
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k42",
+    "kind": "law",
+    "value": "IEA 114",
+    "normalised": "IEA 114",
+    "about": "Presumptions of fact",
+    "page": 16,
+    "other_pages": [
+     17
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k43",
+    "kind": "law",
+    "value": "PRMLA 3",
+    "normalised": "PRMLA 3",
+    "about": "Trial court: unregistered money-lender's claim unenforceable",
+    "page": 6,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k44",
+    "kind": "law",
+    "value": "PRMLA 4(2)",
+    "normalised": "PRMLA 4(2)",
+    "about": "Registration requirement for money-lenders",
+    "page": 6,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k45",
+    "kind": "law",
+    "value": "(1976) 4 SCC 158",
+    "normalised": "(1976) 4 SCC 158",
+    "about": "Mst. Dalbir Kaur v. State of Punjab: interference with concurrent findings",
+    "page": 10,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k46",
+    "kind": "law",
+    "value": "(2022) 11 SCC 705",
+    "normalised": "(2022) 11 SCC 705",
+    "about": "Gimpex v. Manoj Goel: ingredients of Section 138",
+    "page": 11,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k47",
+    "kind": "law",
+    "value": "(1999) 7 SCC 510",
+    "normalised": "(1999) 7 SCC 510",
+    "about": "K. Bhaskaran v. Sankaran Vaidhyan Balan: components of the offence",
+    "page": 11,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k48",
+    "kind": "law",
+    "value": "(1999) 3 SCC 35",
+    "normalised": "(1999) 3 SCC 35",
+    "about": "Bharat Barrel v. Amin Chand",
+    "page": 13,
+    "other_pages": [
+     14
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k49",
+    "kind": "law",
+    "value": "(2009) 2 SCC 513",
+    "normalised": "(2009) 2 SCC 513",
+    "about": "Kumar Exports v. Sharma Carpets/Exports: rebuttal by preponderance",
+    "page": 13,
+    "other_pages": [
+     16
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k50",
+    "kind": "law",
+    "value": "(2019) 4 SCC 197",
+    "normalised": "(2019) 4 SCC 197",
+    "about": "Bir Singh v. Mukesh Kumar: presumption even for a signed blank cheque",
+    "page": 15,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k51",
+    "kind": "law",
+    "value": "AIR 2010 SC 1898",
+    "normalised": "AIR 2010 SC 1898",
+    "about": "Rangappa v. Mohan: standard of preponderance of probabilities",
+    "page": 15,
+    "other_pages": [
+     17
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k52",
+    "kind": "law",
+    "value": "AIR 2019 SC 1983",
+    "normalised": "AIR 2019 SC 1983",
+    "about": "Basalingappa v. Mudibasappa",
+    "page": 16,
+    "other_pages": [
+     17
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k53",
+    "kind": "law",
+    "value": "AIR 1961 SC 1316",
+    "normalised": "AIR 1961 SC 1316",
+    "about": "Kundanlal v. Custodian Evacuee Property",
+    "page": 12,
+    "other_pages": [
+     16
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k54",
+    "kind": "law",
+    "value": "AIR 1987 AP 139",
+    "normalised": "AIR 1987 AP 139",
+    "about": "G. Vasu v. Syed Yaseen",
+    "page": 13,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k55",
+    "kind": "law",
+    "value": "(2010) SCC OnLine Bom 54",
+    "normalised": "(2010) SCC OnLine Bom 54",
+    "about": "Nanda v. Nandakishor (Bombay HC) relied on by the trial court",
+    "page": 6,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k56",
+    "kind": "court_case",
+    "value": "Supreme Court of India, criminal appellate jurisdiction",
+    "normalised": "Supreme Court of India, criminal appellate jurisdiction",
+    "about": "This court",
+    "page": 1,
+    "other_pages": [
+     2
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k57",
+    "kind": "court_case",
+    "value": "High Court of Punjab & Haryana at Chandigarh",
+    "normalised": "High Court of Punjab & Haryana at Chandigarh",
+    "about": "Court of the impugned judgment",
+    "page": 2,
+    "other_pages": [
+     7,
+     22
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k58",
+    "kind": "court_case",
+    "value": "High Court of Gujarat (as footnote 2 says)",
+    "normalised": "High Court of Gujarat (as footnote 2 says)",
+    "about": "Footnote 2 names this court for the same appeal",
+    "page": 3,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k59",
+    "kind": "court_case",
+    "value": "Judicial Magistrate First Class, Jind",
+    "normalised": "Judicial Magistrate First Class, Jind",
+    "about": "Trial court",
+    "page": 4,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k60",
+    "kind": "court_case",
+    "value": "Bench: Aravind Kumar and S.V.N. Bhatti JJ",
+    "normalised": "Bench: Aravind Kumar and S.V.N. Bhatti JJ",
+    "about": "Judges; Aravind Kumar J wrote it",
+    "page": 1,
+    "other_pages": [
+     3
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k61",
+    "kind": "court_case",
+    "value": "Appeal allowed; High Court judgment set aside; complaint allowed; accused convicted under Section 138 with fine of Rs 13,90,408, in default simple imprisonment for one year",
+    "normalised": "Appeal allowed; High Court judgment set aside; complaint allowed; accused convicted under Section 138 with fine of Rs 13,90,408, in default simple imprisonment for one year",
+    "about": "Operative order",
+    "page": 22,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k62",
+    "kind": "statement",
+    "value": "Cheque returned unpaid: funds insufficient",
+    "normalised": "Cheque returned unpaid: funds insufficient",
+    "about": "Bank's reason",
+    "page": 4,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k63",
+    "kind": "statement",
+    "value": "Trial court held the notice premature: issued on 26.10.2017 before the return memo of 01.11.2017",
+    "normalised": "Trial court held the notice premature: issued on 26.10.2017 before the return memo of 01.11.2017",
+    "about": "Ground of acquittal",
+    "page": 6,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k64",
+    "kind": "statement",
+    "value": "Trial court held the notice invalid as unsigned by the complainant or counsel",
+    "normalised": "Trial court held the notice invalid as unsigned by the complainant or counsel",
+    "about": "Ground of acquittal",
+    "page": 6,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k65",
+    "kind": "statement",
+    "value": "Trial court held the complainant an unregistered money-lender with an unenforceable claim",
+    "normalised": "Trial court held the complainant an unregistered money-lender with an unenforceable claim",
+    "about": "Ground of acquittal",
+    "page": 6,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k66",
+    "kind": "statement",
+    "value": "High Court held the presumption rebutted and faulted the complainant for not proving the loans with accounts",
+    "normalised": "High Court held the presumption rebutted and faulted the complainant for not proving the loans with accounts",
+    "about": "High Court's reasoning",
+    "page": 7,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k67",
+    "kind": "statement",
+    "value": "Accused led no defence evidence and did not reply to the demand notice",
+    "normalised": "Accused led no defence evidence and did not reply to the demand notice",
+    "about": "Record",
+    "page": 5,
+    "other_pages": [
+     17
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k68",
+    "kind": "statement",
+    "value": "Accused admitted receiving the demand notice but denied issuing the cheque",
+    "normalised": "Accused admitted receiving the demand notice but denied issuing the cheque",
+    "about": "Section 313 statement",
+    "page": 5,
+    "other_pages": [
+     18
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k69",
+    "kind": "statement",
+    "value": "Accused suggested the complainant misused a blank cheque obtained through Gita Sunar; denied by both",
+    "normalised": "Accused suggested the complainant misused a blank cheque obtained through Gita Sunar; denied by both",
+    "about": "Defence theory",
+    "page": 17,
+    "other_pages": [
+     18
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k70",
+    "kind": "statement",
+    "value": "Accused said his cheque book and passbook were kept at his sister-in-law's house",
+    "normalised": "Accused said his cheque book and passbook were kept at his sister-in-law's house",
+    "about": "Section 313 statement",
+    "page": 18,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k71",
+    "kind": "statement",
+    "value": "Accused promised to repay by selling two plots in Nepal, a personal loan and 7th Pay Commission arrears",
+    "normalised": "Accused promised to repay by selling two plots in Nepal, a personal loan and 7th Pay Commission arrears",
+    "about": "Complainant's case",
+    "page": 4,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k72",
+    "kind": "statement",
+    "value": "Accused allegedly changed his phone number to avoid the complainant",
+    "normalised": "Accused allegedly changed his phone number to avoid the complainant",
+    "about": "Complainant's case",
+    "page": 4,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k73",
+    "kind": "statement",
+    "value": "Courts below wrongly placed the onus on the complainant; the accused failed to rebut the Section 139 presumption",
+    "normalised": "Courts below wrongly placed the onus on the complainant; the accused failed to rebut the Section 139 presumption",
+    "about": "Supreme Court's holding",
+    "page": 19,
+    "other_pages": [
+     20,
+     21
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   }
+  ]
+ }
+]

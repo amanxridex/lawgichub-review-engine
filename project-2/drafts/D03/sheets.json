@@ -1,0 +1,940 @@
+[
+ {
+  "file_id": "P03",
+  "what_it_is": "answer-key sheet",
+  "documents": [],
+  "tables": [],
+  "conflicts": [],
+  "unreadable_pages": [
+   7
+  ],
+  "could_not_read": null,
+  "checked": {},
+  "facts": [
+   {
+    "id": "k1",
+    "kind": "party",
+    "value": "Thulasidhara",
+    "normalised": "Thulasidhara",
+    "about": "Appellant; original defendant (heir of A.N. Krishnappa)",
+    "page": 1,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k2",
+    "kind": "party",
+    "value": "Narayanappa",
+    "normalised": "Narayanappa",
+    "about": "Respondent; original plaintiff claiming title under the 1973 sale deed",
+    "page": 1,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k3",
+    "kind": "party",
+    "value": "A.N. Krishnappa",
+    "normalised": "A.N. Krishnappa",
+    "about": "Deceased husband of defendant 1 and father of defendants 2-3; bought the suit property in 1948; got it in the 1971 partition",
+    "page": 6,
+    "other_pages": [
+     16
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k4",
+    "kind": "party",
+    "value": "Nanjappa",
+    "normalised": "Nanjappa",
+    "about": "Father of the plaintiff and Krishnappa; a seller under the 1964 sale deed",
+    "page": 6,
+    "other_pages": [
+     12,
+     16
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k5",
+    "kind": "party",
+    "value": "Siddalingappa",
+    "normalised": "Siddalingappa",
+    "about": "PW2; buyer under the 1964 deed and seller to the plaintiff in 1973",
+    "page": 12,
+    "other_pages": [
+     15,
+     20
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k6",
+    "kind": "party",
+    "value": "Rangappa",
+    "normalised": "Rangappa",
+    "about": "Plaintiff's brother who did not sign Ex. P1",
+    "page": 16,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k7",
+    "kind": "party",
+    "value": "Govindaiah",
+    "normalised": "Govindaiah",
+    "about": "Plaintiff's brother who did not sign Ex. P1",
+    "page": 16,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k8",
+    "kind": "party",
+    "value": "Wife and son of the original plaintiff",
+    "normalised": "Wife and son of the original plaintiff",
+    "about": "Impleaded as respondents in the Supreme Court",
+    "page": 11,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k9",
+    "kind": "party",
+    "value": "Kiran Suri",
+    "normalised": "Kiran Suri",
+    "about": "Senior Advocate for the appellants",
+    "page": 5,
+    "other_pages": [
+     8
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k10",
+    "kind": "party",
+    "value": "K.V. Bharathi Upadhyaya",
+    "normalised": "K.V. Bharathi Upadhyaya",
+    "about": "Advocate for the respondents",
+    "page": 5,
+    "other_pages": [
+     11
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k11",
+    "kind": "event",
+    "value": "1948-12-12",
+    "normalised": "1948-12-12",
+    "about": "Krishnappa bought the suit property by registered sale deed for Rs 400",
+    "page": 2,
+    "other_pages": [
+     6
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k12",
+    "kind": "event",
+    "value": "1952",
+    "normalised": "1952",
+    "about": "Krishnappa threw the property into the joint family and executed a sale deed to his father",
+    "page": 3,
+    "other_pages": [
+     16
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k13",
+    "kind": "event",
+    "value": "1964-06-22",
+    "normalised": "1964-06-22",
+    "about": "Registered sale deed Ex. P1 to Siddalingappa (held nominal, not acted upon; Krishnappa not a signatory)",
+    "page": 3,
+    "other_pages": [
+     12,
+     13,
+     15,
+     16,
+     17
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k14",
+    "kind": "event",
+    "value": "1965",
+    "normalised": "1965",
+    "about": "Year the plaintiff says the father sold the property (cross-examination)",
+    "page": 4,
+    "other_pages": [
+     17
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k15",
+    "kind": "event",
+    "value": "1971-04-23",
+    "normalised": "1971-04-23",
+    "about": "Partition / Palupatti Ex. D4 recorded before the panchayat",
+    "page": 2,
+    "other_pages": [
+     3,
+     4,
+     6,
+     13,
+     15,
+     16,
+     19,
+     20
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k16",
+    "kind": "event",
+    "value": "1973-05-18",
+    "normalised": "1973-05-18",
+    "about": "Registered sale deed Ex. P2 from Siddalingappa to the plaintiff (held sham)",
+    "page": 2,
+    "other_pages": [
+     3,
+     5,
+     12,
+     15,
+     16,
+     20
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k17",
+    "kind": "event",
+    "value": "2007-07-25",
+    "normalised": "2007-07-25",
+    "about": "Impugned High Court judgment in RSA 1033 of 2001 decreeing the suit",
+    "page": 5,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k18",
+    "kind": "event",
+    "value": "2019-05-01",
+    "normalised": "2019-05-01",
+    "about": "Date of this Supreme Court judgment",
+    "page": 1,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k19",
+    "kind": "number",
+    "value": "CA 784/2010",
+    "normalised": "CA 784/2010",
+    "about": "This civil appeal",
+    "page": 1,
+    "other_pages": [
+     5
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k20",
+    "kind": "number",
+    "value": "RSA 1033/2001",
+    "normalised": "RSA 1033/2001",
+    "about": "High Court second appeal",
+    "page": 5,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k21",
+    "kind": "number",
+    "value": "OS 141/1984",
+    "normalised": "OS 141/1984",
+    "about": "Original suit before the Munsiff and JMFC, Gubbi",
+    "page": 5,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k22",
+    "kind": "number",
+    "value": "[2019] 8 SCR 212",
+    "normalised": "[2019] 8 SCR 212",
+    "about": "SCR citation of this judgment",
+    "page": 1,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k23",
+    "kind": "number",
+    "value": "EX P1",
+    "normalised": "EX P1",
+    "about": "Exhibit: sale deed of 22.06.1964",
+    "page": 3,
+    "other_pages": [
+     4,
+     12,
+     15
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k24",
+    "kind": "number",
+    "value": "EX P2",
+    "normalised": "EX P2",
+    "about": "Exhibit: sale deed of 18.05.1973",
+    "page": 5,
+    "other_pages": [
+     12,
+     15
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k25",
+    "kind": "number",
+    "value": "EX D4",
+    "normalised": "EX D4",
+    "about": "Exhibit: partition deed / Palupatti of 23.04.1971",
+    "page": 4,
+    "other_pages": [
+     6,
+     13,
+     15
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k26",
+    "kind": "number",
+    "value": "EX D1",
+    "normalised": "EX D1",
+    "about": "Exhibit number the High Court's question gives the partition deed",
+    "page": 13,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k27",
+    "kind": "amount",
+    "value": "400",
+    "normalised": "400",
+    "about": "Price Krishnappa paid in 1948",
+    "page": 6,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k28",
+    "kind": "amount",
+    "value": "200",
+    "normalised": "200",
+    "about": "Price of the 1964 sale (Ex. P1) per the trial court; also what PW2 says he paid",
+    "page": 6,
+    "other_pages": [
+     20
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k29",
+    "kind": "amount",
+    "value": "200",
+    "normalised": "200",
+    "about": "Consideration stated in the 1973 sale deed Ex. P2",
+    "page": 5,
+    "other_pages": [
+     20
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k30",
+    "kind": "amount",
+    "value": "600",
+    "normalised": "600",
+    "about": "What PW2 Siddalingappa says the plaintiff paid him in 1973",
+    "page": 20,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k31",
+    "kind": "amount",
+    "value": "3000",
+    "normalised": "3000",
+    "about": "What the plaintiff says he paid (Rs 3000 to 4000)",
+    "page": 5,
+    "other_pages": [
+     20
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k32",
+    "kind": "amount",
+    "value": "4000",
+    "normalised": "4000",
+    "about": "Upper end of what the plaintiff says he paid",
+    "page": 5,
+    "other_pages": [
+     20
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k33",
+    "kind": "law",
+    "value": "CPC 100",
+    "normalised": "CPC 100",
+    "about": "Second appeal only on a substantial question of law",
+    "page": 1,
+    "other_pages": [
+     2,
+     13,
+     14,
+     15
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k34",
+    "kind": "law",
+    "value": "REGISTRATION ACT 1908",
+    "normalised": "REGISTRATION ACT 1908",
+    "about": "High Court held Ex. D4 needed registration",
+    "page": 4,
+    "other_pages": [
+     16
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k35",
+    "kind": "law",
+    "value": "TPA 54",
+    "normalised": "TPA 54",
+    "about": "Respondents' reliance on the registered sale deeds",
+    "page": 12,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k36",
+    "kind": "law",
+    "value": "IEA 92",
+    "normalised": "IEA 92",
+    "about": "Conduct of parties where recitals are ambiguous (Kaliaperumal)",
+    "page": 10,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k37",
+    "kind": "law",
+    "value": "(1999) 3 SCC 722",
+    "normalised": "(1999) 3 SCC 722",
+    "about": "Kondiba Dagadu Kadam v. Savitribai Sopan Gujar: limits of second appeal",
+    "page": 3,
+    "other_pages": [
+     14
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k38",
+    "kind": "law",
+    "value": "(2000) 1 SCC 434",
+    "normalised": "(2000) 1 SCC 434",
+    "about": "Ishwar Dass Jain v. Sohan Lal: when a substantial question arises",
+    "page": 3,
+    "other_pages": [
+     14
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k39",
+    "kind": "law",
+    "value": "(1999) 3 SCC 573",
+    "normalised": "(1999) 3 SCC 573",
+    "about": "Vidhyadhar v. Manikrao: a stranger to a sale deed can plead it sham",
+    "page": 4,
+    "other_pages": [
+     11,
+     17
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k40",
+    "kind": "law",
+    "value": "(1976) 3 SCC 119",
+    "normalised": "(1976) 3 SCC 119",
+    "about": "Kale v. Deputy Director of Consolidation: unregistered family settlement estops parties",
+    "page": 5,
+    "other_pages": [
+     8,
+     19
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k41",
+    "kind": "law",
+    "value": "(2009) 4 SCC 193",
+    "normalised": "(2009) 4 SCC 193",
+    "about": "Kaliaperumal v. Rajagopal: registration is not proof of operative transfer",
+    "page": 5,
+    "other_pages": [
+     10
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k42",
+    "kind": "law",
+    "value": "(2016) 8 SCC 705",
+    "normalised": "(2016) 8 SCC 705",
+    "about": "Subraya M.N. v. Vittala M.N.: unregistered family arrangement as corroboration",
+    "page": 8,
+    "other_pages": [
+     20
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k43",
+    "kind": "law",
+    "value": "(1973) 2 SCC 312",
+    "normalised": "(1973) 2 SCC 312",
+    "about": "S. Shanmugam Pillai v. K. Shanmugam Pillai: equitable principles",
+    "page": 5,
+    "other_pages": [
+     19
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k44",
+    "kind": "law",
+    "value": "(2018) 14 SCC 814",
+    "normalised": "(2018) 14 SCC 814",
+    "about": "Roshan Singh v. Zile Singh: list of properties not registrable (referred to)",
+    "page": 5,
+    "other_pages": [
+     9
+    ],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k45",
+    "kind": "court_case",
+    "value": "Supreme Court of India, civil appeal",
+    "normalised": "Supreme Court of India, civil appeal",
+    "about": "This court",
+    "page": 1,
+    "other_pages": [
+     5
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k46",
+    "kind": "court_case",
+    "value": "High Court of Karnataka at Bengaluru",
+    "normalised": "High Court of Karnataka at Bengaluru",
+    "about": "Court of the impugned judgment",
+    "page": 5,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k47",
+    "kind": "court_case",
+    "value": "Munsiff and JMFC, Gubbi (Civil Judge, Junior Division)",
+    "normalised": "Munsiff and JMFC, Gubbi (Civil Judge, Junior Division)",
+    "about": "Trial court that dismissed the suit",
+    "page": 5,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k48",
+    "kind": "court_case",
+    "value": "First Appellate Court confirmed the dismissal of the suit",
+    "normalised": "First Appellate Court confirmed the dismissal of the suit",
+    "about": "First appeal",
+    "page": 1,
+    "other_pages": [
+     13
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k49",
+    "kind": "court_case",
+    "value": "Suit for declaration of ownership and permanent injunction",
+    "normalised": "Suit for declaration of ownership and permanent injunction",
+    "about": "Nature of the suit",
+    "page": 1,
+    "other_pages": [
+     5
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k50",
+    "kind": "court_case",
+    "value": "Bench: L. Nageswara Rao and M.R. Shah JJ",
+    "normalised": "Bench: L. Nageswara Rao and M.R. Shah JJ",
+    "about": "Judges; Shah J wrote it",
+    "page": 1,
+    "other_pages": [
+     5
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k51",
+    "kind": "court_case",
+    "value": "High Court judgment set aside; trial and first appellate decrees restored; suit dismissed; no costs",
+    "normalised": "High Court judgment set aside; trial and first appellate decrees restored; suit dismissed; no costs",
+    "about": "Operative order",
+    "page": 20,
+    "other_pages": [],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k52",
+    "kind": "statement",
+    "value": "Trial court held Ex. P1 a nominal sale deed executed as security for a loan, never meant to sell",
+    "normalised": "Trial court held Ex. P1 a nominal sale deed executed as security for a loan, never meant to sell",
+    "about": "Finding restored",
+    "page": 2,
+    "other_pages": [
+     6
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k53",
+    "kind": "statement",
+    "value": "Trial court held the plaintiff in collusion with PW2 got a sham document executed",
+    "normalised": "Trial court held the plaintiff in collusion with PW2 got a sham document executed",
+    "about": "Finding restored",
+    "page": 1,
+    "other_pages": [
+     6
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k54",
+    "kind": "statement",
+    "value": "Trial court found concealment of material facts showing mala fides of the plaintiff",
+    "normalised": "Trial court found concealment of material facts showing mala fides of the plaintiff",
+    "about": "Finding",
+    "page": 6,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k55",
+    "kind": "statement",
+    "value": "High Court held Ex. D4 needed registration and was inadmissible, and Ex. P1 was not nominal",
+    "normalised": "High Court held Ex. D4 needed registration and was inadmissible, and Ex. P1 was not nominal",
+    "about": "Reasoning set aside",
+    "page": 1,
+    "other_pages": [
+     16
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k56",
+    "kind": "statement",
+    "value": "Ex. D4 is a Palupatti (list of properties partitioned) or family arrangement and needed no registration",
+    "normalised": "Ex. D4 is a Palupatti (list of properties partitioned) or family arrangement and needed no registration",
+    "about": "Supreme Court's holding",
+    "page": 2,
+    "other_pages": [
+     4,
+     19
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k57",
+    "kind": "statement",
+    "value": "Krishnappa did not sign Ex. P1, so it does not bind him or his heirs",
+    "normalised": "Krishnappa did not sign Ex. P1, so it does not bind him or his heirs",
+    "about": "Supreme Court's holding",
+    "page": 3,
+    "other_pages": [
+     16,
+     17
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k58",
+    "kind": "statement",
+    "value": "A defendant who is a stranger to a sale deed may plead it void or sham without a separate suit",
+    "normalised": "A defendant who is a stranger to a sale deed may plead it void or sham without a separate suit",
+    "about": "Supreme Court's holding",
+    "page": 4,
+    "other_pages": [
+     17,
+     18
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k59",
+    "kind": "statement",
+    "value": "The High Court's question was not a substantial question of law and it re-appreciated evidence",
+    "normalised": "The High Court's question was not a substantial question of law and it re-appreciated evidence",
+    "about": "Supreme Court's holding",
+    "page": 3,
+    "other_pages": [
+     13,
+     15
+    ],
+    "quote": "",
+    "importance": "critical",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k60",
+    "kind": "statement",
+    "value": "Plaintiff admitted the oral partition of 23.04.1971 with 3 to 4 panchayat people present",
+    "normalised": "Plaintiff admitted the oral partition of 23.04.1971 with 3 to 4 panchayat people present",
+    "about": "Admission",
+    "page": 2,
+    "other_pages": [
+     20
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k61",
+    "kind": "statement",
+    "value": "Plaintiff admitted there was no partition between the brothers when the father sold in 1965-66",
+    "normalised": "Plaintiff admitted there was no partition between the brothers when the father sold in 1965-66",
+    "about": "Admission",
+    "page": 4,
+    "other_pages": [
+     17
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k62",
+    "kind": "statement",
+    "value": "Siddalingappa's name was never mutated in the revenue records between 1964 and 1971",
+    "normalised": "Siddalingappa's name was never mutated in the revenue records between 1964 and 1971",
+    "about": "Sign P1 was not acted upon",
+    "page": 16,
+    "other_pages": [
+     17
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   }
+  ]
+ }
+]

@@ -1,0 +1,99 @@
+{
+ "draft_id": "DX01",
+ "planted": [
+  {
+   "id": "p1",
+   "type": "changed",
+   "file_id": "EX01",
+   "fact_id": "f13",
+   "draft_value": "2026-08-28",
+   "in_draft": "memo dated 28.08.2026"
+  },
+  {
+   "id": "p2",
+   "type": "removed",
+   "file_id": "EX01",
+   "fact_id": "f12"
+  },
+  {
+   "id": "p3",
+   "type": "added",
+   "draft_value": "15000",
+   "in_draft": "Rs. 15,000/-"
+  },
+  {
+   "id": "p4",
+   "type": "respelt",
+   "file_id": "EX01",
+   "fact_id": "f6",
+   "in_draft": "2nd April 2026"
+  },
+  {
+   "id": "p5",
+   "type": "respelt",
+   "file_id": "EX01",
+   "fact_id": "f7",
+   "in_draft": "Rs. 7.40 lakh"
+  },
+  {
+   "id": "p6",
+   "type": "respelt",
+   "file_id": "EX01",
+   "fact_id": "f15",
+   "in_draft": "1st September 2026"
+  },
+  {
+   "id": "p7",
+   "type": "respelt",
+   "file_id": "EX01",
+   "fact_id": "f1",
+   "in_draft": "Smt. Sunita V. Deshmukh"
+  }
+ ],
+ "expected": [
+  {
+   "file_id": "EX01",
+   "fact_id": "f2",
+   "status": "present"
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f5",
+   "status": "present"
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f9",
+   "status": "present"
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f10",
+   "status": "present"
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f16",
+   "status": "present"
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f8",
+   "status": "missing"
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f17",
+   "status": "missing"
+  },
+  {
+   "file_id": "EX01",
+   "fact_id": "f20",
+   "status": "missing"
+  }
+ ],
+ "unsourced_ok": [
+  "2026-12-08"
+ ],
+ "grader_notes": "f8 (amount in words) is missing from the draft by design; reporting it missing is right. JMFC Pune was typed by the lawyer."
+}
