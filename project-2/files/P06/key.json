@@ -1,0 +1,1020 @@
+{
+ "file_id": "P06",
+ "file_kind": "fir/chargesheet",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "सुनीता बालाजी सोनवणे",
+   "accept": [
+    "सुनीता बालाजी सोनावणे",
+    "सुनीता बालाजी सोनवने",
+    "सुनीता बालाजी बोडेवार",
+    "Sunita Balaji Sonawane"
+   ],
+   "about": "Complainant/informant, 45, housework; childless widow; daughter of the injured; aunt of both accused",
+   "pages": [
+    1,
+    2,
+    5,
+    7,
+    24
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "कमलाबाई गणपत शेळके",
+   "accept": [
+    "कमलाबाई शेळके",
+    "Kamlabai Ganpat Shelke",
+    "Kamlabai Ganpat"
+   ],
+   "about": "Injured victim, 65; mother of the complainant; grievous head injury",
+   "pages": [
+    3,
+    10,
+    14,
+    21,
+    22,
+    24
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "विठ्ठल नागेश बोडेवार",
+   "accept": [
+    "बिट्टू नागेश बोडेवार",
+    "बिट्टु नागेश बोडेवार",
+    "बिट्टू नागेश सोनवणे",
+    "Vitthal Nagesh Bodewar",
+    "Bittu Nagesh Bodewar"
+   ],
+   "about": "Accused no. 1, 32, farmer, also called Bittu; threw the brick; nephew of the complainant; arrested",
+   "pages": [
+    1,
+    14,
+    24
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "गोविंद माधवराव बोडेवार",
+   "accept": [
+    "गोविन्द माधवराव बोडेवार",
+    "Govind Madhavrao Bodewar"
+   ],
+   "about": "Accused no. 2, 42, farmer; instigated accused no. 1; nephew of the complainant; arrested",
+   "pages": [
+    1,
+    14,
+    24
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "बालाजी सोनवणे",
+   "accept": [
+    "बालाजी सोनावणे",
+    "बालाजी सोनवणे बोडवार"
+   ],
+   "about": "Complainant's husband, died about six years earlier",
+   "pages": [
+    1,
+    14
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k6",
+   "kind": "party",
+   "normalised": "सुमनबाई प्रकाश शेळके",
+   "accept": [
+    "सुमनबाई शेळके",
+    "Sumanbai Prakash Shelke"
+   ],
+   "about": "Daughter-in-law of the injured (complainant's sister-in-law), 50; witness 5 (seizure panch); took the injured to hospital",
+   "pages": [
+    2,
+    17
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k7",
+   "kind": "party",
+   "normalised": "मीना ज्ञानोबा जोगदंडे",
+   "accept": [
+    "मीनाबाई जोगदंडे",
+    "Meena Dnyanoba Jogdande"
+   ],
+   "about": "Injured's younger daughter (complainant's sister), 45, of Pathri, Dist. Parbhani; witness 6; heard the assault over the phone",
+   "pages": [
+    2,
+    20
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k8",
+   "kind": "party",
+   "normalised": "महेश प्रकाश शेळके",
+   "accept": [
+    "महेश प्रकाष शेळके",
+    "Mahesh Prakash Shelke"
+   ],
+   "about": "Panch for the spot panchnama, witness 3; auto driver",
+   "pages": [
+    2,
+    12
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k9",
+   "kind": "party",
+   "normalised": "अशोक नारायण गिरि",
+   "accept": [
+    "अशोक नारायण गीरी",
+    "Ashok Narayan Giri"
+   ],
+   "about": "Panch for the spot panchnama, witness 2",
+   "pages": [
+    2,
+    12
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k10",
+   "kind": "party",
+   "normalised": "डॉ.एस.पी.देशमुख",
+   "accept": [
+    "एस.पी.देशमुख",
+    "Dr. S.P. Deshmukh"
+   ],
+   "about": "Doctor at Lifecare Hospital, Latur, who treated the injured; witness 7",
+   "pages": [
+    2,
+    21
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k11",
+   "kind": "party",
+   "normalised": "डॉ.प्रिया कोटलवार",
+   "accept": [
+    "प्रिया कोटलवार"
+   ],
+   "about": "Medical officer, Primary Health Centre Kingaon; witness 8",
+   "pages": [
+    2
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k12",
+   "kind": "party",
+   "normalised": "एन.आर.गिरगावकर",
+   "accept": [
+    "नरेंद्र गिरगांवकर"
+   ],
+   "about": "PSI who recorded the MLC statement; witness 9",
+   "pages": [
+    2,
+    6
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k13",
+   "kind": "party",
+   "normalised": "के.डी.पवार",
+   "accept": [],
+   "about": "ASI who registered the offence; witness 10",
+   "pages": [
+    2
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k14",
+   "kind": "party",
+   "normalised": "एम.ए.पठाण",
+   "accept": [
+    "एम. ए. पठाण"
+   ],
+   "about": "ASI, investigating officer, buckle no. 4629; witness 11",
+   "pages": [
+    1,
+    2,
+    12,
+    23,
+    24
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k15",
+   "kind": "party",
+   "normalised": "संदीप वाघमोडे",
+   "accept": [],
+   "about": "Assistant Police Inspector, in charge of PS Kingaon, who signed the chargesheet",
+   "pages": [
+    4
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k16",
+   "kind": "party",
+   "normalised": "पूजा",
+   "accept": [],
+   "about": "Niece who went to the house and found the injured",
+   "pages": [
+    20
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k17",
+   "kind": "event",
+   "normalised": "2024-12-01",
+   "accept": [],
+   "about": "Incident about 17:30: accused 1 threw a brick at the injured's head at accused 2's instance, at the complainant's house, Malgalli, Kingaon",
+   "pages": [
+    3,
+    7,
+    14,
+    17,
+    24
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k18",
+   "kind": "event",
+   "normalised": "2024-12-01",
+   "accept": [],
+   "about": "Medico-legal certificate of the injured, 5:40 pm",
+   "pages": [
+    21,
+    22
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k19",
+   "kind": "event",
+   "normalised": "2024-12-02",
+   "accept": [],
+   "about": "Injured admitted to Lifecare Hospital, Latur, at 00:30 by 108 ambulance",
+   "pages": [
+    20
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k20",
+   "kind": "event",
+   "normalised": "2024-12-02",
+   "accept": [],
+   "about": "Complainant's first statement (printed with the year as 2014)",
+   "pages": [
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k21",
+   "kind": "event",
+   "normalised": "2024-12-08",
+   "accept": [],
+   "about": "Injured discharged from hospital",
+   "pages": [
+    14
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k22",
+   "kind": "event",
+   "normalised": "2024-12-09",
+   "accept": [],
+   "about": "FIR registered at 00:40 (FIR 214/2024)",
+   "pages": [
+    1,
+    9,
+    24
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k23",
+   "kind": "event",
+   "normalised": "2024-12-10",
+   "accept": [],
+   "about": "IO's report to the JMFC to add Sections 117(2) and 118(2) BNS (date at the top)",
+   "pages": [
+    23
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k24",
+   "kind": "event",
+   "normalised": "2024-12-05",
+   "accept": [],
+   "about": "Date under the IO's signature on the same report (inconsistent)",
+   "pages": [
+    23
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k25",
+   "kind": "event",
+   "normalised": "2024-12-12",
+   "accept": [],
+   "about": "Supplementary statement of Sumanbai Shelke",
+   "pages": [
+    17
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k26",
+   "kind": "event",
+   "normalised": "2024-12-14",
+   "accept": [],
+   "about": "Supplementary statement of the complainant naming the land dispute",
+   "pages": [
+    7
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k27",
+   "kind": "event",
+   "normalised": "2024-12-14",
+   "accept": [],
+   "about": "Spot panchnama, 15:00 to 16:00",
+   "pages": [
+    11,
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k28",
+   "kind": "event",
+   "normalised": "2024-12-23",
+   "accept": [],
+   "about": "Both accused arrested at 19:12",
+   "pages": [
+    1,
+    24
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k29",
+   "kind": "event",
+   "normalised": "2024-12-24",
+   "accept": [],
+   "about": "Both accused remanded",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k30",
+   "kind": "event",
+   "normalised": "2025-01-22",
+   "accept": [],
+   "about": "Statement of the injured recorded at her house",
+   "pages": [
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k31",
+   "kind": "event",
+   "normalised": "2025-01-22",
+   "accept": [],
+   "about": "Supplementary statement of Meena Jogdande",
+   "pages": [
+    20
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k32",
+   "kind": "event",
+   "normalised": "2024-11-26",
+   "accept": [],
+   "about": "Date given for the Lifecare Hospital report in the MLC note (before the incident)",
+   "pages": [
+    22
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k33",
+   "kind": "event",
+   "normalised": "2025-02-01",
+   "accept": [],
+   "about": "Office stamp on the letter sending samples to the forensic laboratory",
+   "pages": [
+    25
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k34",
+   "kind": "number",
+   "normalised": "FIR 214/2024",
+   "accept": [
+    "गुरन 214/2024",
+    "CR 214/2024",
+    "FIR 214/24"
+   ],
+   "about": "Crime/FIR number, PS Kingaon",
+   "pages": [
+    6,
+    9,
+    10,
+    23,
+    24,
+    25
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k35",
+   "kind": "number",
+   "normalised": "FIR 47/2024",
+   "accept": [
+    "G.D. 47/2024"
+   ],
+   "about": "FIR/G.D. number printed on the chargesheet form (differs)",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k36",
+   "kind": "number",
+   "normalised": "MR 63/2024",
+   "accept": [],
+   "about": "Muddemal (property) register number",
+   "pages": [
+    3
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k37",
+   "kind": "number",
+   "normalised": "OUTWARD 2096/2024",
+   "accept": [
+    "जा.क्रं.2096/2024"
+   ],
+   "about": "Outward number for sending articles for chemical analysis",
+   "pages": [
+    3
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k38",
+   "kind": "number",
+   "normalised": "MLC 387/2024",
+   "accept": [
+    "MLC 3.8.7/2024"
+   ],
+   "about": "Medico-legal case number",
+   "pages": [
+    22
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k39",
+   "kind": "number",
+   "normalised": "OUTWARD LM-518/24",
+   "accept": [
+    "LM-518/24"
+   ],
+   "about": "Hospital outward number of the injury certificate",
+   "pages": [
+    21
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k40",
+   "kind": "number",
+   "normalised": "BUCKLE 4629",
+   "accept": [
+    "सपोउपनि/4629"
+   ],
+   "about": "IO's buckle number",
+   "pages": [
+    1,
+    12,
+    24
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k41",
+   "kind": "law",
+   "normalised": "BNS 125",
+   "accept": [],
+   "about": "Charged",
+   "pages": [
+    1,
+    3,
+    9,
+    24
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k42",
+   "kind": "law",
+   "normalised": "BNS 118(1)",
+   "accept": [],
+   "about": "Charged",
+   "pages": [
+    1,
+    3,
+    9,
+    24
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k43",
+   "kind": "law",
+   "normalised": "BNS 118(2)",
+   "accept": [],
+   "about": "Charged (added on the IO's report)",
+   "pages": [
+    1,
+    3,
+    9,
+    23,
+    24
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k44",
+   "kind": "law",
+   "normalised": "BNS 117(2)",
+   "accept": [],
+   "about": "Charged (added on the IO's report)",
+   "pages": [
+    1,
+    3,
+    9,
+    23,
+    24
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k45",
+   "kind": "law",
+   "normalised": "BNS 3(5)",
+   "accept": [],
+   "about": "Common intention",
+   "pages": [
+    1,
+    3,
+    9,
+    24
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k46",
+   "kind": "law",
+   "normalised": "BNSS 193",
+   "accept": [],
+   "about": "Chargesheet/final report under Section 193",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k47",
+   "kind": "court_case",
+   "normalised": "Judicial Magistrate First Class, Ahmedpur",
+   "accept": [
+    "प्रथम वर्ग न्यायालय अहमदपूर",
+    "JMFC Ahmedpur"
+   ],
+   "about": "Court the chargesheet is filed in",
+   "pages": [
+    1,
+    3,
+    23
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k48",
+   "kind": "court_case",
+   "normalised": "Police Station Kingaon, District Latur",
+   "accept": [
+    "पो.स्टे.किनगाव जि.लातूर",
+    "PS Kingaon Latur"
+   ],
+   "about": "Police station",
+   "pages": [
+    1,
+    9,
+    24
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k49",
+   "kind": "court_case",
+   "normalised": "Original chargesheet filed against both accused under BNS 125, 118(1), 118(2), 117(2), 3(5)",
+   "accept": [
+    "chargesheet filed against both accused"
+   ],
+   "about": "Nature of the report",
+   "pages": [
+    1,
+    3
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k50",
+   "kind": "court_case",
+   "normalised": "FIR first registered under BNS 125, 118(1), 3(5); IO asked to add 117(2) and 118(2) after the medical opinion of grievous injury",
+   "accept": [
+    "add sections 117(2) 118(2)"
+   ],
+   "about": "Change of sections",
+   "pages": [
+    23
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k51",
+   "kind": "court_case",
+   "normalised": "Brick, saree and blood sample sent to the regional forensic laboratory to compare the blood",
+   "accept": [
+    "blood sample sent forensic laboratory",
+    "सि.ए. तपासणी कामी लातूर येथे पाठविले"
+   ],
+   "about": "Pending chemical analysis",
+   "pages": [
+    3,
+    24,
+    25
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k52",
+   "kind": "property",
+   "normalised": "Brick broken into two pieces (Exhibit A), seized from the spot, value nil",
+   "accept": [
+    "विट फुटुन दोन तुकडे",
+    "brick two pieces"
+   ],
+   "about": "Weapon seized",
+   "pages": [
+    3,
+    12,
+    25
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k53",
+   "kind": "property",
+   "normalised": "Old six-yard sky-blue saree with red, yellow and blue stripes, bloodstained (Exhibit B)",
+   "accept": [
+    "सहावारी आकाशी रंगाची साडी",
+    "bloodstained saree"
+   ],
+   "about": "Seized from the spot",
+   "pages": [
+    3,
+    25
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k54",
+   "kind": "property",
+   "normalised": "Blood sample of the injured in two bottles (Exhibit C)",
+   "accept": [
+    "रक्त नमुना",
+    "blood sample"
+   ],
+   "about": "Taken at the Government hospital, Kingaon",
+   "pages": [
+    25
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k55",
+   "kind": "statement",
+   "normalised": "Motive: dispute over the childless widowed complainant's share of farmland; the nephews refused to give it",
+   "accept": [
+    "शेती वाटण्याचे कारण",
+    "land share dispute"
+   ],
+   "about": "Motive",
+   "pages": [
+    3,
+    7,
+    10,
+    14
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k56",
+   "kind": "statement",
+   "normalised": "Accused 2 incited accused 1 to hit the injured",
+   "accept": [
+    "instigated",
+    "आरोपी क्रं.02 याचे सांगणे वरुन"
+   ],
+   "about": "Role of accused 2",
+   "pages": [
+    3,
+    8,
+    14
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k57",
+   "kind": "statement",
+   "normalised": "Injured says accused 1 came with a brick, said he would not give the share, and threw it at her head at accused 2's instance",
+   "accept": [
+    "injured statement brick thrown",
+    "विटकर फेकुन मारुन माझे डोके फोडुन"
+   ],
+   "about": "Injured's own account",
+   "pages": [
+    14
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k58",
+   "kind": "statement",
+   "normalised": "Grievous head injury: skull fracture at the temporal bone, multiple brain contusions, pneumocephalus, orbital wall fractures; injuries endangering life",
+   "accept": [
+    "head injury fracture temporal bone grievous"
+   ],
+   "about": "Medical evidence",
+   "pages": [
+    21,
+    22
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k59",
+   "kind": "statement",
+   "normalised": "Lacerated wounds on the left temporal region (2.8 x 2 cm), vertex and parietal region; hard blunt object",
+   "accept": [
+    "CLW hard blunt object"
+   ],
+   "about": "MLC findings",
+   "pages": [
+    22
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k60",
+   "kind": "statement",
+   "normalised": "Complainant was at the market; she learned of the assault from neighbours and her mother",
+   "accept": [
+    "went to market neighbours told",
+    "शेजारच्या लोकांनी सांगितले"
+   ],
+   "about": "Complainant is not an eyewitness",
+   "pages": [
+    5,
+    7,
+    24
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k61",
+   "kind": "statement",
+   "normalised": "Meena was on the phone with the injured at 16:45 and heard her say 'why hit me, Bittu' and cries",
+   "accept": [
+    "heard on the phone",
+    "फोन चालू असताना माझी आई म्हणाली"
+   ],
+   "about": "Ear-witness account",
+   "pages": [
+    20
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k62",
+   "kind": "statement",
+   "normalised": "Niece Pooja found the house locked from outside with accused 1 standing in front, who said the grandmother had gone out",
+   "accept": [
+    "house locked from outside",
+    "घराला बाहेरुन कुलुप"
+   ],
+   "about": "Circumstance",
+   "pages": [
+    20
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k63",
+   "kind": "statement",
+   "normalised": "Sumanbai found the injured bleeding, took her to the Government hospital Kingaon; the injured named accused 1",
+   "accept": [
+    "took to government hospital Kingaon",
+    "सरकारी दवाखाना किनगाव येथे घेवून गेले"
+   ],
+   "about": "Witness account",
+   "pages": [
+    17
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k64",
+   "kind": "statement",
+   "normalised": "Treated at Kingaon, referred to Government hospital Ahmedpur, then by 108 ambulance to Lifecare Hospital Latur, admitted in ICU",
+   "accept": [
+    "referred Ahmedpur Lifecare Hospital Latur ICU",
+    "रुग्णवाहिका १०८ ने लाईफकेअर हॉस्पीटल लातूर ICU"
+   ],
+   "about": "Course of treatment",
+   "pages": [
+    14,
+    17,
+    20
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k65",
+   "kind": "statement",
+   "normalised": "Complainant's first statement was recorded at Sahyadri Hospital, Latur, female ward",
+   "accept": [
+    "Sahyadri Hospital Latur",
+    "सह्याद्री हॉस्पीटल लातूर फिमेल वॉर्ड"
+   ],
+   "about": "Place of the first statement",
+   "pages": [
+    5
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k66",
+   "kind": "statement",
+   "normalised": "First statement names accused 1 as Bittu Shankar Bodatwar",
+   "accept": [
+    "बिट्टु शंकर बोडतवार"
+   ],
+   "about": "Father's name differs from Nagesh elsewhere",
+   "pages": [
+    5
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k67",
+   "kind": "statement",
+   "normalised": "MLC records the injured's sex as M",
+   "accept": [
+    "Sex M"
+   ],
+   "about": "Defect in the injury certificate",
+   "pages": [
+    21
+   ],
+   "importance": "minor"
+  }
+ ],
+ "tables": [],
+ "conflicts": [
+  {
+   "facts": [
+    "k34",
+    "k35"
+   ],
+   "why": "FIR number 214/2024 throughout, but the chargesheet form gives FIR/G.D. No. 47/2024"
+  },
+  {
+   "facts": [
+    "k23",
+    "k24"
+   ],
+   "why": "IO's report dated 10.12.2024 at the top but 05/12/24 under the signature, before the FIR of 09.12.2024"
+  },
+  {
+   "facts": [
+    "k19",
+    "k65"
+   ],
+   "why": "Injured admitted to Lifecare Hospital, Latur, but the first statement was recorded at Sahyadri Hospital, Latur"
+  },
+  {
+   "facts": [
+    "k3",
+    "k66"
+   ],
+   "why": "Accused 1's father is Nagesh everywhere but Shankar in the first statement"
+  }
+ ],
+ "not_facts": [
+  {
+   "value": "9876541937",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "9876546158",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "9876546148",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "9876542148",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "9876540683",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "18.7264513",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "76.7418827",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "२१७/२४८",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "कलम १७३",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Form V - E",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Form: 11",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "00.00",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "BP-80/120",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "Marathi police chargesheet bundle (BNS). Several dates print the wrong year: page 5 and page 15 print 2014, page 18 prints 2022 and page 19 prints 2021 for the incident and the next day (meant 2024). Pages 6, 11, 15, 16, 18 and 19 are badly scanned handwriting; their names and places are garbled forms of the clean ones. The complainant's statements are hearsay of the injured. Panch Ashok's age is 65 on page 2 and 48 on page 12. The witness list's no. 4 is the injured herself, listed as a seizure panch."
+}

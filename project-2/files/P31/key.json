@@ -1,0 +1,405 @@
+{
+ "file_id": "P31",
+ "file_kind": "notice/reply",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "Navdeep Malik",
+   "accept": [
+    "NAVDEEP MALIK"
+   ],
+   "about": "Advocate issuing the notice; Chamber no. 207, District Courts, Jind",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "Sandeep",
+   "accept": [
+    "Sandeep S/o Mange Ram"
+   ],
+   "about": "Client 1; son of Mange Ram; of Village Ikkas, District Jind; seat S7; paid for the private cab",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "Jasbir",
+   "accept": [
+    "Jasbir S/o Kartar Singh"
+   ],
+   "about": "Client 2; son of Kartar Singh; of Village Ikkas, District Jind; seat S12",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "Naveen",
+   "accept": [
+    "Naveen S/o Rajbir"
+   ],
+   "about": "Client 3; son of Rajbir; of Village Ikkas, District Jind; seat S11",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "Dhruv Dhara Holidays",
+   "accept": [
+    "DHRUV DHARA HOLIDAY PRIVATE LIMITED",
+    "M/s DHRUV DHARA HOLIDAYS"
+   ],
+   "about": "Noticee 1: the bus operator (bus partner); head office H. No. 27, Sainik Vihar, Najafgarh Road, Uttam Nagar, New Delhi 110059",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k6",
+   "kind": "party",
+   "normalised": "Nirvaan Mobility Technologies Limited",
+   "accept": [
+    "NIRVAAN MOBILITY TECHNOLOGIES LIMITED",
+    "SeatKhoj"
+   ],
+   "about": "Noticee 2: operator of the SeatKhoj booking platform; Sector 48, Sohna Road, Gurugram 122018",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k7",
+   "kind": "number",
+   "normalised": "07AAJCD5521K1ZQ",
+   "accept": [
+    "GSTIN: 07AAJCD5521K1ZQ"
+   ],
+   "about": "Bus operator's GSTIN on the ticket",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k8",
+   "kind": "event",
+   "normalised": "2025-06-23",
+   "accept": [],
+   "about": "Date of the legal notice",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k9",
+   "kind": "event",
+   "normalised": "2025-06-03",
+   "accept": [],
+   "about": "Scheduled departure from Katra at 5:30 PM on the return journey from Vaishno Devi",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k10",
+   "kind": "event",
+   "normalised": "2025-06-04",
+   "accept": [],
+   "about": "Scheduled arrival at Jind at 4:55 AM",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k11",
+   "kind": "number",
+   "normalised": "SK4908217735",
+   "accept": [
+    "SeatKhoj Booking ID: SK4908217735"
+   ],
+   "about": "Booking ID",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k12",
+   "kind": "number",
+   "normalised": "TS250603000418093716KQMV / 1784402",
+   "accept": [
+    "TS250603000418093716KQMV"
+   ],
+   "about": "Bus partner PNR",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k13",
+   "kind": "number",
+   "normalised": "515482207134",
+   "accept": [
+    "UPI Transaction ID: 515482207134"
+   ],
+   "about": "UPI transaction for the fare",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k14",
+   "kind": "statement",
+   "normalised": "Katra–Jaipur 2 service; 2+1 Bharat Benz AC sleeper; seats S11, S12 and S7",
+   "accept": [
+    "Bharat Benz AC Sleeper"
+   ],
+   "about": "Ticket particulars",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k15",
+   "kind": "amount",
+   "normalised": "5277",
+   "accept": [],
+   "about": "Basic fare for the three seats",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k16",
+   "kind": "amount",
+   "normalised": "263.85",
+   "accept": [],
+   "about": "GST on the fare",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k17",
+   "kind": "amount",
+   "normalised": "5540.85",
+   "accept": [],
+   "about": "Total fare paid by UPI; also claimed as refund",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k18",
+   "kind": "amount",
+   "normalised": "4950",
+   "accept": [],
+   "about": "Private cab expense incurred by Sandeep",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k19",
+   "kind": "amount",
+   "normalised": "110000",
+   "accept": [],
+   "about": "Compensation claimed for each of the three clients for mental agony, harassment, fear and inconvenience",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k20",
+   "kind": "amount",
+   "normalised": "27500",
+   "accept": [],
+   "about": "Legal notice and litigation expenses claimed",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k21",
+   "kind": "amount",
+   "normalised": "367990.85",
+   "accept": [],
+   "about": "Total claim demanded jointly and/or severally",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k22",
+   "kind": "statement",
+   "normalised": "Booked bus said to have broken down; passengers told to report about one and a half hours earlier",
+   "accept": [
+    "broken down"
+   ],
+   "about": "Change of arrangement on the day of departure",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k23",
+   "kind": "statement",
+   "normalised": "Passengers dropped at Banganga Chowk and made to wait more than one and a half hours",
+   "accept": [
+    "Banganga Chowk"
+   ],
+   "about": "Delay before the journey began",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k24",
+   "kind": "statement",
+   "normalised": "Bus driven at excessive speed and unsafely; collision with a truck near Chandigarh",
+   "accept": [
+    "collision near Chandigarh"
+   ],
+   "about": "Unsafe driving and accident",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k25",
+   "kind": "statement",
+   "normalised": "After the collision the driver and conductor took the truck driver with them; the truck driver called the police, who pursued the bus",
+   "accept": [
+    "took the truck driver with them"
+   ],
+   "about": "Conduct of the bus staff",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k26",
+   "kind": "statement",
+   "normalised": "Haryana Police stopped the bus with barricades in the Ambala/Panjokhra area and took it with the passengers to Police Station Panjokhra, where they stayed about four and a half hours",
+   "accept": [
+    "Police Station Panjokhra",
+    "four and a half hours"
+   ],
+   "about": "Police interception",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k27",
+   "kind": "statement",
+   "normalised": "Fifteen days from receipt to comply, failing which a complaint before the District Consumer Disputes Redressal Commission",
+   "accept": [
+    "15 days from the date of receipt"
+   ],
+   "about": "Notice period and threatened proceedings",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k28",
+   "kind": "statement",
+   "normalised": "Platform called on to disclose its contractual and commercial relationship with the bus operator",
+   "accept": [
+    "disclose its complete contractual and commercial relationship"
+   ],
+   "about": "Disclosure demand",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k29",
+   "kind": "statement",
+   "normalised": "Noticees called on to preserve booking, payment, manifest, driver, vehicle, GPS, trip sheet, communications, accident, police and CCTV records",
+   "accept": [
+    "preserve all physical and electronic records"
+   ],
+   "about": "Preservation demand",
+   "pages": [],
+   "importance": "important"
+  }
+ ],
+ "tables": [
+  {
+   "what": "Compensation demanded",
+   "pages": [],
+   "rows": [
+    {
+     "cells": [
+      "Refund/reimbursement of ticket amount paid",
+      "5540.85"
+     ]
+    },
+    {
+     "cells": [
+      "Cab expenses incurred by Sandeep",
+      "4950"
+     ]
+    },
+    {
+     "cells": [
+      "Compensation to Sandeep",
+      "110000"
+     ]
+    },
+    {
+     "cells": [
+      "Compensation to Jasbir",
+      "110000"
+     ]
+    },
+    {
+     "cells": [
+      "Compensation to Naveen",
+      "110000"
+     ]
+    },
+    {
+     "cells": [
+      "Legal notice and litigation expenses",
+      "27500"
+     ]
+    },
+    {
+     "cells": [
+      "TOTAL CLAIM",
+      "367990.85"
+     ]
+    }
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "facts": [
+    "k21",
+    "k18"
+   ],
+   "why": "Paragraph 19 demands the total of Rs 3,67,990.85 (which already includes the Rs 4,950 cab expense) and then demands the Rs 4,950 cab expense again"
+  },
+  {
+   "facts": [
+    "k24"
+   ],
+   "why": "Paragraph 7 refers to 'the collision' before any collision is described; the collision near Chandigarh appears only in the lists in paragraphs 11, 17 and 18"
+  }
+ ],
+ "not_facts": [
+  {
+   "value": "987654582",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "9876541849",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "98765-40753",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "9876547316",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "support@seatkhoj.in",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "SK4908217735_1648207713",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Chamber no.207",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "Advocate's legal notice for three passengers against a bus operator and the online booking platform through which the ticket was booked: breakdown, early reporting, waiting, unsafe driving, a collision, police interception and a four-and-a-half-hour stay at a police station, and a private cab taken by one client. The notice demands refund, cab cost, compensation and costs within 15 days, record preservation and disclosure of the platform-operator relationship. The letterhead repeats on every page. The operator's mobile on the ticket has only nine digits. The ticket's booking ID is repeated as a watermark string (SK4908217735_1648207713)."
+}

@@ -1,0 +1,893 @@
+{
+ "file_id": "P30",
+ "file_kind": "pleading",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "court_case",
+   "normalised": "Special Leave Petition (Crl.) No. ___ of 2025, Supreme Court of India",
+   "accept": [
+    "SPECIAL LEAVE PETITION (Crl.) No.",
+    "SLP"
+   ],
+   "about": "This petition under Article 136 against the High Court's order of 21.07.2025; number left blank",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "court_case",
+   "normalised": "CRM-M-31742 of 2025",
+   "accept": [
+    "CRM-M-31742",
+    "CRM-M-31742of 2025"
+   ],
+   "about": "Second anticipatory bail petition in the Punjab & Haryana High Court, dismissed by the impugned order",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "court_case",
+   "normalised": "CRM-M-41208 of 2023",
+   "accept": [
+    "CRM-M-41208"
+   ],
+   "about": "First anticipatory bail petition in the High Court, dismissed by a common order with co-accused",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "Balwinder Singh",
+   "accept": [
+    "BALWINDER SINGH",
+    "BALWINDER SINGIH"
+   ],
+   "about": "Petitioner (accused 2 in the FIR); about 58; son of Gurnam Singh; of VPO Gaunsgarh, District Ludhiana; joint owner of the mining-site land",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "State of Punjab",
+   "accept": [
+    "STATE OF PUNJAB"
+   ],
+   "about": "Respondent",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k6",
+   "kind": "party",
+   "normalised": "Sukhdev Singh",
+   "accept": [
+    "SUKHDEV SINGH"
+   ],
+   "about": "Petitioner's brother; accused 1; joint owner of the land; joined investigation and was released on bail",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k7",
+   "kind": "party",
+   "normalised": "Paramjit Singh",
+   "accept": [
+    "PARAMJIT SINGH"
+   ],
+   "about": "Petitioner's brother; accused 3; joint owner of the land; his arrest is recorded as still remaining",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k8",
+   "kind": "party",
+   "normalised": "Gurnam Singh",
+   "accept": [
+    "GURNAM SINGH",
+    "Gurnm"
+   ],
+   "about": "Father of the three landowner brothers",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k9",
+   "kind": "party",
+   "normalised": "Vikram Kumar",
+   "accept": [
+    "VIKRAM KUMAR"
+   ],
+   "about": "Complainant; JE-cum-Mining Inspector who led Team B and wrote the letter to the SHO; born 1982",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k10",
+   "kind": "party",
+   "normalised": "Kulwant Singh",
+   "accept": [
+    "KULWANT SINGH",
+    "ASI Kulwant Singh"
+   ],
+   "about": "ASI, Incharge Police Post Hambran, No. 1586/LDH; sent the ruqa and was first investigating officer",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k11",
+   "kind": "party",
+   "normalised": "Baldev Singh",
+   "accept": [
+    "BALDEV SINGH"
+   ],
+   "about": "ASI No. 2271/LDH who signed the FIR as officer in charge",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k12",
+   "kind": "party",
+   "normalised": "Deepak Rana",
+   "accept": [
+    "Deepk Rana"
+   ],
+   "about": "JE-cum-Mining Inspector in Team A; witness to the letter",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k13",
+   "kind": "party",
+   "normalised": "Nitin Dubey",
+   "accept": [
+    "Natin Dubey"
+   ],
+   "about": "JE-cum-Mining Inspector in Team A; witness to the letter",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k14",
+   "kind": "party",
+   "normalised": "Jasmeet Singh",
+   "accept": [],
+   "about": "Of village Talwandi Kalan; owner of tippers PB-10-HR-4419 and PB-10-HN-2741; nominated as accused; said to have spoken to the petitioner 5 times at the time of occurrence",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k15",
+   "kind": "party",
+   "normalised": "Bachittar Singh",
+   "accept": [
+    "Sarpanch Bachittar Singh"
+   ],
+   "about": "Sarpanch of Gaunsgarh whose statement says the brothers were at home",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k16",
+   "kind": "party",
+   "normalised": "Amandeep Singh",
+   "accept": [],
+   "about": "Son of Sukhdev Singh; applicant of PGD 615203/615877 on which the DCP Investigation reported",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k17",
+   "kind": "party",
+   "normalised": "Rajvir Singh",
+   "accept": [],
+   "about": "Son of Sukhdev Singh; applicant of PGD 118204/118916 asserting the brothers' innocence",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k18",
+   "kind": "party",
+   "normalised": "Harpal Singh",
+   "accept": [],
+   "about": "PPS, Assistant Commissioner of Police East, Ludhiana; verified the first innocence application",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k19",
+   "kind": "party",
+   "normalised": "Nikhil Bansal",
+   "accept": [],
+   "about": "IPS, Additional Deputy Commissioner of Police, Zone-4, Ludhiana; reported the three landowners innocent",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k20",
+   "kind": "party",
+   "normalised": "Manjinder Singh",
+   "accept": [
+    "MANJINDER SINGH"
+   ],
+   "about": "Advocate-on-Record for the petitioner",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k21",
+   "kind": "statement",
+   "normalised": "Drivers Hardeep Singh, Sukhjeet Ram, Raj Kumar, Kamaljit Singh, Gurpreet Singh and Jasmeet Singh nominated as accused",
+   "accept": [
+    "Hardeep Singh",
+    "Sukhjeet Ram",
+    "Raj Kumar",
+    "Kamaljit Singh",
+    "Gurpreet Singh"
+   ],
+   "about": "Accused added on 04-04-2022",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k22",
+   "kind": "number",
+   "normalised": "FIR 31/2022",
+   "accept": [
+    "FIR No. 31",
+    "FIR No. 0031",
+    "Case Number 31"
+   ],
+   "about": "FIR dated 08.01.2022 at Police Station Ladhowal, Police Commissionerate Ludhiana",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k23",
+   "kind": "event",
+   "normalised": "2022-01-08",
+   "accept": [],
+   "about": "FIR registered (12:31 hrs) on the mining officer's letter of the same date; raid and seizure",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k24",
+   "kind": "statement",
+   "normalised": "Occurrence placed on the intervening night of 07/08.01.2022",
+   "accept": [
+    "07/08.01.2022",
+    "7/8-1-2022",
+    "7/8-01-2022"
+   ],
+   "about": "How the petition (list of dates, para 1.6, ground D) and the DCP report time the raid",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k25",
+   "kind": "statement",
+   "normalised": "FIR records the occurrence on Saturday 08.01.2022 at 10:30 hrs (Pahar 4), information received at 11:33 hrs",
+   "accept": [
+    "10:30 HRS",
+    "10:30 am",
+    "PAHAR 4"
+   ],
+   "about": "Time of occurrence in the FIR and the ruqa",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k26",
+   "kind": "property",
+   "normalised": "Public sand mining site at village Talwandi/Gaunsgarh, District Ludhiana, about 3.46 acres, owned jointly by the three brothers per the jamabandi",
+   "accept": [
+    "3.46 acres",
+    "Talwandi/Gaunsgarh"
+   ],
+   "about": "Land where the illegal mining is alleged",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k27",
+   "kind": "event",
+   "normalised": "2021-12-12",
+   "accept": [],
+   "about": "Public mining site began operating under Government policy",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k28",
+   "kind": "event",
+   "normalised": "2021-12-21",
+   "accept": [],
+   "about": "Public mining site closed (about fifteen days before the occurrence, for technical reasons)",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k29",
+   "kind": "statement",
+   "normalised": "Illegal mining of about 20 to 25 feet of sand; five tippers and one JCB seized at the spot; two JCBs fled and one driver tried to run over Team B",
+   "accept": [
+    "20 to 25 feet",
+    "five tippers",
+    "two JCB"
+   ],
+   "about": "Allegations in the FIR",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k30",
+   "kind": "number",
+   "normalised": "VEHICLE PB10HN2741",
+   "accept": [
+    "PB-10HN-2741",
+    "PB10HN2741",
+    "PB-10-HN-2741"
+   ],
+   "about": "Tata tipper found first by Team A, owned by Jasmeet Singh",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k31",
+   "kind": "number",
+   "normalised": "VEHICLE PB08EN6217",
+   "accept": [],
+   "about": "Ashok Leyland tipper seized",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k32",
+   "kind": "number",
+   "normalised": "VEHICLE PB11CD7064",
+   "accept": [
+    "PB-11-CD-7064"
+   ],
+   "about": "Bharat Benz tipper seized",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k33",
+   "kind": "number",
+   "normalised": "VEHICLE PB10HK3982",
+   "accept": [
+    "PB 10 HK 3982"
+   ],
+   "about": "Tata tipper seized",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k34",
+   "kind": "number",
+   "normalised": "VEHICLE PB10HR4419",
+   "accept": [
+    "PB10HR 4419",
+    "PB-10-HR-4419"
+   ],
+   "about": "Tata Sigma tipper seized, owned by Jasmeet Singh",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k35",
+   "kind": "number",
+   "normalised": "VEHICLE PB10HR5836",
+   "accept": [
+    "PB10 HR 5836",
+    "PB- 10HR5836"
+   ],
+   "about": "JCB stopped by Team B and handed over to the police",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k36",
+   "kind": "number",
+   "normalised": "VEHICLE PB10HE3307",
+   "accept": [
+    "PB 10 HE 3307",
+    "PB10HJ3307"
+   ],
+   "about": "JCB driven away by unknown persons",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k37",
+   "kind": "number",
+   "normalised": "JCB 642817",
+   "accept": [
+    "JCB serial no. 642817"
+   ],
+   "about": "Serial number of the JCB found at the mining spot (engine H00061524)",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k38",
+   "kind": "statement",
+   "normalised": "Coordinates 30.9518264, 75.7942318",
+   "accept": [
+    "30.9518264, 75.7942318"
+   ],
+   "about": "Location of the mining area",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k39",
+   "kind": "number",
+   "normalised": "LETTER 1-2/SPECIAL/TALWANDI",
+   "accept": [
+    "1-2/Special/Talwndi",
+    "1-2/Special Talwandi"
+   ],
+   "about": "Mining officer's letter to the SHO dated 08.01.2022",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k40",
+   "kind": "statement",
+   "normalised": "Section 307 IPC deleted for want of any MLR (zimni no. 1) and section 506 IPC added",
+   "accept": [
+    "307 IPC was deleted",
+    "506 IPC was added"
+   ],
+   "about": "Change of offences during investigation",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k41",
+   "kind": "event",
+   "normalised": "2022-04-04",
+   "accept": [],
+   "about": "Drivers of the seized vehicles nominated as accused",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k42",
+   "kind": "event",
+   "normalised": "2022-01-11",
+   "accept": [],
+   "about": "Rajvir Singh's application PGD 118204/118916 on the brothers' innocence",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k43",
+   "kind": "event",
+   "normalised": "2022-09-27",
+   "accept": [],
+   "about": "Additional Sessions Judge, Ludhiana dismissed the petitioner's anticipatory bail (Annexure P-2) as given in the synopsis, list of dates and para 1.11",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k44",
+   "kind": "event",
+   "normalised": "2025-06-26",
+   "accept": [],
+   "about": "Date shown in the index against Annexure P-2, the Sessions Court order",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k45",
+   "kind": "event",
+   "normalised": "2023-09-18",
+   "accept": [],
+   "about": "High Court's common order dismissing the first anticipatory bail of the petitioner and two co-accused, and allowing the driver's and vehicle owner's petitions (Annexure P-3)",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k46",
+   "kind": "event",
+   "normalised": "2023-03-26",
+   "accept": [],
+   "about": "Sukhdev Singh joined investigation under High Court orders and was released on bail",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k47",
+   "kind": "event",
+   "normalised": "2023-04-04",
+   "accept": [],
+   "about": "Petitioner joined investigation under High Court orders and was released on bail",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k48",
+   "kind": "event",
+   "normalised": "2024-01-01",
+   "accept": [],
+   "about": "Raj Kumar brought from Central Jail, Ludhiana on production warrant and formally arrested",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k49",
+   "kind": "event",
+   "normalised": "2024-09-25",
+   "accept": [],
+   "about": "Amandeep Singh's application PGD 615203/615877",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k50",
+   "kind": "event",
+   "normalised": "2024-12-24",
+   "accept": [],
+   "about": "DCP Investigation's report No. 211-5C to the Commissioner of Police (Annexure P-4)",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k51",
+   "kind": "event",
+   "normalised": "2025-01-20",
+   "accept": [],
+   "about": "Report approved by the Commissioner of Police (endorsement 588/PC)",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k52",
+   "kind": "statement",
+   "normalised": "Tower locations and the Sarpanch's statement put the three brothers at home; the complainant did not see them at the spot",
+   "accept": [
+    "tower location",
+    "were sleeping at home"
+   ],
+   "about": "Findings relied on by the petitioner",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k53",
+   "kind": "statement",
+   "normalised": "DCP Headquarter found the petitioner spoke to Jasmeet Singh 5 times at the time of occurrence, so the three owners were continued as accused",
+   "accept": [
+    "phone conversations 05 times"
+   ],
+   "about": "Material against the petitioner",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k54",
+   "kind": "statement",
+   "normalised": "DCP Investigation: offences under sections 353, 186 and 506 IPC not made out against the landowners; charge sheet recommended against all three only under section 379 IPC and section 21 Mining Act",
+   "accept": [
+    "only under section 379 IPC and section 21 Mining Act"
+   ],
+   "about": "Conclusion of the investigation report",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k55",
+   "kind": "statement",
+   "normalised": "High Court (para 7): as joint lease-holder the petitioner is presumed to know of the mining; drivers worked on his instructions; absence from the spot does not help; custodial interrogation required",
+   "accept": [
+    "joint lease-holder",
+    "custodial interrogation is required"
+   ],
+   "about": "Reasoning of the impugned order",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k56",
+   "kind": "statement",
+   "normalised": "Petitioner is 58, with clean antecedents, has joined investigation and offers to cooperate",
+   "accept": [
+    "58 years",
+    "clean antecedents"
+   ],
+   "about": "Personal circumstances urged",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k57",
+   "kind": "statement",
+   "normalised": "Seized tippers and JCB released on superdari within about two weeks; landowners were not told in writing of the site's closure",
+   "accept": [
+    "superdari",
+    "not informed in writing"
+   ],
+   "about": "Circumstances urged by the petitioner and recorded in the report",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k58",
+   "kind": "statement",
+   "normalised": "Only special leave to appeal is prayed for; interim relief and its grounds are marked NA",
+   "accept": [
+    "PRAYER FOR INTERIM RELIEF: NA",
+    "GROUNDS FOR INTERIM RELIEF: NA"
+   ],
+   "about": "Relief",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k59",
+   "kind": "number",
+   "normalised": "AADHAAR 4127 8093 5561",
+   "accept": [
+    "4127 8093 5561"
+   ],
+   "about": "Petitioner's Aadhaar in the memo of parties",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k60",
+   "kind": "number",
+   "normalised": "MOBILE 98765-42381",
+   "accept": [
+    "98765-42381"
+   ],
+   "about": "Petitioner's mobile in the memo of parties",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k61",
+   "kind": "number",
+   "normalised": "PGD 615203/615877",
+   "accept": [],
+   "about": "Amandeep Singh's application",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k62",
+   "kind": "number",
+   "normalised": "PGD 118204/118916",
+   "accept": [],
+   "about": "Rajvir Singh's application",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k63",
+   "kind": "law",
+   "normalised": "CONSTITUTION ART 136",
+   "accept": [
+    "ARTICLE 136 OF THE CONSTITUTION"
+   ],
+   "about": "Special leave petition",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k64",
+   "kind": "law",
+   "normalised": "Supreme Court Rules 2013 Order XXII Rule 2(1)",
+   "accept": [
+    "Order XXII Rule (2)(1)"
+   ],
+   "about": "Filing of the SLP",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k65",
+   "kind": "law",
+   "normalised": "BNSS 482",
+   "accept": [
+    "Section 482 of BNSS"
+   ],
+   "about": "Anticipatory bail, quoted in the impugned order",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k66",
+   "kind": "law",
+   "normalised": "IPC 307",
+   "accept": [],
+   "about": "Offence in the FIR, later deleted",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k67",
+   "kind": "law",
+   "normalised": "IPC 353",
+   "accept": [],
+   "about": "Offence in the FIR",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k68",
+   "kind": "law",
+   "normalised": "IPC 186",
+   "accept": [],
+   "about": "Offence in the FIR",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k69",
+   "kind": "law",
+   "normalised": "IPC 379",
+   "accept": [],
+   "about": "Offence in the FIR; charge sheet recommended",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k70",
+   "kind": "law",
+   "normalised": "IPC 506",
+   "accept": [],
+   "about": "Offence added during investigation",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k71",
+   "kind": "law",
+   "normalised": "Mines and Minerals (Development and Regulation) Act 1957 21",
+   "accept": [
+    "21 of Mining Act",
+    "section 21 Mining Act"
+   ],
+   "about": "Offence in the FIR; charge sheet recommended",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k72",
+   "kind": "law",
+   "normalised": "Punjab Minor Mineral Rules 2013 75",
+   "accept": [
+    "PMMR 2013 Rule 75"
+   ],
+   "about": "Tippers confiscated",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k73",
+   "kind": "law",
+   "normalised": "BNSS 173",
+   "accept": [
+    "Section 173 B.N.S.S."
+   ],
+   "about": "Printed heading of the FIR form",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k74",
+   "kind": "law",
+   "normalised": "BNS 85",
+   "accept": [
+    "Section 85 of The Bharatiya Nyaya Sanhita"
+   ],
+   "about": "Index lists an appendix with section 85 BNS, not otherwise referred to",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k75",
+   "kind": "law",
+   "normalised": "2026 INSC 437",
+   "accept": [
+    "Pawan Khera v. State of Assam"
+   ],
+   "about": "Pawan Khera v. State of Assam, on anticipatory bail",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k76",
+   "kind": "law",
+   "normalised": "2025 SCC OnLine SC 4578",
+   "accept": [
+    "Pradip N. Sharma v. State of Gujarat"
+   ],
+   "about": "Pradip N. Sharma v. State of Gujarat, on custodial interrogation where the case is documentary",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k77",
+   "kind": "statement",
+   "normalised": "Gurbaksh Singh Sibbia principles on anticipatory bail",
+   "accept": [
+    "Gurbaksh Singh Sibbia"
+   ],
+   "about": "Authority referred to through Pawan Khera",
+   "pages": [],
+   "importance": "minor"
+  }
+ ],
+ "tables": [],
+ "conflicts": [
+  {
+   "facts": [
+    "k43",
+    "k44"
+   ],
+   "why": "The Sessions Court order refusing anticipatory bail is dated 27.09.2022 in the synopsis, list of dates and para 1.11, but the index gives 26.06.2025 against Annexure P-2"
+  },
+  {
+   "facts": [
+    "k24",
+    "k25"
+   ],
+   "why": "The petition and the DCP report put the raid on the intervening night of 07/08.01.2022, while the FIR records the occurrence at 10:30 hrs on 08.01.2022 and the ruqa is signed at 10:30 am"
+  },
+  {
+   "facts": [
+    "k4"
+   ],
+   "why": "Para 1.2 calls the petitioner a citizen of Moga, while the memo of parties, the FIR and para 1.20 give his residence as village Gaunsgarh, District Ludhiana"
+  },
+  {
+   "facts": [
+    "k36"
+   ],
+   "why": "The JCB that fled is numbered PB 10 HE 3307 in one sentence and PB10HJ3307 in the next; it is also given serial no. 6428717 with the same engine number as the JCB found at the spot"
+  },
+  {
+   "facts": [
+    "k40"
+   ],
+   "why": "Para 1.3 says sections 307, 353 and 186 IPC were deleted, while the investigation report and the list of dates say only section 307 was deleted and section 506 added"
+  }
+ ],
+ "not_facts": [
+  {
+   "value": "Regular Bail",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "her liberty",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "UNKNOWN",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Beat No.",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "2012-01-02",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "2015-01-04",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "Paper book of a special leave petition by one of three landowner brothers against the Punjab & Haryana High Court's refusal of his second anticipatory bail in an illegal sand mining FIR at PS Ladhowal, Ludhiana. It annexes the FIR (sections 307, 353, 186, 379 IPC and section 21 of the Mines Act) and a DCP Investigation report which found the brothers were not at the spot and that sections 353, 186 and 506 IPC were not made out, but still recommended a charge sheet under section 379 IPC and section 21 because of the land ownership and 5 phone calls between the petitioner and a tipper owner. The petition argues the High Court ignored this report as a change of circumstances. The drafting carries slips: the petitioner is called 'her' in two places, ground 6 speaks of 'Regular Bail', para 1.3 says the petition seeks anticipatory bail, the index lists an unrelated section 85 BNS appendix, and the FIR form is headed BNSS though registered under the IPC in January 2022. The FIR says 4 tippers were found and then lists 5. Only the FIR and the report are reproduced; the Sessions Court and High Court orders are listed in the index but not included. Paragraph numbers '1.12' and '1.15' sit right after 'P-2.' and 'P-4.' and can be misread as dates."
+}

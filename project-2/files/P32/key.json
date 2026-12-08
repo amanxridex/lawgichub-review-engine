@@ -1,0 +1,604 @@
+{
+ "file_id": "P32",
+ "file_kind": "notice/reply",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "हरीश चन्द्र पंत",
+   "accept": [
+    "Harish Chandra Pant"
+   ],
+   "about": "Complainant; Administrative Officer, 3 Uttarakhand Naval Unit NCC, Tehri",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "सुनीता नेगी",
+   "accept": [
+    "श्रीमती सुनीता नेगी",
+    "Sunita Negi"
+   ],
+   "about": "Employee said to have got the transfer, adjustment and SAO promotion on altered records; now at 12 Uttarakhand Bn NCC, Kotdwar",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "भुवन चन्द्र",
+   "accept": [
+    "श्री भुवन चन्द्र",
+    "Bhuvan Chandra"
+   ],
+   "about": "Employee said to have escaped the Champawat transfer; promoted SAO for Uttarkashi; back-dated attendance; now at 7 Uttarakhand Bn NCC, Uttarkashi",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "मेजर जनरल विक्रम सेठी",
+   "accept": [
+    "विक्रम सेठी",
+    "Maj Gen Vikram Sethi"
+   ],
+   "about": "Then Additional Director General (retired); alleged to have directed the scheme",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "कर्नल अजय रावत",
+   "accept": [
+    "अजय रावत",
+    "Col Ajay Rawat"
+   ],
+   "about": "Signed letters on the then ADG's behalf; issued sanctions beyond his jurisdiction; moved to his parent Army organisation",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k6",
+   "kind": "party",
+   "normalised": "कर्नल डी.एस. कार्की",
+   "accept": [
+    "डी.एस. कार्की",
+    "Col D.S. Karki"
+   ],
+   "about": "At NCC Group HQ, Raipur, Dehradun; alleged to have attested the CO's forged signature and seal",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k7",
+   "kind": "party",
+   "normalised": "श्री के.सी. आर्य",
+   "accept": [
+    "के.सी. आर्य",
+    "K.C. Arya"
+   ],
+   "about": "At 17th Bn NCC, Dehradun; alleged to have prepared forged documents and misused the battalion seal; speaker in the recorded call",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k8",
+   "kind": "party",
+   "normalised": "पुष्पा बिष्ट",
+   "accept": [],
+   "about": "Named in the recorded call as another person whose documents were made or changed",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k9",
+   "kind": "party",
+   "normalised": "अंकित",
+   "accept": [],
+   "about": "Named in the recorded call as another person whose documents were made or changed",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k10",
+   "kind": "party",
+   "normalised": "निदेशक, सतर्कता अधिष्ठान, उत्तराखण्ड",
+   "accept": [
+    "Director, Vigilance Establishment, Uttarakhand"
+   ],
+   "about": "Addressee",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k11",
+   "kind": "event",
+   "normalised": "2024-05-07",
+   "accept": [],
+   "about": "Option form submitted with only '21 UK BN NCC Dehradun' at No. 1, Nos. 2-10 blank and the CO's countersignature undated",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k12",
+   "kind": "event",
+   "normalised": "2024-05-14",
+   "accept": [],
+   "about": "NCC Group HQ letter 418/... forwarding a copy of the option form to the Directorate with '/64 ... Champawat' and '08 May 2024' added in a different hand",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k13",
+   "kind": "event",
+   "normalised": "2024-08-22",
+   "accept": [],
+   "about": "RTI letter 207/... certifying the option form as submitted",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k14",
+   "kind": "event",
+   "normalised": "2024-04-15",
+   "accept": [],
+   "about": "Transfer list published",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k15",
+   "kind": "event",
+   "normalised": "2024-05-27",
+   "accept": [],
+   "about": "Amendment to the list issued but kept from NCC offices and not published on the NIC website",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k16",
+   "kind": "event",
+   "normalised": "2024-06-10",
+   "accept": [],
+   "about": "Transfer order to 64th Bn NCC, Champawat (remote) as Administrative Officer; charge never given and salary not drawn there",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k17",
+   "kind": "event",
+   "normalised": "2024-06-27",
+   "accept": [],
+   "about": "Promotion-cum-adjustment as Senior Administrative Officer at Rishikesh (accessible)",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k18",
+   "kind": "statement",
+   "normalised": "Transfer to Champawat and promotion at Rishikesh 'within only 16 days'",
+   "accept": [
+    "मात्र 16 दिनों"
+   ],
+   "about": "Interval as stated",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k19",
+   "kind": "event",
+   "normalised": "2025-08-03",
+   "accept": [],
+   "about": "Third transfer, to Kotdwar",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k20",
+   "kind": "event",
+   "normalised": "2024-01-22",
+   "accept": [],
+   "about": "Position of 5 SAO vacancies for selection year 2023-24 published; Sunita Negi was 6th in seniority but included in the DPC",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k21",
+   "kind": "event",
+   "normalised": "2024-05-21",
+   "accept": [],
+   "about": "Approval of an earlier promotion forgo, leaving the Uttarkashi (remote) vacancy open",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k22",
+   "kind": "event",
+   "normalised": "2024-09-14",
+   "accept": [],
+   "about": "Recorded phone call in which K.C. Arya spoke of changing documents",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k23",
+   "kind": "event",
+   "normalised": "2025-01-09",
+   "accept": [],
+   "about": "Promotion order of Bhuvan Chandra as SAO for Uttarkashi",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k24",
+   "kind": "event",
+   "normalised": "2025-01-21",
+   "accept": [],
+   "about": "Back-dated signature showing Bhuvan Chandra present in the Uttarkashi attendance register",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k25",
+   "kind": "event",
+   "normalised": "2025-04-28",
+   "accept": [],
+   "about": "Date to which Bhuvan Chandra was kept at the Directorate before being relieved",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k26",
+   "kind": "event",
+   "normalised": "2025-07-29",
+   "accept": [],
+   "about": "Complaint to the current ADG",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k27",
+   "kind": "event",
+   "normalised": "2025-07-31",
+   "accept": [],
+   "about": "Legal notice through an advocate",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k28",
+   "kind": "event",
+   "normalised": "2025-08-14",
+   "accept": [],
+   "about": "Subordinate office report recommending inquiry",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k29",
+   "kind": "event",
+   "normalised": "2025-10-07",
+   "accept": [],
+   "about": "Subordinate office report recommending inquiry",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k30",
+   "kind": "event",
+   "normalised": "2025-09-11",
+   "accept": [],
+   "about": "NCC Group HQ letter calling for a report",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k31",
+   "kind": "event",
+   "normalised": "2025-10-06",
+   "accept": [],
+   "about": "CO, 17 Uttarakhand Bn NCC, Dehradun, writes that his office made no change to the option form",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k32",
+   "kind": "event",
+   "normalised": "2025-09-15",
+   "accept": [],
+   "about": "RTI application to the PIO, NCC Group HQ, Dehradun",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k33",
+   "kind": "event",
+   "normalised": "2025-10-22",
+   "accept": [],
+   "about": "RTI first appeal to the ADG",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k34",
+   "kind": "event",
+   "normalised": "2025-11-12",
+   "accept": [],
+   "about": "PIO sends the correspondence to the ADG's office for approval of the reply",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k35",
+   "kind": "number",
+   "normalised": "418/स्था0रा0का0/2024-25/पर्स (ग)",
+   "accept": [
+    "418"
+   ],
+   "about": "Group HQ letter forwarding the altered option form",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k36",
+   "kind": "number",
+   "normalised": "207/सू0का0अधि0/स्था0",
+   "accept": [
+    "207"
+   ],
+   "about": "RTI letter certifying the option form",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k37",
+   "kind": "statement",
+   "normalised": "Accessible-area service shown as 23 years 7 months 11 days instead of 24 years 7 months 11 days",
+   "accept": [
+    "23 वर्ष 07 माह 11 दिन"
+   ],
+   "about": "Service record alteration",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k38",
+   "kind": "statement",
+   "normalised": "Both employees gave Champawat in the same preference order; the vacancy should have gone to the one with least accessible-area service, but the more junior was transferred and the other spared",
+   "accept": [
+    "समान प्राथमिकता क्रम"
+   ],
+   "about": "Section 17 proviso",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k39",
+   "kind": "statement",
+   "normalised": "Seniors were promoted against remote vacancies under s.18(2) but she was promoted straight to accessible Rishikesh instead of the Uttarkashi remote vacancy",
+   "accept": [
+    "धारा 18(2)"
+   ],
+   "about": "Double standard",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k40",
+   "kind": "statement",
+   "normalised": "Promotion benefit only on joining within 15 days under the Promotion Forgo Rules 2024",
+   "accept": [
+    "15 दिनों"
+   ],
+   "about": "Joining rule",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k41",
+   "kind": "statement",
+   "normalised": "The ADG requires every RTI reply in Uttarakhand NCC offices to be approved by his office before issue",
+   "accept": [
+    "ड्राफ्ट अनिवार्य रूप से अपर महानिदेशक कार्यालय से अनुमोदित"
+   ],
+   "about": "Interference with the PIO",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k42",
+   "kind": "statement",
+   "normalised": "The ADG is a serving Army officer under the Army Act; the State is not his disciplinary authority",
+   "accept": [
+    "सेना अधिनियम, 1950"
+   ],
+   "about": "Why the Vigilance Establishment should act",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k43",
+   "kind": "statement",
+   "normalised": "Requests: register the complaint; do not send it to the NCC Directorate or current ADG; independent vigilance officer or SIT; seize records under s.94 BNSS; FSL/CFSL handwriting and digital examination; separate inquiry into each person; prosecution; protection from retaliation",
+   "accept": [
+    "विशेष जाँच दल (SIT)"
+   ],
+   "about": "Prayer (a)-(h)",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k44",
+   "kind": "law",
+   "normalised": "Uttarakhand Annual Transfer Act 2017 17",
+   "accept": [
+    "धारा 17"
+   ],
+   "about": "Remote vacancy to the one with least accessible-area service",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k45",
+   "kind": "law",
+   "normalised": "Uttarakhand Annual Transfer Act 2017 18(2)",
+   "accept": [],
+   "about": "Promotion against remote vacancies",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k46",
+   "kind": "law",
+   "normalised": "Uttarakhand Annual Transfer Act 2017 22(3)",
+   "accept": [],
+   "about": "Salary from the new station's treasury",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k47",
+   "kind": "law",
+   "normalised": "Uttarakhand Annual Transfer Act 2017 24(3)",
+   "accept": [],
+   "about": "Penalty for violation via the Discipline and Appeal Rules",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k48",
+   "kind": "law",
+   "normalised": "Uttarakhand Government Servant (Discipline and Appeal) Rules 2003",
+   "accept": [],
+   "about": "Disciplinary rules",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k49",
+   "kind": "law",
+   "normalised": "Uttarakhand Promotion Forgo Rules 2024",
+   "accept": [],
+   "about": "15-day joining rule",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k50",
+   "kind": "law",
+   "normalised": "Bharatiya Nyaya Sanhita 2023 61, 198, 199, 335, 336, 337, 340(2), 341, 342",
+   "accept": [
+    "धारा 336, 337, 340(2), 342 एवं 61 BNS"
+   ],
+   "about": "Forgery, using forged documents, seals, conspiracy, disobeying law",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k51",
+   "kind": "law",
+   "normalised": "Prevention of Corruption Act 1988",
+   "accept": [
+    "भ्रष्टाचार निवारण अधिनियम, 1988"
+   ],
+   "about": "Corruption",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k52",
+   "kind": "law",
+   "normalised": "Bharatiya Nagarik Suraksha Sanhita 2023 94",
+   "accept": [
+    "धारा 94"
+   ],
+   "about": "Production and seizure of records",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k53",
+   "kind": "law",
+   "normalised": "Bharatiya Sakshya Adhiniyam 2023 63",
+   "accept": [
+    "धारा 63 BSA"
+   ],
+   "about": "Electronic records",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k54",
+   "kind": "law",
+   "normalised": "Army Act 1950 57",
+   "accept": [],
+   "about": "Proceedings against military officers",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k55",
+   "kind": "law",
+   "normalised": "Right to Information Act 2005 5, 7, 20",
+   "accept": [
+    "धारा 5, 7 एवं 20"
+   ],
+   "about": "PIO's independent duty",
+   "pages": [],
+   "importance": "important"
+  }
+ ],
+ "tables": [],
+ "conflicts": [
+  {
+   "facts": [
+    "k11",
+    "k12"
+   ],
+   "why": "The option form as submitted has only Dehradun at No. 1 and an undated countersignature; the copy forwarded to the Directorate has Champawat and a date added"
+  },
+  {
+   "facts": [
+    "k16",
+    "k17",
+    "k18"
+   ],
+   "why": "The transfer (10-06-2024) and the promotion (27-06-2024) are said to be 16 days apart; the dates are 17 days apart"
+  },
+  {
+   "facts": [
+    "k11",
+    "k38"
+   ],
+   "why": "Paragraph 12 says both employees gave Champawat in the same preference order, but the option form as submitted lists only Dehradun and leaves Nos. 2-10 blank"
+  }
+ ],
+ "not_facts": [
+  {
+   "value": "9876543961",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "248001",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "संलग्नक-13",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "परिशिष्ट '6'",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "15-बिंदु",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "Hindi complaint by an NCC administrative officer to the State Vigilance Establishment alleging forgery of an option form, service-period records and attendance, misuse of a CO's signature and seal, and abuse of office to give one employee a paper transfer to a remote station followed by promotion to an accessible one, and to spare another from transfer. Two main charges; prayer (a)-(h); verification for paragraphs 1 to 24. Exhibits are images described in the text (figures 1-4), not reproduced. The complainant asks that the complaint not be sent to the NCC Directorate."
+}

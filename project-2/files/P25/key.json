@@ -1,0 +1,1134 @@
+{
+ "file_id": "P25",
+ "file_kind": "pleading",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "Tulsi Vihar Co-operative Housing Society Ltd.",
+   "accept": [
+    "Tulsi Vihar CHSL",
+    "Tulsi Vihar C.H.S. Ltd.",
+    "Tiulsi Vihar"
+   ],
+   "about": "Respondent society; S.V. Road, Valnai, Malad (West), Mumbai 400064; files this written submission",
+   "pages": [
+    1,
+    3,
+    4,
+    48
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "Arnab Basu",
+   "accept": [
+    "Mr. Arnab Basu"
+   ],
+   "about": "Complainant; Flat A-104; signed the representation and Complaint No. 2 alone for sixteen names; describes himself as associate member",
+   "pages": [
+    1,
+    3,
+    4,
+    7
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "Binu Mathew",
+   "accept": [
+    "Mr. Binu Mathew"
+   ],
+   "about": "Complainant; Flat C-104; complaint to the Minister with two others; signatory of Letter No. 5; a disputant in the co-operative court",
+   "pages": [
+    3,
+    4,
+    5,
+    22
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k4",
+   "kind": "statement",
+   "normalised": "Deputy Registrar, Co-operative Societies, P-North Division, Mumbai",
+   "accept": [
+    "DY. REGISTRAR, CO-OPERATIVE SOCIETIES P-NORTH DIVISION",
+    "P/N Ward"
+   ],
+   "about": "Forum before which the complaints are pending",
+   "pages": [
+    1,
+    3,
+    27,
+    48
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "Sarthav Constructions Pvt. Ltd.",
+   "accept": [
+    "Sarthav Constructions",
+    "SARTHAV CONSTRUCTIONS PVT. LTD.",
+    "Sarthav Group"
+   ],
+   "about": "Developer selected by the general body; 10th Floor, Sarthav Vedant Avenue, Aarey Road, Dindoshi, Goregaon East",
+   "pages": [
+    9,
+    13,
+    39,
+    41,
+    46,
+    47
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k6",
+   "kind": "party",
+   "normalised": "Kesrani Group",
+   "accept": [
+    "Kesrani Realty",
+    "Kesrani Developers"
+   ],
+   "about": "Rival developer which lost the vote; the complainants voted for it",
+   "pages": [
+    8,
+    9,
+    13,
+    39,
+    46
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k7",
+   "kind": "party",
+   "normalised": "Sanjay R. Parab",
+   "accept": [
+    "Mr. Sanjay R. Parab"
+   ],
+   "about": "Hon. Secretary authorised to file the reply for the society",
+   "pages": [
+    4
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k8",
+   "kind": "party",
+   "normalised": "Abhijit Rane",
+   "accept": [
+    "Rane Abhijit"
+   ],
+   "about": "Chairman of the society; chaired the meetings of 17.08.2025 and 07.09.2025",
+   "pages": [
+    37,
+    46
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k9",
+   "kind": "party",
+   "normalised": "S.K. Gawde",
+   "accept": [
+    "S. K. Gawde"
+   ],
+   "about": "Hon. Treasurer",
+   "pages": [
+    33,
+    43
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k10",
+   "kind": "party",
+   "normalised": "Anil Gaware",
+   "accept": [
+    "Shri Anil Gaware"
+   ],
+   "about": "Co-operative Officer deputed as Authorised Officer for the s.79A meeting; left when quorum failed",
+   "pages": [
+    1,
+    8,
+    18,
+    45
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k11",
+   "kind": "party",
+   "normalised": "Smita Desai",
+   "accept": [
+    "Adv. Smita Desai",
+    "M/S Smita Estate Consultant"
+   ],
+   "about": "Society's s.79A consultant, accused of advising the meeting to continue",
+   "pages": [
+    21,
+    44,
+    45
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k12",
+   "kind": "party",
+   "normalised": "Neha Motwani",
+   "accept": [
+    "Advocate Neha Motwani"
+   ],
+   "about": "Society's legal advisor; advised that a government department needs a resolution to vote",
+   "pages": [
+    38,
+    44,
+    45
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k13",
+   "kind": "party",
+   "normalised": "Nilesh Sawant",
+   "accept": [
+    "PMC Nilesh Sawant",
+    "Architect Nilesh Sawant"
+   ],
+   "about": "Project Management Consultant",
+   "pages": [
+    38,
+    39,
+    44
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k14",
+   "kind": "party",
+   "normalised": "Ashish Kothari",
+   "accept": [],
+   "about": "From the PMC's office; presented the tender comparison on 07.09.2025",
+   "pages": [
+    45,
+    46
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k15",
+   "kind": "party",
+   "normalised": "Faraz Shaikh",
+   "accept": [
+    "FARAZ SHAIKH",
+    "Kestrel Law Firm"
+   ],
+   "about": "Advocate for the respondent society (Kestrel Law Firm, Goregaon West)",
+   "pages": [
+    27,
+    48
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k16",
+   "kind": "party",
+   "normalised": "Tapan Ashok Basu",
+   "accept": [
+    "Mr. Tapan Ashok Basu"
+   ],
+   "about": "Named in the dispute application as the member of Flat A/104",
+   "pages": [
+    5,
+    7,
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k17",
+   "kind": "statement",
+   "normalised": "Eleven disputants in the co-operative court: Prakash and Sunanda Kudalkar, Tapan and Debashis Ashok Basu, Vasant and Lata Gaikwad, Binu Mathew, P. and S. Krishnan, Vivek Chawla, Kunal Lalwani",
+   "accept": [
+    "Prakash Kudalkar",
+    "Kunal Lalwani",
+    "Debashis Ashok Basu"
+   ],
+   "about": "Members who filed the dispute application",
+   "pages": [
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k18",
+   "kind": "court_case",
+   "normalised": "Dispute Application No. CC/II/381 of 2025, IInd Co-operative Court, Mumbai",
+   "accept": [
+    "CC/II/381 of 2025",
+    "CC/II/381"
+   ],
+   "about": "Dispute challenging the SGMs of 17.08.2025 and 07.09.2025, Resolutions 1-4 and the letter of intent; pending",
+   "pages": [
+    5,
+    6,
+    23
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k19",
+   "kind": "statement",
+   "normalised": "Same issues pending before the co-operative court, so the Deputy Registrar lacks jurisdiction while the dispute application is pending; forum shopping",
+   "accept": [
+    "does not, at present, possess jurisdiction",
+    "forum shopping"
+   ],
+   "about": "Main objection",
+   "pages": [
+    5,
+    6,
+    23
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k20",
+   "kind": "property",
+   "normalised": "1,486 sq. mtrs. out of Survey No. 112, Hissa No. 4, CTS No. 863, Village Valnai",
+   "accept": [
+    "CTS No. 863",
+    "Survey No. 112, Hissa No. 4",
+    "1,486 sq. mtrs."
+   ],
+   "about": "Society's land",
+   "pages": [
+    4,
+    41
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k21",
+   "kind": "statement",
+   "normalised": "Three wings (A, B, C), ground plus four floors, 50 flats held by 46 members, built in 1982 and over 43 years old",
+   "accept": [
+    "50 residential flats held by 46 members",
+    "over 43 years old"
+   ],
+   "about": "The building to be redeveloped",
+   "pages": [
+    4,
+    22
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k22",
+   "kind": "number",
+   "normalised": "REGISTRATION BOM/P(NORTH)/HSE(TC)/2217 OF 84-85",
+   "accept": [
+    "BOM/P(North)/HSE(TC)/2217 of 84-85",
+    "2217 of 84-85"
+   ],
+   "about": "Society's registration number",
+   "pages": [
+    3,
+    29,
+    35
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k23",
+   "kind": "event",
+   "normalised": "2025-11-27",
+   "accept": [],
+   "about": "Written submission and verification dated",
+   "pages": [
+    1,
+    24,
+    25,
+    27
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k24",
+   "kind": "event",
+   "normalised": "2025-09-01",
+   "accept": [],
+   "about": "Complaint of Binu Mathew and two others to the Minister; the Deputy Registrar's letter calling for an explanation",
+   "pages": [
+    3,
+    4
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k25",
+   "kind": "event",
+   "normalised": "2025-09-02",
+   "accept": [],
+   "about": "Representation of Arnab Basu and fifteen others",
+   "pages": [
+    3,
+    4,
+    29
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k26",
+   "kind": "event",
+   "normalised": "2025-09-10",
+   "accept": [],
+   "about": "Urgent Notice/Complaint No. 2",
+   "pages": [
+    3,
+    4
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k27",
+   "kind": "event",
+   "normalised": "2025-09-16",
+   "accept": [],
+   "about": "Letter No. 5 by Binu Mathew, Wasant Gaikwad and Vivek Chawla seeking disclosure of the society's filings",
+   "pages": [
+    3,
+    4,
+    22
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k28",
+   "kind": "event",
+   "normalised": "2025-09-03",
+   "accept": [],
+   "about": "Society's reply Ref. No. 23/2025-26 (Exhibit R-1), received by the office on 04.09.2025",
+   "pages": [
+    1,
+    4,
+    29
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k29",
+   "kind": "event",
+   "normalised": "2025-08-17",
+   "accept": [],
+   "about": "Special General Body Meeting selecting the developer by ballot",
+   "pages": [
+    9,
+    35,
+    37
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k30",
+   "kind": "event",
+   "normalised": "2025-07-28",
+   "accept": [],
+   "about": "Notice of the SGM of 17.08.2025 (Exhibit R-2), twenty days ahead",
+   "pages": [
+    1,
+    9,
+    35
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k31",
+   "kind": "event",
+   "normalised": "2025-07-27",
+   "accept": [],
+   "about": "Date the minutes give for the notice of the 17.08.2025 meeting",
+   "pages": [
+    37
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k32",
+   "kind": "event",
+   "normalised": "2025-08-19",
+   "accept": [],
+   "about": "Minutes of the 17.08.2025 meeting (Exhibit R-3), received by members on 22.08.2025",
+   "pages": [
+    1,
+    9,
+    37
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k33",
+   "kind": "statement",
+   "normalised": "Society says 44 members were present on 17.08.2025 (36 in person and 8 by video) against a quorum of 31",
+   "accept": [
+    "44 were present",
+    "36 in person and 8 through video-conferencing"
+   ],
+   "about": "Attendance as pleaded",
+   "pages": [
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k34",
+   "kind": "statement",
+   "normalised": "Minutes record 37 in person and 8 by video, 45 in all; the ballot sheet says 45 voted, 36 in person and 8 online",
+   "accept": [
+    "Members present in person: 37",
+    "Total Members including online actually present: 45",
+    "36 members present in person and 8 members attending in online mode"
+   ],
+   "about": "Attendance as minuted",
+   "pages": [
+    37,
+    39
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k35",
+   "kind": "statement",
+   "normalised": "Ballot: 25 for Sarthav Constructions, 19 for Kesrani; society says none for NOTA",
+   "accept": [
+    "25 votes in favour",
+    "none for NOTA"
+   ],
+   "about": "Result as pleaded",
+   "pages": [
+    9,
+    16
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k36",
+   "kind": "statement",
+   "normalised": "Ballot summary records 1 vote under None of the Above / Invalid",
+   "accept": [
+    "None of the Above / Invalid Vote 1"
+   ],
+   "about": "Result as minuted",
+   "pages": [
+    39
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k37",
+   "kind": "event",
+   "normalised": "2025-08-22",
+   "accept": [],
+   "about": "Letter of Intent to Sarthav Constructions (Exhibit R-4), 'without prejudice', acceptance subject to a development agreement",
+   "pages": [
+    1,
+    17,
+    41
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k38",
+   "kind": "event",
+   "normalised": "2025-08-23",
+   "accept": [],
+   "about": "Notice of the s.79A SGM (Exhibit R-5)",
+   "pages": [
+    1,
+    11,
+    43
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k39",
+   "kind": "event",
+   "normalised": "2025-09-07",
+   "accept": [],
+   "about": "Section 79A SGM: 29 present (18 in person, 11 online) against a quorum of 31; Authorised Officer left; members continued",
+   "pages": [
+    18,
+    43,
+    45
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k40",
+   "kind": "event",
+   "normalised": "2025-09-09",
+   "accept": [],
+   "about": "Minutes of the s.79A meeting dated (Exhibit R-6)",
+   "pages": [
+    45
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k41",
+   "kind": "statement",
+   "normalised": "At the s.79A meeting 28 voted for Sarthav Constructions and 1 for Kesrani Realty; the 17 who voted for Kesrani on 17.08.2025 stayed away",
+   "accept": [
+    "28 voted",
+    "17 dissenting members",
+    "28 members voted"
+   ],
+   "about": "Outcome of the meeting held without the Authorised Officer",
+   "pages": [
+    18,
+    19,
+    46
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k42",
+   "kind": "statement",
+   "normalised": "Resolution 1 to continue without the Authorised Officer, proposed by Murtuza T. Gheewala (A-402) and seconded by Asif Mohd Rizvi (A-401)",
+   "accept": [
+    "Murtuza T. Gheewala",
+    "Asif Mohd Rizvi"
+   ],
+   "about": "Resolution 1 of 07.09.2025",
+   "pages": [
+    20,
+    46
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k43",
+   "kind": "statement",
+   "normalised": "Resolution 4 lets the Chairman, Secretary and Treasurer sign redevelopment documents only after each is placed before a general body meeting",
+   "accept": [
+    "Resolution No. 4"
+   ],
+   "about": "Condition on signing",
+   "pages": [
+    14,
+    18,
+    20,
+    47
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k44",
+   "kind": "statement",
+   "normalised": "Society offers to place the 07.09.2025 resolutions before a further general body meeting for ratification",
+   "accept": [
+    "ratification"
+   ],
+   "about": "Offer in the submission",
+   "pages": [
+    21
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k45",
+   "kind": "statement",
+   "normalised": "Government department representative not allowed to vote on 17.08.2025 for want of a department resolution; Home and Finance Departments hold two votes against a margin of six",
+   "accept": [
+    "Home Department",
+    "Finance Department"
+   ],
+   "about": "Government flats",
+   "pages": [
+    11,
+    12,
+    38
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k46",
+   "kind": "statement",
+   "normalised": "Representation signed only by Arnab Basu; eleven names marked 'For' and four unsigned; he is an associate member",
+   "accept": [
+    "Assoc. Member",
+    "eleven are prefixed with the word \"For\""
+   ],
+   "about": "Locus objection",
+   "pages": [
+    7,
+    29,
+    30
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k47",
+   "kind": "event",
+   "normalised": "2025-05-11",
+   "accept": [],
+   "about": "Financial Due Diligence Report of the chartered accountants (Exhibit A)",
+   "pages": [
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k48",
+   "kind": "statement",
+   "normalised": "Submission says the chartered accountants were engaged by the society as its financial advisors",
+   "accept": [
+    "engaged by the Respondent Society as its financial advisors"
+   ],
+   "about": "Authorship of the due diligence report (para 17)",
+   "pages": [
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k49",
+   "kind": "statement",
+   "normalised": "Exhibit R-1 says the chartered accountant was appointed by the complainants and the report was biased",
+   "accept": [
+    "appointed by the complainants themselves"
+   ],
+   "about": "Authorship of the due diligence report (reply of 03.09.2025)",
+   "pages": [
+    31
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k50",
+   "kind": "amount",
+   "normalised": "37500000",
+   "accept": [
+    "Rs. 3.75 crores"
+   ],
+   "about": "Bank guarantee offered by the Kesrani Group, with a lien of 2,200 sq. ft.",
+   "pages": [
+    13
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k51",
+   "kind": "amount",
+   "normalised": "30000000",
+   "accept": [
+    "Rs. 3 crores",
+    "Rs. 3.0 Crores"
+   ],
+   "about": "Bank guarantee from Sarthav Constructions, with a lien of 1,300 sq. ft.",
+   "pages": [
+    13,
+    32
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k52",
+   "kind": "statement",
+   "normalised": "Sarthav's bank guarantee and lien are tentative and under negotiation",
+   "accept": [
+    "tentatively agreed to furnish a Bank Guarantee"
+   ],
+   "about": "Security as pleaded",
+   "pages": [
+    13,
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k53",
+   "kind": "statement",
+   "normalised": "Exhibit R-1 says the society has secured the bank guarantee and lien flats of 1,300 sq. ft.",
+   "accept": [
+    "the Society has secured a Bank\nGuarantee",
+    "lien flats admeasuring 1,300 sq. ft."
+   ],
+   "about": "Security as stated in the reply of 03.09.2025",
+   "pages": [
+    32
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k54",
+   "kind": "amount",
+   "normalised": "3600",
+   "accept": [
+    "Rs. 3,600"
+   ],
+   "about": "Corpus per sq. ft. offered by Sarthav Constructions (Kesrani: Rs. 3,750)",
+   "pages": [
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k55",
+   "kind": "amount",
+   "normalised": "3750",
+   "accept": [
+    "Rs. 3,750"
+   ],
+   "about": "Corpus per sq. ft. offered by the Kesrani Group",
+   "pages": [
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k56",
+   "kind": "amount",
+   "normalised": "60000",
+   "accept": [
+    "Rs. 60,000"
+   ],
+   "about": "Price per sq. ft. of additional area, Sarthav Constructions",
+   "pages": [
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k57",
+   "kind": "amount",
+   "normalised": "54000",
+   "accept": [
+    "Rs. 54,000"
+   ],
+   "about": "Price per sq. ft. of additional area, Kesrani Group",
+   "pages": [
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k58",
+   "kind": "statement",
+   "normalised": "Sarthav: 3 months' deposit, rent six-monthly in advance by cheques for 36 months, 10% rise every 12 months; Kesrani: 2 months' deposit, monthly NEFT, 10% every 11 months",
+   "accept": [
+    "thirty-six months",
+    "three months' rent"
+   ],
+   "about": "Rent terms compared",
+   "pages": [
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k59",
+   "kind": "statement",
+   "normalised": "Additional area 54% v 55% of RERA carpet and 48% v 50% of MOFA area; corpus released 10:40:50 v 20:30:50",
+   "accept": [
+    "54 per cent and 55 per cent",
+    "10:40:50"
+   ],
+   "about": "Other terms compared (Sarthav v Kesrani)",
+   "pages": [
+    14,
+    15
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k60",
+   "kind": "statement",
+   "normalised": "Developer to load the full FSI including PTC FSI on or before vacation of the building",
+   "accept": [
+    "full F.S.I.",
+    "PTC"
+   ],
+   "about": "FSI undertaking",
+   "pages": [
+    15,
+    16,
+    32
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k61",
+   "kind": "statement",
+   "normalised": "Sarthav Residency and Amphora Tower stated completed; MahaRERA abeyance remarks said to be administrative",
+   "accept": [
+    "Amphora Tower",
+    "MahaRERA"
+   ],
+   "about": "Developer's clarification of 21.07.2025",
+   "pages": [
+    13
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k62",
+   "kind": "event",
+   "normalised": "2025-07-21",
+   "accept": [],
+   "about": "Developer's written clarification through its advocate on the MahaRERA queries",
+   "pages": [
+    13
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k63",
+   "kind": "event",
+   "normalised": "2025-08-13",
+   "accept": [],
+   "about": "Request of five members to postpone the agenda (Exhibit C)",
+   "pages": [
+    10
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k64",
+   "kind": "event",
+   "normalised": "2025-08-16",
+   "accept": [],
+   "about": "Arnab Basu's email asking for re-verification of documents by 10 a.m. the next day",
+   "pages": [
+    7,
+    10
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k65",
+   "kind": "event",
+   "normalised": "2025-07-24",
+   "accept": [],
+   "about": "Clement Fernandes's request for written flat configurations",
+   "pages": [
+    15
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k66",
+   "kind": "event",
+   "normalised": "2025-08-21",
+   "accept": [],
+   "about": "Wasant Gaikwad's dissent note (Exhibit G) and the demand not to issue the letter of intent",
+   "pages": [
+    16,
+    18
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k67",
+   "kind": "statement",
+   "normalised": "Exhibit H is cited for both Clement Fernandes's request of 24.07.2025 and the demand dated 21.08.2025",
+   "accept": [
+    "(Exhibit H)"
+   ],
+   "about": "Exhibit labels in the submission",
+   "pages": [
+    15,
+    18
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k68",
+   "kind": "law",
+   "normalised": "Maharashtra Co-operative Societies Act 1960 79A",
+   "accept": [
+    "Section 79A",
+    "Section 79-A"
+   ],
+   "about": "Redevelopment directions; the meeting of 07.09.2025",
+   "pages": [
+    8,
+    18,
+    20,
+    43,
+    45
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k69",
+   "kind": "law",
+   "normalised": "Maharashtra Co-operative Societies Act 1960 72",
+   "accept": [
+    "Section 72"
+   ],
+   "about": "General body as final authority",
+   "pages": [
+    7,
+    9,
+    20
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k70",
+   "kind": "law",
+   "normalised": "Government Resolution dated 04.07.2019 under s.79A",
+   "accept": [
+    "Government\nResolution dated 04.07.2019"
+   ],
+   "about": "Said to be directory, not mandatory",
+   "pages": [
+    20
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k71",
+   "kind": "law",
+   "normalised": "2025:BHC-OS:17731-DB",
+   "accept": [
+    "Writ Petition (L) No. 7536 of 2025",
+    "Devendra Kumar Jain"
+   ],
+   "about": "Devendra Kumar Jain v. State of Maharashtra, Bombay High Court Division Bench, 06.10.2025, para 27: the 2019 GR is directory",
+   "pages": [
+    20
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k72",
+   "kind": "statement",
+   "normalised": "Prayers: decline to adjudicate while the dispute application is pending; or dismiss the complaints; reject the prayers to quash, restrain, restart, appoint an administrator, debar office bearers or stop legal spending; liberty and hearing",
+   "accept": [
+    "decline to adjudicate",
+    "appointment of an Administrator"
+   ],
+   "about": "Relief sought",
+   "pages": [
+    23,
+    24
+   ],
+   "importance": "critical"
+  }
+ ],
+ "tables": [
+  {
+   "what": "Ballot summary of the SGM of 17.08.2025",
+   "pages": [
+    39
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Total Eligible Members Present",
+      "45",
+      "Including 8 online members"
+     ]
+    },
+    {
+     "cells": [
+      "Vote in Favour",
+      "25",
+      "For Sarthav Constructions Pvt. Ltd."
+     ]
+    },
+    {
+     "cells": [
+      "Vote in Favour",
+      "19",
+      "For Kesrani Realty"
+     ]
+    },
+    {
+     "cells": [
+      "None of the Above / Invalid Vote",
+      "1",
+      ""
+     ]
+    }
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "facts": [
+    "k33",
+    "k34"
+   ],
+   "why": "The submission says 44 attended on 17.08.2025 (36 in person and 8 by video); the minutes record 37 in person and 8 online, 45 in all, and the ballot sheet says 45 voted with 36 in person and 8 online"
+  },
+  {
+   "facts": [
+    "k35",
+    "k36"
+   ],
+   "why": "The submission says nobody voted NOTA; the ballot summary records 1 vote under None of the Above / Invalid"
+  },
+  {
+   "facts": [
+    "k30",
+    "k31"
+   ],
+   "why": "The notice of the 17.08.2025 meeting is dated 28.07.2025 (Exhibit R-2 and the submission), but the minutes call it the notice dated 27th July 2025"
+  },
+  {
+   "facts": [
+    "k48",
+    "k49"
+   ],
+   "why": "The submission says the chartered accountants who wrote the due diligence report were engaged by the society; the society's own reply of 03.09.2025 says they were appointed by the complainants and the report was biased"
+  },
+  {
+   "facts": [
+    "k52",
+    "k53"
+   ],
+   "why": "The submission calls Sarthav's Rs. 3 crore guarantee and 1,300 sq. ft. lien tentative and under negotiation; the reply of 03.09.2025 says the society has secured them"
+  },
+  {
+   "facts": [
+    "k67"
+   ],
+   "why": "Exhibit H is given for two different documents: Clement Fernandes's request of 24.07.2025 and the demand dated 21.08.2025"
+  }
+ ],
+ "not_facts": [
+  {
+   "value": "400051",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Room No. 71-B",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "dyregistrar.pnward@mcsreg-pnorth.in",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "0/C 25",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Maharashtra State Co-Operative Act, 1961",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "A Mumbai housing society's written submission to the Deputy Registrar answering four complaints by members who lost a developer-selection vote (25 to 19) and then stayed away from the s.79A meeting, which fell two short of its quorum of 31; the Authorised Officer left and the members present carried on and approved the developer 28 to 1. The society's main point is that the same issues are pending in a dispute application before the co-operative court; it also relies on a Bombay High Court Division Bench ruling that the 2019 GR is directory. The exhibits (the society's earlier reply, the two notices, both sets of minutes and the letter of intent) do not always match the submission: attendance and NOTA on 17.08.2025, the notice date, who appointed the chartered accountants, and whether the bank guarantee is secured or tentative. The submission also gives FSI loading 'on or before' vacation where the reply says 'from the date of vacation'. Letterheads carry scan garbles (Tiulsi, HSE(CC), P(Nrth), SY. ROAD), the letter of intent cites the Act as of 1961, and the cover page leaves the day of November blank. Monetary terms of the selected developer are described as tentative throughout."
+}

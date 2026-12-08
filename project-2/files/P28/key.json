@@ -1,0 +1,399 @@
+{
+ "file_id": "P28",
+ "file_kind": "notice/reply",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "Amit R. Deshpande",
+   "accept": [
+    "Amit Deshpande"
+   ],
+   "about": "Complainant; parent of the minor trainee; of Flat 12, B Wing, Ashirwad Park, Karve Nagar, Pune",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "Master A. Vedant",
+   "accept": [
+    "A. Vedant",
+    "Vedant"
+   ],
+   "about": "Complainant's minor son, a roller-skating trainee at the Academy",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "Vihang Skaters Club / Team Nilesh",
+   "accept": [
+    "Vihang Club",
+    "Team Nilesh"
+   ],
+   "about": "The Academy complained against",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "Nilesh Gaikwad",
+   "accept": [
+    "Mr. Nilesh"
+   ],
+   "about": "Proprietor/Coach/Organiser of the Academy; alleged to have threatened equipment vendors",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "Sachin Mohite",
+   "accept": [],
+   "about": "Associated with the Academy and Secretary of the Pune District Roller Sports Association (dual role)",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k6",
+   "kind": "party",
+   "normalised": "Roller Skating Federation of India (RSFI)",
+   "accept": [
+    "RSFI Disciplinary Committee"
+   ],
+   "about": "Addressee: Disciplinary Committee",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k7",
+   "kind": "party",
+   "normalised": "Maharashtra Roller Skating Association (MRSA)",
+   "accept": [
+    "MRSA"
+   ],
+   "about": "Addressee: President/Secretary/Competent Disciplinary Authority",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k8",
+   "kind": "party",
+   "normalised": "Pune District Roller Sports Association (PDRSA)",
+   "accept": [
+    "PDRSA"
+   ],
+   "about": "District association whose events, selection trials and fee collections are questioned",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k9",
+   "kind": "party",
+   "normalised": "Mahadev K. Bhonde",
+   "accept": [
+    "Former MLC Shri. Mahadev K. Bhonde"
+   ],
+   "about": "Former MLC whose complaint led to the rink tender",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k10",
+   "kind": "property",
+   "normalised": "Padmavati Skating Rink at Shahu Ground, Pune",
+   "accept": [
+    "Padmavati Skating Rink"
+   ],
+   "about": "Public skating facility allegedly used for private paid coaching",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k11",
+   "kind": "event",
+   "normalised": "2025-04-04",
+   "accept": [],
+   "about": "Former MLC's complaint, after which a tender for operating the rink was started",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k12",
+   "kind": "event",
+   "normalised": "2025-09-08",
+   "accept": [],
+   "about": "Rink tender cancelled (per RTI material)",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k13",
+   "kind": "event",
+   "normalised": "2025-12-03",
+   "accept": [],
+   "about": "Complaint to Sahakar Nagar Police Station",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k14",
+   "kind": "event",
+   "normalised": "2025-12-04",
+   "accept": [],
+   "about": "Complaint to the Pune Municipal Vigilance Cell",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k15",
+   "kind": "event",
+   "normalised": "2025-12-05",
+   "accept": [],
+   "about": "Representation to the Deputy Commissioner of Police, Pune Zone II",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k16",
+   "kind": "event",
+   "normalised": "2026-01-12",
+   "accept": [],
+   "about": "National Sports Governance (National Sports Bodies) Rules, 2026 notified by the Ministry of Youth Affairs and Sports",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k17",
+   "kind": "amount",
+   "normalised": "6240000",
+   "accept": [],
+   "about": "Base price of the three-year rink operation and maintenance tender",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k18",
+   "kind": "amount",
+   "normalised": "4400",
+   "accept": [],
+   "about": "Alleged rink-based fee per child per month",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k19",
+   "kind": "amount",
+   "normalised": "27200",
+   "accept": [],
+   "about": "Alleged road-training fee per child per year",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k20",
+   "kind": "number",
+   "normalised": "PO1824251200418",
+   "accept": [
+    "GSC No. PO1824251200418"
+   ],
+   "about": "Police acknowledgement GSC number",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k21",
+   "kind": "number",
+   "normalised": "412/2025",
+   "accept": [
+    "Petition No. 412/2025"
+   ],
+   "about": "Police petition number",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k22",
+   "kind": "number",
+   "normalised": "SKN PS LPT NO.219/2025",
+   "accept": [
+    "219/2025"
+   ],
+   "about": "Police reference number",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k23",
+   "kind": "number",
+   "normalised": "PMCPN/R/2025/41823",
+   "accept": [],
+   "about": "RTI registration number for the tender records",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k24",
+   "kind": "statement",
+   "normalised": "Tender for operation, supervision and maintenance of the rink for three years; no earlier tender of the same scope found in the RTI reply",
+   "accept": [
+    "no prior tender covering the same scope"
+   ],
+   "about": "Rink authority in doubt",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k25",
+   "kind": "statement",
+   "normalised": "Parents allegedly pressured to pay in cash or to personal UPI accounts without proper receipts",
+   "accept": [
+    "personal UPI accounts"
+   ],
+   "about": "Fee collection allegation",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k26",
+   "kind": "statement",
+   "normalised": "Parents allegedly told not to buy equipment from outside, with threats of removal from the team",
+   "accept": [
+    "removal from the team"
+   ],
+   "about": "Equipment restriction allegation",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k27",
+   "kind": "statement",
+   "normalised": "At the Pune District Championship 2025 some participants were allegedly not allowed to represent their clubs, were enrolled manually and recorded as PDRSA",
+   "accept": [
+    "Pune District Championship 2025"
+   ],
+   "about": "Selection and event allegation",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k28",
+   "kind": "statement",
+   "normalised": "Interim safeguards sought: no victimisation of cooperating families, a confidential grievance channel, conflict-free decisions on the minor, preservation of records, no forced confrontation",
+   "accept": [
+    "preservation of fee registers"
+   ],
+   "about": "Interim relief",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k29",
+   "kind": "statement",
+   "normalised": "Reliefs sought: register and acknowledge, disclose forum and rules, independent time-bound preliminary inquiry, notice to those concerned, verification of affiliation and rink authority, examination of fees and conflicts, referral of matters outside jurisdiction, reasoned action-taken report",
+   "accept": [
+    "independent, impartial and time-bound preliminary inquiry"
+   ],
+   "about": "Final reliefs",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k30",
+   "kind": "law",
+   "normalised": "National Sports Governance Act 2025 11(5)",
+   "accept": [
+    "Section 11(5) of the National Sports Governance Act, 2025"
+   ],
+   "about": "Interference with other clubs for commercial gain",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k31",
+   "kind": "law",
+   "normalised": "National Sports Governance Act 2025 8, 9, 10, 12, 13, 14, 15",
+   "accept": [
+    "Sections 8, 9, 10, 12, 13, 14 and 15 of the National Sports Governance Act, 2025"
+   ],
+   "about": "Recognition, inquiries, suspension, ethics, safe sport, grievance redressal",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k32",
+   "kind": "law",
+   "normalised": "National Sports Governance (National Sports Bodies) Rules 2026",
+   "accept": [],
+   "about": "Rules under the Act",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k33",
+   "kind": "law",
+   "normalised": "Constitution of India 38(2), 39(b), 15(2)",
+   "accept": [
+    "Articles 38(2), 39(b) and 15(2) of the Constitution of India"
+   ],
+   "about": "Access to sporting facilities as community resources",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k34",
+   "kind": "statement",
+   "normalised": "Verification: paragraphs 1 to 12 on knowledge, communications and records; paragraphs 13 to 23 on the legal and sporting framework",
+   "accept": [
+    "paragraphs 13 to 23 are based on the applicable legal and sporting framework"
+   ],
+   "about": "Verification clause",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k35",
+   "kind": "law",
+   "normalised": "2025 INSC 1131",
+   "accept": [
+    "SLP (C) 30748 & 30749 of 2017"
+   ],
+   "about": "Supreme Court observations on the significance of sport, paras 3 to 3.3",
+   "pages": [],
+   "importance": "important"
+  }
+ ],
+ "tables": [],
+ "conflicts": [
+  {
+   "facts": [
+    "k13",
+    "k34"
+   ],
+   "why": "The verification says paragraphs 13 to 23 rest on the legal framework, but paragraph 13 states facts (the police and other complaints); paragraphs 24 to 30 are not verified at all"
+  }
+ ],
+ "not_facts": [
+  {
+   "value": "[date]",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "[address/email]",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "9876543516",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "(d) ethical conduct and the Code of Ethics",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "Formal disciplinary complaint and representation by a parent to a national sports federation and its state association about a private skating academy, its coach and a district-association secretary: alleged commercial use of a public rink, fees to personal accounts, equipment pressure, retaliation against a minor and conflict of interest. The complaint's own date is left blank ([date]); it postdates the police complaints and cites the 2026 Rules. Every allegation is framed for verification, not as proved. The list in paragraph 17 starts at (d). The verification covers paragraphs 1 to 23 only."
+}

@@ -1,0 +1,469 @@
+{
+ "file_id": "P27",
+ "file_kind": "notice/reply",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "Rohit Khatri",
+   "accept": [
+    "Mr. Rohit Khatri",
+    "ROHIT KHATRI"
+   ],
+   "about": "Complainant and client; son of Madan Lal Khatri; about 48; of H. No. 2/14, Kirti Nagar Extension-A, Ramesh Nagar, Delhi 110015; elected RWA President; approved vendor to Indian Railways and the Indian Army; cardiac history",
+   "pages": [
+    1,
+    2,
+    5
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "Vikas Arora",
+   "accept": [],
+   "about": "Accused 1; son of Om Prakash Arora; of H. No. 5/12, Kirti Nagar Extension-A; rammed the client's scooty",
+   "pages": [
+    2,
+    3,
+    9
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "Gaurav Arora",
+   "accept": [],
+   "about": "Accused 2; son of Om Prakash Arora; same address",
+   "pages": [
+    2,
+    3,
+    9
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "Kamlesh Rani",
+   "accept": [],
+   "about": "Accused 3; wife of Om Prakash Arora; beat the client with a slipper and tried to gouge his eyes with keys",
+   "pages": [
+    2,
+    3,
+    4,
+    9
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "Neha Khattri",
+   "accept": [
+    "Smt. Neha Khattri"
+   ],
+   "about": "Client's wife, present at the second incident",
+   "pages": [
+    6
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k6",
+   "kind": "party",
+   "normalised": "Mayank Rathee",
+   "accept": [
+    "ADV. MAYANK RATHEE"
+   ],
+   "about": "Advocate (Rathee Law Chambers), Bar Council of Delhi D/4127/2025",
+   "pages": [
+    1,
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k7",
+   "kind": "party",
+   "normalised": "Ishaan Rathee",
+   "accept": [
+    "ADV. ISHAAN RATHEE"
+   ],
+   "about": "Advocate (Rathee Law Chambers), Bar Council of Delhi D/3368/2022",
+   "pages": [
+    1,
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k8",
+   "kind": "party",
+   "normalised": "Deputy Commissioner of Police, West District",
+   "accept": [
+    "DCP West District"
+   ],
+   "about": "Addressee, Rajouri Garden, Delhi 110027",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k9",
+   "kind": "party",
+   "normalised": "ASI Mahender",
+   "accept": [],
+   "about": "PCR official who took the client to hospital",
+   "pages": [
+    5
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k10",
+   "kind": "party",
+   "normalised": "HC Pradeep",
+   "accept": [],
+   "about": "PCR official who took the client to hospital",
+   "pages": [
+    5
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k11",
+   "kind": "statement",
+   "normalised": "Dispute over the management of Prachin Shiv Mandir, rebuilt by the client in September 2024, and the RWA's affairs",
+   "accept": [
+    "Prachin Shiv Mandir"
+   ],
+   "about": "Background of the dispute",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k12",
+   "kind": "event",
+   "normalised": "2025-03-05",
+   "accept": [],
+   "about": "Complaint Letter No. 1/25: intimidation, death threats, disturbance of religious activities",
+   "pages": [
+    3,
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k13",
+   "kind": "event",
+   "normalised": "2025-03-25",
+   "accept": [],
+   "about": "Complaint Letter No. 2/25: stalking and intimidation, incident near Mehta Jewellers, Mansarovar Garden Main Road",
+   "pages": [
+    3,
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k14",
+   "kind": "event",
+   "normalised": "2025-05-14",
+   "accept": [],
+   "about": "Assault at about 08:00 AM near R.K. Bansal Clinic and in Pappu Samosa Shop; MLC; Complaint Letter No. 3/25 to SHO Kirti Nagar; admitted to hospital",
+   "pages": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    12
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k15",
+   "kind": "statement",
+   "normalised": "Accused intercepted the client on his scooty, rammed it, kicked and punched him on the head and chest, threatened to kill him, tore off his clothes in public, followed him into a shop and tried to gouge his eyes with sharp keys",
+   "accept": [
+    "attempted to strike/gouge the eyes"
+   ],
+   "about": "Acts relied on for attempt to murder",
+   "pages": [
+    3,
+    4
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k16",
+   "kind": "statement",
+   "normalised": "Threat: 'Aaj tujhe hum jaan se marenge, kuch bhi ho jaye tu zinda nahi rahega'",
+   "accept": [
+    "Aaj tujhe hum jaan se marenge"
+   ],
+   "about": "Words used during the assault",
+   "pages": [
+    3
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k17",
+   "kind": "number",
+   "normalised": "27416",
+   "accept": [
+    "MLC No. 27416"
+   ],
+   "about": "MLC at Lok Seva Government Hospital, Moti Nagar, dated 14.05.2025",
+   "pages": [
+    5,
+    8,
+    9,
+    12
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k18",
+   "kind": "statement",
+   "normalised": "Admitted to Shubhlaxmi Nursing Home Pvt. Ltd., Moti Nagar, IPD No. 41207, from 14.05.2025 to 15.05.2025",
+   "accept": [
+    "IPD No. 41207"
+   ],
+   "about": "Hospitalisation after the assault",
+   "pages": [
+    5,
+    9,
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k19",
+   "kind": "event",
+   "normalised": "2025-05-15",
+   "accept": [],
+   "about": "Discharge from the nursing home",
+   "pages": [
+    5,
+    12
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k20",
+   "kind": "event",
+   "normalised": "2025-05-18",
+   "accept": [],
+   "about": "Two pen drives of video and photographs handed to police with Complaint Letter No. 4/25",
+   "pages": [
+    6,
+    8,
+    9,
+    12
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k21",
+   "kind": "event",
+   "normalised": "2025-05-29",
+   "accept": [],
+   "about": "Further complaint (intimidation, damage to the car window, threats)",
+   "pages": [
+    6,
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k22",
+   "kind": "event",
+   "normalised": "2025-06-26",
+   "accept": [],
+   "about": "Further complaint (intimidation, threats)",
+   "pages": [
+    6,
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k23",
+   "kind": "event",
+   "normalised": "2025-07-14",
+   "accept": [],
+   "about": "Second assault at about 07:30 PM outside Prachin Shiv Mandir; wristwatch taken; MLR at Lok Seva Government Hospital",
+   "pages": [
+    6,
+    7,
+    12
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k24",
+   "kind": "number",
+   "normalised": "M22004712505318",
+   "accept": [
+    "MLR No. M22004712505318"
+   ],
+   "about": "MLR for the second incident",
+   "pages": [
+    7,
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k25",
+   "kind": "event",
+   "normalised": "2025-07-15",
+   "accept": [],
+   "about": "FIR No. 0291/2025 registered at Police Station Kirti Nagar for the second incident only",
+   "pages": [
+    7,
+    10,
+    12
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k26",
+   "kind": "number",
+   "normalised": "0291/2025",
+   "accept": [
+    "FIR No. 0291/2025"
+   ],
+   "about": "FIR for the 14.07.2025 incident, PS Kirti Nagar",
+   "pages": [
+    7,
+    10,
+    12
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k27",
+   "kind": "amount",
+   "normalised": "85000",
+   "accept": [],
+   "about": "Value of the wristwatch forcibly removed in the second incident",
+   "pages": [
+    7
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k28",
+   "kind": "statement",
+   "normalised": "No separate FIR has been registered for the 14.05.2025 assault despite complaints, MLC, hospital records and electronic evidence",
+   "accept": [
+    "no separate FIR"
+   ],
+   "about": "Grievance",
+   "pages": [
+    6,
+    8
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k29",
+   "kind": "statement",
+   "normalised": "Requests: register a separate FIR for the 14.05.2025 assault under s.109 BNS; do not reject s.109 because injuries were not grievous; collect MLC, hospital records and pen drives; preserve CCTV from the clinic and shop; examine PCR records and witnesses; inquire into non-registration; protect the client, wife and witnesses; written action-taken order",
+   "accept": [
+    "separate FIR concerning the murderous assault"
+   ],
+   "about": "Reliefs A to O",
+   "pages": [
+    9,
+    10
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k30",
+   "kind": "law",
+   "normalised": "Bharatiya Nyaya Sanhita 2023 109",
+   "accept": [
+    "Section 109 BNS"
+   ],
+   "about": "Attempt to murder",
+   "pages": [
+    1,
+    4,
+    6,
+    9
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k31",
+   "kind": "law",
+   "normalised": "Bharatiya Nagarik Suraksha Sanhita 2023 173",
+   "accept": [
+    "Section 173 of the Bharatiya Nagarik Suraksha Sanhita, 2023"
+   ],
+   "about": "Duty to register information of cognizable offences",
+   "pages": [
+    7
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k32",
+   "kind": "law",
+   "normalised": "Bharatiya Nagarik Suraksha Sanhita 2023 175(3)",
+   "accept": [
+    "Section 175(3) read with Section 173(4) BNSS"
+   ],
+   "about": "Remedy before the Magistrate reserved",
+   "pages": [
+    11
+   ],
+   "importance": "important"
+  }
+ ],
+ "tables": [],
+ "conflicts": [],
+ "not_facts": [
+  {
+   "value": "+91-9876543827",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "+91-9876540469",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "+91-9876541372",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "mayankrathee2706@ratheelaw.in",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "ishaanrathee4351@ratheelaw.in",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "110001",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Chamber No. 418",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "Advocate's representation to a Deputy Commissioner of Police asking for a separate FIR under s.109 BNS for an assault on 14.05.2025, where a later assault (14.07.2025) got its own FIR but the first did not. The date of the representation is left blank. The client's surname is spelt Khatri, his wife's Khattri. The annexure list goes from P-10 to P-12 (no P-11). Copies are marked to the Commissioner of Police, the Joint CP Western Range, the Additional CP West District and the Vigilance Branch."
+}

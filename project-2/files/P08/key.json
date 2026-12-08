@@ -1,0 +1,1543 @@
+{
+ "file_id": "P08",
+ "file_kind": "pleading",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "Bollineni Kanakamma",
+   "accept": [
+    "Bollineni Kanakamama",
+    "Kanakamma"
+   ],
+   "about": "Petitioner in the transfer OP; plaintiff in OS 41/2024; defendant 3 in OS 6/2020; elder sister of the testator; aged 84; of Alagadapa, Miryalaguda Mandal, Nalgonda, Telangana",
+   "pages": [
+    1,
+    2,
+    5,
+    16
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "Kuncha Padmavathi",
+   "accept": [
+    "Kuncha Padmavathai",
+    "Padmavathi"
+   ],
+   "about": "Respondent 1; defendant 1 in both suits; testator's daughter-in-law, widow of his son Nageswara Rao; aged 49; of Jampani, Vemuru Mandal",
+   "pages": [
+    1,
+    2,
+    5,
+    16
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "Dasari Prabhakar",
+   "accept": [],
+   "about": "Respondent 2 (notice addressee); plaintiff in OS 6/2020 claiming under the will of 18.04.2019; defendant 2 in OS 41/2024; son of Ramaswamy; of Gajullanka, Kolluru Mandal",
+   "pages": [
+    1,
+    2,
+    5,
+    17
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "Kuncha Seshagiri",
+   "accept": [
+    "Kunccha Seshagiri"
+   ],
+   "about": "Respondent 3; defendant 2 in OS 6/2020; son of Peda Pullalah; aged 84; a brother of the petitioner",
+   "pages": [
+    2,
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "Kuncha Venkata Subbaiah",
+   "accept": [
+    "Venkata Subbaiah"
+   ],
+   "about": "Deceased testator; owner of the schedule properties; younger brother of Kanakamma",
+   "pages": [
+    6,
+    9,
+    17
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k6",
+   "kind": "party",
+   "normalised": "Kuncha Seethamma",
+   "accept": [
+    "Seethamma"
+   ],
+   "about": "Testator's wife; settlement deed in her favour; died intestate",
+   "pages": [
+    17,
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k7",
+   "kind": "party",
+   "normalised": "Kuncha Nageswara Rao",
+   "accept": [
+    "Nageswara Rao"
+   ],
+   "about": "Testator's only son, husband of defendant 1; died intestate",
+   "pages": [
+    17,
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k8",
+   "kind": "party",
+   "normalised": "Bollineni Kotaiah",
+   "accept": [
+    "Bollinnei Kotaiah"
+   ],
+   "about": "Son of Kanakamma who looked after the testator",
+   "pages": [
+    18
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k9",
+   "kind": "party",
+   "normalised": "Bollineni Siva Prasad",
+   "accept": [],
+   "about": "Son of Kanakamma who looked after the testator",
+   "pages": [
+    18
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k10",
+   "kind": "party",
+   "normalised": "Tummala Prasada Rao",
+   "accept": [],
+   "about": "Scribe of the will of 01.08.2019 (son of Pitchaiah)",
+   "pages": [
+    19
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k11",
+   "kind": "party",
+   "normalised": "K. Anjaiah",
+   "accept": [],
+   "about": "Attesting witness to the will of 01.08.2019",
+   "pages": [
+    19
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k12",
+   "kind": "party",
+   "normalised": "Gorantla Venkanna",
+   "accept": [],
+   "about": "Attesting witness to the will of 01.08.2019; attendant engaged for the testator",
+   "pages": [
+    19
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k13",
+   "kind": "party",
+   "normalised": "Gorantla Mariamma",
+   "accept": [],
+   "about": "Cook employed by the testator",
+   "pages": [
+    19
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k14",
+   "kind": "party",
+   "normalised": "Kuncha Sambasiva Rao",
+   "accept": [
+    "Sambasiva Rao"
+   ],
+   "about": "Testator's brother who performed the last rites",
+   "pages": [
+    19
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k15",
+   "kind": "party",
+   "normalised": "K. Rajasekhar",
+   "accept": [
+    "M.Lavanya"
+   ],
+   "about": "Advocates for the petitioner in the transfer OP (with M. Lavanya)",
+   "pages": [
+    2
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k16",
+   "kind": "party",
+   "normalised": "Tumu Nagaraju",
+   "accept": [
+    "T.Nagaraju"
+   ],
+   "about": "Advocate for Dasari Prabhakar",
+   "pages": [
+    5,
+    33
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k17",
+   "kind": "party",
+   "normalised": "Bandaru Sivaji",
+   "accept": [],
+   "about": "Advocate for Kanakamma in OS 41/2024",
+   "pages": [
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k18",
+   "kind": "event",
+   "normalised": "2025-01-21",
+   "accept": [],
+   "about": "Transfer OP received and filed",
+   "pages": [
+    2
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k19",
+   "kind": "event",
+   "normalised": "2025-02-11",
+   "accept": [],
+   "about": "Show-cause notice issued to Dasari Prabhakar",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k20",
+   "kind": "event",
+   "normalised": "2025-03-06",
+   "accept": [],
+   "about": "Date to appear and show cause in the transfer OP",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k21",
+   "kind": "event",
+   "normalised": "2025-02-25",
+   "accept": [],
+   "about": "Date OS 6/2020 is posted to",
+   "pages": [
+    3
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k22",
+   "kind": "event",
+   "normalised": "2019-04-18",
+   "accept": [],
+   "about": "Will relied on by Dasari Prabhakar (alleged forged by Kanakamma)",
+   "pages": [
+    3,
+    6,
+    9,
+    12,
+    20
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k23",
+   "kind": "event",
+   "normalised": "2019-08-01",
+   "accept": [],
+   "about": "Will relied on by Kanakamma",
+   "pages": [
+    17,
+    19,
+    25,
+    30
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k24",
+   "kind": "event",
+   "normalised": "2019-09-29",
+   "accept": [],
+   "about": "Death of the testator at his house",
+   "pages": [
+    9,
+    12,
+    15,
+    19
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k25",
+   "kind": "event",
+   "normalised": "2019-12-28",
+   "accept": [],
+   "about": "Defendants came to item 2 and tried to dispossess Dasari Prabhakar",
+   "pages": [
+    9,
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k26",
+   "kind": "event",
+   "normalised": "2019-12-05",
+   "accept": [],
+   "about": "Valuation certificates issued by SRO Kolluru (OS 6/2020)",
+   "pages": [
+    12
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k27",
+   "kind": "event",
+   "normalised": "2020-01-08",
+   "accept": [],
+   "about": "Plaint in OS 6/2020 signed and verified at Tenali",
+   "pages": [
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k28",
+   "kind": "event",
+   "normalised": "2020-01-17",
+   "accept": [],
+   "about": "Valuation accepted and registration ordered in OS 6/2020",
+   "pages": [
+    15
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k29",
+   "kind": "event",
+   "normalised": "2020-03-06",
+   "accept": [],
+   "about": "Summons ordered to defendants for issues in OS 6/2020",
+   "pages": [
+    15
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k30",
+   "kind": "event",
+   "normalised": "2002-09-24",
+   "accept": [],
+   "about": "Death of the testator's son Nageswara Rao, intestate",
+   "pages": [
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k31",
+   "kind": "event",
+   "normalised": "2013-11-08",
+   "accept": [],
+   "about": "Registered partition deed between the testator and defendant 1 (Doc 2871/2013)",
+   "pages": [
+    18,
+    21
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k32",
+   "kind": "event",
+   "normalised": "2012-11-08",
+   "accept": [],
+   "about": "Partition deed date as given in the list of documents",
+   "pages": [
+    26
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k33",
+   "kind": "event",
+   "normalised": "2013-11-08",
+   "accept": [],
+   "about": "Settlement deed by the testator in favour of his wife (Doc 2873/2013)",
+   "pages": [
+    18,
+    26
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k34",
+   "kind": "event",
+   "normalised": "2014-01-24",
+   "accept": [],
+   "about": "Registered rectification deed between the testator and defendant 1",
+   "pages": [
+    26
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k35",
+   "kind": "event",
+   "normalised": "2015-03-12",
+   "accept": [],
+   "about": "Death of the testator's wife Seethamma, intestate",
+   "pages": [
+    18,
+    22,
+    31
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k36",
+   "kind": "event",
+   "normalised": "2019-09-05",
+   "accept": [],
+   "about": "Testator fell and became bedridden",
+   "pages": [
+    19
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k37",
+   "kind": "event",
+   "normalised": "2021-03-23",
+   "accept": [],
+   "about": "Endorsement issued by the Tahsildar, Kolluru",
+   "pages": [
+    26
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k38",
+   "kind": "event",
+   "normalised": "2024-06-24",
+   "accept": [],
+   "about": "Plaint in OS 41/2024 filed; court fee challan paid; suit registered",
+   "pages": [
+    25,
+    29,
+    30,
+    32
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k39",
+   "kind": "event",
+   "normalised": "2024-10-11",
+   "accept": [],
+   "about": "First hearing in OS 41/2024: service of D1 awaited; vakalat for D2",
+   "pages": [
+    32,
+    33
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k40",
+   "kind": "event",
+   "normalised": "2024-11-11",
+   "accept": [],
+   "about": "OS 41/2024: D1 set ex parte; written statement of D2 filed; referred for settlement under s.89 CPC",
+   "pages": [
+    33
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k41",
+   "kind": "event",
+   "normalised": "2024-12-29",
+   "accept": [],
+   "about": "OS 41/2024 posted for settlement",
+   "pages": [
+    33
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k42",
+   "kind": "event",
+   "normalised": "2025-02-02",
+   "accept": [],
+   "about": "OS 41/2024 posted again for settlement",
+   "pages": [
+    33
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k43",
+   "kind": "amount",
+   "normalised": "10",
+   "accept": [],
+   "about": "Court fee on the transfer petition",
+   "pages": [
+    3
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k44",
+   "kind": "amount",
+   "normalised": "3106189",
+   "accept": [],
+   "about": "Value of OS 6/2020 for court fee and jurisdiction",
+   "pages": [
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k45",
+   "kind": "amount",
+   "normalised": "3080989",
+   "accept": [],
+   "about": "OS 6/2020: value of the declaration (half share of items 1-6)",
+   "pages": [
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k46",
+   "kind": "amount",
+   "normalised": "25200",
+   "accept": [],
+   "about": "OS 6/2020: value of the injunction relief",
+   "pages": [
+    15
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k47",
+   "kind": "amount",
+   "normalised": "32912",
+   "accept": [],
+   "about": "Court fee paid in OS 6/2020",
+   "pages": [
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k48",
+   "kind": "amount",
+   "normalised": "3456000",
+   "accept": [],
+   "about": "OS 6/2020: rate per acre for items 1 and 2",
+   "pages": [
+    10
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k49",
+   "kind": "amount",
+   "normalised": "554400",
+   "accept": [],
+   "about": "OS 6/2020: rate per acre for item 3",
+   "pages": [
+    10
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k50",
+   "kind": "amount",
+   "normalised": "4294813",
+   "accept": [],
+   "about": "Value of OS 41/2024 (half market value of all items)",
+   "pages": [
+    24,
+    25,
+    31
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k51",
+   "kind": "amount",
+   "normalised": "8589626",
+   "accept": [],
+   "about": "OS 41/2024: total market value of the schedule (printed 85.89.626)",
+   "pages": [
+    31
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k52",
+   "kind": "amount",
+   "normalised": "45054",
+   "accept": [],
+   "about": "Court fee paid in OS 41/2024 under s.24(b)",
+   "pages": [
+    24,
+    31
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k53",
+   "kind": "amount",
+   "normalised": "609000",
+   "accept": [],
+   "about": "OS 41/2024: rate per acre for item 1",
+   "pages": [
+    23
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k54",
+   "kind": "amount",
+   "normalised": "659400",
+   "accept": [],
+   "about": "OS 41/2024: rate per acre for item 2",
+   "pages": [
+    23
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k55",
+   "kind": "amount",
+   "normalised": "1524600",
+   "accept": [],
+   "about": "OS 41/2024: value of the building on item 4",
+   "pages": [
+    24
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k56",
+   "kind": "amount",
+   "normalised": "311984",
+   "accept": [],
+   "about": "OS 41/2024: value of the asbestos shed on item 4",
+   "pages": [
+    24
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k57",
+   "kind": "number",
+   "normalised": "TROP 9/2025",
+   "accept": [
+    "T.R.O.P 9/2025"
+   ],
+   "about": "This transfer petition",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k58",
+   "kind": "number",
+   "normalised": "CNR APGN00-000412-2025",
+   "accept": [
+    "APGN00-000412-2025"
+   ],
+   "about": "CNR of the transfer petition",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k59",
+   "kind": "number",
+   "normalised": "OS 6/2020",
+   "accept": [],
+   "about": "Suit of Dasari Prabhakar before the Senior Civil Judge, Tenali",
+   "pages": [
+    2,
+    3,
+    15,
+    20
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k60",
+   "kind": "number",
+   "normalised": "OS 41/2024",
+   "accept": [],
+   "about": "Suit of Kanakamma before the XI Additional District Judge, Tenali",
+   "pages": [
+    2,
+    3,
+    16,
+    27,
+    30,
+    32
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k61",
+   "kind": "number",
+   "normalised": "SR 187/24",
+   "accept": [],
+   "about": "Filing (SR) number of OS 41/2024",
+   "pages": [
+    30
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k62",
+   "kind": "number",
+   "normalised": "GL 2675",
+   "accept": [
+    "GL.No.2675"
+   ],
+   "about": "Court fee GL number in OS 41/2024",
+   "pages": [
+    30
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k63",
+   "kind": "number",
+   "normalised": "DOCUMENT 2871/2013",
+   "accept": [],
+   "about": "Registered partition deed, SRO Kolluru",
+   "pages": [
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k64",
+   "kind": "number",
+   "normalised": "DOCUMENT 2873/2013",
+   "accept": [],
+   "about": "Registered settlement deed in favour of Seethamma, SRO Kolluru",
+   "pages": [
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k65",
+   "kind": "number",
+   "normalised": "RS 217/3",
+   "accept": [
+    "R.S. 217/3"
+   ],
+   "about": "Item 1 (OS 6) / item 3 (OS 41): Ac 0.35",
+   "pages": [
+    6,
+    13,
+    17,
+    28
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k66",
+   "kind": "number",
+   "normalised": "RS 218/5",
+   "accept": [
+    "R.S. 218/5"
+   ],
+   "about": "Item 2 (OS 6) / item 4 (OS 41): Ac 0.27 with building",
+   "pages": [
+    6,
+    13,
+    17,
+    28
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k67",
+   "kind": "number",
+   "normalised": "RS 221/2",
+   "accept": [
+    "R.S. 221/2"
+   ],
+   "about": "Item 3 (OS 6) / part of item 1 (OS 41): Ac 1.58",
+   "pages": [
+    6,
+    13,
+    17,
+    27
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k68",
+   "kind": "number",
+   "normalised": "RS 224/1",
+   "accept": [
+    "R.S. 224/1"
+   ],
+   "about": "Item 4 (OS 6) / part of item 1 (OS 41): Ac 2.09",
+   "pages": [
+    6,
+    14,
+    17,
+    27
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k69",
+   "kind": "number",
+   "normalised": "RS 93/4",
+   "accept": [
+    "R.S. 93/4"
+   ],
+   "about": "Item 5 (OS 6) / part of item 1 (OS 41): Ac 1.85",
+   "pages": [
+    6,
+    14,
+    17,
+    27
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k70",
+   "kind": "number",
+   "normalised": "RS 97/2",
+   "accept": [
+    "R.S. 97/2"
+   ],
+   "about": "Item 6 (OS 6) / item 2 (OS 41): Ac 1.73",
+   "pages": [
+    6,
+    14,
+    17,
+    28
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k71",
+   "kind": "number",
+   "normalised": "RS 112/1",
+   "accept": [],
+   "about": "Defendant 1's partition share at Pedapudi (Ac 1.12)",
+   "pages": [
+    18
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k72",
+   "kind": "number",
+   "normalised": "RS 112/3",
+   "accept": [],
+   "about": "Pedapudi land shared in the partition (Ac 3.87 to D1; Ac 2.18 to the testator)",
+   "pages": [
+    18
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k73",
+   "kind": "number",
+   "normalised": "RS 386/1",
+   "accept": [],
+   "about": "Testator's wet land at Gajullanka (Ac 2.31)",
+   "pages": [
+    18
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k74",
+   "kind": "number",
+   "normalised": "D.NO 4-16",
+   "accept": [
+    "4-16"
+   ],
+   "about": "Door number of the building on item 4 (OS 41)",
+   "pages": [
+    28
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k75",
+   "kind": "number",
+   "normalised": "AADHAAR 7312 4086 5917",
+   "accept": [
+    "7312 4086 5917"
+   ],
+   "about": "Kanakamma's Aadhaar",
+   "pages": [
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k76",
+   "kind": "number",
+   "normalised": "AADHAAR 5964 1027 8436",
+   "accept": [
+    "5964 1027 8436"
+   ],
+   "about": "Padmavathi's Aadhaar",
+   "pages": [
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k77",
+   "kind": "number",
+   "normalised": "ACCOUNT 36184027519",
+   "accept": [],
+   "about": "SBI account into which the OS 41 court fee was deposited",
+   "pages": [
+    32
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k78",
+   "kind": "law",
+   "normalised": "CPC 24",
+   "accept": [],
+   "about": "Transfer petition",
+   "pages": [
+    2
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k79",
+   "kind": "law",
+   "normalised": "CPC 26",
+   "accept": [],
+   "about": "Plaints in both suits",
+   "pages": [
+    5,
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k80",
+   "kind": "law",
+   "normalised": "CPC O7 R1",
+   "accept": [],
+   "about": "Plaints in both suits",
+   "pages": [
+    5,
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k81",
+   "kind": "law",
+   "normalised": "CPC 89",
+   "accept": [],
+   "about": "OS 41/2024 referred for settlement",
+   "pages": [
+    33
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k82",
+   "kind": "law",
+   "normalised": "A.P. Court Fees and Suits Valuation Act 1956 Sch II Art II(2)(ii)",
+   "accept": [],
+   "about": "Court fee on the transfer petition",
+   "pages": [
+    3
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k83",
+   "kind": "law",
+   "normalised": "A.P. Court Fees and Suits Valuation Act 1956 50(1)",
+   "accept": [],
+   "about": "Valuation (OS 41 and OS 6 docket)",
+   "pages": [
+    15,
+    25
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k84",
+   "kind": "law",
+   "normalised": "A.P. Court Fees and Suits Valuation Act 1956 50(2)",
+   "accept": [],
+   "about": "Valuation as stated in the OS 6 plaint",
+   "pages": [
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k85",
+   "kind": "law",
+   "normalised": "A.P. Court Fees and Suits Valuation Act 1956 24(b)",
+   "accept": [],
+   "about": "Court fee for declaration with consequential injunction",
+   "pages": [
+    15,
+    24,
+    31
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k86",
+   "kind": "court_case",
+   "normalised": "Principal District Judge, Guntur",
+   "accept": [
+    "Principal District Court Guntur"
+   ],
+   "about": "Court of the transfer petition",
+   "pages": [
+    1,
+    2
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k87",
+   "kind": "court_case",
+   "normalised": "Senior Civil Judge, Tenali",
+   "accept": [
+    "Senior Civil Judge Court at Tenali"
+   ],
+   "about": "Court where OS 6/2020 is pending",
+   "pages": [
+    2,
+    5,
+    15
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k88",
+   "kind": "court_case",
+   "normalised": "XI Additional District Judge, Tenali",
+   "accept": [
+    "XI Additional District Judge Court at Tenali"
+   ],
+   "about": "Court where OS 41/2024 is pending",
+   "pages": [
+    2,
+    16,
+    32
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k89",
+   "kind": "court_case",
+   "normalised": "Transfer sought: withdraw OS 6/2020 from the Senior Civil Judge, Tenali and transfer it to the XI Additional District Judge, Tenali to be tried with OS 41/2024",
+   "accept": [
+    "withdraw OS 6/2020 transfer try along with OS 41/2024"
+   ],
+   "about": "Relief in the transfer OP",
+   "pages": [
+    2,
+    3
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k90",
+   "kind": "court_case",
+   "normalised": "OS 6/2020: suit for declaration of title and permanent injunctions (interference and alienation) by Dasari Prabhakar",
+   "accept": [
+    "declaration permanent injunction Dasari Prabhakar"
+   ],
+   "about": "Nature of the first suit",
+   "pages": [
+    8,
+    11,
+    15
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k91",
+   "kind": "court_case",
+   "normalised": "OS 41/2024: suit by Kanakamma for declaration under the will of 01.08.2019 and consequential permanent injunction",
+   "accept": [
+    "declaration will 01.08.2019 permanent injunction"
+   ],
+   "about": "Nature of the second suit",
+   "pages": [
+    25,
+    30
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k92",
+   "kind": "court_case",
+   "normalised": "Dr. K. Sujatha, Principal District Judge",
+   "accept": [
+    "Dr. K. Sujatha"
+   ],
+   "about": "Judge of the transfer court",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k93",
+   "kind": "property",
+   "normalised": "Six items at Chilumuru village, Kolluru mandal: Ac 0.35 (RS 217/3), Ac 0.27 (RS 218/5), Ac 1.58 (RS 221/2), Ac 2.09 (RS 224/1), Ac 1.85 (RS 93/4), Ac 1.73 (RS 97/2)",
+   "accept": [
+    "Chilumuru Village Kolluru Mandal schedule properties"
+   ],
+   "about": "Schedule of OS 6/2020",
+   "pages": [
+    6,
+    13,
+    14
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k94",
+   "kind": "property",
+   "normalised": "Item 1: Ac 5.52 single plot (RS 93/4, 221/2, 224/1) with two borewells and two electric connections",
+   "accept": [
+    "Ac.5.52 cents single plot"
+   ],
+   "about": "OS 41/2024 schedule item 1",
+   "pages": [
+    27
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k95",
+   "kind": "property",
+   "normalised": "Item 4: Ac 0.27 = 1306.8 sq yds in RS 218/5 with a building (1386 sft) and asbestos shed (503.2 sft), D.No. 4-16",
+   "accept": [
+    "1306.8 Sq. yards building asbestos sheet shed"
+   ],
+   "about": "OS 41/2024 schedule item 4",
+   "pages": [
+    24,
+    28
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k96",
+   "kind": "property",
+   "normalised": "Item 3: Ac 0.35 = 1694 sq yds in RS 217/3",
+   "accept": [
+    "1694 Sq. yards"
+   ],
+   "about": "OS 41/2024 schedule item 3",
+   "pages": [
+    23,
+    28
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k97",
+   "kind": "property",
+   "normalised": "Ac 0.35 converted to 1693.6 square yards",
+   "accept": [
+    "1693.6 square yards"
+   ],
+   "about": "Figure in the OS 41 plaint body",
+   "pages": [
+    17
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k98",
+   "kind": "property",
+   "normalised": "Defendant 1 got Ac 4.99 at Pedapudi village in the partition",
+   "accept": [
+    "Ac.4.99 cents"
+   ],
+   "about": "Defendant 1's share",
+   "pages": [
+    18,
+    19
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k99",
+   "kind": "statement",
+   "normalised": "Both suits concern the same parties and the same schedule properties; transfer avoids multiplicity",
+   "accept": [
+    "parties and the schedule properties are one and the same"
+   ],
+   "about": "Ground for transfer",
+   "pages": [
+    3
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k100",
+   "kind": "statement",
+   "normalised": "Dasari Prabhakar says he looked after the testator, who treated him as a son and willed him the properties",
+   "accept": [
+    "treated the Plaintiff as his son"
+   ],
+   "about": "Case in OS 6/2020",
+   "pages": [
+    6,
+    9
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k101",
+   "kind": "statement",
+   "normalised": "Kanakamma says the will of 18.04.2019 is forged; Dasari Prabhakar is a stranger, an RMP who only gave medicines, and never looked after the testator",
+   "accept": [
+    "alleged will deed is forged stranger"
+   ],
+   "about": "Defence to OS 6 / case in OS 41",
+   "pages": [
+    20
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k102",
+   "kind": "statement",
+   "normalised": "Kanakamma and her two sons looked after the testator after his wife's death",
+   "accept": [
+    "plaintiff and her two sons looked after"
+   ],
+   "about": "Case in OS 41/2024",
+   "pages": [
+    18,
+    19
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k103",
+   "kind": "statement",
+   "normalised": "Defendant 1 lives at her father's house at Jampani with no connection with her father-in-law",
+   "accept": [
+    "without any connection with her father-in-law"
+   ],
+   "about": "Case in OS 41/2024",
+   "pages": [
+    19
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k104",
+   "kind": "statement",
+   "normalised": "Defendant 1 got her name mutated in the revenue records and threatens to sell",
+   "accept": [
+    "mutated her name in the revenue records"
+   ],
+   "about": "Cause of the second suit",
+   "pages": [
+    21,
+    30
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k105",
+   "kind": "statement",
+   "normalised": "Kanakamma's children raise crops on items 1 and 2 and her second son pays the electricity charges",
+   "accept": [
+    "raising crops in items 1 and 2"
+   ],
+   "about": "Possession claimed",
+   "pages": [
+    20
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k106",
+   "kind": "statement",
+   "normalised": "Dasari Prabhakar says local police refused his complaint as civil in nature",
+   "accept": [
+    "matter is of civil nature"
+   ],
+   "about": "OS 6 plaint",
+   "pages": [
+    8
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k107",
+   "kind": "statement",
+   "normalised": "Original will of 01.08.2019 is filed in OS 6/2020 and will be produced at trial",
+   "accept": [
+    "Original will deed will be filed at the time of trial"
+   ],
+   "about": "List of documents, OS 41",
+   "pages": [
+    26
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k108",
+   "kind": "statement",
+   "normalised": "OS 6/2020 plaint describes Kanakamma as wife of Nageswara Rao, aged 88",
+   "accept": [
+    "Kanakamma, w/o.Nageswara Rao"
+   ],
+   "about": "Inconsistent description",
+   "pages": [
+    5
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k109",
+   "kind": "statement",
+   "normalised": "Kanakamma is the widow of Hanumantha Rao, aged 84",
+   "accept": [
+    "W/o late Hanumantha Rao"
+   ],
+   "about": "Petitioner's description",
+   "pages": [
+    2,
+    16
+   ],
+   "importance": "minor"
+  }
+ ],
+ "tables": [
+  {
+   "what": "OS 41/2024 valuation (market value and half value per item)",
+   "pages": [
+    23,
+    24,
+    31
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Item No.1",
+      "3361680",
+      "1680840"
+     ]
+    },
+    {
+     "cells": [
+      "Item No.2",
+      "1140762",
+      "570381"
+     ]
+    },
+    {
+     "cells": [
+      "Item No.3",
+      "1270500",
+      "635250"
+     ]
+    },
+    {
+     "cells": [
+      "Item No.4",
+      "2816684",
+      "1408342"
+     ]
+    },
+    {
+     "cells": [
+      "Total",
+      "8589626",
+      "4294813"
+     ]
+    }
+   ]
+  },
+  {
+   "what": "OS 6/2020 valuation of items 1-3 (market value and half)",
+   "pages": [
+    10
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Item No.1",
+      "1209600",
+      "604800"
+     ]
+    },
+    {
+     "cells": [
+      "Item No.2",
+      "933120",
+      "466560"
+     ]
+    },
+    {
+     "cells": [
+      "Item No.3",
+      "875952",
+      "437976"
+     ]
+    }
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "facts": [
+    "k31",
+    "k32"
+   ],
+   "why": "Partition deed dated 08.11.2013 in the plaint (pages 18, 21) but 08.11.2012 in the list of documents (page 26)"
+  },
+  {
+   "facts": [
+    "k108",
+    "k109"
+   ],
+   "why": "Kanakamma described as wife of Nageswara Rao aged 88 (OS 6 plaint) but widow of Hanumantha Rao aged 84 elsewhere"
+  },
+  {
+   "facts": [
+    "k83",
+    "k84"
+   ],
+   "why": "OS 6 valuation said to be under s.50(1) on the docket and s.50(2) in the plaint"
+  },
+  {
+   "facts": [
+    "k96",
+    "k97"
+   ],
+   "why": "Item 3 is 1694 sq yds in the schedule and valuation but 1693.6 in the plaint body"
+  }
+ ],
+ "not_facts": [
+  {
+   "value": "9876546581",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "9876540274",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "9876548713",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "9876543092",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "9876549317",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "AP/ 1294/1991",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "AP /1588/2013",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "AP/918/2001",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "041927518",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "27.05.2024",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Appendix H, No. 4",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "k.rajasekhar@rajasekhar-associates.in",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "AP civil bundle: a transfer petition under s.24 CPC with the notice, and certified copies of two rival plaints (each side claims under a different will of the same testator) with their dockets. The two wills are the dispute, not a contradiction. Ages differ between documents (Kanakamma 84/88, Dasari Prabhakar 42/47, Padmavathi 45/49). A stray '27.05.2024' is printed inside a sentence on page 31. Some docket dates fall on Sundays. Item 4's building and shed are valued at a per-square-yard rate applied to square feet, as printed."
+}
