@@ -1,0 +1,1128 @@
+{
+ "file_id": "P21",
+ "file_kind": "pleading",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "Mitali Kundu Nandi",
+   "accept": [
+    "MITALI KUNDU NANDI",
+    "MITALI NANDI",
+    "Mitali Kundu"
+   ],
+   "about": "Petitioner; candidate for Sangha Co-ordinator, Bhalukdanga Gram Panchayat, Chhatna Block; about 37, homemaker; Mitali Nandi on her school and university papers",
+   "pages": [
+    1,
+    2,
+    11,
+    32,
+    39
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "Anupam Kundu",
+   "accept": [
+    "ANUPAM KUNDU"
+   ],
+   "about": "Petitioner's husband; guardian on her admit card",
+   "pages": [
+    11,
+    32,
+    39
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "Shyamakanto Nandi",
+   "accept": [
+    "SHYAMAKANTA NANDI",
+    "SHYAMA KUMAR NANDI"
+   ],
+   "about": "Petitioner's father",
+   "pages": [
+    11,
+    32,
+    41,
+    43
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "The State of West Bengal, through the Principal Secretary, Department of Panchayat & Rural Development",
+   "accept": [
+    "State of West Bengal & Ors."
+   ],
+   "about": "Respondent No. 1",
+   "pages": [
+    11
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "The West Bengal State Rural Livelihood Mission (WBSRLM), through its Chief Executive Officer",
+   "accept": [
+    "WBSRLM"
+   ],
+   "about": "Respondent No. 2; the Anandadhara Project runs under it",
+   "pages": [
+    12
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k6",
+   "kind": "party",
+   "normalised": "The District Magistrate, Bankura",
+   "accept": [
+    "District Magistrate, Bankura"
+   ],
+   "about": "Respondent No. 3",
+   "pages": [
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k7",
+   "kind": "party",
+   "normalised": "The Additional District Magistrate (Development), Bankura",
+   "accept": [
+    "Additional District Magistrate (Development)"
+   ],
+   "about": "Respondent No. 4",
+   "pages": [
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k8",
+   "kind": "party",
+   "normalised": "The Sub-Divisional Officer, Bankura Sadar Sub-Division",
+   "accept": [
+    "Sub-Divisional Officer & Chairman, District Level CBO-HR Committee"
+   ],
+   "about": "Respondent No. 5; issued the advertisement and, as Chairman of the District Level CBO-HR Committee, the impugned list",
+   "pages": [
+    12,
+    14,
+    17,
+    45,
+    46
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k9",
+   "kind": "party",
+   "normalised": "The Block Development Officer, Chhatna Block",
+   "accept": [
+    "Block Development Officer, Chhatna Block"
+   ],
+   "about": "Respondent No. 6",
+   "pages": [
+    13
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k10",
+   "kind": "party",
+   "normalised": "District Level CBO-HR Committee, Bankura Sadar Sub-Division",
+   "accept": [
+    "District Level CBO-HR Committee"
+   ],
+   "about": "Approves the final list of selected candidates; issued the petitioner's admit card",
+   "pages": [
+    15,
+    16,
+    39
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k11",
+   "kind": "party",
+   "normalised": "Justice Abhrajit Pakrashi",
+   "accept": [
+    "ABHRAJIT PAKRASHI"
+   ],
+   "about": "Single judge who granted leave and before whom the petition is listed",
+   "pages": [
+    1,
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k12",
+   "kind": "party",
+   "normalised": "Arkaprabha Haldar",
+   "accept": [
+    "ARKAPRABHA HALDAR",
+    "Mr. Arkaprabha Haldar, Advocate"
+   ],
+   "about": "Advocate on record for the petitioner, Bar Association Room No. 07",
+   "pages": [
+    1,
+    2,
+    5,
+    47
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k13",
+   "kind": "party",
+   "normalised": "Debraj Mustafi",
+   "accept": [
+    "Chief Justice"
+   ],
+   "about": "Chief Justice to whom the petition is addressed",
+   "pages": [
+    13
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k14",
+   "kind": "number",
+   "normalised": "5216/2024",
+   "accept": [
+    "W.P.A. No. 5216 of 2024"
+   ],
+   "about": "Registration number of the writ petition (WPA)",
+   "pages": [
+    1,
+    2,
+    5,
+    6,
+    11,
+    47
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k15",
+   "kind": "number",
+   "normalised": "5093/2024",
+   "accept": [
+    "Filing Number 5093/2024"
+   ],
+   "about": "Filing number",
+   "pages": [
+    2
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k16",
+   "kind": "number",
+   "normalised": "WBCHCA-010327-2024",
+   "accept": [],
+   "about": "CNR number",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k17",
+   "kind": "number",
+   "normalised": "214/SC/S",
+   "accept": [
+    "Memo no. 214/SC/S"
+   ],
+   "about": "Memo number of the impugned shortlist notice (Annexure P-4)",
+   "pages": [
+    7,
+    17,
+    45
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k18",
+   "kind": "number",
+   "normalised": "81/S",
+   "accept": [
+    "Notification No. 81/S"
+   ],
+   "about": "SDO's notification the shortlist notice refers to",
+   "pages": [
+    45
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k19",
+   "kind": "number",
+   "normalised": "2163",
+   "accept": [
+    "Memo No. 2163"
+   ],
+   "about": "Memo number on the advertisement's forwarding page",
+   "pages": [
+    38
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k20",
+   "kind": "number",
+   "normalised": "046 /(Bankura Sadar) /SC",
+   "accept": [
+    "Roll No. : 046"
+   ],
+   "about": "Petitioner's roll number for the written test",
+   "pages": [
+    39
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k21",
+   "kind": "event",
+   "normalised": "2023-12-22",
+   "accept": [
+    "22.12.2023",
+    "December 22, 2023"
+   ],
+   "about": "Advertisement by the SDO, Bankura Sadar, inviting applications from Anandadhara SHG members for temporary posts (Annexure P2)",
+   "pages": [
+    3,
+    4,
+    8,
+    14
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k22",
+   "kind": "deadline",
+   "normalised": "2024-01-08",
+   "accept": [
+    "৮ ই জানুয়ারি, ২০২৪"
+   ],
+   "about": "Last date for applications, 5 p.m. (Bengali notice)",
+   "pages": [
+    37
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k23",
+   "kind": "event",
+   "normalised": "2024-01-25",
+   "accept": [
+    "25.01.2024"
+   ],
+   "about": "SDO's Notification No. 81/S cited in the shortlist notice",
+   "pages": [
+    45
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k24",
+   "kind": "event",
+   "normalised": "2024-02-11",
+   "accept": [
+    "11.02.2024",
+    "February 11, 2024",
+    "11th February,2024(Sunday)"
+   ],
+   "about": "Written examination (a Sunday); the petitioner appeared and completed it",
+   "pages": [
+    3,
+    4,
+    8,
+    16,
+    39
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k25",
+   "kind": "event",
+   "normalised": "2024-02-15",
+   "accept": [
+    "15.02.2024"
+   ],
+   "about": "Leave granted by Justice Abhrajit Pakrashi",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k26",
+   "kind": "event",
+   "normalised": "2024-02-23",
+   "accept": [
+    "23.02.2024",
+    "February 23, 2024"
+   ],
+   "about": "Impugned list of candidates qualified for the Computer Test and Interview; the petitioner's name is not in it",
+   "pages": [
+    3,
+    4,
+    8,
+    17,
+    45
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k27",
+   "kind": "event",
+   "normalised": "2024-03-02",
+   "accept": [
+    "02.03.2024",
+    "March 2, 2024"
+   ],
+   "about": "Computer Test date fixed by the shortlist, as pleaded",
+   "pages": [
+    3,
+    4,
+    8,
+    17
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k28",
+   "kind": "event",
+   "normalised": "2024-03-01",
+   "accept": [
+    "1st March, 2024"
+   ],
+   "about": "Date on which the body of the shortlist notice tells candidates to appear for the Computer Test",
+   "pages": [
+    46
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k29",
+   "kind": "event",
+   "normalised": "2024-03-06",
+   "accept": [
+    "06-03-2024"
+   ],
+   "about": "Writ petition filed and registered; objections complied the same day",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k30",
+   "kind": "event",
+   "normalised": "2024-03-14",
+   "accept": [
+    "14th March 2024",
+    "14-03-2024"
+   ],
+   "about": "First hearing date (new motion) before the single bench",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k31",
+   "kind": "event",
+   "normalised": "2023-01-01",
+   "accept": [
+    "01.01.2023"
+   ],
+   "about": "Reference date for the age and turnover conditions in the notice",
+   "pages": [
+    35,
+    36
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k32",
+   "kind": "event",
+   "normalised": "1986-06-13",
+   "accept": [
+    "THIRTEENTH day of JUNE nineteen hundred and EIGHTY SIX"
+   ],
+   "about": "Petitioner's date of birth on her Madhyamik admit card",
+   "pages": [
+    41
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k33",
+   "kind": "event",
+   "normalised": "Madhyamik Pariksha (Secondary Examination) 2003",
+   "accept": [
+    "(SECONDARY EXAMINATION) 2003"
+   ],
+   "about": "Petitioner's secondary examination",
+   "pages": [
+    41,
+    42
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k34",
+   "kind": "event",
+   "normalised": "Higher Secondary Examination 2016",
+   "accept": [
+    "HIGHER SECONDARY EXAMINATION 2016"
+   ],
+   "about": "Year printed on the petitioner's Higher Secondary mark sheet",
+   "pages": [
+    40
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k35",
+   "kind": "event",
+   "normalised": "2009-09-03",
+   "accept": [
+    "03.09.2009"
+   ],
+   "about": "Result of the B.A. General (Part-III) examination 2009, University of Burdwan: passed without division",
+   "pages": [
+    44
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k36",
+   "kind": "event",
+   "normalised": "2021-01-08",
+   "accept": [
+    "January 8, 2021"
+   ],
+   "about": "Issue of the petitioner's DCA statement of marks",
+   "pages": [
+    43
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k37",
+   "kind": "amount",
+   "normalised": "600000",
+   "accept": [
+    "৬ লক্ষ টাকা"
+   ],
+   "about": "Minimum annual turnover (as on 01.01.2023) in the notice's second eligibility list",
+   "pages": [
+    36
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k38",
+   "kind": "statement",
+   "normalised": "One Sangha Co-ordinator vacancy, in Bhalukdanga Gram Panchayat under Chhatna Block",
+   "accept": [
+    "1 vacancy for the post of Sangha Co-ordinator in Bhalukdanga"
+   ],
+   "about": "The vacancy the petitioner applied for",
+   "pages": [
+    4,
+    8,
+    14,
+    33
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k39",
+   "kind": "statement",
+   "normalised": "Marks: General Knowledge 10, Writing Skill 30, Thematic Knowledge 30, Computer Test 20, Interview 10",
+   "accept": [
+    "General Knowledge - 10 Marks"
+   ],
+   "about": "Selection scheme for Sangha Co-ordinator in the advertisement",
+   "pages": [
+    15,
+    37
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k40",
+   "kind": "statement",
+   "normalised": "Eligibility: a woman SHG member of the Anandadhara Project in the same block; age 21 to 40; graduate; computer course certificate of at least six months; 2 years writing SHG ledgers; 3 years in an SHG with at least 2 loans and no default",
+   "accept": [
+    "valid computer course certificate of at least six months"
+   ],
+   "about": "Minimum qualifications as pleaded (para 7)",
+   "pages": [
+    15,
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k41",
+   "kind": "statement",
+   "normalised": "The notice's own list asks for a valid two-month computer certificate (Word / Excel / Powerpoint)",
+   "accept": [
+    "Word / Excel / Powerpoint"
+   ],
+   "about": "Computer qualification in the Bengali notice",
+   "pages": [
+    35
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k42",
+   "kind": "statement",
+   "normalised": "Written test: full marks 70, 70 MCQ questions of 1 mark each, in Bengali, no negative marking; 2:00 PM to 3:45 PM",
+   "accept": [
+    "Full Marks in Written test- 70",
+    "Written Test Duration: 2:00 PM to 3:45 PM"
+   ],
+   "about": "Admit card instructions",
+   "pages": [
+    39
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k43",
+   "kind": "statement",
+   "normalised": "The notice says each MCQ question carries 2 marks, the paper is in English and the exam lasts 1 hour 30 minutes",
+   "accept": [
+    "MCQ Type"
+   ],
+   "about": "Exam pattern in the Bengali notice",
+   "pages": [
+    37
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k44",
+   "kind": "statement",
+   "normalised": "Computer Test at NR Public School, Bankura; reporting 02:00 PM; 02.30 PM to 03.15 PM (45 mins)",
+   "accept": [
+    "NR Public School, Bankura",
+    "02.30 PM to 03.15 PM (45 mins)"
+   ],
+   "about": "Venue and timing in the shortlist notice",
+   "pages": [
+    45
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k45",
+   "kind": "statement",
+   "normalised": "Three candidates shortlisted for the Chhatna vacancy, Rolls 043, 045 and 049; the petitioner is not among them",
+   "accept": [
+    "CHHATNA"
+   ],
+   "about": "Shortlist for the petitioner's block",
+   "pages": [
+    46
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k46",
+   "kind": "statement",
+   "normalised": "Except Saltora, three candidates were shortlisted for each vacancy in a block",
+   "accept": [
+    "except Saltora, 3 candidates"
+   ],
+   "about": "Petitioner's reading of the shortlist (para 16)",
+   "pages": [
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k47",
+   "kind": "statement",
+   "normalised": "The candidate shortlisted from Bhalukdanga Gram Panchayat had earlier been terminated from the same service on grounds of corruption",
+   "accept": [
+    "terminated from the same service on the grounds of corruption"
+   ],
+   "about": "Petitioner's allegation (para 12)",
+   "pages": [
+    17
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k48",
+   "kind": "statement",
+   "normalised": "No marks, cut-off, merit list or evaluation criteria were published; the advertisement gave no cut-off for the written test",
+   "accept": [
+    "without publishing any written test marks, cut-off, merit list, or evaluation criteria"
+   ],
+   "about": "Core grievance",
+   "pages": [
+    3,
+    18,
+    19
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k49",
+   "kind": "statement",
+   "normalised": "Oral representations seeking disclosure of marks and reasons were met with silence",
+   "accept": [
+    "repeated representations made orally"
+   ],
+   "about": "Petitioner's account (para 36)",
+   "pages": [
+    21
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k50",
+   "kind": "statement",
+   "normalised": "Petitioner holds a B.A. (General), Higher Secondary, Madhyamik, and a 12-month Diploma in Computer Application with 434 of 500 (87%)",
+   "accept": [
+    "Diploma in Computer Application (DCA)"
+   ],
+   "about": "Qualification papers in Annexure P-3",
+   "pages": [
+    40,
+    41,
+    42,
+    43,
+    44
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k51",
+   "kind": "statement",
+   "normalised": "Prayers: quash the 23.02.2024 list so far as it excludes the petitioner; disclose all candidates' marks and the evaluation method; produce the records; interim stay of the computer test, interview and appointments for the Bhalukdanga vacancy, or provisional participation; fresh selection; preservation of records; costs",
+   "accept": [
+    "quashing and setting aside the impugned list"
+   ],
+   "about": "Reliefs sought",
+   "pages": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k52",
+   "kind": "statement",
+   "normalised": "Statements in paragraphs 1 to 12 are true to knowledge; 13 to 41 are from records",
+   "accept": [
+    "paragraph no. 1 to 12"
+   ],
+   "about": "Verification in the affidavit",
+   "pages": [
+    32
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k53",
+   "kind": "law",
+   "normalised": "Constitution of India Art. 226",
+   "accept": [
+    "Article 226"
+   ],
+   "about": "Writ jurisdiction invoked",
+   "pages": [
+    11
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k54",
+   "kind": "law",
+   "normalised": "Constitution of India Arts. 14 and 16",
+   "accept": [
+    "Articles 14 and 16"
+   ],
+   "about": "Equality in public employment; main grounds",
+   "pages": [
+    3,
+    17
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k55",
+   "kind": "law",
+   "normalised": "Constitution of India Art. 16(1)",
+   "accept": [
+    "Article 16(1)"
+   ],
+   "about": "Equality of opportunity in public employment",
+   "pages": [
+    20
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k56",
+   "kind": "law",
+   "normalised": "Constitution of India Art. 19(1)(a)",
+   "accept": [
+    "Article 19(1)(a)"
+   ],
+   "about": "Right to information as a facet of free speech",
+   "pages": [
+    21
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k57",
+   "kind": "law",
+   "normalised": "Constitution of India Art. 21",
+   "accept": [
+    "Article 21"
+   ],
+   "about": "Right to livelihood",
+   "pages": [
+    21
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k58",
+   "kind": "law",
+   "normalised": "Constitution of India Art. 12",
+   "accept": [
+    "Article 12"
+   ],
+   "about": "Respondents are State",
+   "pages": [
+    14
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k59",
+   "kind": "law",
+   "normalised": "Calcutta High Court Appellate Side Rules, Rule 26",
+   "accept": [
+    "Rule 26 of the Appellate Side Rules"
+   ],
+   "about": "Notice requirement the petitioner asks to waive",
+   "pages": [
+    26
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k60",
+   "kind": "law",
+   "normalised": "Wednesbury unreasonableness",
+   "accept": [
+    "Wednesbury principle"
+   ],
+   "about": "Ground XVII",
+   "pages": [
+    25
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k61",
+   "kind": "law",
+   "normalised": "P&RD Department order ES612PRD-27348B/41/2019-SRLM, September 2019",
+   "accept": [
+    "Dated September 2019"
+   ],
+   "about": "Order under which the posts are filled, cited in the advertisement",
+   "pages": [
+    33
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k62",
+   "kind": "court_case",
+   "normalised": "High Court at Calcutta, Constitutional Writ Jurisdiction, Appellate Side: W.P.A. No. 5216 of 2024, Mitali Kundu Nandi v. The State of West Bengal & Ors.",
+   "accept": [
+    "IN THE HIGH COURT AT CALCUTTA",
+    "W.P.A. No. 5216 of 2024"
+   ],
+   "about": "The proceeding; Group A (writ), Services, Appointment; Mandamus Section",
+   "pages": [
+    2,
+    5,
+    6,
+    11
+   ],
+   "importance": "critical"
+  }
+ ],
+ "tables": [
+  {
+   "what": "Marks allotted in the advertisement (Annexure P2)",
+   "pages": [
+    37
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Subject",
+      "Sangha Co-ordinator",
+      "CLF Accountant & MIS",
+      "Remarks"
+     ]
+    },
+    {
+     "cells": [
+      "General Knowledge",
+      "10",
+      "10",
+      "Written"
+     ]
+    },
+    {
+     "cells": [
+      "Writing Skill",
+      "30",
+      "20",
+      ""
+     ]
+    },
+    {
+     "cells": [
+      "Thematic Knowledge",
+      "30",
+      "30",
+      ""
+     ]
+    },
+    {
+     "cells": [
+      "Computer Test",
+      "20",
+      "30",
+      "Computer Test"
+     ]
+    },
+    {
+     "cells": [
+      "Interview",
+      "10",
+      "10",
+      "Interview"
+     ]
+    }
+   ]
+  },
+  {
+   "what": "Candidates qualified for the Computer Test from Chhatna Block",
+   "pages": [
+    46
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Roll No",
+      "Name of Candidate",
+      "Name of Guardian"
+     ]
+    },
+    {
+     "cells": [
+      "043",
+      "SAHELI RANI SOREN",
+      "DINANATH SOREN"
+     ]
+    },
+    {
+     "cells": [
+      "045",
+      "PURNIMA DEB ADHIKARI",
+      "NITYA DEB ADHIKARI"
+     ]
+    },
+    {
+     "cells": [
+      "049",
+      "ASHMA KISKU",
+      "SANTU KISKU"
+     ]
+    }
+   ]
+  },
+  {
+   "what": "Petitioner's DCA statement of marks",
+   "pages": [
+    43
+   ],
+   "rows": [
+    {
+     "cells": [
+      "1st Terminal",
+      "100",
+      "87"
+     ]
+    },
+    {
+     "cells": [
+      "2nd Terminal",
+      "100",
+      "85"
+     ]
+    },
+    {
+     "cells": [
+      "3rd Terminal",
+      "100",
+      "86"
+     ]
+    },
+    {
+     "cells": [
+      "DCA Final",
+      "200",
+      "176"
+     ]
+    },
+    {
+     "cells": [
+      "Total",
+      "500",
+      "434"
+     ]
+    }
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "facts": [
+    "k27",
+    "k28"
+   ],
+   "why": "The shortlist notice fixes the Computer Test for 02.03.2024 (printed '2th March, 2024'), but its body tells candidates to appear on 1st March, 2024"
+  },
+  {
+   "facts": [
+    "k42",
+    "k43"
+   ],
+   "why": "The admit card says 70 questions of 1 mark each, in Bengali, 2:00 to 3:45 PM; the notice says 2 marks a question, in English, 1 hour 30 minutes"
+  },
+  {
+   "facts": [
+    "k40",
+    "k41"
+   ],
+   "why": "The petition pleads a computer course of at least six months; the Bengali notice asks for two months"
+  },
+  {
+   "facts": [
+    "k34",
+    "k35"
+   ],
+   "why": "The Higher Secondary mark sheet is for 2016, after the 2009 degree examination"
+  }
+ ],
+ "not_facts": [
+  {
+   "value": "700 106",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "HC-7, Sector-III",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "12538",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "G.63",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "R-5",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "22/12/21",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "14-217",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "14217036-028",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "B/104382",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "BARAKURI 081436",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "2716483",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "C264851",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "BK7/09/R/021638",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "07AP/309/1243",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "KE&CTI/2019/03/137",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "S/3K/BQ 31452 OF 2012-2013",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "06-03-2024 14:16",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "271936",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "A writ petition before the Calcutta High Court, not an order: the advocate's covering letter to the respondents, the High Court case-status print, synopsis, lists of dates, points of law, the petition, the affidavit, and Annexures P2 to P4 (the SDO's notice in Bengali and English, the admit card, the petitioner's certificates and the shortlist). No order has been passed yet. The notice pages print their date as 22/12/21; the notice is of 22.12.2023. The petitioner is Mitali Nandi on her school and university papers, MITALI NANDI KUNDU on the DCA and NITALI NANDI once (scan error); her father is Shyamakanto, SHYAMAKANTA and SHYAMA KUMAR: one person each. The SDO signs the notice as chairperson of both a District Level and a Block Level CBO-HR Committee. WBSRLM's and the Department's Salt Lake office addresses are not facts of this matter; nor is the P&RD Department order of September 2019 that the notice cites, which is the governing rule. The vacancy tables are partly garbled by the scan; the block totals are as printed."
+}

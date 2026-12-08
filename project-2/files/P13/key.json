@@ -1,0 +1,1135 @@
+{
+ "file_id": "P13",
+ "file_kind": "pleading",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "Bhimrao Siddappa Hosmani",
+   "accept": [
+    "Bhimrao Siddappa Hosamani",
+    "भीमराव सिद्धप्पा होसमनी"
+   ],
+   "about": "Appellant / petitioner (husband, 45, R/o Ainapur, Tal. Athani, Dist. Belgaum, Karnataka); respondent in the DV case",
+   "pages": [
+    1,
+    3,
+    6,
+    10
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "Jayashri Bhimrao Hosmani",
+   "accept": [
+    "Jayashri Bhimral Hosamani",
+    "जयश्री भीमराव होसमनी"
+   ],
+   "about": "Respondent no. 1 (wife, 38); applicant no. 1 in the DV case; guardian of respondent no. 3",
+   "pages": [
+    1,
+    3,
+    10,
+    14
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "Priyanka Bhimrao Hosmani",
+   "accept": [
+    "प्रियांका भीमराव होसमनी"
+   ],
+   "about": "Respondent no. 2 (elder daughter, 20, major, studying Diploma in Engineering); applicant no. 2 in the DV case",
+   "pages": [
+    1,
+    10,
+    12,
+    14
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "Sakshi Bhimrao Hosmani",
+   "accept": [
+    "साक्षी भीमराव होसमनी"
+   ],
+   "about": "Respondent no. 3 (minor daughter, 16); applicant no. 3 in the DV case",
+   "pages": [
+    1,
+    10
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "A. V. Mane",
+   "accept": [
+    "Shri. A. V. Mane"
+   ],
+   "about": "Counsel for the petitioner (husband) in Cri.M.A. 209/2023",
+   "pages": [
+    7
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k6",
+   "kind": "party",
+   "normalised": "M. K. Shinde",
+   "accept": [
+    "Shri. M. K. Shinde"
+   ],
+   "about": "Counsel for the respondents (wife and daughters) in Cri.M.A. 209/2023",
+   "pages": [
+    7
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k7",
+   "kind": "number",
+   "normalised": "PWDVA APPEAL 13/2024",
+   "accept": [],
+   "about": "The husband's appeal against the interim maintenance order, Sessions Court Sangli",
+   "pages": [
+    10
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k8",
+   "kind": "number",
+   "normalised": "CRI MA 209/2023",
+   "accept": [
+    "CRIMINAL MISCELLANEOUS APPLICATION 209/2023"
+   ],
+   "about": "Application to condone delay in filing the appeal",
+   "pages": [
+    3,
+    6,
+    7,
+    8,
+    9
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k9",
+   "kind": "number",
+   "normalised": "PWDVA 512/2020",
+   "accept": [],
+   "about": "The wife's DV case before the JMFC (6th Court), Sangli",
+   "pages": [
+    2,
+    6,
+    7,
+    10,
+    11,
+    20
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k10",
+   "kind": "number",
+   "normalised": "CNR MHSN010045872023",
+   "accept": [],
+   "about": "CNR of Cri.M.A. 209/2023",
+   "pages": [
+    6,
+    7,
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k11",
+   "kind": "number",
+   "normalised": "RECEIPT 167218",
+   "accept": [],
+   "about": "Receipt for the costs of Rs 3,500 paid",
+   "pages": [
+    9
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k12",
+   "kind": "event",
+   "normalised": "1998-04-05",
+   "accept": [],
+   "about": "Marriage of the wife and the husband (date admitted in the husband's say)",
+   "pages": [
+    14,
+    20
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k13",
+   "kind": "event",
+   "normalised": "2002-07-14",
+   "accept": [],
+   "about": "Wife went to her father's house after harassment",
+   "pages": [
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k14",
+   "kind": "event",
+   "normalised": "2003-04-01",
+   "accept": [],
+   "about": "Elder daughter Priyanka born; wife's father bore the hospital costs",
+   "pages": [
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k15",
+   "kind": "event",
+   "normalised": "2005",
+   "accept": [],
+   "about": "Husband came to the wife's father's house, apologised and took wife and daughter to Ainapur",
+   "pages": [
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k16",
+   "kind": "event",
+   "normalised": "2008-03-14",
+   "accept": [],
+   "about": "Husband left the pregnant wife and daughter and never came back",
+   "pages": [
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k17",
+   "kind": "event",
+   "normalised": "2008-11-21",
+   "accept": [],
+   "about": "Younger daughter Sakshi born",
+   "pages": [
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k18",
+   "kind": "event",
+   "normalised": "2016-03",
+   "accept": [
+    "2016"
+   ],
+   "about": "Wife and daughters sent to Kagal to live with the husband; found another woman as his wife; driven out within 8 days",
+   "pages": [
+    17
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k19",
+   "kind": "event",
+   "normalised": "2016",
+   "accept": [],
+   "about": "Since this year the wife has lived at her parental home (husband says she deserted him in 2016)",
+   "pages": [
+    17,
+    27
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k20",
+   "kind": "event",
+   "normalised": "2020-11-13",
+   "accept": [],
+   "about": "DV application received (R.R. stamp), JMFC Sangli",
+   "pages": [
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k21",
+   "kind": "event",
+   "normalised": "2023-02-14",
+   "accept": [],
+   "about": "Interim maintenance order in PWDVA 512/2020 by the in-charge JMFC (6th Court), Sangli, in the husband's absence",
+   "pages": [
+    4,
+    6,
+    11
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k22",
+   "kind": "event",
+   "normalised": "2023-02",
+   "accept": [],
+   "about": "Month the trial magistrate was transferred and the court was in charge of another court",
+   "pages": [
+    4,
+    6
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k23",
+   "kind": "event",
+   "normalised": "2020-02-14",
+   "accept": [],
+   "about": "Date the stay application (page 2) gives the impugned order",
+   "pages": [
+    2
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k24",
+   "kind": "event",
+   "normalised": "2028-02-14",
+   "accept": [],
+   "about": "Date the stay application (page 1) gives the impugned order (misprint)",
+   "pages": [
+    1
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k25",
+   "kind": "event",
+   "normalised": "2023-10-14",
+   "accept": [],
+   "about": "Delay-condonation application dated",
+   "pages": [
+    4
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k26",
+   "kind": "event",
+   "normalised": "2023-10",
+   "accept": [],
+   "about": "Stay application dated (day not written)",
+   "pages": [
+    2
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k27",
+   "kind": "event",
+   "normalised": "2023-10-23",
+   "accept": [],
+   "about": "Notice issued to the opponents on the delay application (DJ-2 & ASJ in charge, Sangli)",
+   "pages": [
+    3
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k28",
+   "kind": "event",
+   "normalised": "2023-10-23",
+   "accept": [],
+   "about": "Delay application transferred by the Principal Sessions Judge to District Judge III & ASJ, Sangli",
+   "pages": [
+    5
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k29",
+   "kind": "event",
+   "normalised": "2023-11-11",
+   "accept": [],
+   "about": "Wife acknowledged receiving a copy of the delay application",
+   "pages": [
+    3
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k30",
+   "kind": "event",
+   "normalised": "2024-01-03",
+   "accept": [],
+   "about": "Order condoning the delay subject to costs, Cri.M.A. 209/2023",
+   "pages": [
+    6,
+    9
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k31",
+   "kind": "event",
+   "normalised": "2024-01-17",
+   "accept": [],
+   "about": "Costs paid; receipt stamped",
+   "pages": [
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k32",
+   "kind": "event",
+   "normalised": "2024-02-11",
+   "accept": [],
+   "about": "Appeal memo dated",
+   "pages": [
+    13
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k33",
+   "kind": "amount",
+   "normalised": "18000",
+   "accept": [],
+   "about": "Interim maintenance per month ordered on 14.02.2023 (total for the three)",
+   "pages": [
+    4,
+    6
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k34",
+   "kind": "amount",
+   "normalised": "6000",
+   "accept": [],
+   "about": "Interim maintenance per month to each of applicants 1 to 3, from the date of application",
+   "pages": [
+    11
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k35",
+   "kind": "amount",
+   "normalised": "3500",
+   "accept": [],
+   "about": "Costs imposed for condoning the delay, payable to the respondents",
+   "pages": [
+    9
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k36",
+   "kind": "amount",
+   "normalised": "48000",
+   "accept": [],
+   "about": "Monthly salary the wife says the husband earns as an ITI fitter at Kagal (denied)",
+   "pages": [
+    13,
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k37",
+   "kind": "amount",
+   "normalised": "1200000",
+   "accept": [],
+   "about": "Yearly income the wife says the husband gets from 8 acres of irrigated land",
+   "pages": [
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k38",
+   "kind": "amount",
+   "normalised": "600000",
+   "accept": [],
+   "about": "Loan the wife's father took for the wedding",
+   "pages": [
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k39",
+   "kind": "amount",
+   "normalised": "600000",
+   "accept": [],
+   "about": "Sum the husband demanded the wife bring from her parents",
+   "pages": [
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k40",
+   "kind": "amount",
+   "normalised": "3500",
+   "accept": [],
+   "about": "Rent per month claimed under Section 19",
+   "pages": [
+    19
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k41",
+   "kind": "amount",
+   "normalised": "60000",
+   "accept": [],
+   "about": "Deposit claimed under Section 19",
+   "pages": [
+    19
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k42",
+   "kind": "amount",
+   "normalised": "1200",
+   "accept": [],
+   "about": "Maintenance per month claimed for each applicant",
+   "pages": [
+    19
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k43",
+   "kind": "amount",
+   "normalised": "6000",
+   "accept": [],
+   "about": "Education expenses per month claimed for applicants 2 and 3",
+   "pages": [
+    19
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k44",
+   "kind": "amount",
+   "normalised": "250000",
+   "accept": [],
+   "about": "Compensation claimed for physical and mental harassment",
+   "pages": [
+    19
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k45",
+   "kind": "amount",
+   "normalised": "3500",
+   "accept": [],
+   "about": "Medical expenses per month claimed for applicant 1",
+   "pages": [
+    19
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k46",
+   "kind": "law",
+   "normalised": "PWDVA 12",
+   "accept": [
+    "DV ACT 12",
+    "PROTECTION OF WOMEN FROM DOMESTIC VIOLENCE ACT 12"
+   ],
+   "about": "Wife's application",
+   "pages": [
+    3,
+    10,
+    14,
+    20
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k47",
+   "kind": "law",
+   "normalised": "PWDVA 19",
+   "accept": [
+    "DV ACT 19",
+    "PROTECTION OF WOMEN FROM DOMESTIC VIOLENCE ACT 19"
+   ],
+   "about": "Residence relief: rent and deposit",
+   "pages": [
+    3,
+    10,
+    18,
+    19
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k48",
+   "kind": "law",
+   "normalised": "PWDVA 20",
+   "accept": [
+    "DV ACT 20",
+    "PROTECTION OF WOMEN FROM DOMESTIC VIOLENCE ACT 20"
+   ],
+   "about": "Monetary relief / maintenance",
+   "pages": [
+    3,
+    10,
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k49",
+   "kind": "law",
+   "normalised": "PWDVA 22",
+   "accept": [
+    "DV ACT 22",
+    "PROTECTION OF WOMEN FROM DOMESTIC VIOLENCE ACT 22"
+   ],
+   "about": "Compensation",
+   "pages": [
+    3,
+    10,
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k50",
+   "kind": "law",
+   "normalised": "PWDVA 29",
+   "accept": [
+    "DV ACT 29",
+    "PROTECTION OF WOMEN FROM DOMESTIC VIOLENCE ACT 29"
+   ],
+   "about": "The husband's appeal",
+   "pages": [
+    10
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k51",
+   "kind": "law",
+   "normalised": "LIMITATION ACT 5",
+   "accept": [],
+   "about": "Condonation of the delay in filing the appeal",
+   "pages": [
+    3,
+    6
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k52",
+   "kind": "deadline",
+   "normalised": "8 months",
+   "accept": [
+    "eight months"
+   ],
+   "about": "Delay in filing the appeal, condoned",
+   "pages": [
+    4,
+    6,
+    8
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k53",
+   "kind": "deadline",
+   "normalised": "2 weeks",
+   "accept": [
+    "two weeks"
+   ],
+   "about": "Time to pay the costs, failing which the delay application stands dismissed",
+   "pages": [
+    9
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k54",
+   "kind": "court_case",
+   "normalised": "District and Sessions Court, Sangli",
+   "accept": [
+    "District & Sessions Court, Sangli",
+    "Sessions Judge Sangli"
+   ],
+   "about": "Appellate court for the DV appeal and the delay application",
+   "pages": [
+    1,
+    3,
+    10
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k55",
+   "kind": "court_case",
+   "normalised": "District Judge-3 and Additional Sessions Judge, Sangli (Amol V. Deshmane)",
+   "accept": [
+    "Amol V. Deshmane"
+   ],
+   "about": "Judge who condoned the delay",
+   "pages": [
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k56",
+   "kind": "court_case",
+   "normalised": "JMFC (6th Court), Sangli",
+   "accept": [
+    "6th JMFC Sangli",
+    "JMFC court No.6th of Sangli"
+   ],
+   "about": "Trial court of the DV case; the interim order was passed by the in-charge magistrate",
+   "pages": [
+    8,
+    10,
+    11
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k57",
+   "kind": "court_case",
+   "normalised": "Delay condoned on costs of Rs 3,500 within two weeks, otherwise dismissed; Superintendent to register the criminal appeal",
+   "accept": [
+    "petition is allowed subject to costs"
+   ],
+   "about": "Operative order of 03.01.2024",
+   "pages": [
+    9
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k58",
+   "kind": "court_case",
+   "normalised": "Interim order: Rs 6,000 each to applicants 1 to 3 from the date of application till disposal",
+   "accept": [
+    "application partly allowed interim maintenance"
+   ],
+   "about": "Order under appeal",
+   "pages": [
+    11
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k59",
+   "kind": "court_case",
+   "normalised": "Stay of the interim maintenance order sought till the appeal is decided",
+   "accept": [
+    "स्थगिती देण्यात यावी"
+   ],
+   "about": "Stay application",
+   "pages": [
+    1,
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k60",
+   "kind": "property",
+   "normalised": "1 acre 25 guntha of Girayat (dry) land owned by the husband, not 8 acres of Bagayat",
+   "accept": [
+    "1 Acre 25 Guntha of Girayat land"
+   ],
+   "about": "Husband's appeal ground on his land",
+   "pages": [
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k61",
+   "kind": "statement",
+   "normalised": "Interim order passed in the absence of the appellant and his advocate by the in-charge court without hearing",
+   "accept": [
+    "passed the interim order in the absence of the appellant and his advocate"
+   ],
+   "about": "Appeal ground",
+   "pages": [
+    11,
+    12
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k62",
+   "kind": "statement",
+   "normalised": "Respondent no. 2 is a major, aged 20, able to maintain herself and not entitled to maintenance",
+   "accept": [
+    "major girl able to maintain herself",
+    "रिस्पॉन्डन्ट नं.२ ही सज्ञान असून"
+   ],
+   "about": "Appeal ground and stay application",
+   "pages": [
+    2,
+    12
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k63",
+   "kind": "statement",
+   "normalised": "Husband not working as a fitter anywhere and not earning Rs 48,000 a month",
+   "accept": [
+    "not working as a fitter"
+   ],
+   "about": "Appeal ground",
+   "pages": [
+    13
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k64",
+   "kind": "statement",
+   "normalised": "Husband ready to maintain the respondents if they come to cohabit with him",
+   "accept": [
+    "ready to maintain the respondents"
+   ],
+   "about": "Appeal ground",
+   "pages": [
+    13
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k65",
+   "kind": "statement",
+   "normalised": "Husband has not married a second wife or lived with another woman",
+   "accept": [
+    "neither married with second wife"
+   ],
+   "about": "Appeal ground",
+   "pages": [
+    13
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k66",
+   "kind": "statement",
+   "normalised": "Husband missed the hearing because the magistrate was transferred and the court was in charge of another court",
+   "accept": [
+    "न्यायाधिषांची बदली झाल्यामुळे",
+    "due to transfer of the learned Magistrate"
+   ],
+   "about": "Cause shown for delay; accepted by the court",
+   "pages": [
+    4,
+    6,
+    8,
+    9
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k67",
+   "kind": "statement",
+   "normalised": "Respondents say the husband appeared, filed his reply and knew of the order",
+   "accept": [
+    "petitioner appeared before the learned Magistrate and filed his reply"
+   ],
+   "about": "Objection to condonation",
+   "pages": [
+    7,
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k68",
+   "kind": "statement",
+   "normalised": "Respondents have applied to recover the interim maintenance",
+   "accept": [
+    "पोटगीची रक्कम वसूल होउन मिळणेसाठी अर्ज"
+   ],
+   "about": "Stay application",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k69",
+   "kind": "statement",
+   "normalised": "Husband demanded Rs 6 lakh from her parents, called her barren and harassed her",
+   "accept": [
+    "माहेरून ६ लाख रुपये आण",
+    "तू वांझ आहे"
+   ],
+   "about": "Wife's DV case",
+   "pages": [
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k70",
+   "kind": "statement",
+   "normalised": "Husband left the house when the wife was six months pregnant",
+   "accept": [
+    "गर्भवती असतांना"
+   ],
+   "about": "Wife's DV case",
+   "pages": [
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k71",
+   "kind": "statement",
+   "normalised": "Husband had married another woman while the first wife was alive",
+   "accept": [
+    "पहिली पत्नी असताना दुसरे या बाईशी लग्न केले"
+   ],
+   "about": "Wife's DV case (second wife at Kagal)",
+   "pages": [
+    17
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k72",
+   "kind": "statement",
+   "normalised": "Husband beat the applicants and drove them out of the house within 8 days",
+   "accept": [
+    "मारहाण करून हाकलून दिले"
+   ],
+   "about": "Wife's DV case",
+   "pages": [
+    17
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k73",
+   "kind": "statement",
+   "normalised": "Husband works as an ITI fitter at Kagal and owns 8 acres of irrigated land at Ainapur",
+   "accept": [
+    "आयटीआय फिटर म्हणून काम",
+    "८ एकर पाण्यादी शेती"
+   ],
+   "about": "Wife's DV case on his means",
+   "pages": [
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k74",
+   "kind": "statement",
+   "normalised": "Wife's father, who supported them, has died; wife has no income and no house",
+   "accept": [
+    "वडीलही मयत झाले"
+   ],
+   "about": "Wife's DV case",
+   "pages": [
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k75",
+   "kind": "statement",
+   "normalised": "Wedding costs were shared half and half",
+   "accept": [
+    "निम्मा निम्मा खर्च केलेला"
+   ],
+   "about": "Husband's say",
+   "pages": [
+    21
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k76",
+   "kind": "statement",
+   "normalised": "Husband paid the delivery expenses",
+   "accept": [
+    "बाळतपणाचा देखील संपूर्ण खर्च सामनेंवाला यांनी केलेला आहे"
+   ],
+   "about": "Husband's say",
+   "pages": [
+    24
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k77",
+   "kind": "statement",
+   "normalised": "Husband does no regular work and lives on daily wages",
+   "accept": [
+    "रोजंदारीचे काम करुन आपला उदरनिर्वाह"
+   ],
+   "about": "Husband's say",
+   "pages": [
+    25
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k78",
+   "kind": "statement",
+   "normalised": "Husband owns no land, not even one acre, and gets no rent",
+   "accept": [
+    "कोणताही १ एकर शेती वगैरे नाही"
+   ],
+   "about": "Husband's say",
+   "pages": [
+    27
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k79",
+   "kind": "statement",
+   "normalised": "Wife left him without reason in 2016 and lives apart of her own accord, so the application is not maintainable",
+   "accept": [
+    "२०१६ मध्ये त्याग करून तिच्या माहीरी राहण्यास गेली"
+   ],
+   "about": "Husband's say",
+   "pages": [
+    27
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k80",
+   "kind": "statement",
+   "normalised": "Applicant no. 1 had not filed her affidavit of assets and liabilities and was directed to file it",
+   "accept": [
+    "not filed her affidavit of Assets & Liabilities"
+   ],
+   "about": "Court's note on the DV case",
+   "pages": [
+    14
+   ],
+   "importance": "minor"
+  }
+ ],
+ "tables": [
+  {
+   "what": "Reliefs claimed in the wife's DV application",
+   "pages": [
+    19
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Rent per month (Section 19)",
+      "3500"
+     ]
+    },
+    {
+     "cells": [
+      "Deposit (Section 19)",
+      "60000"
+     ]
+    },
+    {
+     "cells": [
+      "Maintenance per month, each of applicants 1 to 3",
+      "1200"
+     ]
+    },
+    {
+     "cells": [
+      "Education per month, applicants 2 and 3",
+      "6000"
+     ]
+    },
+    {
+     "cells": [
+      "Compensation for harassment",
+      "250000"
+     ]
+    },
+    {
+     "cells": [
+      "Medicine per month, applicant 1",
+      "3500"
+     ]
+    }
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "facts": [
+    "k21",
+    "k23",
+    "k24"
+   ],
+   "why": "Impugned interim order dated 14.02.2023 (pages 4, 6, 11) but 14.02.2020 in the stay application (page 2) and 14.02.2028 on page 1"
+  },
+  {
+   "facts": [
+    "k60",
+    "k78"
+   ],
+   "why": "Husband says in the appeal he owns 1 acre 25 guntha of dry land, but in his say that he owns no land, not even one acre"
+  }
+ ],
+ "not_facts": [
+  {
+   "value": "134682",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Advo. CDJ. Super",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Exh. 5",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Exh. 1",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "44",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "ति. 15",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "नि.नं.५",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "35002",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "Bundle of six documents. Pages 1-5 and 14-27 are Marathi. Stamps 'TRUE COPY ... 20 OCT 2025' and 'Photocopy Compared by 2.0. SEP 2025' are certified-copy dates, fair to list but not keyed. Interim maintenance is stated as Rs 18,000 a month in all (pages 4, 6) and Rs 6,000 each to three applicants (page 11): consistent, two facts. Rs 3,500 is three different things (costs; rent; medicine) and Rs 6,000 two (interim per head; education). The garbled appeal number on page 1 and the misprinted year '2028' are as printed. The ages (20 in the appeal, 18 in the DV application) differ by date, not a conflict. 'कलम ५२' on page 18 is a misprint for 12."
+}
