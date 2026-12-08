@@ -109,6 +109,19 @@ ACT_ALIASES: List[Tuple[str, str]] = [
     ("prevention of money laundering act", "pmla"),
     ("pmla", "pmla"),
     ("sarfaesi act", "sarfaesi"),
+    ("sarfaesi", "sarfaesi"),
+    ("right to information act", "rti"),
+    ("rti act", "rti"),
+    ("rti", "rti"),
+    ("maharashtra co-operative societies act", "mcs"),
+    ("maharashtra cooperative societies act", "mcs"),
+    ("co-operative societies act", "mcs"),
+    ("mcs act", "mcs"),
+    ("maharashtra rent control act", "mrca"),
+    ("indian partnership act", "ipa"),
+    ("partnership act", "ipa"),
+    ("insolvency and bankruptcy code", "ibc"),
+    ("ibc", "ibc"),
     ("information technology act", "itact"),
     ("consumer protection act", "cpa"),
     ("industrial disputes act", "ida"),
@@ -147,7 +160,8 @@ _CANONICAL_ACT_DISPLAY: Dict[str, str] = {
     "tpa": "TPA", "lima": "LIMITATION", "ica": "ICA", "rega": "REGISTRATION",
     "hma": "HMA", "hsa": "HSA", "aca": "ACA", "isa": "STAMP ACT", "prmla": "PRMLA",
     "ita": "INCOME TAX ACT", "comp": "COMPANIES ACT", "pca": "PC ACT",
-    "pocso": "POCSO", "pmla": "PMLA", "sarfaesi": "SARFAESI", "itact": "IT ACT",
+    "pocso": "POCSO", "pmla": "PMLA", "sarfaesi": "SARFAESI", "rti": "RTI ACT",
+    "mcs": "MCS ACT", "mrca": "MRCA", "ipa": "PARTNERSHIP ACT", "ibc": "IBC", "itact": "IT ACT",
     "cpa": "CPA", "ida": "ID ACT", "dvact": "DV ACT", "pwdva": "PWDVA",
     "scst": "SCST ACT", "arms": "ARMS ACT", "ndps": "NDPS ACT", "rera": "RERA",
 }
@@ -280,6 +294,7 @@ def phonetic_name_key(token: str) -> str:
 def parse_indian_number_words(phrase: str) -> Optional[float]:
     """Parse English or Hindi number-word expressions (e.g. 'Seven Lakh Forty Thousand', 'दो लाख')."""
     raw = devanagari_digits(phrase).lower()
+    raw = re.sub(r"(?<!\d)\.|\.(?!\d)", " ", raw)
     raw = re.sub(r"[,/-]+", " ", raw)
     tokens = [w for w in raw.split() if w not in {"rupees", "rs", "inr", "only", "रुपये", "रुपए", "मात्र", "के", "करीब", "and", "a"}]
     if not tokens:
@@ -416,10 +431,11 @@ _CIT_PATTERNS = [
     re.compile(r"\[\d{4}\]\s*\d+\s*S\.?\s?C\.?\s?R\.?\s*\d+", re.I),
     re.compile(r"\b\d{4}\s+(?:INSC|SCC\s+OnLine\s+[A-Z]+)\s+\d+", re.I),
 ]
-_D_ISO_RE = re.compile(r"(?<![\d./-])((?:19|20)\d{2})-(\d{2})-(\d{2})(?![\d./-])")
+_D_ISO_RE = re.compile(r"(?<![\d/-])(?<!\d\.)((?:19|20)\d{2})-(\d{2})-(\d{2})(?![\d/-])(?!\.\d)")
+_D_YMD_SLASH_RE = re.compile(r"(?<![\d/-])(?<!\d\.)((?:19|20)\d{2})[./](\d{1,2})[./](\d{1,2})(?![\d/-])(?!\.\d)")
 _D_DMY_RE = re.compile(r"(?<!\d)(\d{1,2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*((?:19|20)\d{2}|\d{2})(?!\d)")
 _D_WORD1_RE = re.compile(
-    rf"(?<!\d)(\d{{1,2}})(?:st|nd|rd|th)?\s*(?:day\s+of\s+)?({_MONTH_NAMES_RE})[,.]?\s*((?:19|20)\d{{2}})(?!\d)",
+    rf"(?<!\d)(\d{{1,2}})(?:st|nd|rd|th)?\s*(?:(?:day\s+)?of\s+)?({_MONTH_NAMES_RE})[,.]?\s*((?:19|20)\d{{2}})(?!\d)",
     re.I,
 )
 _D_WORD2_RE = re.compile(
@@ -435,13 +451,23 @@ _ORD_RE = re.compile(
     re.I,
 )
 _SEC_RE = re.compile(
-    rf"(?:\b(?:Sections?|Secs?|S\.?|u/s|under\s+Section|Articles?|Art\.?)|धारा|कलम)\s*"
+    rf"(?:\b(?:Sections?|Secs?|S\.?|u/ss?\.?|under\s+Sections?|Articles?|Art\.?)|धारा|कलम)\s*"
     rf"([0-9]+[A-Za-z\-]*(?:\([0-9A-Za-z\-]+\))*(?:\s*(?:,|/|&|and|read\s+with|r/w|\+)\s*(?:Sections?|Secs?|S\.?|Articles?|Art\.?)?\s*[0-9]+[A-Za-z\-]*(?:\([0-9A-Za-z\-]+\))*)*)"
-    rf"(?:\s+(?:of\s+(?:the\s+)?|under\s+(?:the\s+)?|in\s+(?:the\s+)?)?)?({_ACT_NAME_ALT})(?:\s*,?\s*(?:18|19|20)\d{{2}})?(?:\s+Act)?",
+    rf"(?:\s*(?:,\s*)?(?:of\s+(?:the\s+)?|under\s+(?:the\s+)?|in\s+(?:the\s+)?)?)?\b({_ACT_NAME_ALT})\b(?:\s*,?\s*(?:18|19|20)\d{{2}})?(?:\s+Act)?",
+    re.I,
+)
+_ACT_SEC_RE = re.compile(
+    rf"\b({_ACT_NAME_ALT})\s*(?:,\s*)?(?:(?:Sections?|Secs?|S\.?|Articles?|Art\.?)\s*)?"
+    rf"(?!(?:18|19|20)\d{{2}}\b)"
+    rf"([0-9]+[A-Za-z\-]*(?:\([0-9A-Za-z\-]+\))*(?:\s*(?:,|/|&|and|read\s+with|r/w|\+)\s*(?!(?:18|19|20)\d{{2}}\b)[0-9]+[A-Za-z\-]*(?:\([0-9A-Za-z\-]+\))*)*)",
+    re.I,
+)
+_ART_BARE_RE = re.compile(
+    r"\b(?:Articles?|Art\.?)\s*([0-9]{1,3}[A-Za-z]?(?:\([0-9A-Za-z]+\))*)(?!\s*(?:of\s+(?:the\s+)?|in\s+(?:the\s+)?)?(?:agreement|contract|memorandum|association|deed|bye-?laws?|rules?|charter|treaty|schedule|[A-Z][a-z]+))",
     re.I,
 )
 _UNK_SEC_RE = re.compile(
-    r"\b(?:Sections?|Secs?|S\.?|u/s)\s*([0-9]+[A-Za-z\-]*(?:\([0-9A-Za-z\-]+\))*)\s+(?:of\s+(?:the\s+)?)?([A-Z][A-Za-z&\-\s]{2,45}Act(?:\s*,?\s*(?:18|19|20)\d{2})?)",
+    r"\b(?:Sections?|Secs?|S\.?|u/ss?\.?)\s*([0-9]+[A-Za-z\-]*(?:\([0-9A-Za-z\-]+\))*)\s*(?:,\s*)?(?:of\s+(?:the\s+)?)?([A-Z][A-Za-z&\-\s]{2,45}Act(?:\s*,?\s*(?:18|19|20)\d{2})?)",
 )
 _RATE_RE = re.compile(r"(?<!\d)(\d+(?:\.\d+)?)\s*(?:%|percent|per\s+cent)\s*(?:p\.?\s*a\.?|per\s+annum|per\s+month|p\.?\s*m\.?)", re.I)
 _CURR_DIG_RE = re.compile(
@@ -453,7 +479,7 @@ _CURR_DIG_RE = re.compile(
 _SCALE_KW_RE = re.compile(r"(?:\b(?:crores?|lakhs?|lacs?|thousand)\b|लाख|करोड़|करोड|हज़ार|हजार)", re.I)
 _UNIT_KW_RE = re.compile(r"(?:\b(?:days?|months?|years?|weeks?)\b|दिन(?:ों)?|माह|महीने?|साल|वर्ष)", re.I)
 _WORD_AMT_RE = re.compile(
-    r"(?:\b(?:Rupees|Rs\.?|INR)\s+)?((?:(?:[A-Za-z]+|\d+(?:\.\d+)?)\s+){0,8}(?:crores?|lakhs?|lacs?|thousand)\b(?:\s+(?:(?:[A-Za-z]+)\s+){0,5}(?:hundred|thousand))?(?:\s+only)?)"
+    r"(?:\b(?:Rupees|Rs\.?|INR)\s+)?((?:(?:[A-Za-z\-]+|\d+(?:\.\d+)?)\s+){0,8}(?:crores?|lakhs?|lacs?|thousand)\b(?:\s+(?:(?:[A-Za-z\-]+)\s+){0,7}[A-Za-z\-]+)?(?:\s+only)?)"
     r"|(?:(?:[अ-हँं़०-९]+\s+){1,7}(?:लाख|करोड़|करोड|हज़ार|हजार)(?:\s+[अ-हँं़]+){0,4}(?:\s*(?:रुपये|रुपए|मात्र))?)",
     re.I,
 )
@@ -514,6 +540,12 @@ def extract_mentions(text: str) -> List[Mention]:
     d_iso, d_dmy, d_word1, d_word2, d_mon_yr = _D_ISO_RE, _D_DMY_RE, _D_WORD1_RE, _D_WORD2_RE, _D_MON_YR_RE
 
     for m in d_iso.finditer(src_ascii_digits):
+        sp = m.span()
+        y, mo, dy = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        if not _overlaps(sp, occupied) and _valid_ymd(y, mo, dy):
+            _add(Mention("event", text[sp[0]:sp[1]], f"{y:04d}-{mo:02d}-{dy:02d}", sp[0], sp[1]))
+
+    for m in _D_YMD_SLASH_RE.finditer(src_ascii_digits):
         sp = m.span()
         y, mo, dy = int(m.group(1)), int(m.group(2)), int(m.group(3))
         if not _overlaps(sp, occupied) and _valid_ymd(y, mo, dy):
@@ -594,6 +626,24 @@ def extract_mentions(text: str) -> List[Mention]:
             act_nm = re.sub(r"\s*,?\s*(?:18|19|20)\d{2}", "", m.group(2)).strip()
             _add(Mention("law", text[sp[0]:sp[1]], f"{act_nm.upper()} {m.group(1).replace('-', '').upper()}", sp[0], sp[1]))
 
+    for m in _ACT_SEC_RE.finditer(src_ascii_digits):
+        sp = m.span()
+        if _overlaps(sp, occupied):
+            continue
+        act_phrase = re.sub(r"\s+", " ", m.group(1).lower().strip())
+        act_short = _ACT_ALIAS_MAP.get(act_phrase, act_phrase)
+        secs = re.findall(r"\d+[A-Za-z]?(?:-[A-Za-z0-9]+)?(?:\([0-9A-Za-z\-]+\))*", m.group(2))
+        if secs:
+            occupied.append(sp)
+            for sc in secs:
+                out.append(Mention("law", text[sp[0]:sp[1]], format_normalised_law(act_short, sc.replace("-", ""), "section"), sp[0], sp[1]))
+
+    for m in _ART_BARE_RE.finditer(src_ascii_digits):
+        sp = m.span()
+        num_m = re.match(r"(\d+)", m.group(1))
+        if num_m and int(num_m.group(1)) <= 395 and not _overlaps(sp, occupied):
+            _add(Mention("law", text[sp[0]:sp[1]], format_normalised_law("constitution", m.group(1), "article"), sp[0], sp[1]))
+
     # 4. Rates & Amounts
     rate_re = _RATE_RE
     for m in rate_re.finditer(src_ascii_digits):
@@ -638,6 +688,16 @@ def extract_mentions(text: str) -> List[Mention]:
                 continue
             raw_sub = text[sp[0]:sp[1]].strip()
             val = parse_indian_number_words(raw_sub)
+            if val is None and " " in raw_sub:
+                words_tok = [(wm.start(), wm.end(), wm.group(0)) for wm in re.finditer(r"\S+", raw_sub)]
+                while len(words_tok) >= 2:
+                    words_tok.pop()
+                    cand_sub = raw_sub[: words_tok[-1][1]].strip()
+                    val = parse_indian_number_words(cand_sub)
+                    if val is not None:
+                        sp = (sp[0], sp[0] + len(cand_sub))
+                        raw_sub = cand_sub
+                        break
             if val is not None and val >= 100:
                 norm_num = str(int(round(val))) if abs(val - round(val)) < 1e-4 else f"{val:.2f}".rstrip("0").rstrip(".")
                 _add(Mention("amount", raw_sub, norm_num, sp[0], sp[1]))
@@ -716,7 +776,9 @@ def context_tokens(s: str) -> set[str]:
 def extract_party_tokens(name: str) -> List[str]:
     """Tokenise an Indian legal party name stripping honorifics and corporate noise cleanly."""
     clean = devanagari_digits(name).lower()
-    raw_toks = re.findall(r"[a-z\u0900-\u097f.&']+", clean)
+    clean = re.sub(r"\bm\s*/\s*s\.?\b", " ", clean)
+    clean = clean.replace(".", " ")
+    raw_toks = re.findall(r"[a-z\u0900-\u097f&']+", clean)
     toks: List[str] = []
     for t in raw_toks:
         t_strip = t.strip(".'")

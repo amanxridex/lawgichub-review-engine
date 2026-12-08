@@ -59,12 +59,18 @@ def _fact_canonical_targets(fact: Dict[str, Any]) -> Tuple[str, str]:
 
 def _clean_amount_key(raw: str) -> str:
     s = flat_text(raw).replace(",", "")
-    m = re.fullmatch(r"([a-z]{3}\s+)?(\d+)(?:\.0+)?", s)
+    m = re.fullmatch(r"([a-z]{3}\s+)?(\d+(?:\.\d+)?)", s)
     if m:
-        return ((m.group(1) or "").upper() + str(int(m.group(2)))).strip()
+        cur = (m.group(1) or "").upper()
+        val_f = float(m.group(2))
+        num_s = str(int(round(val_f))) if abs(val_f - round(val_f)) < 1e-4 else f"{val_f:.2f}".rstrip("0").rstrip(".")
+        return (cur + num_s).strip()
     m2 = re.fullmatch(r"(\d+(?:\.\d+)?)\s*%.*", s)
     if m2:
-        return f"{m2.group(1)}% per annum"
+        rf = float(m2.group(1))
+        rs = str(int(rf)) if rf.is_integer() else f"{rf:g}"
+        unit = "per month" if ("month" in s or "p.m" in s) else "per annum"
+        return f"{rs}% {unit}"
     return s
 
 
@@ -119,11 +125,15 @@ class DraftPartyIndex:
         self.text = text
         self.text_ascii_digs = text.translate({ord("०") + i: ord("0") + i for i in range(10)})
         self.text_lower = self.text_ascii_digs.lower()
+        clean_scan = re.sub(r"\bm\s*/\s*s\.?\b", "  ", self.text_ascii_digs, flags=re.I)
         word_spans = [
             (m.start(), m.end(), m.group(0))
-            for m in re.finditer(r"[A-Za-z\u0900-\u097f]+(?:\.[A-Za-z\u0900-\u097f]*)?\.?", self.text_ascii_digs)
+            for m in re.finditer(r"[A-Za-z\u0900-\u097f']+", clean_scan)
         ]
-        skip_titles = {"shri", "smt", "sri", "mr", "mrs", "ms", "mst", "dr", "late", "adv", "hon'ble", "श्री", "श्रीमती", "डॉ"}
+        skip_titles = {
+            "shri", "smt", "sri", "mr", "mrs", "ms", "mst", "dr", "prof", "late", "adv", "hon'ble", "honble",
+            "kum", "kumari", "ku", "messrs", "capt", "col", "maj", "श्री", "श्रीमती", "डॉ", "स्व", "कु",
+        }
         rep = {"pvt": "private", "ltd": "limited", "corp": "corporation", "co": "company"}
         self.spans: List[Tuple[int, int, str]] = []
         self.phon: List[str] = []
@@ -221,6 +231,17 @@ def _find_party_in_text(
     candidate_seqs: List[List[str]] = [s_toks]
     if n_st >= 3:
         candidate_seqs.append([s_toks[0], s_toks[-1]])
+    # Also support multi-alias names like "Gollara Bheemaiah @ Gollara Sannabheemaiah" or "(through ...)"
+    if "@" in party_name or " alias " in party_name.lower():
+        for part in re.split(r"\s*(?:@|\balias\b)\s*", party_name, flags=re.I):
+            ptoks = expand_org_abbrevs(extract_party_tokens(part))
+            if (len(ptoks) >= 2 or (len(ptoks) == 1 and len(ptoks[0]) >= 4)) and ptoks not in candidate_seqs:
+                candidate_seqs.append(ptoks)
+    elif "(" in party_name:
+        stripped_p = re.sub(r"\([^)]*\)", " ", party_name).strip()
+        stoks = expand_org_abbrevs(extract_party_tokens(stripped_p))
+        if len(stoks) >= 2 and stoks not in candidate_seqs:
+            candidate_seqs.append(stoks)
 
     spans = didx.spans
     n_spans = len(spans)
@@ -250,6 +271,16 @@ def _find_party_in_text(
                     for w in win_toks
                 )
                 return "present", sub, norm_out, None
+            if L == 2 and i + 3 <= n_spans:
+                win3 = spans[i : i + 3]
+                if len(win3[1][2]) == 1 and win3[1][0] - win3[0][1] <= 8 and win3[2][0] - win3[1][1] <= 8:
+                    if _party_token_matches(seq, [win3[0][2], win3[2][2]], didx):
+                        sub = text[win3[0][0] : win3[2][1]].strip()
+                        norm_out = " ".join(
+                            (w.capitalize() if w.isascii() else transliterate_devanagari(w).capitalize())
+                            for w in (win3[0][2], win3[2][2])
+                        )
+                        return "present", sub, norm_out, None
 
     # 2. Check for single-token unique name
     if n_st == 1:
@@ -455,6 +486,26 @@ def _build_sheet_source_pools(sheets: Sequence[Dict[str, Any]], typed_text: str)
     return sourced_dates, sourced_amounts, sourced_numbers, sourced_laws
 
 
+_NUM_SYNONYM_GROUPS = [
+    {"FIR", "CRIME", "CASE", "CC", "CR", "GR", "GD", "DISPUTE", "APPLICATION", "APPEAL", "SUIT", "CS", "RCS", "OS", "WP", "SLP", "MA", "MAC", "MC", "SC", "ST", "IA"},
+    {"ACCOUNT", "AC", "BANK"},
+    {"CHEQUE", "CHQ", "DD"},
+    {"LICENCE", "LICENSE", "DL"},
+    {"LOAN", "ID"},
+    {"SURVEY", "SY", "CTS", "PLOT", "PREMISES", "FLAT", "HOUSE", "H", "KHATA", "KHASRA"},
+    {"DOC", "DOCUMENT", "REG", "DEED", "SALE"},
+]
+
+
+def _compatible_num_prefixes(p1: str, p2: str) -> bool:
+    if p1 == p2:
+        return True
+    for grp in _NUM_SYNONYM_GROUPS:
+        if p1 in grp and p2 in grp:
+            return True
+    return False
+
+
 def _match_mention_exact(kind: str, sheet_norm: str, m: Mention) -> Tuple[bool, float]:
     if kind == "event":
         return (m.kind == "event" and m.normalised == sheet_norm), 0.5
@@ -471,6 +522,11 @@ def _match_mention_exact(kind: str, sheet_norm: str, m: Mention) -> Tuple[bool, 
             return True, 0.5
         if " " not in m.normalised and sheet_norm.endswith(" " + m.normalised):
             return True, 0.0
+        if " " in sheet_norm and " " in m.normalised:
+            sp, score_s = sheet_norm.rsplit(" ", 1)
+            mp, score_m = m.normalised.rsplit(" ", 1)
+            if score_s == score_m and _compatible_num_prefixes(sp, mp):
+                return True, 0.25
         return False, 0.0
     if kind == "law":
         return (m.kind == "law" and law_canonical_key(m.normalised) == sheet_norm), 0.5
@@ -724,6 +780,29 @@ def check(draft: Dict[str, Any], sheets: List[Dict[str, Any]]) -> Dict[str, Any]
             "why": reason,
         }
 
+    # Pass C: Recover still-unmatched facts sharing a claimed exact mention with clear context overlap
+    # (only runs AFTER Pass B so genuine corrupted siblings are caught as `changed` first!)
+    best_shared_exact: Dict[int, Tuple[float, int]] = {}
+    for c_score, c_i, m_i in exact_pairs:
+        if c_i in matched_ci or c_i in changed_ci or c_score < 2.0:
+            continue
+        prev = best_shared_exact.get(c_i)
+        if prev is None or c_score > prev[0]:
+            best_shared_exact[c_i] = (c_score, m_i)
+    for c_i, (_, m_i) in best_shared_exact.items():
+        matched_ci.add(c_i)
+        it = comparable_items[c_i][1]
+        f = it["fact"]
+        m = draft_mentions[m_i]
+        report_by_key[(it["file_id"], str(f.get("id")))] = {
+            "file_id": it["file_id"],
+            "fact_id": str(f.get("id")),
+            "importance": str(f.get("importance") or "important"),
+            "status": "present",
+            "in_draft": m.in_draft,
+            "draft_value": str(f.get("normalised") or m.normalised),
+        }
+
     # Any still-unmatched comparable fact is `missing`
     for c_i, (_, it, _, _, _) in enumerate(comparable_items):
         if c_i in matched_ci or c_i in changed_ci:
@@ -746,6 +825,10 @@ def check(draft: Dict[str, Any], sheets: List[Dict[str, Any]]) -> Dict[str, Any]
 
     # Step 6: `unsourced` for unclaimed draft mentions NOT in sheets, NOT in typed_by_lawyer, and NOT already reported as `changed`
     s_dates, s_amts, s_nums, s_laws = _build_sheet_source_pools(sheets, typed)
+    s_num_parts: Dict[str, List[str]] = {}
+    for sn in s_nums:
+        sp_p, sp_c = (sn.rsplit(" ", 1)[0], sn.rsplit(" ", 1)[1]) if " " in sn else ("", sn)
+        s_num_parts.setdefault(sp_c, []).append(sp_p)
     changed_dates: set[str] = set()
     changed_amts: set[str] = set()
     changed_nums: set[str] = set()
@@ -780,6 +863,9 @@ def check(draft: Dict[str, Any], sheets: List[Dict[str, Any]]) -> Dict[str, Any]
         if u_kind == "number":
             nk = number_core_key(norm_u)
             if nk in s_nums or nk in changed_nums:
+                continue
+            np_pref, np_core = (nk.rsplit(" ", 1)[0], nk.rsplit(" ", 1)[1]) if " " in nk else ("", nk)
+            if np_core in s_num_parts and any(not np_pref or not sp or _compatible_num_prefixes(np_pref, sp) for sp in s_num_parts[np_core]):
                 continue
             if re.fullmatch(r"\d{1,3}", nk):
                 continue

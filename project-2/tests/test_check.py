@@ -289,6 +289,46 @@ class TestCheckUnit(unittest.TestCase):
         sc2 = S.score_report(json.loads((ROOT / "example/DX01/key.json").read_text(encoding="utf-8")), r2)
         self.assertEqual((sc2["caught"], sc2["planted"], sc2["respelt_passed"], sc2["false_alarms"]), (3, 3, [4, 4], 0))
 
+    def test_general_improvements_party_laws_synonyms_and_shared_mentions(self) -> None:
+        sh = [
+            _sheet(
+                "IMP",
+                [
+                    _fact("p1", "party", "A. B. Deshmukh", "A. B. Deshmukh", "Petitioner"),
+                    _fact("p2", "party", "Rajesh Kulkarni", "Rajesh Kulkarni", "Respondent"),
+                    _fact("p3", "party", "Raju @ Bheem Rao", "Raju @ Bheem Rao", "Witness"),
+                    _fact("l1", "law", "Section 138 NI Act", "NI ACT 138", "Cheque bounce section"),
+                    _fact("l2", "law", "Article 226 Constitution", "CONSTITUTION ART 226", "Writ jurisdiction"),
+                    _fact("l3", "law", "Section 13(2) SARFAESI Act", "SARFAESI 13(2)", "Demand notice provision"),
+                    _fact("n1", "number", "FIR 214/2024", "FIR 214/2024", "Police FIR number"),
+                    _fact("d1", "event", "14.03.2018", "2018-03-14", "Agreement execution date"),
+                    _fact("d2", "event", "14.03.2018", "2018-03-14", "Advance token payment date"),
+                    _fact("d3", "event", "2024-03-15", "2024-03-15", "Registry filing date"),
+                    _fact("a1", "amount", "Rs. 25,00,000/-", "2500000", "Principal sum"),
+                    _fact("a2", "amount", "Rs. 2,50,530/-", "250530", "Part refund sum"),
+                    _fact("a3", "amount", "USD 21482.50", "USD 21482.5", "Foreign claim"),
+                    _fact("a4", "amount", "1.5% per month", "1.5% per month", "Monthly penalty interest"),
+                ],
+            )
+        ]
+        draft = {
+            "draft_id": "D_IMP",
+            "text": (
+                "Petitioner A.B. Deshmukh sued Rajesh M. Kulkarni and witness Bheem Rao.\n"
+                "Proceeding invokes Section 138, NI Act, Article 226, and SARFAESI 13(2).\n"
+                "Crime No. 214/2024 (repeated as Crime No. 214/2024) was registered.\n"
+                "On 14th of March, 2018 the agreement execution and advance token payment occurred; filed on 2024/03/15.\n"
+                "Claims Rs. twenty-five lakh principal, two lakh fifty thousand five hundred thirty refund, USD 21,482.50, and 1.5% p.m. interest.\n"
+            ),
+            "typed_by_lawyer": "",
+        }
+        rep = fact_reader.check(draft, sh)
+        self.assertEqual(V.validate_report(draft, sh, rep), [])
+        by_id = {r["fact_id"]: r["status"] for r in rep["facts"]}
+        for fid in ("p1", "p2", "p3", "l1", "l2", "l3", "n1", "d1", "d2", "d3", "a1", "a2", "a3", "a4"):
+            self.assertEqual(by_id[fid], "present", f"Expected present for {fid}, got {rep}")
+        self.assertEqual(rep["unsourced"], [], f"Unexpected unsourced: {rep['unsourced']}")
+
 
 class Test50SyntheticDrafts(unittest.TestCase):
     def test_50_diverse_synthetic_drafts_and_score_report(self) -> None:
