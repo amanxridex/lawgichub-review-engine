@@ -1,0 +1,737 @@
+[
+  {
+    "file_id": "PUB_001",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 23,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_002",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 68,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_003",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 2,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_004",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 3,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_005",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 2,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_006",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 4,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_007",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 13,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_008",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 1,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_009",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 2,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_010",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 31,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_011",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 39,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_012",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 30,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_013",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 33,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_014",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 119,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_015",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 33,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_016",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 22,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_017",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 28,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_018",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 33,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_019",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 28,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_020",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 69,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_021",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 25,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_022",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 32,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_023",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 35,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_024",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 34,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_025",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 54,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_026",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 58,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_027",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 47,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_028",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 18,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_029",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 33,
+    "has_key": false
+  },
+  {
+    "file_id": "PUB_030",
+    "source": "public_pdf",
+    "kind": "judgment",
+    "pages": 8,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_001",
+    "source": "synthetic",
+    "kind": "notice",
+    "pages": 0,
+    "has_key": true
+  },
+  {
+    "file_id": "SYN_002",
+    "source": "synthetic",
+    "kind": "fir",
+    "pages": 6,
+    "has_key": true
+  },
+  {
+    "file_id": "SYN_003",
+    "source": "synthetic",
+    "kind": "notice",
+    "pages": 1,
+    "has_key": true
+  },
+  {
+    "file_id": "SYN_004",
+    "source": "synthetic",
+    "kind": "agreement",
+    "pages": 0,
+    "has_key": true
+  },
+  {
+    "file_id": "SYN_005",
+    "source": "synthetic",
+    "kind": "judgment",
+    "pages": 14,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_006",
+    "source": "synthetic",
+    "kind": "notice",
+    "pages": 8,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_007",
+    "source": "synthetic",
+    "kind": "fir",
+    "pages": 16,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_008",
+    "source": "synthetic",
+    "kind": "judgment",
+    "pages": 18,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_009",
+    "source": "synthetic",
+    "kind": "agreement",
+    "pages": 22,
+    "has_key": true
+  },
+  {
+    "file_id": "SYN_010",
+    "source": "synthetic",
+    "kind": "pleading",
+    "pages": 62,
+    "has_key": true
+  },
+  {
+    "file_id": "SYN_011",
+    "source": "synthetic",
+    "kind": "fir",
+    "pages": 75,
+    "has_key": true
+  },
+  {
+    "file_id": "SYN_012",
+    "source": "synthetic",
+    "kind": "bank",
+    "pages": 95,
+    "has_key": true
+  },
+  {
+    "file_id": "SYN_013",
+    "source": "synthetic",
+    "kind": "report",
+    "pages": 54,
+    "has_key": true
+  },
+  {
+    "file_id": "SYN_014",
+    "source": "synthetic",
+    "kind": "bundle",
+    "pages": 500,
+    "has_key": true
+  },
+  {
+    "file_id": "SYN_015",
+    "source": "synthetic",
+    "kind": "bundle",
+    "pages": 120,
+    "has_key": true
+  },
+  {
+    "file_id": "SYN_016",
+    "source": "synthetic",
+    "kind": "pleading",
+    "pages": 85,
+    "has_key": true
+  },
+  {
+    "file_id": "SYN_017",
+    "source": "synthetic",
+    "kind": "report",
+    "pages": 60,
+    "has_key": true
+  },
+  {
+    "file_id": "SYN_018",
+    "source": "synthetic",
+    "kind": "judgment",
+    "pages": 55,
+    "has_key": true
+  },
+  {
+    "file_id": "SYN_019",
+    "source": "synthetic",
+    "kind": "fir",
+    "pages": 40,
+    "has_key": true
+  },
+  {
+    "file_id": "SYN_020",
+    "source": "synthetic",
+    "kind": "agreement",
+    "pages": 32,
+    "has_key": true
+  },
+  {
+    "file_id": "SYN_021",
+    "source": "synthetic",
+    "kind": "judgment",
+    "pages": 52,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_022",
+    "source": "synthetic",
+    "kind": "fir",
+    "pages": 59,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_023",
+    "source": "synthetic",
+    "kind": "agreement",
+    "pages": 66,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_024",
+    "source": "synthetic",
+    "kind": "notice",
+    "pages": 58,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_025",
+    "source": "synthetic",
+    "kind": "pleading",
+    "pages": 80,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_026",
+    "source": "synthetic",
+    "kind": "bank",
+    "pages": 87,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_027",
+    "source": "synthetic",
+    "kind": "report",
+    "pages": 94,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_028",
+    "source": "synthetic",
+    "kind": "bundle",
+    "pages": 101,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_029",
+    "source": "synthetic",
+    "kind": "judgment",
+    "pages": 108,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_030",
+    "source": "synthetic",
+    "kind": "fir",
+    "pages": 115,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_031",
+    "source": "synthetic",
+    "kind": "agreement",
+    "pages": 122,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_032",
+    "source": "synthetic",
+    "kind": "notice",
+    "pages": 58,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_033",
+    "source": "synthetic",
+    "kind": "pleading",
+    "pages": 136,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_034",
+    "source": "synthetic",
+    "kind": "bank",
+    "pages": 143,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_035",
+    "source": "synthetic",
+    "kind": "report",
+    "pages": 150,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_036",
+    "source": "synthetic",
+    "kind": "bundle",
+    "pages": 157,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_037",
+    "source": "synthetic",
+    "kind": "judgment",
+    "pages": 164,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_038",
+    "source": "synthetic",
+    "kind": "fir",
+    "pages": 171,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_039",
+    "source": "synthetic",
+    "kind": "agreement",
+    "pages": 178,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_040",
+    "source": "synthetic",
+    "kind": "notice",
+    "pages": 58,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_041",
+    "source": "synthetic",
+    "kind": "pleading",
+    "pages": 192,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_042",
+    "source": "synthetic",
+    "kind": "bank",
+    "pages": 199,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_043",
+    "source": "synthetic",
+    "kind": "report",
+    "pages": 206,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_044",
+    "source": "synthetic",
+    "kind": "bundle",
+    "pages": 213,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_045",
+    "source": "synthetic",
+    "kind": "judgment",
+    "pages": 220,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_046",
+    "source": "synthetic",
+    "kind": "fir",
+    "pages": 227,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_047",
+    "source": "synthetic",
+    "kind": "agreement",
+    "pages": 54,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_048",
+    "source": "synthetic",
+    "kind": "notice",
+    "pages": 58,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_049",
+    "source": "synthetic",
+    "kind": "pleading",
+    "pages": 68,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_050",
+    "source": "synthetic",
+    "kind": "bank",
+    "pages": 75,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_051",
+    "source": "synthetic",
+    "kind": "report",
+    "pages": 28,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_052",
+    "source": "synthetic",
+    "kind": "bundle",
+    "pages": 33,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_053",
+    "source": "synthetic",
+    "kind": "judgment",
+    "pages": 38,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_054",
+    "source": "synthetic",
+    "kind": "fir",
+    "pages": 43,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_055",
+    "source": "synthetic",
+    "kind": "agreement",
+    "pages": 6,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_056",
+    "source": "synthetic",
+    "kind": "notice",
+    "pages": 11,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_057",
+    "source": "synthetic",
+    "kind": "pleading",
+    "pages": 16,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_058",
+    "source": "synthetic",
+    "kind": "bank",
+    "pages": 21,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_059",
+    "source": "synthetic",
+    "kind": "report",
+    "pages": 26,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_060",
+    "source": "synthetic",
+    "kind": "bundle",
+    "pages": 31,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_061",
+    "source": "synthetic",
+    "kind": "judgment",
+    "pages": 36,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_062",
+    "source": "synthetic",
+    "kind": "fir",
+    "pages": 41,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_063",
+    "source": "synthetic",
+    "kind": "agreement",
+    "pages": 4,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_064",
+    "source": "synthetic",
+    "kind": "notice",
+    "pages": 9,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_065",
+    "source": "synthetic",
+    "kind": "pleading",
+    "pages": 14,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_066",
+    "source": "synthetic",
+    "kind": "bank",
+    "pages": 19,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_067",
+    "source": "synthetic",
+    "kind": "report",
+    "pages": 24,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_068",
+    "source": "synthetic",
+    "kind": "bundle",
+    "pages": 29,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_069",
+    "source": "synthetic",
+    "kind": "judgment",
+    "pages": 34,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_070",
+    "source": "synthetic",
+    "kind": "fir",
+    "pages": 39,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_071",
+    "source": "synthetic",
+    "kind": "agreement",
+    "pages": 44,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_072",
+    "source": "synthetic",
+    "kind": "notice",
+    "pages": 7,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_073",
+    "source": "synthetic",
+    "kind": "pleading",
+    "pages": 12,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_074",
+    "source": "synthetic",
+    "kind": "bank",
+    "pages": 17,
+    "has_key": false
+  },
+  {
+    "file_id": "SYN_075",
+    "source": "synthetic",
+    "kind": "report",
+    "pages": 22,
+    "has_key": false
+  }
+]
