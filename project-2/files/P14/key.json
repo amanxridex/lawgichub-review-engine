@@ -732,7 +732,15 @@
    ]
   }
  ],
- "conflicts": [],
+ "conflicts": [
+  {
+   "facts": [
+    "k21",
+    "k22"
+   ],
+   "why": "Date the wife left the matrimonial home: 26.02.2024 per the reply (she went to Pusad for the puja), 25.02.2024 per her notice quoted in reply para 16"
+  }
+ ],
  "not_facts": [
   {
    "value": "9876547642",

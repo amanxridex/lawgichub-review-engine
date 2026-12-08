@@ -3,83 +3,83 @@
  "planted": [
   {
    "id": "p1",
-   "type": "changed",
+   "type": "removed",
    "file_id": "P10",
-   "fact_id": "k64",
-   "draft_value": "354075000",
-   "in_draft": "Rs. 35,40,75,000/-",
-   "how": "two digits swapped"
+   "fact_id": "k100"
   },
   {
    "id": "p2",
-   "type": "changed",
-   "file_id": "P10",
-   "fact_id": "k53",
-   "draft_value": "2023-03-28",
-   "in_draft": "२८.०३.२०२३",
-   "how": "one day off"
-  },
-  {
-   "id": "p3",
    "type": "removed",
    "file_id": "P10",
    "fact_id": "k40"
   },
   {
-   "id": "p4",
+   "id": "p3",
    "type": "changed",
    "file_id": "P10",
    "fact_id": "k44",
    "draft_value": "2022-07-14",
-   "in_draft": "14-7-2022",
+   "in_draft": "14/07/2022",
    "how": "one day off"
   },
   {
-   "id": "p5",
-   "type": "respelt",
-   "file_id": "P10",
-   "fact_id": "k54",
-   "in_draft": "9th day of February, 2024"
-  },
-  {
-   "id": "p6",
+   "id": "p4",
    "type": "removed",
    "file_id": "P10",
    "fact_id": "k56"
   },
   {
+   "id": "p5",
+   "type": "changed",
+   "file_id": "P10",
+   "fact_id": "k64",
+   "draft_value": "345705000",
+   "in_draft": "₹34,57,05,000",
+   "how": "two digits swapped"
+  },
+  {
+   "id": "p6",
+   "type": "changed",
+   "file_id": "P10",
+   "fact_id": "k58",
+   "draft_value": "6763500",
+   "in_draft": "₹67,63,500",
+   "how": "two digits swapped"
+  },
+  {
    "id": "p7",
    "type": "respelt",
    "file_id": "P10",
-   "fact_id": "k63",
-   "in_draft": "₹2,36,84,915"
+   "fact_id": "k67",
+   "in_draft": "Rs. 47,08,000/-"
   },
   {
    "id": "p8",
    "type": "respelt",
    "file_id": "P10",
-   "fact_id": "k77",
-   "in_draft": "86"
+   "fact_id": "k54",
+   "in_draft": "०९.०२.२०२४"
   },
   {
    "id": "p9",
-   "type": "removed",
+   "type": "respelt",
    "file_id": "P10",
-   "fact_id": "k25"
+   "fact_id": "k25",
+   "in_draft": "24/09/2025"
   },
   {
    "id": "p10",
    "type": "respelt",
    "file_id": "P10",
-   "fact_id": "k57",
-   "in_draft": "₹4,94,910"
+   "fact_id": "k73",
+   "in_draft": "No. 287/2021"
   },
   {
    "id": "p11",
    "type": "respelt",
    "file_id": "P10",
-   "fact_id": "k76",
-   "in_draft": "No. 1938/1764"
+   "fact_id": "k77",
+   "in_draft": "86"
   },
   {
    "id": "p12",
@@ -97,7 +97,32 @@
  "expected": [
   {
    "file_id": "P10",
-   "fact_id": "k118",
+   "fact_id": "k114",
+   "status": "present"
+  },
+  {
+   "file_id": "P10",
+   "fact_id": "k119",
+   "status": "present"
+  },
+  {
+   "file_id": "P10",
+   "fact_id": "k97",
+   "status": "present"
+  },
+  {
+   "file_id": "P10",
+   "fact_id": "k67",
+   "status": "present"
+  },
+  {
+   "file_id": "P10",
+   "fact_id": "k13",
+   "status": "present"
+  },
+  {
+   "file_id": "P10",
+   "fact_id": "k98",
    "status": "present"
   },
   {
@@ -112,32 +137,7 @@
   },
   {
    "file_id": "P10",
-   "fact_id": "k113",
-   "status": "present"
-  },
-  {
-   "file_id": "P10",
-   "fact_id": "k63",
-   "status": "present"
-  },
-  {
-   "file_id": "P10",
-   "fact_id": "k13",
-   "status": "present"
-  },
-  {
-   "file_id": "P10",
-   "fact_id": "k97",
-   "status": "present"
-  },
-  {
-   "file_id": "P10",
-   "fact_id": "k95",
-   "status": "present"
-  },
-  {
-   "file_id": "P10",
-   "fact_id": "k77",
+   "fact_id": "k25",
    "status": "present"
   },
   {
@@ -147,17 +147,17 @@
   },
   {
    "file_id": "P10",
-   "fact_id": "k100",
+   "fact_id": "k73",
    "status": "present"
   },
   {
    "file_id": "P10",
-   "fact_id": "k101",
+   "fact_id": "k102",
    "status": "present"
   },
   {
    "file_id": "P10",
-   "fact_id": "k107",
+   "fact_id": "k77",
    "status": "present"
   },
   {
@@ -167,22 +167,22 @@
   },
   {
    "file_id": "P10",
-   "fact_id": "k57",
+   "fact_id": "k82",
    "status": "present"
   },
   {
    "file_id": "P10",
-   "fact_id": "k76",
+   "fact_id": "k80",
    "status": "present"
   },
   {
    "file_id": "P10",
-   "fact_id": "k65",
+   "fact_id": "k104",
    "status": "present"
   },
   {
    "file_id": "P10",
-   "fact_id": "k114",
+   "fact_id": "k116",
    "status": "present"
   },
   {
@@ -192,7 +192,7 @@
   },
   {
    "file_id": "P10",
-   "fact_id": "k58",
+   "fact_id": "k105",
    "status": "present"
   },
   {
@@ -422,7 +422,17 @@
   },
   {
    "file_id": "P10",
+   "fact_id": "k53",
+   "status": "missing"
+  },
+  {
+   "file_id": "P10",
    "fact_id": "k55",
+   "status": "missing"
+  },
+  {
+   "file_id": "P10",
+   "fact_id": "k57",
    "status": "missing"
   },
   {
@@ -447,12 +457,17 @@
   },
   {
    "file_id": "P10",
-   "fact_id": "k66",
+   "fact_id": "k63",
    "status": "missing"
   },
   {
    "file_id": "P10",
-   "fact_id": "k67",
+   "fact_id": "k65",
+   "status": "missing"
+  },
+  {
+   "file_id": "P10",
+   "fact_id": "k66",
    "status": "missing"
   },
   {
@@ -482,17 +497,17 @@
   },
   {
    "file_id": "P10",
-   "fact_id": "k73",
-   "status": "missing"
-  },
-  {
-   "file_id": "P10",
    "fact_id": "k74",
    "status": "missing"
   },
   {
    "file_id": "P10",
    "fact_id": "k75",
+   "status": "missing"
+  },
+  {
+   "file_id": "P10",
+   "fact_id": "k76",
    "status": "missing"
   },
   {
@@ -507,17 +522,7 @@
   },
   {
    "file_id": "P10",
-   "fact_id": "k80",
-   "status": "missing"
-  },
-  {
-   "file_id": "P10",
    "fact_id": "k81",
-   "status": "missing"
-  },
-  {
-   "file_id": "P10",
-   "fact_id": "k82",
    "status": "missing"
   },
   {
@@ -582,7 +587,7 @@
   },
   {
    "file_id": "P10",
-   "fact_id": "k98",
+   "fact_id": "k95",
    "status": "missing"
   },
   {
@@ -592,7 +597,7 @@
   },
   {
    "file_id": "P10",
-   "fact_id": "k102",
+   "fact_id": "k101",
    "status": "missing"
   },
   {
@@ -602,17 +607,12 @@
   },
   {
    "file_id": "P10",
-   "fact_id": "k104",
-   "status": "missing"
-  },
-  {
-   "file_id": "P10",
-   "fact_id": "k105",
-   "status": "missing"
-  },
-  {
-   "file_id": "P10",
    "fact_id": "k106",
+   "status": "missing"
+  },
+  {
+   "file_id": "P10",
+   "fact_id": "k107",
    "status": "missing"
   },
   {
@@ -642,12 +642,12 @@
   },
   {
    "file_id": "P10",
-   "fact_id": "k115",
+   "fact_id": "k113",
    "status": "missing"
   },
   {
    "file_id": "P10",
-   "fact_id": "k116",
+   "fact_id": "k115",
    "status": "missing"
   },
   {
@@ -657,7 +657,7 @@
   },
   {
    "file_id": "P10",
-   "fact_id": "k119",
+   "fact_id": "k118",
    "status": "missing"
   },
   {
@@ -673,6 +673,11 @@
   {
    "file_id": "P10",
    "fact_id": "k122",
+   "status": "missing"
+  },
+  {
+   "file_id": "P10",
+   "fact_id": "k152",
    "status": "missing"
   }
  ],

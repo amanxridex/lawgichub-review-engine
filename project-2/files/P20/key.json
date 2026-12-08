@@ -109,7 +109,7 @@
    "pages": [
     10
    ],
-   "importance": "critical"
+   "importance": "important"
   },
   {
    "id": "k8",
@@ -603,6 +603,32 @@
     16
    ],
    "importance": "minor"
+  },
+  {
+   "id": "k44",
+   "kind": "court_case",
+   "normalised": "Appeal prays to set aside the acquittal of 09-01-2015 in CC 418/2011 and convict the accused",
+   "accept": [
+    "convict the accused"
+   ],
+   "about": "Relief sought in the appeal memo",
+   "pages": [
+    4
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k45",
+   "kind": "number",
+   "normalised": "Crl. Appeal No.21/2010",
+   "accept": [
+    "21/2010"
+   ],
+   "about": "The appeal number as printed in the prosecutor's Kannada objection",
+   "pages": [
+    9
+   ],
+   "importance": "minor"
   }
  ],
  "tables": [],
@@ -620,6 +646,13 @@
     "k20"
    ],
    "why": "The e-mail to the SP is dated 22-03-2011 in the application and 21-03-2021 in the order"
+  },
+  {
+   "facts": [
+    "k12",
+    "k45"
+   ],
+   "why": "The appeal is numbered 21/2015 throughout but 21/2010 in the prosecutor's Kannada objection"
   }
  ],
  "not_facts": [
@@ -661,10 +694,6 @@
   },
   {
    "value": "# 412/3A",
-   "why": "not a fact (FACTS.md)"
-  },
-  {
-   "value": "21/2010",
    "why": "not a fact (FACTS.md)"
   }
  ],

@@ -433,7 +433,7 @@
     "12/02/2013",
     "12-02-2013"
    ],
-   "about": "Complaint about NAREGA misappropriation at Gudderangapura to the Taluk Panchayat; accused No. 1 is accused No. 4 there",
+   "about": "Complaint about NAREGA misappropriation at Gudderangapura in which accused No. 1 is accused No. 4; the Kannada says the Executive Officer, Taluk Panchayat, Kudligi filed it, the English translation says PW-1 submitted it to that officer",
    "pages": [
     14,
     27
@@ -892,6 +892,13 @@
     "k41"
    ],
    "why": "The Kannada charge reads section 506 with 34; the English translation reads 504 and 506 with 'section 14'"
+  },
+  {
+   "facts": [
+    "k49",
+    "k47"
+   ],
+   "why": "The charge says accused No. 1 assaulted CW-1 with his hands; PW-1 says it was accused No. 2 who slapped him"
   }
  ],
  "not_facts": [
@@ -945,14 +952,6 @@
   },
   {
    "value": "17/10/13",
-   "why": "not a fact (FACTS.md)"
-  },
-  {
-   "value": "4 feet",
-   "why": "not a fact (FACTS.md)"
-  },
-  {
-   "value": "30 persons",
    "why": "not a fact (FACTS.md)"
   }
  ],

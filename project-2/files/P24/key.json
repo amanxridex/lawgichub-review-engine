@@ -783,6 +783,46 @@
     27
    ],
    "importance": "minor"
+  },
+  {
+   "id": "k55",
+   "kind": "number",
+   "normalised": "Ration Card No. 20.641987",
+   "accept": [
+    "641987",
+    "20.641987"
+   ],
+   "about": "Ration card number as given in the landlord's no-objection letter for transferring the card",
+   "pages": [
+    23
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k56",
+   "kind": "statement",
+   "normalised": "Current ration card: head of family aged 38",
+   "accept": [
+    "वय ३८"
+   ],
+   "about": "Current ration card header",
+   "pages": [
+    26
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k57",
+   "kind": "statement",
+   "normalised": "Current ration card: head of family listed aged 30, husband 38, son 10",
+   "accept": [
+    "स्वतः"
+   ],
+   "about": "Current ration card members",
+   "pages": [
+    26
+   ],
+   "importance": "minor"
   }
  ],
  "tables": [
@@ -952,6 +992,20 @@
     "k28"
    ],
    "why": "Aged about 56 in the affidavit of 22.05.2025, but the Aadhaar date of birth makes her 55"
+  },
+  {
+   "facts": [
+    "k40",
+    "k55"
+   ],
+   "why": "The ration card is SD No. 641937 on the card itself but No. 641987 in the landlord's letter"
+  },
+  {
+   "facts": [
+    "k56",
+    "k57"
+   ],
+   "why": "The current ration card gives the head of family's age as 38 in the header and 30 in the list"
   }
  ],
  "not_facts": [

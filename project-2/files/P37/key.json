@@ -1,0 +1,427 @@
+{
+ "file_id": "P37",
+ "file_kind": "report/record",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "Original plaintiff (deceased) and his legal heirs: wife (PW1) and two children",
+   "accept": [
+    "legal heirs who are his wife and two children"
+   ],
+   "about": "Plaintiffs; the wife gave the chief affidavit; the son (additional plaintiff 2) has lived in Muscat for 14 years",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "Defendant (DW1), the building contractor",
+   "accept": [
+    "Cross Examination of DW1"
+   ],
+   "about": "Contractor who did the site development and villa works",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "Vastu Line",
+   "accept": [
+    "The account in the name of Vastu Line is a current account"
+   ],
+   "about": "Name on the defendant's current account into which the plaintiff paid; the other account is personal",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "Lathika Devi",
+   "accept": [
+    "Lathikadevi",
+    "Lathiika Devi"
+   ],
+   "about": "Owner of the land on which the villas were built; not a party or a witness; got the rock-breaking permission",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "Villa owners Arjun Suresh, Lathiika Devi, Jithin and Gopalakrishnan",
+   "accept": [
+    "Arjun Suresh",
+    "Gopalakrishnan"
+   ],
+   "about": "Named in the A.1 agreements; not parties, as they have no complaints",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k6",
+   "kind": "party",
+   "normalised": "PW2, Bank Manager, Union Bank of India, Nagampadam Branch",
+   "accept": [
+    "Nagampadam Branch"
+   ],
+   "about": "Proved the A.5 statements and the A.2 letter",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k7",
+   "kind": "party",
+   "normalised": "DW2, the defendant's supervisor",
+   "accept": [
+    "He has worked as defendant's supervisor"
+   ],
+   "about": "Worked on the site at Vijayapuram, Kottayam Taluk",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k8",
+   "kind": "event",
+   "normalised": "2016-06-30",
+   "accept": [
+    "30-06-2016"
+   ],
+   "about": "Date of the A.1 agreements between the original plaintiff and the defendant",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k9",
+   "kind": "event",
+   "normalised": "2017-06-01",
+   "accept": [
+    "01-06-2017"
+   ],
+   "about": "A.2: Union Bank of India letter requesting an account statement for tax purposes",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k10",
+   "kind": "event",
+   "normalised": "2016-05-23",
+   "accept": [
+    "23-05-2016"
+   ],
+   "about": "A.3: notice of termination of the agreements, as listed among the exhibits",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k11",
+   "kind": "event",
+   "normalised": "2017-05-23",
+   "accept": [
+    "23-05-2017"
+   ],
+   "about": "Date of the A.3 termination notice as given in PW1's cross-examination",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k12",
+   "kind": "statement",
+   "normalised": "A.5 bank statements cover 05-12-2015 to 01-04-2017",
+   "accept": [
+    "05-12-2015 to 01-04-2017"
+   ],
+   "about": "Period of the A.5 bank statements showing the plaintiff's transfers to the defendant's two accounts",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k13",
+   "kind": "statement",
+   "normalised": "A.2 period given as 02-12-2015 to 01-04-2027",
+   "accept": [
+    "02-12-2015 to 01-04-2027"
+   ],
+   "about": "Period of A.2 as stated in PW1's cross-examination",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k14",
+   "kind": "statement",
+   "normalised": "DW2 worked on the site from Oct 2014 to 20 Sep",
+   "accept": [
+    "from Oct 2014 to 20 Sep"
+   ],
+   "about": "DW2's period of work on the site",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k15",
+   "kind": "number",
+   "normalised": "Sale Deed No.2864/2016",
+   "accept": [],
+   "about": "A.4",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k16",
+   "kind": "number",
+   "normalised": "I.A No.7/2021",
+   "accept": [],
+   "about": "Application by which the additional plaintiffs limited the claim",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k17",
+   "kind": "amount",
+   "normalised": "4185680",
+   "accept": [
+    "41,85,680/-"
+   ],
+   "about": "Amount claimed by the original plaintiff in the suit",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k18",
+   "kind": "amount",
+   "normalised": "2000000",
+   "accept": [
+    "20,00,00/-"
+   ],
+   "about": "Amount the additional plaintiffs now claim under I.A No.7/2021 (printed with a digit missing)",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k19",
+   "kind": "amount",
+   "normalised": "10%",
+   "accept": [
+    "10% final amount"
+   ],
+   "about": "Final instalment not paid to the defendant (both sides agree)",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k20",
+   "kind": "property",
+   "normalised": "74 cents",
+   "accept": [
+    "74 cents is lying as a compact plot"
+   ],
+   "about": "PW1's figure for the plot; hilly and sloping, partly levelled, in two pieces",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k21",
+   "kind": "property",
+   "normalised": "84 cents of Lathika Devi's property",
+   "accept": [
+    "84 cents"
+   ],
+   "about": "DW1's figure for the property under the contract",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k22",
+   "kind": "property",
+   "normalised": "Villas Nos. 5, 9, 10 and 14",
+   "accept": [
+    "villas Nos.5,9,10,14"
+   ],
+   "about": "Villas whose drawings PW1 says did not change",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k23",
+   "kind": "property",
+   "normalised": "Villas Nos. 5, 9, 4 and 3",
+   "accept": [
+    "villas Nos.5,9,4,3"
+   ],
+   "about": "The four villas DW1 says the agreement was for",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k24",
+   "kind": "property",
+   "normalised": "14 villas on a hilly site about 140 feet above ground level",
+   "accept": [
+    "14 villas"
+   ],
+   "about": "DW2's account of the project at Vijayapuram, Kottayam Taluk",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k25",
+   "kind": "property",
+   "normalised": "720-metre road, compound wall, retaining wall about 18 feet high on the western side, 6 gates, a month of rock breaking",
+   "accept": [
+    "720 meter tar road",
+    "about 18 feet height"
+   ],
+   "about": "Works the defendant says he did",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k26",
+   "kind": "statement",
+   "normalised": "PW1: the road is a mud road, not tarred or concreted; the 720-metre concrete road and 135 feet of compound walls were not built by the defendant",
+   "accept": [
+    "but a mud road",
+    "compound walls for 135 feet"
+   ],
+   "about": "PW1's denial",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k27",
+   "kind": "statement",
+   "normalised": "DW2: the land was levelled, the road tarred, the compound wall built and the gates installed",
+   "accept": [
+    "road tarred"
+   ],
+   "about": "DW2's account",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k28",
+   "kind": "statement",
+   "normalised": "No notice of termination was issued by the original plaintiff or the landowner",
+   "accept": [
+    "No notice of termination was issued"
+   ],
+   "about": "DW1",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k29",
+   "kind": "statement",
+   "normalised": "Work was completed and the keys handed to the original plaintiff; payments followed measurement of each work, no advance; the architect's completion certificate is with the original plaintiff",
+   "accept": [
+    "keys were entrusted to the Original Plaintiff",
+    "No advance payment was made"
+   ],
+   "about": "DW1",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k30",
+   "kind": "statement",
+   "normalised": "There was an oral land-development agreement between the original plaintiff and the defendant",
+   "accept": [
+    "oral agreement for land development"
+   ],
+   "about": "DW1",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k31",
+   "kind": "statement",
+   "normalised": "There has been no final calculation or settlement",
+   "accept": [
+    "there is no any final calculation or settlement"
+   ],
+   "about": "PW1",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k32",
+   "kind": "statement",
+   "normalised": "A.2 was issued to the chartered accountant for accounting purposes",
+   "accept": [
+    "A2 is issued for accounting purpose to the chartered accountant"
+   ],
+   "about": "PW2",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k33",
+   "kind": "statement",
+   "normalised": "PW1 undertakes to produce the tax return, the architect's certificate, the villa owners' contracts, documents of the plaintiff's own construction and the chartered accountant's statement",
+   "accept": [
+    "She undertakes to produce Tax Return"
+   ],
+   "about": "PW1's undertakings",
+   "pages": [],
+   "importance": "minor"
+  }
+ ],
+ "tables": [],
+ "conflicts": [
+  {
+   "facts": [
+    "k10",
+    "k11"
+   ],
+   "why": "The termination notice is dated 23-05-2016 in the list of exhibits and 23-05-2017 in PW1's cross-examination"
+  },
+  {
+   "facts": [
+    "k20",
+    "k21"
+   ],
+   "why": "The property is 74 cents in PW1's evidence and 84 cents in DW1's"
+  },
+  {
+   "facts": [
+    "k22",
+    "k23"
+   ],
+   "why": "PW1 names villas 5, 9, 10 and 14; DW1 says the agreement was for villas 5, 9, 4 and 3"
+  },
+  {
+   "facts": [
+    "k26",
+    "k27"
+   ],
+   "why": "PW1 says the road is a mud road; DW2 says it was tarred"
+  },
+  {
+   "facts": [
+    "k10",
+    "k28"
+   ],
+   "why": "The plaintiffs exhibit a termination notice; DW1 says no notice of termination was issued"
+  },
+  {
+   "facts": [
+    "k13",
+    "k12"
+   ],
+   "why": "A.2's period is given as running to 2027, against the A.5 statements ending 01-04-2017"
+  }
+ ],
+ "not_facts": [
+  {
+   "value": "Exhibit A.1 series",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "ten persons",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "Notes summarising the evidence in a civil suit by a deceased building client's heirs against his contractor: PW1 (the widow), PW2 (the bank manager), DW1 (the defendant) and DW2 (his supervisor). Not a bank statement: the bank statements are exhibit A.5 and are only described. Typed, no page lines, so pages are []. The year the construction began is misprinted ('2025-2016'). The parties are not named; the bank merely holds the accounts."
+}

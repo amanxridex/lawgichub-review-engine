@@ -470,7 +470,10 @@
    "id": "k39",
    "kind": "number",
    "normalised": "VEHICLE KA04MB2073",
-   "accept": [],
+   "accept": [
+    "KA-04-MB-2073",
+    "KA -04-MB-2073"
+   ],
    "about": "Hyundai Santro (light motor vehicle)",
    "pages": [
     1,
@@ -483,7 +486,10 @@
    "id": "k40",
    "kind": "number",
    "normalised": "VEHICLE KA01F7846",
-   "accept": [],
+   "accept": [
+    "KA-01-F-7846",
+    "KA -01-F-7846"
+   ],
    "about": "KSRTC bus (heavy passenger vehicle)",
    "pages": [
     1,
@@ -953,7 +959,8 @@
    "kind": "law",
    "normalised": "CMVR 3",
    "accept": [
-    "CENTRAL MOTOR VEHICLES RULES 3"
+    "CENTRAL MOTOR VEHICLES RULES 3",
+    "CMVR RULE 3"
    ],
    "about": "Licence condition in the policy",
    "pages": [

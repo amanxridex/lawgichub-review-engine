@@ -145,7 +145,7 @@
    "pages": [
     1
    ],
-   "importance": "important"
+   "importance": "critical"
   },
   {
    "id": "k13",
@@ -380,8 +380,10 @@
   {
    "id": "k32",
    "kind": "number",
-   "normalised": "482 APPLICATION 23788/2018",
-   "accept": [],
+   "normalised": "CRL MISC APPLICATION 23788/2018",
+   "accept": [
+    "APPLICATION U/S 482 CRPC 23788/2018"
+   ],
    "about": "High Court application under Section 482 CrPC (Allahabad)",
    "pages": [
     1,

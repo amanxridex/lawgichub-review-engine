@@ -63,8 +63,9 @@ says how results are marked. `TESTING.md` says what to test on.
 
 ## What is in the pack
 
-- 34 practice files of the kinds lawyers upload, each with its answer key (`files/`). Four are public court
-  judgments; in the rest, the people, companies, places, dates, amounts and case numbers are made up.
+- 37 practice files of the kinds lawyers upload, from 4 to 87 pages, each with its answer key (`files/`). Four
+  are public court judgments; in the rest, the people, companies, places, dates, amounts and case numbers are
+  made up.
 - Practice drafts with planted mistakes for the check (`drafts/`), and one worked example of each part (`example/`).
 - The kit we mark with (`trial_kit/`): a format checker, a runner that applies the limits below, and the scorer.
   `README.md` says how to set it up and run it.

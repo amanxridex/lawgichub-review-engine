@@ -650,6 +650,19 @@
     20
    ],
    "importance": "important"
+  },
+  {
+   "id": "k48",
+   "kind": "event",
+   "normalised": "2016-07-02",
+   "accept": [
+    "02.07.20016"
+   ],
+   "about": "Mukarampura Police called the defendant and his wife, admonished them and advised the plaintiff to complain; she refused (year printed 20016)",
+   "pages": [
+    24
+   ],
+   "importance": "minor"
   }
  ],
  "tables": [],
@@ -683,10 +696,6 @@
   },
   {
    "value": "LRAT-cum-I-ADJ, KNR",
-   "why": "not a fact (FACTS.md)"
-  },
-  {
-   "value": "02.07.20016",
    "why": "not a fact (FACTS.md)"
   },
   {

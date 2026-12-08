@@ -451,7 +451,7 @@
     "kind": "event",
     "value": "2013-02-12",
     "normalised": "2013-02-12",
-    "about": "Complaint about NAREGA misappropriation at Gudderangapura to the Taluk Panchayat; accused No. 1 is accused No. 4 there",
+    "about": "Complaint about NAREGA misappropriation at Gudderangapura in which accused No. 1 is accused No. 4; the Kannada says the Executive Officer, Taluk Panchayat, Kudligi filed it, the English translation says PW-1 submitted it to that officer",
     "page": 14,
     "other_pages": [
      27
@@ -963,7 +963,7 @@
     "page": 10,
     "other_pages": [],
     "quote": "",
-    "importance": "critical",
+    "importance": "important",
     "sure": 100,
     "doubt": null
    },
@@ -1479,6 +1479,32 @@
     "normalised": "The applications were filed only to drag the proceedings",
     "about": "Counsel for the accused",
     "page": 16,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k44",
+    "kind": "court_case",
+    "value": "Appeal prays to set aside the acquittal of 09-01-2015 in CC 418/2011 and convict the accused",
+    "normalised": "Appeal prays to set aside the acquittal of 09-01-2015 in CC 418/2011 and convict the accused",
+    "about": "Relief sought in the appeal memo",
+    "page": 4,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k45",
+    "kind": "number",
+    "value": "Crl. Appeal No.21/2010",
+    "normalised": "Crl. Appeal No.21/2010",
+    "about": "The appeal number as printed in the prosecutor's Kannada objection",
+    "page": 9,
     "other_pages": [],
     "quote": "",
     "importance": "minor",

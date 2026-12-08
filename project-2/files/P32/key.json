@@ -490,11 +490,11 @@
   {
    "id": "k50",
    "kind": "law",
-   "normalised": "Bharatiya Nyaya Sanhita 2023 61, 198, 199, 335, 336, 337, 340(2), 341, 342",
+   "normalised": "BNS 336",
    "accept": [
     "धारा 336, 337, 340(2), 342 एवं 61 BNS"
    ],
-   "about": "Forgery, using forged documents, seals, conspiracy, disobeying law",
+   "about": "Forgery: invoked for the back-dated attendance and the altered records (para 20) and in the prayer",
    "pages": [],
    "importance": "critical"
   },
@@ -503,7 +503,7 @@
    "kind": "law",
    "normalised": "Prevention of Corruption Act 1988",
    "accept": [
-    "भ्रष्टाचार निवारण अधिनियम, 1988"
+    "PC Act 1988"
    ],
    "about": "Corruption",
    "pages": [],
@@ -543,11 +543,132 @@
   {
    "id": "k55",
    "kind": "law",
-   "normalised": "Right to Information Act 2005 5, 7, 20",
+   "normalised": "Right to Information Act 2005 5",
    "accept": [
     "धारा 5, 7 एवं 20"
    ],
-   "about": "PIO's independent duty",
+   "about": "PIO's independent duty, relied on against the ADG's approval requirement",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k56",
+   "kind": "law",
+   "normalised": "BNS 61",
+   "accept": [
+    "धारा 336, 337, 340(2), 342 एवं 61 BNS"
+   ],
+   "about": "Criminal conspiracy: invoked against the former ADG and the others (paras 11 and 20) and in the prayer",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k57",
+   "kind": "law",
+   "normalised": "BNS 337",
+   "accept": [
+    "धारा 336, 337, 340(2), 342 एवं 61 BNS"
+   ],
+   "about": "Forgery of a public record: invoked in para 20 and the prayer",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k58",
+   "kind": "law",
+   "normalised": "BNS 340(2)",
+   "accept": [
+    "धारा 336, 337, 340(2), 342 एवं 61 BNS"
+   ],
+   "about": "Using a forged document as genuine: invoked in para 20 and the prayer",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k59",
+   "kind": "law",
+   "normalised": "BNS 342",
+   "accept": [
+    "धारा 336, 337, 340(2), 342 एवं 61 BNS"
+   ],
+   "about": "Counterfeit or misused seal: invoked in para 20 and the prayer",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k60",
+   "kind": "law",
+   "normalised": "BNS 198",
+   "accept": [
+    "धारा 198 BNS"
+   ],
+   "about": "Public servant disobeying law: invoked against the former ADG (para 11) and in the prayer",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k61",
+   "kind": "law",
+   "normalised": "BNS 199",
+   "accept": [
+    "धारा 61, 198, 199, 335, 336, 337, 340(2), 341, 342"
+   ],
+   "about": "Invoked in the prayer",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k62",
+   "kind": "law",
+   "normalised": "BNS 335",
+   "accept": [
+    "धारा 61, 198, 199, 335, 336, 337, 340(2), 341, 342"
+   ],
+   "about": "Making a false document: invoked in the prayer",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k63",
+   "kind": "law",
+   "normalised": "BNS 341",
+   "accept": [
+    "धारा 61, 198, 199, 335, 336, 337, 340(2), 341, 342"
+   ],
+   "about": "Invoked in the prayer",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k64",
+   "kind": "law",
+   "normalised": "Right to Information Act 2005 7",
+   "accept": [
+    "धारा 5, 7 एवं 20"
+   ],
+   "about": "Time limit for the PIO's reply, relied on against the ADG's approval requirement",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k65",
+   "kind": "law",
+   "normalised": "Right to Information Act 2005 20",
+   "accept": [
+    "धारा 5, 7 एवं 20"
+   ],
+   "about": "Penalty provision, relied on against the ADG's approval requirement",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k66",
+   "kind": "event",
+   "normalised": "2024-05-08",
+   "accept": [
+    "08 मई 2024"
+   ],
+   "about": "Date said to have been written in later, in another hand, under the CO's undated countersignature on the option-form copy forwarded to the Directorate",
    "pages": [],
    "importance": "important"
   }

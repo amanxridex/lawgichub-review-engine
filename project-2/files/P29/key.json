@@ -373,9 +373,9 @@
   {
    "id": "k30",
    "kind": "law",
-   "normalised": "Tata Cellular v. Union of India (1994) 6 SCC 651",
+   "normalised": "(1994) 6 SCC 651",
    "accept": [],
-   "about": "Judicial review of the decision-making process",
+   "about": "Tata Cellular v. Union of India: judicial review of the decision-making process",
    "pages": [
     6,
     7
@@ -385,9 +385,9 @@
   {
    "id": "k31",
    "kind": "law",
-   "normalised": "Jagdish Mandal v. State of Orissa 2006 INSC 989",
+   "normalised": "2006 INSC 989",
    "accept": [],
-   "about": "Interference in tenders",
+   "about": "Jagdish Mandal v. State of Orissa: interference in tenders",
    "pages": [
     6
    ],
@@ -396,9 +396,9 @@
   {
    "id": "k32",
    "kind": "law",
-   "normalised": "Ramana Dayaram Shetty v. International Airport Authority of India (1979) 3 SCC 489",
+   "normalised": "(1979) 3 SCC 489",
    "accept": [],
-   "about": "Adherence to stipulated tender conditions",
+   "about": "Ramana Dayaram Shetty v. International Airport Authority of India: adherence to stipulated tender conditions",
    "pages": [
     6,
     8
@@ -408,9 +408,9 @@
   {
    "id": "k33",
    "kind": "law",
-   "normalised": "Krishan Lal Gera v. State of Haryana 2011 INSC 432",
+   "normalised": "2011 INSC 432",
    "accept": [],
-   "about": "Public sports infrastructure",
+   "about": "Krishan Lal Gera v. State of Haryana: public sports infrastructure",
    "pages": [
     6
    ],
@@ -419,9 +419,9 @@
   {
    "id": "k34",
    "kind": "law",
-   "normalised": "Akhil Bhartiya Upbhokta Congress v. State of Madhya Pradesh (2011) 5 SCC 29",
+   "normalised": "(2011) 5 SCC 29",
    "accept": [],
-   "about": "Allocation of public resources",
+   "about": "Akhil Bhartiya Upbhokta Congress v. State of Madhya Pradesh: allocation of public resources",
    "pages": [
     6
    ],
@@ -430,15 +430,41 @@
   {
    "id": "k35",
    "kind": "law",
-   "normalised": "Afcons Infrastructure Ltd. v. Nagpur Metro Rail Corporation Ltd. 2016 INSC 874",
+   "normalised": "2016 INSC 874",
    "accept": [
-    "Afçons Infrastructure"
+    "2016 INSÇ 874"
    ],
-   "about": "Tendering authority interprets its conditions",
+   "about": "Afcons Infrastructure Ltd. v. Nagpur Metro Rail Corporation Ltd.: the tendering authority interprets its conditions",
    "pages": [
     7
    ],
    "importance": "minor"
+  },
+  {
+   "id": "k36",
+   "kind": "amount",
+   "normalised": "16000000",
+   "accept": [
+    "160 lakhs"
+   ],
+   "about": "Minimum net worth required of a bidder by the RFP, questioned as possibly tailored",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k37",
+   "kind": "amount",
+   "normalised": "12480000",
+   "accept": [
+    "124.8 lakhs"
+   ],
+   "about": "Average turnover required in at least two of the last five financial years, questioned as possibly tailored",
+   "pages": [
+    2
+   ],
+   "importance": "important"
   }
  ],
  "tables": [],

@@ -902,6 +902,19 @@
     21
    ],
    "importance": "critical"
+  },
+  {
+   "id": "k74",
+   "kind": "deadline",
+   "normalised": "15 days",
+   "accept": [
+    "within 15 days"
+   ],
+   "about": "Time the demand notice of 26.10.2017 gave the accused to pay the cheque amount and expenses",
+   "pages": [
+    4
+   ],
+   "importance": "important"
   }
  ],
  "tables": [],
@@ -952,5 +965,5 @@
   }
  ],
  "unreadable_pages": [],
- "grader_notes": "Public judgment. Two contradictions are in the original: the High Court date (2022 v 2021) and its name (Punjab & Haryana v Gujarat), both in footnote 2. The Einstein quote's minutes are not facts. Cases are law facts by citation. Headnote pages 1-2 repeat the holding; facts first stated there count on those pages."
+ "grader_notes": "Public judgment. Two contradictions are in the judgment itself: the High Court date (2022 v 2021) and its name (Punjab & Haryana v Gujarat), both in footnote 2. The Einstein quote's minutes are not facts. Cases are law facts by citation. Headnote pages 1-2 repeat the holding; facts first stated there count on those pages."
 }

@@ -273,12 +273,12 @@
   },
   {
    "id": "k27",
-   "kind": "statement",
-   "normalised": "Fifteen days from receipt to comply, failing which a complaint before the District Consumer Disputes Redressal Commission",
+   "kind": "deadline",
+   "normalised": "15 days",
    "accept": [
     "15 days from the date of receipt"
    ],
-   "about": "Notice period and threatened proceedings",
+   "about": "Time given from receipt of the notice to comply, failing which a complaint before the District Consumer Disputes Redressal Commission",
    "pages": [],
    "importance": "critical"
   },
@@ -362,12 +362,6 @@
     "k18"
    ],
    "why": "Paragraph 19 demands the total of Rs 3,67,990.85 (which already includes the Rs 4,950 cab expense) and then demands the Rs 4,950 cab expense again"
-  },
-  {
-   "facts": [
-    "k24"
-   ],
-   "why": "Paragraph 7 refers to 'the collision' before any collision is described; the collision near Chandigarh appears only in the lists in paragraphs 11, 17 and 18"
   }
  ],
  "not_facts": [
@@ -401,5 +395,5 @@
   }
  ],
  "unreadable_pages": [],
- "grader_notes": "Advocate's legal notice for three passengers against a bus operator and the online booking platform through which the ticket was booked: breakdown, early reporting, waiting, unsafe driving, a collision, police interception and a four-and-a-half-hour stay at a police station, and a private cab taken by one client. The notice demands refund, cab cost, compensation and costs within 15 days, record preservation and disclosure of the platform-operator relationship. The letterhead repeats on every page. The operator's mobile on the ticket has only nine digits. The ticket's booking ID is repeated as a watermark string (SK4908217735_1648207713)."
+ "grader_notes": "Advocate's legal notice for three passengers against a bus operator and the online booking platform through which the ticket was booked: breakdown, early reporting, waiting, unsafe driving, a collision, police interception and a four-and-a-half-hour stay at a police station, and a private cab taken by one client. The notice demands refund, cab cost, compensation and costs within 15 days, record preservation and disclosure of the platform-operator relationship. The letterhead repeats on every page. The operator's mobile on the ticket has only nine digits. The ticket's booking ID is repeated as a watermark string (SK4908217735_1648207713). Paragraph 7 speaks of 'the collision' before any collision is described; the collision near Chandigarh appears only in the lists in paragraphs 11, 17 and 18."
 }

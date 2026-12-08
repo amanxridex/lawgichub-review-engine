@@ -449,11 +449,11 @@
   {
    "id": "k33",
    "kind": "law",
-   "normalised": "Bharatiya Nyaya Sanhita 2023 217, 212, 318, 356, 61",
+   "normalised": "BNS 217",
    "accept": [
-    "BNS 217, 212, 318, 356, 61"
+    "Section 217 of BNS, 2023"
    ],
-   "about": "Offences threatened in the notice",
+   "about": "Offence threatened in the notice: false information to make a public servant use his power to injure another",
    "pages": [
     2,
     21
@@ -487,11 +487,11 @@
   {
    "id": "k36",
    "kind": "law",
-   "normalised": "Specific Relief Act 1963 34, 38",
+   "normalised": "Specific Relief Act 1963 34",
    "accept": [
-    "Section 38 of the Specific Relief Act, 1963"
+    "Section 34 of the Specific Relief Act, 1963"
    ],
-   "about": "Declaration and injunction threatened",
+   "about": "Declaration of lack of locus standi threatened in the notice",
    "pages": [
     21
    ],
@@ -500,9 +500,11 @@
   {
    "id": "k37",
    "kind": "law",
-   "normalised": "Code of Civil Procedure 1908 9, 26",
-   "accept": [],
-   "about": "Suit for damages threatened",
+   "normalised": "CPC 9",
+   "accept": [
+    "Section 9 read with Section 26 of the Code of Civil Procedure, 1908"
+   ],
+   "about": "Suit for damages threatened in the notice",
    "pages": [
     21
    ],
@@ -511,14 +513,13 @@
   {
    "id": "k38",
    "kind": "law",
-   "normalised": "Constitution of India 226, 19(1)(c), 300A",
+   "normalised": "CONSTITUTION ART 226",
    "accept": [
     "Article 226"
    ],
-   "about": "Writ and association rights",
+   "about": "Writ petition to the Madras High Court threatened in the notice; the reply says it would lie against the authority",
    "pages": [
     3,
-    20,
     21
    ],
    "importance": "minor"
@@ -561,6 +562,150 @@
     17
    ],
    "importance": "minor"
+  },
+  {
+   "id": "k42",
+   "kind": "law",
+   "normalised": "BNS 212",
+   "accept": [
+    "Section 212 of BNS, 2023"
+   ],
+   "about": "Offence threatened in the notice: furnishing false information to a public servant",
+   "pages": [
+    21
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k43",
+   "kind": "law",
+   "normalised": "BNS 318",
+   "accept": [
+    "Section 318 of BNS, 2023"
+   ],
+   "about": "Offence threatened in the notice: cheating by impersonating an apartment owner",
+   "pages": [
+    21
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k44",
+   "kind": "law",
+   "normalised": "BNS 356",
+   "accept": [
+    "Section 356 of BNS, 2023"
+   ],
+   "about": "Offence threatened in the notice: defamation of the association and its office bearers",
+   "pages": [
+    21
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k45",
+   "kind": "law",
+   "normalised": "BNS 61",
+   "accept": [
+    "Section 61 of BNS, 2023"
+   ],
+   "about": "Offence threatened in the notice: criminal conspiracy with the other signatories",
+   "pages": [
+    21
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k46",
+   "kind": "law",
+   "normalised": "Specific Relief Act 1963 38",
+   "accept": [
+    "Section 38 of the Specific Relief Act, 1963"
+   ],
+   "about": "Permanent injunction threatened in the notice",
+   "pages": [
+    21
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k47",
+   "kind": "law",
+   "normalised": "CPC 26",
+   "accept": [
+    "Section 9 read with Section 26 of the Code of Civil Procedure, 1908"
+   ],
+   "about": "Suit for damages threatened in the notice",
+   "pages": [
+    21
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k48",
+   "kind": "law",
+   "normalised": "CONSTITUTION ART 19(1)(c)",
+   "accept": [
+    "Article 19(1)(c)"
+   ],
+   "about": "Association's right to form and run an association, relied on in the notice",
+   "pages": [
+    20,
+    21
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k49",
+   "kind": "law",
+   "normalised": "CONSTITUTION ART 300A",
+   "accept": [
+    "Article 300A"
+   ],
+   "about": "Right relied on by the association in the notice",
+   "pages": [
+    21
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k50",
+   "kind": "event",
+   "normalised": "2025-04-13",
+   "accept": [
+    "13th April 2025"
+   ],
+   "about": "Owner says his tenants were forcibly vacated from the flat though documents had been handed to the association staff",
+   "pages": [
+    24
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k51",
+   "kind": "deadline",
+   "normalised": "7 days",
+   "accept": [
+    "seven (7) days"
+   ],
+   "about": "Notice: withdraw from the complaint and furnish the registered PoA within seven days of receipt, failing which criminal, civil and writ action",
+   "pages": [
+    22
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k52",
+   "kind": "deadline",
+   "normalised": "7 days",
+   "accept": [
+    "seven (7) days"
+   ],
+   "about": "Reply: the association to withdraw the allegations and furnish its registration, bye-laws, resolution and membership entry within seven days of receipt",
+   "pages": [
+    3
+   ],
+   "importance": "important"
   }
  ],
  "tables": [],

@@ -56,30 +56,30 @@
   },
   {
    "id": "p8",
-   "type": "respelt",
+   "type": "removed",
    "file_id": "P02",
-   "fact_id": "k12",
-   "in_draft": "21/04/2014"
+   "fact_id": "k12"
   },
   {
    "id": "p9",
    "type": "respelt",
    "file_id": "P02",
    "fact_id": "k19",
-   "in_draft": "22nd June 2016"
+   "in_draft": "22/06/2016"
   },
   {
    "id": "p10",
    "type": "respelt",
    "file_id": "P02",
    "fact_id": "k36",
-   "in_draft": "24082/2016"
+   "in_draft": "No. 24082 of 2016"
   },
   {
    "id": "p11",
-   "type": "removed",
+   "type": "respelt",
    "file_id": "P02",
-   "fact_id": "k3"
+   "fact_id": "k37",
+   "in_draft": "653/2017"
   },
   {
    "id": "p12",
@@ -91,7 +91,7 @@
    "id": "p13",
    "type": "added",
    "draft_value": "455000",
-   "in_draft": "₹4,55,000"
+   "in_draft": "Rs. 4,55,000/-"
   }
  ],
  "expected": [
@@ -122,11 +122,6 @@
   },
   {
    "file_id": "P02",
-   "fact_id": "k12",
-   "status": "present"
-  },
-  {
-   "file_id": "P02",
    "fact_id": "k19",
    "status": "present"
   },
@@ -148,6 +143,11 @@
   {
    "file_id": "P02",
    "fact_id": "k36",
+   "status": "present"
+  },
+  {
+   "file_id": "P02",
+   "fact_id": "k3",
    "status": "present"
   },
   {

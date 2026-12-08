@@ -2,8 +2,7 @@
 
 Read `BRIEF.md` first, then `FACTS.md`, `FORMAT.md`, `SCORING.md` and `TESTING.md`.
 
-Work inside this folder: your package goes here, and every command below runs from here. Practice files are being
-added in batches; pull to get the latest.
+Work inside this folder: your package goes here, and every command below runs from here.
 
 ## What's here
 

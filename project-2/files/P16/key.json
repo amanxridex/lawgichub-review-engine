@@ -135,7 +135,7 @@
    "normalised": "2018-12-02",
    "accept": [
     "2 December 2018",
-    "31.05.2020"
+    "02.12.2018"
    ],
    "about": "Contractual completion date (Clause 6), unchanged by the value enhancement",
    "pages": [],
@@ -770,6 +770,18 @@
    "about": "Respondent's admission",
    "pages": [],
    "importance": "important"
+  },
+  {
+   "id": "k72",
+   "kind": "court_case",
+   "normalised": "Prayer: dismiss the Statement of Claim and all money, interest and costs claims; hold the claimant failed to complete in time; alternatively award only the net amount proved after credits; reject Claim No. 2 (RA Bill No. 7) and recalculate the MSMED interest; allow the counter-claim of Rs 58,77,00,000 with interest; uphold liquidated damages and set-off; costs",
+   "accept": [
+    "dismiss the Statement of Claims",
+    "allow the Respondent's counter-claim for Rs.58,77,00,000/-"
+   ],
+   "about": "Respondent's prayer (paragraph 72)",
+   "pages": [],
+   "importance": "critical"
   }
  ],
  "tables": [
@@ -858,7 +870,16 @@
    ]
   }
  ],
- "conflicts": [],
+ "conflicts": [
+  {
+   "facts": [
+    "k36",
+    "k35",
+    "k31"
+   ],
+   "why": "The sum outstanding to the claimant is Rs 96,28,310 in its own computation of 09.10.2020, Rs 2,83,36,710 in its later demand and Rs 1,70,89,821 under Claim No. 1; the respondent says these cannot be reconciled"
+  }
+ ],
  "not_facts": [
   {
    "value": "506009",

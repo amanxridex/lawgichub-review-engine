@@ -924,9 +924,10 @@
   {
    "id": "k75",
    "kind": "number",
-   "normalised": "AADHAAR 7312 4086 5917",
+   "normalised": "AADHAAR 731240865917",
    "accept": [
-    "7312 4086 5917"
+    "7312 4086 5917",
+    "AADHAAR 7312 4086 5917"
    ],
    "about": "Kanakamma's Aadhaar",
    "pages": [
@@ -937,9 +938,10 @@
   {
    "id": "k76",
    "kind": "number",
-   "normalised": "AADHAAR 5964 1027 8436",
+   "normalised": "AADHAAR 596410278436",
    "accept": [
-    "5964 1027 8436"
+    "5964 1027 8436",
+    "AADHAAR 5964 1027 8436"
    ],
    "about": "Padmavathi's Aadhaar",
    "pages": [

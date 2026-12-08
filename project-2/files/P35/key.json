@@ -1,0 +1,478 @@
+{
+ "file_id": "P35",
+ "file_kind": "fir/chargesheet",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "Vipul s/o Hemant",
+   "accept": [
+    "VIPUL",
+    "Father's Name: HEMANT",
+    "ǒवपुि पुğ हेमंत",
+    "विपुल पुत्र हेमंत",
+    "Vipul"
+   ],
+   "about": "Sole accused, described as a young man (age not given); says he lives at house no. 312/7 near the ice factory, Shiv Nagar, Rohtak; found with heroin",
+   "pages": [
+    3,
+    4,
+    5
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "ASI Mukesh Kumar 316, Crime Unit Sampla, Rohtak",
+   "accept": [
+    "ASI MUKESH 316",
+    "ASI मुकेश कुमȡ",
+    "मुकेश कुमार",
+    "316/RTK"
+   ],
+   "about": "Complainant and informant (born 1983); led the raid, searched the accused and seized the heroin; says he is himself the complainant, so asks for another investigating officer",
+   "pages": [
+    2,
+    3,
+    4,
+    6
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "Ashok Kumar, ETO, Sales Tax Department, Rohtak",
+   "accept": [
+    "अशȪक कुमȡए ई.टी.ओ",
+    "अशोक कुमार ई.टी.ओ",
+    "Ashok Kumar ETO"
+   ],
+   "about": "Gazetted officer called to the spot under s.50 NDPS; the search was made before him on his direction; sealed the parcel with his seal AK/1 and verified the papers and the parcel",
+   "pages": [
+    4,
+    5
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "Sukhbir s/o Jaipal, village Bhaini",
+   "accept": [
+    "सुखबी पुğ \nजयपȡि वȡसी गȡंव भैणी",
+    "सुखबीर पुत्र जयपाल",
+    "Sukhbir"
+   ],
+   "about": "Passer-by who agreed to be the witness of the search and seizure",
+   "pages": [
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "Constable Sachin 1479",
+   "accept": [
+    "लसपȡही सलच 1479/RTK",
+    "लस0 सलच 1479",
+    "सिपाही सचिन 1479"
+   ],
+   "about": "Raid member; took the s.42 information to the police station, brought back the copy of DD no. 9 to the spot, and took the written complaint for registration",
+   "pages": [
+    4,
+    5,
+    6
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k6",
+   "kind": "party",
+   "normalised": "ASI Yogesh 518",
+   "accept": [
+    "ASI यȪगेश 518/RTK",
+    "ASI योगेश 518"
+   ],
+   "about": "Raid member; the ASI's seal was handed to him after use",
+   "pages": [
+    4,
+    5
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k7",
+   "kind": "party",
+   "normalised": "Constable Sumit 2716",
+   "accept": [
+    "लसपȡही सुलमत 2716/",
+    "सिपाही सुमित 2716"
+   ],
+   "about": "Raid member",
+   "pages": [
+    4
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k8",
+   "kind": "party",
+   "normalised": "HC Vikas 583",
+   "accept": [
+    "HC ǒवकȡस 583/RTK",
+    "HC विकास 583"
+   ],
+   "about": "Driver of the government Ertiga HR-12 AK-4728 used for the raid",
+   "pages": [
+    4
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k9",
+   "kind": "party",
+   "normalised": "SI Gurmeet Singh",
+   "accept": [
+    "GURMEET   SINGH",
+    "GURMEET SINGH"
+   ],
+   "about": "Officer who registered the case and took up the investigation; signs as officer in charge",
+   "pages": [
+    6,
+    7
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k10",
+   "kind": "party",
+   "normalised": "ASI Naveen 41, Crime Unit East, Rohtak",
+   "accept": [
+    "ASI \nNAVEEN 41/",
+    "NAVEEN 41"
+   ],
+   "about": "Officer named for the further investigation, since the complainant is the seizing officer",
+   "pages": [
+    6
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k11",
+   "kind": "party",
+   "normalised": "PSI Tanu",
+   "accept": [
+    "PSI TANU"
+   ],
+   "about": "Had the FIR entered by computer operator CT Manoj 3186",
+   "pages": [
+    6
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k12",
+   "kind": "number",
+   "normalised": "0412",
+   "accept": [
+    "FIR 0412/2025",
+    "0412/2025",
+    "412/2025",
+    "FIR 412/2025"
+   ],
+   "about": "FIR number, PS Civil Line, Rohtak, year 2025",
+   "pages": [
+    1,
+    6
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k13",
+   "kind": "event",
+   "normalised": "2025-05-25",
+   "accept": [
+    "25/05/2025",
+    "25.05.2025"
+   ],
+   "about": "Raid, search and recovery; occurrence from 13:10 to 16:15 under the railway flyover near the bus stand, Rohtak, 3 km east of the police station",
+   "pages": [
+    1,
+    2,
+    4,
+    5,
+    6
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k14",
+   "kind": "event",
+   "normalised": "2025-05-25",
+   "accept": [
+    "25/05/2025 16:45",
+    "DT- 25.05.2025 AT 04.15 PM"
+   ],
+   "about": "Written complaint dated 4.15 pm; information received at the police station 16:25; FIR registered 16:45; GD entry no. 011 at 16:52 (a Sunday)",
+   "pages": [
+    1,
+    6
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k15",
+   "kind": "event",
+   "normalised": "2025-05-25",
+   "accept": [
+    "डी.डी àब 9 दिȡंक 25.05.2025"
+   ],
+   "about": "DD no. 9 of this date: the s.42 report copy brought to the spot at about 1.55 pm",
+   "pages": [
+    5
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k16",
+   "kind": "law",
+   "normalised": "NDPS Act 1985 s.21(b)",
+   "accept": [
+    "21 (b)",
+    "21(B) NDPS ACT",
+    "धारा 21 बी NDPS ACT"
+   ],
+   "about": "Offence registered: possession of heroin above small and below commercial quantity",
+   "pages": [
+    1,
+    5,
+    6
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k17",
+   "kind": "law",
+   "normalised": "NDPS Act 1985 s.42",
+   "accept": [
+    "धारा 42 NDPS-ACT"
+   ],
+   "about": "Written record of the secret information sent to the police station before the search",
+   "pages": [
+    4,
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k18",
+   "kind": "law",
+   "normalised": "NDPS Act 1985 s.50",
+   "accept": [
+    "धारा 50 एनडीपीएस एक्ट"
+   ],
+   "about": "Notice of the right to be searched before a gazetted officer or magistrate",
+   "pages": [
+    4
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k19",
+   "kind": "law",
+   "normalised": "BNSS s.173",
+   "accept": [
+    "Section 173 B.N.S.S"
+   ],
+   "about": "Provision under which the FIR is recorded",
+   "pages": [
+    1
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k20",
+   "kind": "amount",
+   "normalised": "102000",
+   "accept": [
+    "1,02,000.00"
+   ],
+   "about": "Value given for the heroin recovered (also printed in the 'value of property stolen' field)",
+   "pages": [
+    3
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k21",
+   "kind": "statement",
+   "normalised": "Recovered 18 g heroin, weighed with its white polythene on an electronic scale from the government vehicle",
+   "accept": [
+    "18 Ēȡम हेȪई",
+    "18 ग्राम हेरोइन",
+    "18 g heroin"
+   ],
+   "about": "From the left pocket of the accused's black jeans, in a knotted white polythene",
+   "pages": [
+    5
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k22",
+   "kind": "statement",
+   "normalised": "Raid party left Crime Unit Sampla, Sector 2, Rohtak, about 12.10 pm; about 12.40 pm near Model Town Chowk a secret informer said the accused sells heroin and would come from the railway station side under the flyover in 15 to 20 minutes",
+   "accept": [
+    "समय कीब 12.10 PM",
+    "मॉडि टȡउ चौक",
+    "मॉडल टाउन चौक"
+   ],
+   "about": "Secret information; the accused described as wearing black jeans and a white-and-black jersey",
+   "pages": [
+    4
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k23",
+   "kind": "statement",
+   "normalised": "Accused stopped at about 1.10 pm under the flyover",
+   "accept": [
+    "01.10 पी.एम"
+   ],
+   "about": "Caught by the raid party on the informer's pointing",
+   "pages": [
+    4
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k24",
+   "kind": "statement",
+   "normalised": "After about 5 minutes the accused chose to be searched before a nearby gazetted officer and wrote this on the s.50 notice",
+   "accept": [
+    "कीब 5 लमÛट सȪचक"
+   ],
+   "about": "Consent recorded on the s.50 notice in his own hand; the notice signed by the accused and witnesses",
+   "pages": [
+    4
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k25",
+   "kind": "statement",
+   "normalised": "ASI called the ETO at about 1.48 pm from mobile 9876543058 on 9876547421, from the list issued by the DC camp office; the ETO reached about 3.30 pm",
+   "accept": [
+    "9876543058",
+    "9876547421",
+    "01.48 PM",
+    "03.30PM"
+   ],
+   "about": "Calling the gazetted officer",
+   "pages": [
+    4,
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k26",
+   "kind": "statement",
+   "normalised": "Accused had no licence or permit for the heroin",
+   "accept": [
+    "िȡईलसंस/पलमट पेश ȡ क सकȡ"
+   ],
+   "about": "Asked at the spot",
+   "pages": [
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k27",
+   "kind": "statement",
+   "normalised": "Parcel sealed with the ASI's seal MK/3 and the ETO's seal AK/1; sample seal made separately; the ASI's seal handed to ASI Yogesh; the ETO retained his own seal",
+   "accept": [
+    "MK/3",
+    "AK/1"
+   ],
+   "about": "Sealing of the case property",
+   "pages": [
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k28",
+   "kind": "statement",
+   "normalised": "Seizure memo prepared; papers and parcel verified by the ETO; video recorded on mobile and uploaded to e-Sakshya",
+   "accept": [
+    "ESAKSHYA"
+   ],
+   "about": "Recording of the recovery",
+   "pages": [
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k29",
+   "kind": "statement",
+   "normalised": "Further investigation to be sent to the spot; ASI Naveen 41 of Crime Unit East named; special report to senior officers by email",
+   "accept": [
+    "NAVEEN 41",
+    "इ-मेि"
+   ],
+   "about": "Steps after registration",
+   "pages": [
+    6
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k30",
+   "kind": "statement",
+   "normalised": "Type of information: written; no delay in reporting",
+   "accept": [
+    "Written",
+    "NO DELAY FIR"
+   ],
+   "about": "FIR form entries",
+   "pages": [
+    1,
+    3
+   ],
+   "importance": "minor"
+  }
+ ],
+ "tables": [],
+ "conflicts": [],
+ "not_facts": [
+  {
+   "value": "28/05/2025 08:50:56",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "System IP (आईपी):203.0.113.57",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "1/9",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "SUBSTANCES ACT, 1985",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Is pox pitted: Yes",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "Haryana Police FIR printed from the citizen services portal (9 pages, the last two almost empty). The form fields are in English with Hindi labels; the written complaint in Hindi is printed in a broken font encoding: two letters (na and ra) appear as control characters, the i-matra sits before the wrong letter, and some conjuncts are other symbols. The Rs 1,02,000 value of the heroin is also printed in the field for property stolen, though nothing was stolen. The accused-description table on page 8 is blank except sex (male) and 'pox pitted: Yes'. The accused's age is not given anywhere."
+}

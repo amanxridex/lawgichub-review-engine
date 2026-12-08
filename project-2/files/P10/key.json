@@ -1872,6 +1872,20 @@
     23
    ],
    "importance": "important"
+  },
+  {
+   "id": "k152",
+   "kind": "number",
+   "normalised": "REGISTER II VOLUME 3 PAGE 64",
+   "accept": [
+    "Volume 3, Page 64"
+   ],
+   "about": "Online Register II page of Mauja Banadag on which the fictitious Lakhan Sao Jamabandi stands; the Defendant's plot is part of the land on it",
+   "pages": [
+    13,
+    18
+   ],
+   "importance": "important"
   }
  ],
  "tables": [

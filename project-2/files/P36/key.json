@@ -1,0 +1,359 @@
+{
+ "file_id": "P36",
+ "file_kind": "notice/reply",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "Lt Col K. Senthilvelan",
+   "accept": [
+    "Senthilvelan"
+   ],
+   "about": "Addressee; owner of Flats 7B and 2E, Tower 3, Kovai Crest Meridian Apartments, Kalapatti, Saravanampatti; the dissenting member",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "Meridian Owners United Association (MOUA)",
+   "accept": [
+    "Meridian Owners United Association",
+    "MOUA"
+   ],
+   "about": "Sender's client: the owners' association, through its Management Committee / Board of Managers",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "K. Antony Samuel, Advocate & Co-ordinator, Nyayapath Legal Aid Forum",
+   "accept": [
+    "K. ANTONY SAMUEL",
+    "Antony Samuel. K",
+    "NYAYAPATH LEGAL AID FORUM"
+   ],
+   "about": "Advocate who issues the notice, Coimbatore",
+   "pages": [
+    1,
+    3
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "Office-bearers: S. Balamurugan (President), Sachin Dattatray Kulkarni (Vice President), Joel Stanley Edwin (Secretary), Revathi Senthilkumar (Joint Secretary), K. Arun Prasad (Treasurer), V. Gopi (Joint Treasurer)",
+   "accept": [
+    "Mr. S. Balamurugan",
+    "Mr. Joel Stanley Edwin",
+    "Mr. K. Arun Prasad"
+   ],
+   "about": "Management committee on whose behalf the notice is sent",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "District Registrar, Coimbatore",
+   "accept": [
+    "District Registrar, Coimbatore"
+   ],
+   "about": "Competent Authority that registered the by-laws and issued the show cause notice",
+   "pages": [
+    1,
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k6",
+   "kind": "number",
+   "normalised": "Registration No. 23 of 2025",
+   "accept": [],
+   "about": "Registration of the association's by-laws (Form F)",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k7",
+   "kind": "number",
+   "normalised": "6413/@1/2025",
+   "accept": [
+    "Letter No. 6413/@1/2025"
+   ],
+   "about": "District Registrar's show cause letter",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k8",
+   "kind": "number",
+   "normalised": "LGNTC/OCT/2025/014",
+   "accept": [
+    "Ref: LGNTC/OCT/2025/014"
+   ],
+   "about": "Notice reference",
+   "pages": [
+    1
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k9",
+   "kind": "event",
+   "normalised": "2025-10-13",
+   "accept": [
+    "13.10.2025"
+   ],
+   "about": "Date of the notice; also the date of the addressee's second e-mail",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k10",
+   "kind": "event",
+   "normalised": "2025-10-11",
+   "accept": [
+    "11.10.2025"
+   ],
+   "about": "Addressee's first e-mail complained of",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k11",
+   "kind": "event",
+   "normalised": "2025-03-20",
+   "accept": [
+    "20.03.2025"
+   ],
+   "about": "By-laws registered and Form F issued",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k12",
+   "kind": "event",
+   "normalised": "2025-10-06",
+   "accept": [
+    "06 October 2025"
+   ],
+   "about": "District Registrar's show cause notice to the association",
+   "pages": [
+    2
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k13",
+   "kind": "event",
+   "normalised": "2025-10-19",
+   "accept": [
+    "October 19, 2025",
+    "19 October 2025"
+   ],
+   "about": "Special General Meeting the addressee is told not to obstruct",
+   "pages": [
+    2,
+    3
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k14",
+   "kind": "deadline",
+   "normalised": "15 days",
+   "accept": [
+    "within 15 days"
+   ],
+   "about": "Time for the association's explanation under the show cause notice",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k15",
+   "kind": "deadline",
+   "normalised": "48 hours",
+   "accept": [
+    "within 48 hours of receipt"
+   ],
+   "about": "Time to comply before civil and criminal action",
+   "pages": [
+    3
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k16",
+   "kind": "statement",
+   "normalised": "The registrar's letter is only a show cause notice, not a final order or removal",
+   "accept": [
+    "is strictly a \"Show Cause Notice\""
+   ],
+   "about": "Para 2",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k17",
+   "kind": "statement",
+   "normalised": "About 310 flat owners have funded the general body's works; the complex has 512 flat owners",
+   "accept": [
+    "approximately 310 flat owners",
+    "512 flat owners"
+   ],
+   "about": "Paras 3 and 4",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k18",
+   "kind": "statement",
+   "normalised": "The addressee's e-mails threaten to use the police to stop meetings and vendor work and make allegations about office-bearers' personal properties",
+   "accept": [
+    "explicit threats to use law enforcement"
+   ],
+   "about": "Para 5",
+   "pages": [
+    3
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k19",
+   "kind": "statement",
+   "normalised": "Demands: cease and desist from threatening and defamatory communications; do not obstruct the SGM; stop interfering with maintenance, painting and redevelopment work",
+   "accept": [
+    "CEASE AND DESIST",
+    "REFRAIN from creating any physical or legal obstruction"
+   ],
+   "about": "Calls made in the notice",
+   "pages": [
+    3
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k20",
+   "kind": "statement",
+   "normalised": "Failing compliance: civil action for damages and criminal complaints under the BNS and BNSS",
+   "accept": [
+    "initiate appropriate civil actions for damages"
+   ],
+   "about": "Consequence",
+   "pages": [
+    3
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k21",
+   "kind": "statement",
+   "normalised": "Copies to the SP, the Inspector of C4 Saravanampatti Police Station, the DSP Perur, the District Registrar (Administration), the District Collector, the CMD of Sahyadri Fuels Corporation Ltd, CPGRAMS and all 512 owners",
+   "accept": [
+    "Copies to"
+   ],
+   "about": "Distribution",
+   "pages": [
+    4
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k22",
+   "kind": "law",
+   "normalised": "Tamil Nadu Apartment Ownership Act 2022 s.6(3) and s.6, Rule 5 of the Rules 2024",
+   "accept": [
+    "Tamil Nadu Apartment Ownership Act, 2022"
+   ],
+   "about": "Registration of by-laws and majority rule",
+   "pages": [
+    1,
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k23",
+   "kind": "law",
+   "normalised": "Indian Contract Act 1872",
+   "accept": [
+    "Indian Contract Act, 1872"
+   ],
+   "about": "By-laws binding on owners",
+   "pages": [
+    2
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k24",
+   "kind": "law",
+   "normalised": "Bharatiya Nyaya Sanhita 2023",
+   "accept": [
+    "Bharatiya Nyaya Sanhita, 2023"
+   ],
+   "about": "Criminal intimidation, defamation, intentional insult",
+   "pages": [
+    3
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k25",
+   "kind": "law",
+   "normalised": "Bharatiya Nagarik Suraksha Sanhita 2023 and Bharatiya Sakshya Adhiniyam 2023",
+   "accept": [
+    "Bharatiya Sakshya Adhiniyam, 2023"
+   ],
+   "about": "Electronic evidence preserved",
+   "pages": [
+    3
+   ],
+   "importance": "minor"
+  }
+ ],
+ "tables": [],
+ "conflicts": [],
+ "not_facts": [
+  {
+   "value": "Page 1 of 4",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "C.C. is retained",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "641 006",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "A legal notice by an advocate for an apartment owners' association, in reply to a dissenting owner's e-mails, sent by speed post. The subject line calls the association MOUI where the body uses MOUA: one association. The government offices in the copy list are recipients, not parties. The advocate's office address is not a fact of this matter."
+}

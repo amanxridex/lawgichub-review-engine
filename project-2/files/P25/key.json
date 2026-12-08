@@ -1024,6 +1024,19 @@
     24
    ],
    "importance": "critical"
+  },
+  {
+   "id": "k73",
+   "kind": "event",
+   "normalised": "2025-07-18",
+   "accept": [
+    "18th July 2025"
+   ],
+   "about": "Sarthav Constructions' offer letter which, with its clarifications of 10.08.2025, the SGM of 17.08.2025 approved (as recited in the letter of intent)",
+   "pages": [
+    41
+   ],
+   "importance": "important"
   }
  ],
  "tables": [
@@ -1102,7 +1115,8 @@
   },
   {
    "facts": [
-    "k67"
+    "k65",
+    "k66"
    ],
    "why": "Exhibit H is given for two different documents: Clement Fernandes's request of 24.07.2025 and the demand dated 21.08.2025"
   }

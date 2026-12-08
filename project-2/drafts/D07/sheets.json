@@ -819,6 +819,21 @@
     "importance": "important",
     "sure": 100,
     "doubt": null
+   },
+   {
+    "id": "k57",
+    "kind": "statement",
+    "value": "PW-1 admitted the house stood in her husband's name till his death, bought under a registered sale deed, that he left no will, and that the defendant is the only legal heir to his property",
+    "normalised": "PW-1 admitted the house stood in her husband's name till his death, bought under a registered sale deed, that he left no will, and that the defendant is the only legal heir to his property",
+    "about": "Plaintiff's cross-examination; bears on her claim to own the suit house",
+    "page": 6,
+    "other_pages": [
+     7
+    ],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
    }
   ]
  },
@@ -1508,6 +1523,19 @@
     ],
     "quote": "",
     "importance": "important",
+    "sure": 100,
+    "doubt": null
+   },
+   {
+    "id": "k48",
+    "kind": "event",
+    "value": "2016-07-02",
+    "normalised": "2016-07-02",
+    "about": "Mukarampura Police called the defendant and his wife, admonished them and advised the plaintiff to complain; she refused (year printed 20016)",
+    "page": 24,
+    "other_pages": [],
+    "quote": "",
+    "importance": "minor",
     "sure": 100,
     "doubt": null
    }

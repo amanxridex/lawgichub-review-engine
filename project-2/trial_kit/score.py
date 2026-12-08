@@ -66,8 +66,9 @@ def _match(key_f: Dict[str, Any], f: Dict[str, Any]) -> float:
     if not _same_kind(key_f["kind"], f.get("kind")):
         return 0.0
     if key_f["kind"] in TYPED:
-        want = {norm_value(key_f["kind"], v) for v in [key_f["normalised"]] + list(key_f.get("accept") or [])}
-        return 1.0 if norm_value(key_f["kind"], f.get("normalised")) in want else 0.0
+        want = {norm_value(key_f["kind"], v) for v in [key_f["normalised"]] + list(key_f.get("accept") or [])} - {""}
+        got = norm_value(key_f["kind"], f.get("normalised"))
+        return 1.0 if got and got in want else 0.0  # a value that normalises to nothing matches nothing
     got = f"{f.get('normalised', '')} {f.get('about', '') if key_f['kind'] != 'party' else ''}"
     c = max(cover(v, got) for v in [key_f["normalised"]] + list(key_f.get("accept") or []))
     return c if c >= (0.6 if key_f["kind"] == "party" else 0.5) else 0.0

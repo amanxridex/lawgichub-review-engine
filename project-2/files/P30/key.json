@@ -633,9 +633,10 @@
   {
    "id": "k59",
    "kind": "number",
-   "normalised": "AADHAAR 4127 8093 5561",
+   "normalised": "AADHAAR 412780935561",
    "accept": [
-    "4127 8093 5561"
+    "4127 8093 5561",
+    "AADHAAR 4127 8093 5561"
    ],
    "about": "Petitioner's Aadhaar in the memo of parties",
    "pages": [],
@@ -825,6 +826,18 @@
    "about": "Authority referred to through Pawan Khera",
    "pages": [],
    "importance": "minor"
+  },
+  {
+   "id": "k78",
+   "kind": "event",
+   "normalised": "2025-07-21",
+   "accept": [
+    "21.07.2025",
+    "21st of July 2025"
+   ],
+   "about": "Impugned order: the Punjab & Haryana High Court dismissed the second anticipatory bail petition, CRM-M-31742 of 2025, holding custodial interrogation necessary",
+   "pages": [],
+   "importance": "critical"
   }
  ],
  "tables": [],

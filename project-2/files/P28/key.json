@@ -315,11 +315,11 @@
   {
    "id": "k31",
    "kind": "law",
-   "normalised": "National Sports Governance Act 2025 8, 9, 10, 12, 13, 14, 15",
+   "normalised": "National Sports Governance Act 2025 8",
    "accept": [
     "Sections 8, 9, 10, 12, 13, 14 and 15 of the National Sports Governance Act, 2025"
    ],
-   "about": "Recognition, inquiries, suspension, ethics, safe sport, grievance redressal",
+   "about": "Provision relied on in para 16 (recognition and registration, inquiries, suspension or cancellation, ethics, safe sport, grievance redressal), subject to verification",
    "pages": [],
    "importance": "important"
   },
@@ -335,7 +335,7 @@
   {
    "id": "k33",
    "kind": "law",
-   "normalised": "Constitution of India 38(2), 39(b), 15(2)",
+   "normalised": "CONSTITUTION ART 38(2)",
    "accept": [
     "Articles 38(2), 39(b) and 15(2) of the Constitution of India"
    ],
@@ -350,7 +350,7 @@
    "accept": [
     "paragraphs 13 to 23 are based on the applicable legal and sporting framework"
    ],
-   "about": "Verification clause",
+   "about": "Verification clause; paragraph 13, which states the police and other complaints, is put under the legal framework, and paragraphs 24 to 30 are not verified",
    "pages": [],
    "importance": "important"
   },
@@ -364,18 +364,98 @@
    "about": "Supreme Court observations on the significance of sport, paras 3 to 3.3",
    "pages": [],
    "importance": "important"
+  },
+  {
+   "id": "k36",
+   "kind": "law",
+   "normalised": "National Sports Governance Act 2025 9",
+   "accept": [
+    "Sections 8, 9, 10, 12, 13, 14 and 15 of the National Sports Governance Act, 2025"
+   ],
+   "about": "Provision relied on in para 16 (recognition and registration, inquiries, suspension or cancellation, ethics, safe sport, grievance redressal), subject to verification",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k37",
+   "kind": "law",
+   "normalised": "National Sports Governance Act 2025 10",
+   "accept": [
+    "Sections 8, 9, 10, 12, 13, 14 and 15 of the National Sports Governance Act, 2025"
+   ],
+   "about": "Provision relied on in para 16 (recognition and registration, inquiries, suspension or cancellation, ethics, safe sport, grievance redressal), subject to verification",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k38",
+   "kind": "law",
+   "normalised": "National Sports Governance Act 2025 12",
+   "accept": [
+    "Sections 8, 9, 10, 12, 13, 14 and 15 of the National Sports Governance Act, 2025"
+   ],
+   "about": "Provision relied on in para 16 (recognition and registration, inquiries, suspension or cancellation, ethics, safe sport, grievance redressal), subject to verification",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k39",
+   "kind": "law",
+   "normalised": "National Sports Governance Act 2025 13",
+   "accept": [
+    "Sections 8, 9, 10, 12, 13, 14 and 15 of the National Sports Governance Act, 2025"
+   ],
+   "about": "Provision relied on in para 16 (recognition and registration, inquiries, suspension or cancellation, ethics, safe sport, grievance redressal), subject to verification",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k40",
+   "kind": "law",
+   "normalised": "National Sports Governance Act 2025 14",
+   "accept": [
+    "Sections 8, 9, 10, 12, 13, 14 and 15 of the National Sports Governance Act, 2025"
+   ],
+   "about": "Provision relied on in para 16 (recognition and registration, inquiries, suspension or cancellation, ethics, safe sport, grievance redressal), subject to verification",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k41",
+   "kind": "law",
+   "normalised": "National Sports Governance Act 2025 15",
+   "accept": [
+    "Sections 8, 9, 10, 12, 13, 14 and 15 of the National Sports Governance Act, 2025"
+   ],
+   "about": "Provision relied on in para 16 (recognition and registration, inquiries, suspension or cancellation, ethics, safe sport, grievance redressal), subject to verification",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k42",
+   "kind": "law",
+   "normalised": "CONSTITUTION ART 39(b)",
+   "accept": [
+    "Articles 38(2), 39(b) and 15(2) of the Constitution of India"
+   ],
+   "about": "Access to sporting facilities as community resources",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k43",
+   "kind": "law",
+   "normalised": "CONSTITUTION ART 15(2)",
+   "accept": [
+    "Articles 38(2), 39(b) and 15(2) of the Constitution of India"
+   ],
+   "about": "Equal access to places of public resort, relied on for sporting facilities",
+   "pages": [],
+   "importance": "minor"
   }
  ],
  "tables": [],
- "conflicts": [
-  {
-   "facts": [
-    "k13",
-    "k34"
-   ],
-   "why": "The verification says paragraphs 13 to 23 rest on the legal framework, but paragraph 13 states facts (the police and other complaints); paragraphs 24 to 30 are not verified at all"
-  }
- ],
+ "conflicts": [],
  "not_facts": [
   {
    "value": "[date]",

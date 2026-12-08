@@ -470,11 +470,12 @@
   {
    "id": "k33",
    "kind": "event",
-   "normalised": "Madhyamik Pariksha (Secondary Examination) 2003",
+   "normalised": "2003",
    "accept": [
-    "(SECONDARY EXAMINATION) 2003"
+    "(SECONDARY EXAMINATION) 2003",
+    "Madhyamik Pariksha (Secondary Examination) 2003"
    ],
-   "about": "Petitioner's secondary examination",
+   "about": "Petitioner's Madhyamik (secondary) examination",
    "pages": [
     41,
     42
@@ -484,7 +485,7 @@
   {
    "id": "k34",
    "kind": "event",
-   "normalised": "Higher Secondary Examination 2016",
+   "normalised": "2016",
    "accept": [
     "HIGHER SECONDARY EXAMINATION 2016"
    ],
@@ -880,6 +881,20 @@
     11
    ],
    "importance": "critical"
+  },
+  {
+   "id": "k63",
+   "kind": "event",
+   "normalised": "2021-12-22",
+   "accept": [
+    "22/12/21"
+   ],
+   "about": "Date printed under the SDO's signature on the vacancy pages of the notice (Annexure P2)",
+   "pages": [
+    33,
+    34
+   ],
+   "importance": "minor"
   }
  ],
  "tables": [
@@ -1047,6 +1062,13 @@
     "k35"
    ],
    "why": "The Higher Secondary mark sheet is for 2016, after the 2009 degree examination"
+  },
+  {
+   "facts": [
+    "k21",
+    "k63"
+   ],
+   "why": "The notice is dated 22.12.2023 in the petition and on its forwarding page, but 22/12/21 under the signature on its vacancy pages"
   }
  ],
  "not_facts": [
@@ -1068,10 +1090,6 @@
   },
   {
    "value": "R-5",
-   "why": "not a fact (FACTS.md)"
-  },
-  {
-   "value": "22/12/21",
    "why": "not a fact (FACTS.md)"
   },
   {

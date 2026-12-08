@@ -430,6 +430,19 @@
     11
    ],
    "importance": "important"
+  },
+  {
+   "id": "k33",
+   "kind": "law",
+   "normalised": "BNSS 173(4)",
+   "accept": [
+    "Section 175(3) read with Section 173(4) BNSS"
+   ],
+   "about": "Remedy by complaint to the senior officer when the police station does not register an FIR; reserved with the s.175(3) application to the Magistrate",
+   "pages": [
+    11
+   ],
+   "importance": "important"
   }
  ],
  "tables": [],

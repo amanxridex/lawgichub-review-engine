@@ -1038,6 +1038,19 @@
     "importance": "critical",
     "sure": 100,
     "doubt": null
+   },
+   {
+    "id": "k74",
+    "kind": "deadline",
+    "value": "15 days",
+    "normalised": "15 days",
+    "about": "Time the demand notice of 26.10.2017 gave the accused to pay the cheque amount and expenses",
+    "page": 4,
+    "other_pages": [],
+    "quote": "",
+    "importance": "important",
+    "sure": 100,
+    "doubt": null
    }
   ]
  }

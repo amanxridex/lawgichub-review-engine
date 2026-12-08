@@ -560,11 +560,12 @@
   {
    "id": "k41",
    "kind": "law",
-   "normalised": "Code of Civil Procedure 1908 Order 39 Rules 1 and 2",
+   "normalised": "CPC O39 R1",
    "accept": [
+    "Code of Civil Procedure 1908 Order 39 Rule 1",
     "आदेश 39 नियम 1 व 2"
    ],
-   "about": "Temporary injunction",
+   "about": "Temporary injunction (Order 39 Rule 1), the provision of the application",
    "pages": [
     1,
     2,
@@ -618,13 +619,70 @@
   {
    "id": "k45",
    "kind": "law",
-   "normalised": "Bharatiya Nyaya Sanhita 2023 324(4), 352, 329(3), 3(5)",
-   "accept": [],
-   "about": "FIR about the boundary wall",
+   "normalised": "BNS 324(4)",
+   "accept": [
+    "धारा 324 (4), 352, 329 (3), 3 (5) बी.एन.एस."
+   ],
+   "about": "Section of the FIR at PS Balotra Sadar over the plot 86 boundary wall, as the respondents say",
    "pages": [
     9
    ],
    "importance": "minor"
+  },
+  {
+   "id": "k46",
+   "kind": "law",
+   "normalised": "BNS 352",
+   "accept": [
+    "धारा 324 (4), 352, 329 (3), 3 (5) बी.एन.एस."
+   ],
+   "about": "Section of the FIR at PS Balotra Sadar over the plot 86 boundary wall, as the respondents say",
+   "pages": [
+    9
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k47",
+   "kind": "law",
+   "normalised": "BNS 329(3)",
+   "accept": [
+    "धारा 324 (4), 352, 329 (3), 3 (5) बी.एन.एस."
+   ],
+   "about": "Section of the FIR at PS Balotra Sadar over the plot 86 boundary wall, as the respondents say",
+   "pages": [
+    9
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k48",
+   "kind": "law",
+   "normalised": "BNS 3(5)",
+   "accept": [
+    "धारा 324 (4), 352, 329 (3), 3 (5) बी.एन.एस."
+   ],
+   "about": "Section of the FIR at PS Balotra Sadar over the plot 86 boundary wall, as the respondents say",
+   "pages": [
+    9
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k49",
+   "kind": "law",
+   "normalised": "CPC O39 R2",
+   "accept": [
+    "Code of Civil Procedure 1908 Order 39 Rule 2",
+    "आदेश 39 नियम 1 व 2"
+   ],
+   "about": "Temporary injunction (Order 39 Rule 2), the provision of the application",
+   "pages": [
+    1,
+    2,
+    18
+   ],
+   "importance": "critical"
   }
  ],
  "tables": [],
