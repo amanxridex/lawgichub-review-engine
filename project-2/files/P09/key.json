@@ -1,0 +1,1500 @@
+{
+ "file_id": "P09",
+ "file_kind": "other",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "Bhavna Jayantilal Parikh",
+   "accept": [
+    "Bhavna"
+   ],
+   "about": "Set A client and proposed plaintiff; 58; retired government primary school teacher (Gotri school, 34 years); of 9, Sanidhya Apartments, Alkapuri, Vadodara 390007",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "Mahesh Prakashchandra Modi",
+   "accept": [
+    "M. P. Modi",
+    "Mahesh"
+   ],
+   "about": "Set A proposed defendant 1; 46; proprietor of Modi Dry Fruit Mart, Plot 37, GIDC Estate, Makarpura; residing at 11, Shivam Bungalows, Makarpura",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "Nisha Mahesh Modi",
+   "accept": [
+    "Nisha"
+   ],
+   "about": "Set A proposed defendant 2; 43; wife of defendant 1, homemaker; signed the promissory note as a witness; client wants her sued only to pressure him",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "Modi Dry Fruit Mart",
+   "accept": [
+    "Modi Dry Fruit"
+   ],
+   "about": "Defendant 1's proprietary business; the UPI repayment came in this name",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "Hardik",
+   "accept": [],
+   "about": "Client's nephew; went with her to hand over the cash; second witness on the promissory note",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k6",
+   "kind": "party",
+   "normalised": "Mr. Solanki",
+   "accept": [
+    "Solanki"
+   ],
+   "about": "Client's earlier advocate who sent the legal notice",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k7",
+   "kind": "statement",
+   "normalised": "Proposed court: Principal Senior Civil Judge, Vadodara",
+   "accept": [
+    "Court of the Principal Senior Civil Judge, Vadodara"
+   ],
+   "about": "Set A forum; students must state territorial and pecuniary jurisdiction",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k8",
+   "kind": "event",
+   "normalised": "2025-11-10",
+   "accept": [],
+   "about": "Set A proposed filing date of the plaint",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k9",
+   "kind": "event",
+   "normalised": "2025-11-01",
+   "accept": [],
+   "about": "Set A client first met the advocate; also the date the Set C advocate was engaged",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k10",
+   "kind": "event",
+   "normalised": "2022-03-22",
+   "accept": [],
+   "about": "Loan given (a Tuesday): Rs 7,50,000 by RTGS that morning plus Rs 2,50,000 cash at defendant's Makarpura office; receipt and demand promissory note for Rs 10,00,000 signed the same day",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k11",
+   "kind": "event",
+   "normalised": "2022-10-18",
+   "accept": [],
+   "about": "Defendant 1 repaid Rs 1,25,000 by UPI",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k12",
+   "kind": "event",
+   "normalised": "2023-01-13",
+   "accept": [],
+   "about": "Defendant 1 repaid Rs 62,500 in cash and endorsed and signed the receipt on the back of the promissory note (written acknowledgment)",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k13",
+   "kind": "event",
+   "normalised": "2024-08-26",
+   "accept": [],
+   "about": "Defendant 1's WhatsApp asking for time till Diwali to clear 8.75 lakh",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k14",
+   "kind": "event",
+   "normalised": "2025-01-20",
+   "accept": [],
+   "about": "Client's legal notice by registered post AD and email, 15 days to pay with interest",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k15",
+   "kind": "event",
+   "normalised": "2025-01-24",
+   "accept": [],
+   "about": "Legal notice delivered per postal tracking",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k16",
+   "kind": "event",
+   "normalised": "2025-02-07",
+   "accept": [],
+   "about": "Reply notice by defendant 1's advocate: no loan, the money was an investment, cash never handed over, note signed under pressure",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k17",
+   "kind": "amount",
+   "normalised": "1000000",
+   "accept": [],
+   "about": "Total loan: subject of the receipt and the demand promissory note",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k18",
+   "kind": "amount",
+   "normalised": "750000",
+   "accept": [],
+   "about": "Part of the loan sent by RTGS from the client's SBI account to defendant 1's HDFC current account",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k19",
+   "kind": "amount",
+   "normalised": "250000",
+   "accept": [
+    "two and a half lakh"
+   ],
+   "about": "Part of the loan paid in cash (five bundles of Rs 50,000 in Rs 500 notes); the client also asks this sum as compensation for mental agony",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k20",
+   "kind": "amount",
+   "normalised": "125000",
+   "accept": [
+    "one and a quarter lakh"
+   ],
+   "about": "Set A repayment by UPI on 18.10.2022",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k21",
+   "kind": "amount",
+   "normalised": "62500",
+   "accept": [],
+   "about": "Set A cash repayment endorsed on the note on 13.1.2023",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k22",
+   "kind": "amount",
+   "normalised": "875000",
+   "accept": [],
+   "about": "Figure defendant 1 promised to clear in his WhatsApp message",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k23",
+   "kind": "amount",
+   "normalised": "1409000",
+   "accept": [],
+   "about": "Client's own total claim, which she cannot explain",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k24",
+   "kind": "statement",
+   "normalised": "Interest at 12 percent a year agreed only orally; the note says 'with interest' without a rate",
+   "accept": [
+    "12 percent a year",
+    "12 percent was only spoken"
+   ],
+   "about": "Set A rate of interest",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k25",
+   "kind": "statement",
+   "normalised": "Client wants interest at 18 percent from the date of the loan",
+   "accept": [
+    "18 percent a year from the date of the loan"
+   ],
+   "about": "Set A client's demand, not the agreed rate",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k26",
+   "kind": "statement",
+   "normalised": "Demand promissory note on plain paper with a Re. 1 revenue stamp, signed across the stamp, witnessed by Nisha and Hardik",
+   "accept": [
+    "demand promissory note",
+    "Re. 1 revenue stamp"
+   ],
+   "about": "Set A primary document",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k27",
+   "kind": "number",
+   "normalised": "8203",
+   "accept": [],
+   "about": "Last digits of the client's SBI account used for the RTGS",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k28",
+   "kind": "statement",
+   "normalised": "Original phone lost after a phone change in January 2025; son took a WhatsApp backup; chat screenshots on son's phone",
+   "accept": [
+    "WhatsApp backup"
+   ],
+   "about": "Set A electronic evidence of the 26.08.2024 message",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k29",
+   "kind": "statement",
+   "normalised": "Client kept a diary of every payment (entries 2022 to 2024)",
+   "accept": [
+    "diary"
+   ],
+   "about": "Set A supporting record",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k30",
+   "kind": "statement",
+   "normalised": "Client wants arrest of defendant or attachment of his shop along with the plaint",
+   "accept": [
+    "attachment of his shop"
+   ],
+   "about": "Set A client's demand",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k31",
+   "kind": "court_case",
+   "normalised": "Regular Civil Suit No. 338 of 2025",
+   "accept": [
+    "RCS 338/2025",
+    "338 of 2025"
+   ],
+   "about": "Set B suit before the Principal Senior Civil Judge, Bharuch",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k32",
+   "kind": "party",
+   "normalised": "Vihaan Interiors and Contractors",
+   "accept": [
+    "M/s Vihaan Interiors and Contractors"
+   ],
+   "about": "Set B plaintiff: a firm said to be a registered partnership, office at Zadeshwar, Bharuch",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k33",
+   "kind": "party",
+   "normalised": "Vihaan Rameshbhai Naik",
+   "accept": [
+    "Vihaan"
+   ],
+   "about": "Set B partner through whom the firm sues; received Rs 1,25,000 cash and acknowledged it on WhatsApp",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k34",
+   "kind": "party",
+   "normalised": "Dr. Sanjay Bipinbhai Mistry",
+   "accept": [
+    "Sanjay Bipinbhai Mistry"
+   ],
+   "about": "Set B defendant and client; 49; dental surgeon; of 502, Narmada Heights, Bharuch",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k35",
+   "kind": "party",
+   "normalised": "Mr. D. J. Rana",
+   "accept": [
+    "D. J. Rana"
+   ],
+   "about": "Set B plaintiff's advocate",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k36",
+   "kind": "party",
+   "normalised": "Mr. Chauhan",
+   "accept": [
+    "Chauhan"
+   ],
+   "about": "Set B client's other contractor who quoted for rectification",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k37",
+   "kind": "party",
+   "normalised": "Mr. Bhatt",
+   "accept": [],
+   "about": "Set B client's vastu consultant who asked for the kitchen platform change",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k38",
+   "kind": "property",
+   "normalised": "Flat 502, Narmada Heights, Bharuch",
+   "accept": [
+    "502, Narmada Heights"
+   ],
+   "about": "Set B flat where the interiors were done",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k39",
+   "kind": "event",
+   "normalised": "2024-01-12",
+   "accept": [],
+   "about": "Interiors agreement signed; first cheque of Rs 5,43,750 paid",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k40",
+   "kind": "deadline",
+   "normalised": "2024-05-11",
+   "accept": [],
+   "about": "Completion due under the agreement (120 days)",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k41",
+   "kind": "event",
+   "normalised": "2024-02-29",
+   "accept": [],
+   "about": "Vihaan's WhatsApp quoting Rs 75,000 for the walk-in wardrobe; client replied 'ok'",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k42",
+   "kind": "event",
+   "normalised": "2024-03-18",
+   "accept": [],
+   "about": "Second cheque of Rs 5,43,750",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k43",
+   "kind": "event",
+   "normalised": "2024-06-10",
+   "accept": [],
+   "about": "Third cheque of Rs 3,75,000",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k44",
+   "kind": "event",
+   "normalised": "2024-07-22",
+   "accept": [],
+   "about": "Rs 1,25,000 cash paid to Vihaan at the flat in the client's mother's presence; WhatsApp acknowledgment the same evening",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k45",
+   "kind": "event",
+   "normalised": "2024-08-26",
+   "accept": [],
+   "about": "Handover of the flat; handover note signed by both with nothing about defects; no snag list",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k46",
+   "kind": "event",
+   "normalised": "2024-08-09",
+   "accept": [],
+   "about": "Date from which the plaintiff claims interest; also pleaded as a cause-of-action date",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k47",
+   "kind": "event",
+   "normalised": "2024-09-12",
+   "accept": [],
+   "about": "Photographs of the warped kitchen shutters",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k48",
+   "kind": "event",
+   "normalised": "2024-09-28",
+   "accept": [],
+   "about": "Client's WhatsApp messages and email about the defects",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k49",
+   "kind": "event",
+   "normalised": "2024-10-03",
+   "accept": [],
+   "about": "Vihaan's only visit after the complaint ('fix kar denge')",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k50",
+   "kind": "event",
+   "normalised": "2024-10-10",
+   "accept": [],
+   "about": "Water seepage on the living-room wall from a drilled concealed pipe; photographs",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k51",
+   "kind": "event",
+   "normalised": "2024-10-23",
+   "accept": [],
+   "about": "Mr. Chauhan's rectification quotation",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k52",
+   "kind": "event",
+   "normalised": "2024-12-28",
+   "accept": [],
+   "about": "Plaintiff's legal notice",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k53",
+   "kind": "event",
+   "normalised": "2025-01-13",
+   "accept": [],
+   "about": "Defendant's reply notice (brief; does not mention the arbitration clause)",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k54",
+   "kind": "event",
+   "normalised": "2025-09-18",
+   "accept": [],
+   "about": "Date to which the plaintiff computes interest",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k55",
+   "kind": "event",
+   "normalised": "2025-09-19",
+   "accept": [],
+   "about": "Set B suit instituted",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k56",
+   "kind": "event",
+   "normalised": "2025-10-07",
+   "accept": [],
+   "about": "Summons served (date shown on the summons; client unsure)",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k57",
+   "kind": "event",
+   "normalised": "2025-10-28",
+   "accept": [],
+   "about": "Informal Registrar of Firms search printout by the client's friend",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k58",
+   "kind": "deadline",
+   "normalised": "2025-11-17",
+   "accept": [],
+   "about": "Set B next date, for filing the written statement",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k59",
+   "kind": "event",
+   "normalised": "2025-11-03",
+   "accept": [],
+   "about": "'Today' in Sets B and C; Set B client came only now",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k60",
+   "kind": "amount",
+   "normalised": "1812500",
+   "accept": [],
+   "about": "Lump-sum contract price, all inclusive",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k61",
+   "kind": "amount",
+   "normalised": "543750",
+   "accept": [],
+   "about": "Each of the first two cheques (30 percent instalments)",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k62",
+   "kind": "amount",
+   "normalised": "375000",
+   "accept": [],
+   "about": "Third cheque",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k63",
+   "kind": "amount",
+   "normalised": "1462500",
+   "accept": [],
+   "about": "Total paid by the three cheques (the plaintiff's figure for all payments)",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k64",
+   "kind": "amount",
+   "normalised": "125000",
+   "accept": [],
+   "about": "Set B cash paid to Vihaan on 22.07.2024",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k65",
+   "kind": "amount",
+   "normalised": "1587500",
+   "accept": [],
+   "about": "Total paid according to the client (cheques plus cash)",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k66",
+   "kind": "amount",
+   "normalised": "350000",
+   "accept": [],
+   "about": "Balance of the contract price claimed by the plaintiff",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k67",
+   "kind": "amount",
+   "normalised": "112500",
+   "accept": [],
+   "about": "Plaintiff's price for the walk-in wardrobe (extra work)",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k68",
+   "kind": "amount",
+   "normalised": "37500",
+   "accept": [],
+   "about": "Plaintiff's price for the guest-room false ceiling (extra work the client never asked for)",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k69",
+   "kind": "amount",
+   "normalised": "150000",
+   "accept": [],
+   "about": "Total extra work claimed",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k70",
+   "kind": "amount",
+   "normalised": "500000",
+   "accept": [],
+   "about": "Principal claimed in the suit",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k71",
+   "kind": "amount",
+   "normalised": "599863",
+   "accept": [],
+   "about": "Suit claim: principal plus 18 percent interest for 405 days",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k72",
+   "kind": "amount",
+   "normalised": "75000",
+   "accept": [],
+   "about": "Wardrobe price quoted on WhatsApp and accepted",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k73",
+   "kind": "amount",
+   "normalised": "168750",
+   "accept": [],
+   "about": "Mr. Chauhan's quotation to rectify the defects",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k74",
+   "kind": "amount",
+   "normalised": "13750",
+   "accept": [],
+   "about": "Vastu consultant's bill",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k75",
+   "kind": "amount",
+   "normalised": "625000",
+   "accept": [],
+   "about": "Damages the client wants for mental agony and the spoiled anniversary party",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k76",
+   "kind": "amount",
+   "normalised": "1250000",
+   "accept": [],
+   "about": "Costs the client wants the suit dismissed with",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k77",
+   "kind": "statement",
+   "normalised": "Interest at 18 percent a year claimed as trade practice, for 405 days",
+   "accept": [
+    "18 percent a year",
+    "405 days"
+   ],
+   "about": "Set B interest claim",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k78",
+   "kind": "statement",
+   "normalised": "Payment in four parts: 30 percent advance, 30 percent after carcass work, 30 percent after furniture installation, 10 percent after handover",
+   "accept": [
+    "30 percent in advance"
+   ],
+   "about": "Set B payment schedule",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k79",
+   "kind": "statement",
+   "normalised": "Delay damages half percent a week, maximum 10 percent (clause 14)",
+   "accept": [
+    "half percent a week, maximum 10 percent"
+   ],
+   "about": "Set B delay clause",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k80",
+   "kind": "statement",
+   "normalised": "Variation or extra work only by written order signed by both (clause 12)",
+   "accept": [
+    "extra work needs a written order signed by both",
+    "clause 12 variation only in writing"
+   ],
+   "about": "Set B variation clause",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k81",
+   "kind": "statement",
+   "normalised": "Any dispute goes to one arbitrator in Bharuch (clause 17)",
+   "accept": [
+    "clause 17 arbitration",
+    "one arbitrator in Bharuch"
+   ],
+   "about": "Set B arbitration clause",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k82",
+   "kind": "statement",
+   "normalised": "Defects liability for 12 months (clause 9)",
+   "accept": [
+    "clause 9 defects liability for 12 months"
+   ],
+   "about": "Set B defects clause",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k83",
+   "kind": "statement",
+   "normalised": "Client changed the tile design twice in March 2024 and the kitchen platform on vastu advice, costing about two weeks",
+   "accept": [
+    "changed the tile design twice"
+   ],
+   "about": "Set B delay partly caused by the client",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k84",
+   "kind": "statement",
+   "normalised": "Defects: kitchen modular shutters warped, master-bedroom wooden floor hollow, living-room seepage",
+   "accept": [
+    "kitchen modular shutters warped",
+    "water seepage"
+   ],
+   "about": "Set B defects for the counter-claim",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k85",
+   "kind": "statement",
+   "normalised": "Plaintiff firm may not be registered: informal Registrar of Firms search found nothing",
+   "accept": [
+    "firm is not registered"
+   ],
+   "about": "Set B possible bar on a suit by an unregistered firm",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k86",
+   "kind": "statement",
+   "normalised": "Client will not come to court and wants his wife to sign",
+   "accept": [
+    "my wife can sign"
+   ],
+   "about": "Set B verification of the written statement",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k87",
+   "kind": "court_case",
+   "normalised": "Regular Civil Suit No. 197 of 2021",
+   "accept": [
+    "RCS 197/2021",
+    "197 of 2021"
+   ],
+   "about": "Set C suit for possession of a shop and arrears of rent, decreed by the 3rd Additional Senior Civil Judge, Junagadh",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k88",
+   "kind": "statement",
+   "normalised": "Regular Civil Appeal before the Principal District Judge, Junagadh; number not yet allotted",
+   "accept": [
+    "Regular Civil Appeal No. ___"
+   ],
+   "about": "Set C proceeding in which the application is filed",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k89",
+   "kind": "law",
+   "normalised": "Limitation Act 1963 5",
+   "accept": [
+    "Section 5 of the Limitation Act, 1963"
+   ],
+   "about": "Set C application to be drafted",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k90",
+   "kind": "party",
+   "normalised": "Jayantilal Valjibhai Kotecha",
+   "accept": [
+    "Kotecha"
+   ],
+   "about": "Set C appellant and client (original defendant, tenant); 71; proprietor of Kotecha Cloth Stores; residing at 5, Shantinagar Society, Junagadh",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k91",
+   "kind": "party",
+   "normalised": "Pravinbhai Mohanlal Vyas",
+   "accept": [],
+   "about": "Set C respondent 1 (original plaintiff, landlord)",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k92",
+   "kind": "party",
+   "normalised": "Hansaben Pravinbhai Vyas",
+   "accept": [
+    "Smt. Hansaben Pravinbhai Vyas"
+   ],
+   "about": "Set C respondent 2 (original plaintiff, landlord)",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k93",
+   "kind": "party",
+   "normalised": "Paresh Bhatt",
+   "accept": [
+    "Mr. Bhatt"
+   ],
+   "about": "Set C client's earlier advocate who wrongly advised that the appeal lay to the High Court",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k94",
+   "kind": "party",
+   "normalised": "Mehul",
+   "accept": [],
+   "about": "Earlier advocate's clerk who applied for and collected the certified copy",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k95",
+   "kind": "party",
+   "normalised": "Bhavesh",
+   "accept": [],
+   "about": "Set C client's son, flew in from Bengaluru",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k96",
+   "kind": "party",
+   "normalised": "Kruti Dholakia",
+   "accept": [
+    "Ms. Kruti Dholakia"
+   ],
+   "about": "Set C advocate who filed the appeal in the District Court",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k97",
+   "kind": "property",
+   "normalised": "Shop No. 14, M.G. Road, Junagadh",
+   "accept": [
+    "Kotecha Cloth Stores"
+   ],
+   "about": "Set C suit shop; client a tenant for 41 years",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k98",
+   "kind": "amount",
+   "normalised": "4750000",
+   "accept": [],
+   "about": "Shop's value as stated by the earlier advocate to justify a High Court appeal",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k99",
+   "kind": "event",
+   "normalised": "2025-02-26",
+   "accept": [],
+   "about": "Decree in RCS 197/2021 (a Wednesday); client absent, advocate present",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k100",
+   "kind": "event",
+   "normalised": "2025-03-01",
+   "accept": [],
+   "about": "Application for the certified copy of the decree",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k101",
+   "kind": "event",
+   "normalised": "2025-03-15",
+   "accept": [],
+   "about": "Certified copy ready (a Saturday)",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k102",
+   "kind": "event",
+   "normalised": "2025-03-17",
+   "accept": [],
+   "about": "Copy collected by the advocate's clerk",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k103",
+   "kind": "event",
+   "normalised": "2025-03-18",
+   "accept": [],
+   "about": "Client receives the copy and is wrongly told the appeal lies to the High Court",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k104",
+   "kind": "event",
+   "normalised": "2025-03-21",
+   "accept": [],
+   "about": "Chest pain; admitted to Shrinathji Cardiac Hospital",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k105",
+   "kind": "event",
+   "normalised": "2025-03-22",
+   "accept": [],
+   "about": "Angioplasty; ICU till 25 March",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k106",
+   "kind": "deadline",
+   "normalised": "2025-03-28",
+   "accept": [],
+   "about": "Thirty days from the decree end (per the timeline)",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k107",
+   "kind": "event",
+   "normalised": "2025-04-02",
+   "accept": [],
+   "about": "Vakalatnama and High Court papers signed in hospital",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k108",
+   "kind": "event",
+   "normalised": "2025-04-04",
+   "accept": [],
+   "about": "Discharged from hospital",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k109",
+   "kind": "event",
+   "normalised": "2025-04-11",
+   "accept": [],
+   "about": "First Appeal presented in the Gujarat High Court (wrong forum)",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k110",
+   "kind": "event",
+   "normalised": "2025-04-16",
+   "accept": [],
+   "about": "High Court registry objection that the appeal lies to the District Court",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k111",
+   "kind": "event",
+   "normalised": "2025-05-19",
+   "accept": [],
+   "about": "High Court returns the memorandum of appeal for presentation to the proper court",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k112",
+   "kind": "event",
+   "normalised": "2025-05-22",
+   "accept": [],
+   "about": "Certified copy of the High Court order obtained by the advocate",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k113",
+   "kind": "event",
+   "normalised": "2025-05-23",
+   "accept": [],
+   "about": "Client told of the return",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k114",
+   "kind": "event",
+   "normalised": "2025-05-24",
+   "accept": [],
+   "about": "Son returns; family discussion; client loses trust in Mr. Bhatt",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k115",
+   "kind": "event",
+   "normalised": "2025-05-28",
+   "accept": [],
+   "about": "Pilgrimage to Somnath by car, 28 to 31 May",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k116",
+   "kind": "event",
+   "normalised": "2025-06-05",
+   "accept": [],
+   "about": "Client signs the shop's GST return at the CA's office",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k117",
+   "kind": "event",
+   "normalised": "2025-06-07",
+   "accept": [],
+   "about": "Second opinion from a senior advocate in Vadodara",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k118",
+   "kind": "event",
+   "normalised": "2025-06-13",
+   "accept": [],
+   "about": "Papers handed to Ms. Kruti Dholakia",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k119",
+   "kind": "event",
+   "normalised": "2025-06-16",
+   "accept": [],
+   "about": "District Court reopens after summer vacation (vacation until 15 June)",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k120",
+   "kind": "event",
+   "normalised": "2025-06-20",
+   "accept": [],
+   "about": "Appeal presented before the Principal District Judge, Junagadh",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k121",
+   "kind": "event",
+   "normalised": "2025-07-07",
+   "accept": [],
+   "about": "Landlords file the Execution Petition",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k122",
+   "kind": "event",
+   "normalised": "2025-10-22",
+   "accept": [],
+   "about": "Court directs the application for condonation within 15 days, failing which the appeal stands dismissed",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k123",
+   "kind": "deadline",
+   "normalised": "2025-11-06",
+   "accept": [],
+   "about": "Last date to file the condonation application",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k124",
+   "kind": "event",
+   "normalised": "2025-10-28",
+   "accept": [],
+   "about": "Warrant of possession issued",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k125",
+   "kind": "deadline",
+   "normalised": "2025-11-18",
+   "accept": [],
+   "about": "Date fixed for the warrant of possession",
+   "pages": [],
+   "importance": "critical"
+  },
+  {
+   "id": "k126",
+   "kind": "deadline",
+   "normalised": "2025-11-20",
+   "accept": [],
+   "about": "Set C next date in the appeal",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k127",
+   "kind": "statement",
+   "normalised": "Doctor advised no stress and no travel for two months, but the client recovered quickly",
+   "accept": [
+    "no stress and no travel for two months"
+   ],
+   "about": "Set C medical advice",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k128",
+   "kind": "statement",
+   "normalised": "Cardiology follow-up visits on 18 April, 2 May and 16 May",
+   "accept": [
+    "Cardiology follow-up visits"
+   ],
+   "about": "Set C medical record",
+   "pages": [],
+   "importance": "minor"
+  },
+  {
+   "id": "k129",
+   "kind": "statement",
+   "normalised": "Client wants an affidavit that he was seriously ill from 26 February to 20 June",
+   "accept": [
+    "seriously ill from 26 February to 20 June"
+   ],
+   "about": "Set C client's demand, contradicted by his papers",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k130",
+   "kind": "statement",
+   "normalised": "Client thinks the delay is only three days because the appeal was in time on 11 April",
+   "accept": [
+    "only three days"
+   ],
+   "about": "Set C client's mistaken view",
+   "pages": [],
+   "importance": "important"
+  },
+  {
+   "id": "k131",
+   "kind": "statement",
+   "normalised": "Client wants a stay of the possession warrant in the same application",
+   "accept": [
+    "stay of the possession warrant"
+   ],
+   "about": "Set C client's demand",
+   "pages": [],
+   "importance": "minor"
+  }
+ ],
+ "tables": [
+  {
+   "what": "Set C day-by-day timeline (year 2025)",
+   "pages": [],
+   "rows": [
+    {
+     "cells": [
+      "2025-02-26",
+      "Decree passed"
+     ]
+    },
+    {
+     "cells": [
+      "2025-03-01",
+      "Copy applied"
+     ]
+    },
+    {
+     "cells": [
+      "2025-03-15",
+      "Copy ready"
+     ]
+    },
+    {
+     "cells": [
+      "2025-03-17",
+      "Copy collected"
+     ]
+    },
+    {
+     "cells": [
+      "2025-03-18",
+      "Client receives copy; wrong advice"
+     ]
+    },
+    {
+     "cells": [
+      "2025-03-21",
+      "Admitted"
+     ]
+    },
+    {
+     "cells": [
+      "2025-03-28",
+      "Thirty days end"
+     ]
+    },
+    {
+     "cells": [
+      "2025-04-02",
+      "Papers signed in hospital"
+     ]
+    },
+    {
+     "cells": [
+      "2025-04-04",
+      "Discharged"
+     ]
+    },
+    {
+     "cells": [
+      "2025-04-11",
+      "Appeal in High Court"
+     ]
+    },
+    {
+     "cells": [
+      "2025-04-16",
+      "Registry objection"
+     ]
+    },
+    {
+     "cells": [
+      "2025-05-19",
+      "Memo returned"
+     ]
+    },
+    {
+     "cells": [
+      "2025-05-22",
+      "Copy of order"
+     ]
+    },
+    {
+     "cells": [
+      "2025-05-23",
+      "Client told"
+     ]
+    },
+    {
+     "cells": [
+      "2025-06-05",
+      "GST return"
+     ]
+    },
+    {
+     "cells": [
+      "2025-06-13",
+      "Papers to new advocate"
+     ]
+    },
+    {
+     "cells": [
+      "2025-06-16",
+      "Court reopens"
+     ]
+    },
+    {
+     "cells": [
+      "2025-06-20",
+      "Appeal presented"
+     ]
+    },
+    {
+     "cells": [
+      "2025-07-07",
+      "Execution Petition"
+     ]
+    },
+    {
+     "cells": [
+      "2025-10-22",
+      "15-day order"
+     ]
+    },
+    {
+     "cells": [
+      "2025-10-28",
+      "Warrant issued"
+     ]
+    }
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "facts": [
+    "k63",
+    "k65"
+   ],
+   "why": "Set B: total paid is Rs 14,62,500 in the plaint and bank statement but Rs 15,87,500 per the client (cash Rs 1,25,000 on 22.07.2024)"
+  },
+  {
+   "facts": [
+    "k67",
+    "k72"
+   ],
+   "why": "Set B: walk-in wardrobe priced Rs 1,12,500 in the plaint but quoted and accepted at Rs 75,000 on WhatsApp"
+  },
+  {
+   "facts": [
+    "k48",
+    "k50"
+   ],
+   "why": "Set B: the defects email of 28.09.2024 is said to carry photographs dated 10.10.2024, after the email"
+  },
+  {
+   "facts": [
+    "k129",
+    "k108",
+    "k115",
+    "k116"
+   ],
+   "why": "Set C: client wants to swear he was seriously ill from 26 February to 20 June, but he was discharged on 4 April, went to Somnath 28-31 May and signed a GST return on 5 June"
+  },
+  {
+   "facts": [
+    "k130",
+    "k106",
+    "k120"
+   ],
+   "why": "Set C: client says the delay is only three days, but the thirty days ended on 28 March (before copy-time exclusion) and the District Court appeal was filed on 20 June"
+  }
+ ],
+ "not_facts": [
+  {
+   "value": "Simba",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "black Thar",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "white Creta",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Creta",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Thar",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "pink turban",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Dhoraji",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "IPL",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Uttarayan",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Jodhpur",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "Three Gujarat drafting briefs in one teaching file, each in a client's own words with a document list. Set A (plaint for a Rs 10 lakh hand loan): the written part-payment endorsement of 13.1.2023 keeps the claim within limitation; the WhatsApp figure of 8.75 lakh does not match the arithmetic balance (10,00,000 - 1,25,000 - 62,500 = 8,12,500); the client's own total of Rs 14,09,000 is unexplained. Set B (written statement and counter-claim): issues the file leaves to the student include the arbitration clause, the possibly unregistered firm, the written-order clause for extras, the delay clause and the defects quotation; the client wants to deny the signed agreement, which the drafter must refuse. Set C (condonation): the High Court detour, the copy time and the vacation must be weighed against the client's bad facts (pilgrimage, GST return, second opinion). Many Set C dates appear without a year; the timeline header gives the year 2025."
+}

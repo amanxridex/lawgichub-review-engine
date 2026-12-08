@@ -1,0 +1,1400 @@
+{
+ "file_id": "P07",
+ "file_kind": "agreement/deed",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "K. Sridhar Reddy",
+   "accept": [
+    "K.Sridhar Reddy"
+   ],
+   "about": "Vendor no. 1; son of late K. Narasimha Reddy; aged 45; GPA holder for vendors 4 to 9; Director of vendor 10",
+   "pages": [
+    1,
+    3,
+    5,
+    6,
+    18
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "T. Harish",
+   "accept": [
+    "T.Harish"
+   ],
+   "about": "Vendor no. 2; son of T. Madhusudhan Reddy; aged 27",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "G. Venu Gopal Reddy",
+   "accept": [
+    "G.Venu Gopal Reddy"
+   ],
+   "about": "Vendor no. 3; son of G. Chandra Reddy; aged 49",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "K. Sudhakar Reddy",
+   "accept": [],
+   "about": "Vendor no. 4; son of late K. Malla Reddy; aged 51; Banjara Hills; through GPA K. Sridhar Reddy",
+   "pages": [
+    3
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "K. Srikanth Reddy",
+   "accept": [],
+   "about": "Vendor no. 5; son of K. Sudhakar Reddy; aged 27; through GPA",
+   "pages": [
+    3
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k6",
+   "kind": "party",
+   "normalised": "K. Sowmya",
+   "accept": [],
+   "about": "Vendor no. 6; daughter of K. Sudhakar Reddy; aged 25; through GPA",
+   "pages": [
+    3
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k7",
+   "kind": "party",
+   "normalised": "Shabana Hussain",
+   "accept": [],
+   "about": "Vendor no. 7; daughter of late Syed Ali Hussain (S.A. Hussain); aged 39; living in Plano, Texas, USA; through GPA",
+   "pages": [
+    5
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k8",
+   "kind": "party",
+   "normalised": "B. Raghava Reddy",
+   "accept": [],
+   "about": "Vendor no. 8; son of B. Linga Reddy; aged 38; through GPA",
+   "pages": [
+    5
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k9",
+   "kind": "party",
+   "normalised": "B. Mahender Reddy",
+   "accept": [
+    "B.Mahender Reddy"
+   ],
+   "about": "Vendor no. 9; son of B. Linga Reddy; aged 36; through GPA",
+   "pages": [
+    5
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k10",
+   "kind": "party",
+   "normalised": "M/s. Cedar Projects Pvt. Ltd.",
+   "accept": [
+    "Cedar Projects"
+   ],
+   "about": "Vendor no. 10; developer of Cedar Heights, through its Director K. Sridhar Reddy; authorised to receive the consideration",
+   "pages": [
+    6,
+    11
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k11",
+   "kind": "party",
+   "normalised": "K. Padmaja",
+   "accept": [],
+   "about": "Vendor no. 11; wife of K. Sridhar Reddy; aged 38",
+   "pages": [
+    6
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k12",
+   "kind": "party",
+   "normalised": "Kolla Suresh",
+   "accept": [
+    "K. Suresh"
+   ],
+   "about": "Purchaser; son of K. Venkaiah; aged 23; business; of Guntur",
+   "pages": [
+    6,
+    19
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k13",
+   "kind": "party",
+   "normalised": "Dinesh M. Mehta",
+   "accept": [
+    "Dinesh M.Mehta"
+   ],
+   "about": "Earlier owner of half of the 4217 sq yds; sold 1/5th shares to vendors 4, 1, 5, 6 and 2",
+   "pages": [
+    7,
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k14",
+   "kind": "party",
+   "normalised": "Mukesh M. Mehta",
+   "accept": [
+    "Mukesh M.Mehta"
+   ],
+   "about": "Earlier owner (by will of his brother); sold 1/5th shares to vendors 4, 1, 2, 5 and 3",
+   "pages": [
+    7,
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k15",
+   "kind": "party",
+   "normalised": "Rajesh M. Mehta",
+   "accept": [],
+   "about": "Earlier co-owner who bequeathed his half to Mukesh M. Mehta; died",
+   "pages": [
+    7
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k16",
+   "kind": "party",
+   "normalised": "M.L. Mehta",
+   "accept": [
+    "M.L.Mehta"
+   ],
+   "about": "Father of the Mehtas, who bought the 4217 sq yds",
+   "pages": [
+    7
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k17",
+   "kind": "party",
+   "normalised": "M/s. Meridian Enterprises Pvt. Ltd.",
+   "accept": [
+    "Meridian Enterprises"
+   ],
+   "about": "Intermediate buyer/agreement holder of vendors 1 and 4's shares",
+   "pages": [
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k18",
+   "kind": "party",
+   "normalised": "S.A. Hussain",
+   "accept": [
+    "S.A.Hussain"
+   ],
+   "about": "Earlier owner of the 460 sq yds (son of Colonel Ali Haider); father of vendor 7",
+   "pages": [
+    10
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k19",
+   "kind": "party",
+   "normalised": "Colonel Ali Haider",
+   "accept": [],
+   "about": "Original owner of the 3180 sq yds including the 460 sq yds",
+   "pages": [
+    10
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k20",
+   "kind": "party",
+   "normalised": "Gurdeep Singh, I.A.S",
+   "accept": [
+    "Gurdeep Singh"
+   ],
+   "about": "Original owner of the 1032 sq yds (premises 10-2-318/A)",
+   "pages": [
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k21",
+   "kind": "party",
+   "normalised": "B. Linga Reddy",
+   "accept": [
+    "B.Linga Reddy"
+   ],
+   "about": "East neighbour; father of vendors 8 and 9",
+   "pages": [
+    5,
+    17
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k22",
+   "kind": "party",
+   "normalised": "G. Ramulu, I.A.S",
+   "accept": [
+    "G.Ramulu"
+   ],
+   "about": "West neighbour",
+   "pages": [
+    17
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k23",
+   "kind": "party",
+   "normalised": "N.S.V. Murthy",
+   "accept": [
+    "N. Satya Narayana Murthv"
+   ],
+   "about": "Bought the stamp papers; identifying witness",
+   "pages": [
+    1,
+    2
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k24",
+   "kind": "party",
+   "normalised": "M. Ravi Kumar",
+   "accept": [
+    "M.RAVI KUMAR"
+   ],
+   "about": "Identifying witness",
+   "pages": [
+    2
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k25",
+   "kind": "party",
+   "normalised": "M. Bhaskar Rao",
+   "accept": [],
+   "about": "Sub-Registrar and ex-officio stamp vendor, SRO Marredpally",
+   "pages": [
+    1
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k26",
+   "kind": "event",
+   "normalised": "2001-07-26",
+   "accept": [],
+   "about": "Sale deed executed and presented for registration at SRO Marredpally (between 2 and 3 pm)",
+   "pages": [
+    1,
+    2
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k27",
+   "kind": "event",
+   "normalised": "2001-07-26",
+   "accept": [],
+   "about": "Four Rs 5,000 stamp papers purchased",
+   "pages": [
+    1,
+    3,
+    5,
+    6
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k28",
+   "kind": "event",
+   "normalised": "1974-10-30",
+   "accept": [],
+   "about": "Family arrangement dividing the 4217 sq yds between Dinesh and Rajesh Mehta",
+   "pages": [
+    7
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k29",
+   "kind": "event",
+   "normalised": "1980-09-07",
+   "accept": [],
+   "about": "Will of Rajesh Mehta in favour of Mukesh Mehta",
+   "pages": [
+    7
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k30",
+   "kind": "event",
+   "normalised": "1985-09-09",
+   "accept": [],
+   "about": "Death of Rajesh Mehta",
+   "pages": [
+    7
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k31",
+   "kind": "event",
+   "normalised": "1986-09-12",
+   "accept": [],
+   "about": "Probate of the will in O.P. No. 194 of 1986",
+   "pages": [
+    7
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k32",
+   "kind": "event",
+   "normalised": "1992-12-10",
+   "accept": [],
+   "about": "ULC order: Dinesh Mehta held 104.45 sq m in excess",
+   "pages": [
+    7
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k33",
+   "kind": "event",
+   "normalised": "1993-04-08",
+   "accept": [],
+   "about": "G.O. Ms. 362/Revenue exempted the excess 104.45 sq m",
+   "pages": [
+    7
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k34",
+   "kind": "event",
+   "normalised": "1993-11-10",
+   "accept": [],
+   "about": "ULC order: Mukesh Mehta a non-surplus holder",
+   "pages": [
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k35",
+   "kind": "event",
+   "normalised": "1994-01-28",
+   "accept": [],
+   "about": "Sale deed 731 from Dinesh Mehta to vendor 5",
+   "pages": [
+    7,
+    8
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k36",
+   "kind": "event",
+   "normalised": "1994-01-29",
+   "accept": [],
+   "about": "Sale deeds 732-737 (Mehtas to vendors 1, 2, 3, 4 and 6)",
+   "pages": [
+    7,
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k37",
+   "kind": "event",
+   "normalised": "1994-02-01",
+   "accept": [],
+   "about": "Sale deeds 738-740 (to vendors 4, 5 and 1)",
+   "pages": [
+    7,
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k38",
+   "kind": "event",
+   "normalised": "1994-10-07",
+   "accept": [],
+   "about": "Written family settlement giving vendor 7 the 460 sq yds",
+   "pages": [
+    7,
+    10
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k39",
+   "kind": "event",
+   "normalised": "1990-04-23",
+   "accept": [],
+   "about": "Vendors 8 and 9 bought the 1032 sq yds from Gurdeep Singh (deeds 1087 and 1112 of 1990)",
+   "pages": [
+    7,
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k40",
+   "kind": "event",
+   "normalised": "1996-01-20",
+   "accept": [],
+   "about": "Sale deed 188/96: vendor 1 sold his 1/5th share to Meridian Enterprises",
+   "pages": [
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k41",
+   "kind": "event",
+   "normalised": "1996-01-20",
+   "accept": [],
+   "about": "Agreement of sale 189/96 between vendor 4 and Meridian Enterprises",
+   "pages": [
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k42",
+   "kind": "event",
+   "normalised": "1996-08-06",
+   "accept": [],
+   "about": "ULC final order: heirs of S.A. Hussain not surplus holders",
+   "pages": [
+    10
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k43",
+   "kind": "event",
+   "normalised": "1998-09-07",
+   "accept": [],
+   "about": "Vendor 7's agreements of sale cum POA with vendors 1 and 10 (280 and 180 sq yds), executed in Texas",
+   "pages": [
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k44",
+   "kind": "event",
+   "normalised": "1998-10-16",
+   "accept": [],
+   "about": "Those documents validated with the District Registrar, Hyderabad (4876/5/98)",
+   "pages": [
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k45",
+   "kind": "event",
+   "normalised": "1998-10-28",
+   "accept": [],
+   "about": "Development agreement cum GPA 1847/98 by vendors 8 and 9 to vendor 10 for 88 sq yds",
+   "pages": [
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k46",
+   "kind": "event",
+   "normalised": "1999-01-15",
+   "accept": [],
+   "about": "Agreements of sale cum GPA 291-297/1999 by vendors 4, 5 and 6 in favour of vendors 1, 10 (and 11)",
+   "pages": [
+    9,
+    10
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k47",
+   "kind": "event",
+   "normalised": "1999-01-21",
+   "accept": [],
+   "about": "Sale deeds 317/1999 and 318/1999: vendors 1 and 10 bought back half each from Meridian",
+   "pages": [
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k48",
+   "kind": "event",
+   "normalised": "1999-01-21",
+   "accept": [],
+   "about": "Agreements 315/1999 and 316/1999 by Meridian and vendor 4 in favour of vendors 1 and 10",
+   "pages": [
+    9
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k49",
+   "kind": "amount",
+   "normalised": "2600000",
+   "accept": [],
+   "about": "Sale consideration, received in full",
+   "pages": [
+    4,
+    12,
+    14
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k50",
+   "kind": "amount",
+   "normalised": "188500",
+   "accept": [],
+   "about": "Stamp duty certified as paid by the Sub-Registrar",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k51",
+   "kind": "amount",
+   "normalised": "140400",
+   "accept": [],
+   "about": "Sum received from K. Sridhar Reddy on the basis of Rs 26,00,000 (printed 1,40400)",
+   "pages": [
+    4
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k52",
+   "kind": "amount",
+   "normalised": "65000",
+   "accept": [],
+   "about": "Total of the documents written in the Telugu endorsement",
+   "pages": [
+    2
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k53",
+   "kind": "amount",
+   "normalised": "5000",
+   "accept": [],
+   "about": "Denomination of each stamp paper",
+   "pages": [
+    1,
+    3,
+    5,
+    6
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k54",
+   "kind": "amount",
+   "normalised": "15600000",
+   "accept": [],
+   "about": "Party's own estimate of market value of the building",
+   "pages": [
+    21
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k55",
+   "kind": "amount",
+   "normalised": "10400",
+   "accept": [],
+   "about": "Annual rental value in the valuation form",
+   "pages": [
+    21
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k56",
+   "kind": "number",
+   "normalised": "DOCUMENT 1423/01",
+   "accept": [
+    "DOC 1423/2001",
+    "1423/01"
+   ],
+   "about": "Registration document number of this deed",
+   "pages": [
+    1,
+    2,
+    4
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k57",
+   "kind": "number",
+   "normalised": "CS 1437/01",
+   "accept": [
+    "C.S. 1437/01"
+   ],
+   "about": "C.S. number on the first stamp paper",
+   "pages": [
+    1
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k58",
+   "kind": "number",
+   "normalised": "FLAT 303",
+   "accept": [],
+   "about": "Flat sold, Block I, 3rd floor",
+   "pages": [
+    12,
+    17,
+    21,
+    22
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k59",
+   "kind": "number",
+   "normalised": "PREMISES 10-2-318/3",
+   "accept": [],
+   "about": "Municipal number of the land (4217 sq yds part)",
+   "pages": [
+    7,
+    17
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k60",
+   "kind": "number",
+   "normalised": "PREMISES 10-2-314/P",
+   "accept": [
+    "PREMISES 10-2-314/PART"
+   ],
+   "about": "Municipal number of the 460 sq yds part",
+   "pages": [
+    7,
+    17
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k61",
+   "kind": "number",
+   "normalised": "PREMISES 10-2-318/A/P",
+   "accept": [
+    "PREMISES 10-2-318/A/PART"
+   ],
+   "about": "Municipal number of the 88 sq yds part",
+   "pages": [
+    7,
+    17
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k62",
+   "kind": "number",
+   "normalised": "OP 194/1986",
+   "accept": [
+    "O.P. 194/1986"
+   ],
+   "about": "Probate proceeding",
+   "pages": [
+    7
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k63",
+   "kind": "number",
+   "normalised": "SALE DEED 740/1994",
+   "accept": [
+    "740 of 1994"
+   ],
+   "about": "Vendor 1's 1994 deed from Dinesh Mehta (later sold to Meridian)",
+   "pages": [
+    7,
+    8,
+    9
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k64",
+   "kind": "number",
+   "normalised": "SALE DEED 188/96",
+   "accept": [],
+   "about": "Vendor 1 to Meridian",
+   "pages": [
+    9
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k65",
+   "kind": "number",
+   "normalised": "AGREEMENT 189/96",
+   "accept": [],
+   "about": "Vendor 4 with Meridian",
+   "pages": [
+    9
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k66",
+   "kind": "number",
+   "normalised": "SALE DEED 317/1999",
+   "accept": [],
+   "about": "Meridian to vendor 1/10",
+   "pages": [
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k67",
+   "kind": "number",
+   "normalised": "SALE DEED 318/1999",
+   "accept": [],
+   "about": "Meridian to vendor 1/10",
+   "pages": [
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k68",
+   "kind": "number",
+   "normalised": "DOCUMENT 4876/5/98",
+   "accept": [],
+   "about": "Validation of vendor 7's Texas agreements",
+   "pages": [
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k69",
+   "kind": "number",
+   "normalised": "DOCUMENT 1847/98",
+   "accept": [],
+   "about": "Development agreement cum GPA by vendors 8 and 9",
+   "pages": [
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k70",
+   "kind": "number",
+   "normalised": "SALE DEED 1087",
+   "accept": [
+    "SALE DEED 1087/1990",
+    "1087 of 1990"
+   ],
+   "about": "Vendor 8's purchase",
+   "pages": [
+    7,
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k71",
+   "kind": "number",
+   "normalised": "SALE DEED 1112/1990",
+   "accept": [
+    "1112 of 1990"
+   ],
+   "about": "Vendor 9's purchase",
+   "pages": [
+    7,
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k72",
+   "kind": "number",
+   "normalised": "ULC E2/5916/76",
+   "accept": [
+    "E2/5916/76"
+   ],
+   "about": "ULC proceedings about Dinesh Mehta",
+   "pages": [
+    7
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k73",
+   "kind": "number",
+   "normalised": "ULC E2/163/86",
+   "accept": [
+    "E2/163/86"
+   ],
+   "about": "ULC proceedings about Mukesh Mehta",
+   "pages": [
+    8
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k74",
+   "kind": "number",
+   "normalised": "ULC 1/538/76/78",
+   "accept": [],
+   "about": "ULC proceedings about S.A. Hussain's heirs",
+   "pages": [
+    10
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k75",
+   "kind": "number",
+   "normalised": "GO MS 362",
+   "accept": [
+    "G.O. Ms. 362/Revenue"
+   ],
+   "about": "Government order granting ULC exemption",
+   "pages": [
+    7
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k76",
+   "kind": "law",
+   "normalised": "REGISTRATION ACT 32A",
+   "accept": [],
+   "about": "Photographs and fingerprints",
+   "pages": [
+    19,
+    20
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k77",
+   "kind": "law",
+   "normalised": "INDIAN STAMP ACT 41",
+   "accept": [],
+   "about": "Stamp duty endorsement",
+   "pages": [
+    4
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k78",
+   "kind": "law",
+   "normalised": "INDIAN STAMP ACT 42",
+   "accept": [],
+   "about": "Stamp duty endorsement",
+   "pages": [
+    4
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k79",
+   "kind": "law",
+   "normalised": "Indian Stamp (A.P. Amendment) Act 1995",
+   "accept": [],
+   "about": "Stamp duty paid by the purchaser as applicable",
+   "pages": [
+    13
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k80",
+   "kind": "law",
+   "normalised": "A.P. Apartments (Promotion of Construction & Ownership) Act 1987 (Act 29 of 1987)",
+   "accept": [
+    "APARTMENTS ACT 1987"
+   ],
+   "about": "Governs the purchaser's membership, declaration and by-laws",
+   "pages": [
+    13,
+    14,
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k81",
+   "kind": "law",
+   "normalised": "A.P. Apartments Act 1987 3(h)",
+   "accept": [],
+   "about": "Declaration to be registered",
+   "pages": [
+    14,
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k82",
+   "kind": "law",
+   "normalised": "A.P. Apartments Act 1987 3(b)",
+   "accept": [],
+   "about": "By-laws of the society",
+   "pages": [
+    14
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k83",
+   "kind": "law",
+   "normalised": "A.P. Apartments Act 1987 14",
+   "accept": [],
+   "about": "Registration of the declaration (read with s.17)",
+   "pages": [
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k84",
+   "kind": "law",
+   "normalised": "A.P. Apartments Act 1987 17",
+   "accept": [],
+   "about": "Read with s.14",
+   "pages": [
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k85",
+   "kind": "law",
+   "normalised": "Urban Land (Ceiling and Regulation) Act 1976",
+   "accept": [
+    "ULC ACT"
+   ],
+   "about": "Ceiling proceedings in the title chain",
+   "pages": [
+    7,
+    10
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k86",
+   "kind": "law",
+   "normalised": "G.O.Ms. No. 701 M.A. dated 05-08-1987, rules 12 and 14",
+   "accept": [],
+   "about": "Rules under the Apartments Act",
+   "pages": [
+    16
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k87",
+   "kind": "property",
+   "normalised": "Unfinished Flat No. 303, 3rd floor, Block I, Cedar Heights, 2380 sft super built-up, one covered car parking, 98 sq yds undivided share",
+   "accept": [
+    "Flat 303 Cedar Heights 2380 sft 98 sq yds"
+   ],
+   "about": "Schedule A, the property sold",
+   "pages": [
+    12,
+    17
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k88",
+   "kind": "property",
+   "normalised": "4765 sq yds (3983.54 sq m) at premises 10-2-318/3, 10-2-314/P and 10-2-318/A/P, Sapthagiri Avenue, West Marredpally, Hyderabad 500 026",
+   "accept": [
+    "4765 sq yds Sapthagiri Avenue West Marredpally"
+   ],
+   "about": "Schedule B, the whole land",
+   "pages": [
+    7,
+    17
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k89",
+   "kind": "property",
+   "normalised": "Boundaries of Schedule A: north Flat 304; south Sapthagiri Avenue Road; east house of B. Linga Reddy; west house of G. Ramulu IAS",
+   "accept": [
+    "boundaries Plot No. 304 Sapthagiri Avenue Road"
+   ],
+   "about": "Schedule A boundaries",
+   "pages": [
+    17
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k90",
+   "kind": "property",
+   "normalised": "Land made up of 4217 sq yds, 460 sq yds and 88 sq yds",
+   "accept": [
+    "4217 460 88 Sq.yds"
+   ],
+   "about": "Composition of Schedule B",
+   "pages": [
+    7
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k91",
+   "kind": "property",
+   "normalised": "Undivided share of 101 sq yds in the valuation form",
+   "accept": [
+    "101.00 Sq.yds Undivided share"
+   ],
+   "about": "Form for market value",
+   "pages": [
+    21
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k92",
+   "kind": "property",
+   "normalised": "Share of 2108.70 sq yds in para 8 (2108.50 elsewhere)",
+   "accept": [
+    "2108.70 Sq.Yds"
+   ],
+   "about": "Typo in the recital",
+   "pages": [
+    9
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k93",
+   "kind": "property",
+   "normalised": "Each Mehta brother's half of the 4217 sq yds: 2108.50 sq yds",
+   "accept": [
+    "2108.50 Sq.Yds"
+   ],
+   "about": "Extent each brother held and sold in 1/5th shares",
+   "pages": [
+    7,
+    8,
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k94",
+   "kind": "statement",
+   "normalised": "Vendors acknowledge receipt of the full consideration of Rs 26,00,000 and absolve the purchaser",
+   "accept": [
+    "full and final settlement of total sale consideration"
+   ],
+   "about": "Receipt clause",
+   "pages": [
+    12
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k95",
+   "kind": "statement",
+   "normalised": "Vendors put the purchaser in possession this day",
+   "accept": [
+    "put the PURCHASER/S in possessions"
+   ],
+   "about": "Possession",
+   "pages": [
+    13
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k96",
+   "kind": "statement",
+   "normalised": "Vendors covenant there are no encumbrances and will indemnify the purchaser against any loss of title",
+   "accept": [
+    "no encumbrances indemnify"
+   ],
+   "about": "Title covenants",
+   "pages": [
+    15,
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k97",
+   "kind": "statement",
+   "normalised": "Purchaser cannot demand partition of the undivided share",
+   "accept": [
+    "no right to demand partition"
+   ],
+   "about": "Undivided share clause",
+   "pages": [
+    12
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k98",
+   "kind": "statement",
+   "normalised": "Vendor 10 may add adjacent land and increase the plinth area; purchaser will not object",
+   "accept": [
+    "acquire some more adjacent extents"
+   ],
+   "about": "Developer's reserved right",
+   "pages": [
+    13
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k99",
+   "kind": "statement",
+   "normalised": "Vendor 10 authorised by all vendors to develop the complex and receive the consideration",
+   "accept": [
+    "VENDOR NUMBER 10 has been authorised"
+   ],
+   "about": "Authority of the developer",
+   "pages": [
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k100",
+   "kind": "statement",
+   "normalised": "Vendors 1 and 10 (and 11) join as agreement holders to confer perfect title",
+   "accept": [
+    "conferring perfect title"
+   ],
+   "about": "Why agreement holders joined",
+   "pages": [
+    9,
+    10,
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k101",
+   "kind": "statement",
+   "normalised": "Purchaser paid the stamp duty and will pay maintenance, corpus and connection charges apart from the price",
+   "accept": [
+    "stamp duty has been paid by the PURCHASER"
+   ],
+   "about": "Purchaser's obligations",
+   "pages": [
+    13,
+    14
+   ],
+   "importance": "minor"
+  }
+ ],
+ "tables": [
+  {
+   "what": "Sale deeds of 1994 by which the Mehtas sold 1/5th shares to vendors 1-6",
+   "pages": [
+    7,
+    8
+   ],
+   "rows": [
+    {
+     "cells": [
+      "738",
+      "1994-02-01"
+     ]
+    },
+    {
+     "cells": [
+      "740",
+      "1994-02-01"
+     ]
+    },
+    {
+     "cells": [
+      "731",
+      "1994-01-28"
+     ]
+    },
+    {
+     "cells": [
+      "732",
+      "1994-01-29"
+     ]
+    },
+    {
+     "cells": [
+      "736",
+      "1994-01-29"
+     ]
+    },
+    {
+     "cells": [
+      "733",
+      "1994-01-29"
+     ]
+    },
+    {
+     "cells": [
+      "735",
+      "1994-01-29"
+     ]
+    },
+    {
+     "cells": [
+      "737",
+      "1994-01-29"
+     ]
+    },
+    {
+     "cells": [
+      "739",
+      "1994-02-01"
+     ]
+    },
+    {
+     "cells": [
+      "734",
+      "1994-01-29"
+     ]
+    }
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "facts": [
+    "k87",
+    "k91"
+   ],
+   "why": "Undivided share 98 sq yds (pages 12, 17, 22) v 101 sq yds in the valuation form (page 21)"
+  },
+  {
+   "facts": [
+    "k92",
+    "k93"
+   ],
+   "why": "The share is 2108.50 sq yds everywhere but 2108.70 sq yds once in para 8"
+  }
+ ],
+ "not_facts": [
+  {
+   "value": "6,317",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "6,318",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "46,319",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "6,320",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "38512",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "38515",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "30514",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "AP-33-17-1",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "55-4183",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "40917",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "C.R.M.P.2",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "215",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "195",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "2001 registered sale deed (Andhra Pradesh law then; Hyderabad). Eleven vendors, most acting through vendor 1 as GPA; the title chain is long (pages 7-11). Duty figures differ: Rs 1,88,500 certified on page 2 and Rs 1,40,400 received on page 4 (printed '1,40400'); they may be different levies, so they are not keyed as a conflict. The party's market-value estimate (Rs 1.56 crore) is far above the price. Vendor 2's address is Plot 27 in the deed but Plot No. 38 in the endorsement (page 2). The Telugu endorsement gives the Saka date. Schedule B (4765 sq yds) is 4217 + 460 + 88 sq yds; each brother's half is 2108.50 sq yds, a 1/5th share of the whole 4217 is 843.40 and half of a 1/5th share of a half is 210.85."
+}

@@ -1,0 +1,613 @@
+{
+ "file_id": "P34",
+ "file_kind": "agreement/deed",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "Ram Prakash Mishra",
+   "accept": [
+    "Ram Prakesh Mishra",
+    "Ram prakash Mishra"
+   ],
+   "about": "First party (partner); son of Shivnath Mishra; Brahmin; of Sujapur, Murshidabad district; 8 percent share",
+   "pages": [
+    3,
+    4,
+    6
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "Devendra Mishra",
+   "accept": [
+    "Devesar Mishra",
+    "Devendar Mishra"
+   ],
+   "about": "Second party (partner), Dr; son of late Pandit Ramkripal Mishra; Brahmin; of Biratnagar, Nepal; 20 percent share",
+   "pages": [
+    3,
+    4
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "party",
+   "normalised": "Hira Lal Jain",
+   "accept": [
+    "Hira lal Jain"
+   ],
+   "about": "Third party (partner); son of late Kesri Chand Bhansali; Oswal; resident in Nepal; 15 percent share",
+   "pages": [
+    3,
+    4,
+    6,
+    7
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k4",
+   "kind": "party",
+   "normalised": "Sohan Lal Bhansali",
+   "accept": [
+    "Sohan lal Bhansi",
+    "Sohanlal Bhansaly",
+    "Sohan Lal Bhansaly"
+   ],
+   "about": "Fourth party (partner); son of late Kesri Chand Bhansali; Oswal; of 23, Banshi Dutta Lane, Calcutta-7; 12 percent share",
+   "pages": [
+    3,
+    4,
+    6,
+    7
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "Jaikishan Jain",
+   "accept": [
+    "Jai-kis lal Jain"
+   ],
+   "about": "Fifth party (partner); son of Mool Chand Jain; Oswal; of Bishnupur, Bankura district; 8 percent share",
+   "pages": [
+    3,
+    4
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k6",
+   "kind": "party",
+   "normalised": "Kanhaiyalal Saraf",
+   "accept": [
+    "Kanhai-lal Saraf",
+    "Kanhaiya lal",
+    "Kanhesh Lal Saraf"
+   ],
+   "about": "Sixth party (partner); signed in Hindi; 8 percent share",
+   "pages": [
+    3,
+    6,
+    8
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k7",
+   "kind": "party",
+   "normalised": "Bhuvaneshwar Prasad Singh",
+   "accept": [],
+   "about": "Seventh party (partner) in the signature lists; 28 percent share",
+   "pages": [
+    3
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k8",
+   "kind": "party",
+   "normalised": "Rameshwar Prasad Lodha",
+   "accept": [],
+   "about": "Seventh party as described in the body: son of late Shiv Mahadevi Prasad Lodha; Rajput; of Main Road, Murshidabad district",
+   "pages": [
+    4
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k9",
+   "kind": "party",
+   "normalised": "Satyanand Prasad Sinha",
+   "accept": [],
+   "about": "Seventh name in the list on page 6",
+   "pages": [
+    6
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k10",
+   "kind": "party",
+   "normalised": "Builders and Supply Syndicate",
+   "accept": [],
+   "about": "Name of the reconstituted partnership firm",
+   "pages": [
+    5
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k11",
+   "kind": "party",
+   "normalised": "Builders and Fabrication Syndicate",
+   "accept": [],
+   "about": "Name of the earlier firm under the 1962 deed whose business is taken over",
+   "pages": [
+    4
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k12",
+   "kind": "party",
+   "normalised": "Sunil Kumar Kedias",
+   "accept": [],
+   "about": "Partner of the earlier firm who retired from 1 April 1966",
+   "pages": [
+    4
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k13",
+   "kind": "party",
+   "normalised": "Gopikishan Agarwala",
+   "accept": [],
+   "about": "Partner of the earlier firm who retired from 1 April 1966",
+   "pages": [
+    4
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k14",
+   "kind": "party",
+   "normalised": "Vijay Kumar Agarwala",
+   "accept": [],
+   "about": "Partner of the earlier firm who retired from 1 April 1966",
+   "pages": [
+    4
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k15",
+   "kind": "party",
+   "normalised": "Shantidevi Jain",
+   "accept": [
+    "Shanti devi",
+    "Shanti Devi"
+   ],
+   "about": "Named with the partners of the earlier firm; also named among minors represented by their father",
+   "pages": [
+    4
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k16",
+   "kind": "party",
+   "normalised": "Gyansing Kumar Agarwala",
+   "accept": [
+    "Gyansing Kumar Agarwal"
+   ],
+   "about": "Partner in the earlier firm",
+   "pages": [
+    4
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k17",
+   "kind": "party",
+   "normalised": "Pannalal Bhansali",
+   "accept": [],
+   "about": "Father and natural guardian of the minors named in the deed",
+   "pages": [
+    4
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k18",
+   "kind": "event",
+   "normalised": "1966-04-11",
+   "accept": [],
+   "about": "Deed of partnership made and signed",
+   "pages": [
+    3,
+    5
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k19",
+   "kind": "event",
+   "normalised": "1966-04-01",
+   "accept": [],
+   "about": "Partnership takes effect; three partners of the earlier firm retire",
+   "pages": [
+    4,
+    5
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k20",
+   "kind": "event",
+   "normalised": "1962-03-04",
+   "accept": [],
+   "about": "Earlier deed of partnership",
+   "pages": [
+    4
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k21",
+   "kind": "event",
+   "normalised": "1966-07-17",
+   "accept": [],
+   "about": "Registry copying, reading and comparing (registration)",
+   "pages": [
+    10
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k22",
+   "kind": "event",
+   "normalised": "2003-03-24",
+   "accept": [],
+   "about": "Certified true copy issued by the District Judge's Court, Coochbehar",
+   "pages": [
+    2,
+    6,
+    7,
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k23",
+   "kind": "event",
+   "normalised": "2003-03-07",
+   "accept": [],
+   "about": "Date of the copy application",
+   "pages": [
+    3,
+    7,
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k24",
+   "kind": "number",
+   "normalised": "214",
+   "accept": [
+    "Being No. 214"
+   ],
+   "about": "Registration: Book IV, Vol. 11, pages 143 to 150, being No. 214 for the year 1966",
+   "pages": [
+    3,
+    10
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k25",
+   "kind": "statement",
+   "normalised": "Business: contractors, engineers, builders and suppliers",
+   "accept": [
+    "Contractors, Engineers builders and suppliers"
+   ],
+   "about": "Object of the partnership",
+   "pages": [
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k26",
+   "kind": "statement",
+   "normalised": "Business of the earlier firm, including its works under agreements with the President represented by the Chief Engineer, Kangsabati Reservoir, taken over as a going concern with agreed assets and liabilities",
+   "accept": [
+    "Kangsabati Reservoir"
+   ],
+   "about": "Business taken over (clauses 5-6)",
+   "pages": [
+    6
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k27",
+   "kind": "statement",
+   "normalised": "Continuing partners indemnify the firm and incoming partners against liabilities before commencement",
+   "accept": [
+    "keep the firm and the incoming partners indemnified"
+   ],
+   "about": "Clause 7",
+   "pages": [
+    6,
+    7
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k28",
+   "kind": "statement",
+   "normalised": "Partnership at will; a partner may retire on one month's written notice after settling accounts",
+   "accept": [
+    "partnership at will",
+    "one month's notice in writing"
+   ],
+   "about": "Clause 8",
+   "pages": [
+    7
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k29",
+   "kind": "statement",
+   "normalised": "Accounting year 1 April to 31 March; yearly balance sheet signed by all partners",
+   "accept": [
+    "1st April to 31st March"
+   ],
+   "about": "Clause 9",
+   "pages": [
+    7
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k30",
+   "kind": "statement",
+   "normalised": "Profit and loss shared 8, 20, 15, 12, 8, 8 and 28 percent (first to seventh party)",
+   "accept": [
+    "Seventh party - 28 (Twenty Eight) Percent"
+   ],
+   "about": "Clause 10 sharing ratio",
+   "pages": [
+    8
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k31",
+   "kind": "statement",
+   "normalised": "Interest at 6 percent per annum on capital contributed",
+   "accept": [
+    "6 percent per annum"
+   ],
+   "about": "Clause 11",
+   "pages": [
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k32",
+   "kind": "statement",
+   "normalised": "Any partner may contract, draw drafts, pay debts and sign for the firm",
+   "accept": [
+    "sign and execute any other paper for and on behalf of the firm"
+   ],
+   "about": "Clause 12 authority",
+   "pages": [
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k33",
+   "kind": "statement",
+   "normalised": "No partner may carry on separate business or form another firm",
+   "accept": [
+    "separate business"
+   ],
+   "about": "Clause 13",
+   "pages": [
+    8,
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k34",
+   "kind": "statement",
+   "normalised": "No partner may sell, mortgage or transfer his share without the others' consent",
+   "accept": [
+    "without the consent of the other parties"
+   ],
+   "about": "Clause 14",
+   "pages": [
+    9
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k35",
+   "kind": "statement",
+   "normalised": "Death of a partner does not dissolve the firm; legal representatives are taken in",
+   "accept": [
+    "legal representatives of the deceased party"
+   ],
+   "about": "Clause 16",
+   "pages": [
+    9
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k36",
+   "kind": "law",
+   "normalised": "Indian Arbitration Act 1940",
+   "accept": [
+    "Indian arbitration Act 1940"
+   ],
+   "about": "Clause 17: all disputes to arbitration",
+   "pages": [
+    9
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k37",
+   "kind": "law",
+   "normalised": "Indian Evidence Act 1872 76",
+   "accept": [
+    "J/S 76 Ac. 1. 1872"
+   ],
+   "about": "Certification of the copy",
+   "pages": [
+    11
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k38",
+   "kind": "statement",
+   "normalised": "Note in the margin: pages signed which are not part of the original agreement; not clear how the new business appears",
+   "accept": [
+    "not part of original agreement"
+   ],
+   "about": "Annotation on the copy",
+   "pages": [
+    6
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k39",
+   "kind": "statement",
+   "normalised": "First and second witnesses; no third witness present",
+   "accept": [
+    "No third witness was present"
+   ],
+   "about": "Attestation",
+   "pages": [
+    9
+   ],
+   "importance": "minor"
+  }
+ ],
+ "tables": [
+  {
+   "what": "Profit and loss shares",
+   "pages": [
+    8
+   ],
+   "rows": [
+    {
+     "cells": [
+      "First party",
+      "8"
+     ]
+    },
+    {
+     "cells": [
+      "Second party",
+      "20"
+     ]
+    },
+    {
+     "cells": [
+      "Third party",
+      "15"
+     ]
+    },
+    {
+     "cells": [
+      "Fourth party",
+      "12"
+     ]
+    },
+    {
+     "cells": [
+      "Fifth party",
+      "8"
+     ]
+    },
+    {
+     "cells": [
+      "Sixth party",
+      "8"
+     ]
+    },
+    {
+     "cells": [
+      "Seventh party",
+      "28"
+     ]
+    }
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "facts": [
+    "k7",
+    "k8",
+    "k9"
+   ],
+   "why": "The seventh partner is Bhuvaneshwar Prasad Singh in the signature lists, Rameshwar Prasad Lodha in the body (page 4) and Satyanand Prasad Sinha in the page 6 list"
+  },
+  {
+   "facts": [
+    "k30"
+   ],
+   "why": "The seven profit shares add up to 99 percent, not 100"
+  }
+ ],
+ "not_facts": [
+  {
+   "value": "Dineshbhai Manilal Shah",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Kamlaben Chunilal Desai",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Raigad",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "palanpur",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Eastern Storage Syndicate",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "AGPB-A 1124-905-64-2,00,000-1180",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "1408",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "Certified copy (District Judge's Court, Coochbehar, 2003) of a registered 1966 deed of partnership reconstituting a contractors' firm in West Bengal, with seven partners, some resident in Nepal. The scan is badly garbled: names and villages are spelt several ways, the partners' descriptions are repeated, and page 5 carries stray unrelated text (Gujarati names, a Raigad-district line) that is scan noise, not part of the deed. Certification stamps carry several different dates as printed (24/3/03, 26/5/03, 24/7/03 and an unreadable 26/3/78)."
+}

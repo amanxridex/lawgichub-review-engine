@@ -1,0 +1,485 @@
+{
+ "file_id": "P29",
+ "file_kind": "notice/reply",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "party",
+   "normalised": "Amit R. Deshpande",
+   "accept": [
+    "Amit R.\nDeshpande",
+    "Petitioner"
+   ],
+   "about": "Petitioner; of Flat 12, B Wing, Ashirwad Park, Karve Nagar, Pune 411052",
+   "pages": [
+    1,
+    10
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "party",
+   "normalised": "Executive Engineer, Special Division, Zone-2, Pune Municipal Corporation",
+   "accept": [
+    "Executive Engineer, Special Division, Zone-2"
+   ],
+   "about": "Addressee; 2nd Floor, Shivaji Road, Shivajinagar, Pune 411005",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k3",
+   "kind": "property",
+   "normalised": "Skating rink at Shahu Ground, Ward No. 37 (29), Parvati Division",
+   "accept": [
+    "Shahu Ground"
+   ],
+   "about": "Public rink whose operation, supervision and maintenance is tendered",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k4",
+   "kind": "number",
+   "normalised": "PMCI2025-26/SE0217",
+   "accept": [
+    "SE0217"
+   ],
+   "about": "Tender Notification No. of the RFP",
+   "pages": [
+    1,
+    11
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k5",
+   "kind": "number",
+   "normalised": "PMCPNIR/2025/41823",
+   "accept": [],
+   "about": "RTI registration for the earlier tender and its cancellation",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k6",
+   "kind": "event",
+   "normalised": "2026-01-15",
+   "accept": [],
+   "about": "Date of this addendum",
+   "pages": [
+    1
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k7",
+   "kind": "event",
+   "normalised": "2026-01-06",
+   "accept": [],
+   "about": "Date of the RFP / tender notification",
+   "pages": [
+    1,
+    2,
+    11
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k8",
+   "kind": "event",
+   "normalised": "2026-01-13",
+   "accept": [],
+   "about": "Petitioner's representation (submitted in the morning, also sent on WhatsApp); NIT published on the portal the same day at 17:00:26",
+   "pages": [
+    1,
+    4,
+    5,
+    8,
+    10,
+    11
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k9",
+   "kind": "event",
+   "normalised": "2026-01-16",
+   "accept": [],
+   "about": "Pre-bid meeting scheduled (15:00 hours)",
+   "pages": [
+    2,
+    4,
+    8
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k10",
+   "kind": "deadline",
+   "normalised": "2026-01-27",
+   "accept": [],
+   "about": "Last date for submission of bids; bid closure 16:00:01 on the portal",
+   "pages": [
+    2,
+    4,
+    8,
+    11
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k11",
+   "kind": "event",
+   "normalised": "2026-01-28",
+   "accept": [],
+   "about": "Technical bid opening at 16:30 per the calendar of events",
+   "pages": [
+    2
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k12",
+   "kind": "event",
+   "normalised": "2025-11-10",
+   "accept": [],
+   "about": "Technical bid opening at 11:00 per a later note in the RFP (before the RFP's own date)",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k13",
+   "kind": "event",
+   "normalised": "2025-12-18",
+   "accept": [],
+   "about": "RTI response transferring items 7 to 9 (association office-bearers, assets, accounts) to MRSA",
+   "pages": [
+    5,
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k14",
+   "kind": "event",
+   "normalised": "2025-12-03",
+   "accept": [],
+   "about": "Police complaint",
+   "pages": [
+    10
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k15",
+   "kind": "event",
+   "normalised": "2025-12-05",
+   "accept": [],
+   "about": "Representation to the Deputy Commissioner of Police",
+   "pages": [
+    10
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k16",
+   "kind": "amount",
+   "normalised": "6240000",
+   "accept": [],
+   "about": "Three-year base rent, same as in the earlier tender",
+   "pages": [
+    2,
+    5,
+    9
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k17",
+   "kind": "amount",
+   "normalised": "124800",
+   "accept": [],
+   "about": "EMD (earnest money deposit)",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k18",
+   "kind": "amount",
+   "normalised": "2124800",
+   "accept": [],
+   "about": "EMD as printed in request (m)",
+   "pages": [
+    9
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k19",
+   "kind": "amount",
+   "normalised": "3628800",
+   "accept": [],
+   "about": "Annual revenue in the earlier tender records (25,920 bookings at Rs 140)",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k20",
+   "kind": "amount",
+   "normalised": "2308074.04",
+   "accept": [],
+   "about": "Annual expenditure in the earlier tender records",
+   "pages": [
+    2,
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k21",
+   "kind": "amount",
+   "normalised": "1320725.96",
+   "accept": [],
+   "about": "Annual balance in the earlier tender records",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k22",
+   "kind": "amount",
+   "normalised": "140",
+   "accept": [],
+   "about": "Rate per booking/slot used in the earlier financial calculation",
+   "pages": [
+    4,
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k23",
+   "kind": "number",
+   "normalised": "25920",
+   "accept": [
+    "25,920 annual bookings"
+   ],
+   "about": "Annual bookings in the earlier tender records",
+   "pages": [
+    4,
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k24",
+   "kind": "statement",
+   "normalised": "Eligibility: single entity; rink operating experience; MRSA certificate or NOC for the coach; five years' residence in Maharashtra; net worth of Rs 160 lakhs; average turnover of Rs 124.8 lakhs in two of the last five years",
+   "accept": [
+    "five years' residence in Maharashtra"
+   ],
+   "about": "RFP eligibility questioned as possibly tailored",
+   "pages": [
+    2
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k25",
+   "kind": "statement",
+   "normalised": "Earlier tender cancelled because it was not highest-bid based and might cause loss; new RFP uses highest-bid selection but keeps the same base rent and EMD",
+   "accept": [
+    "highest-bid selection"
+   ],
+   "about": "Change of method",
+   "pages": [
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k26",
+   "kind": "statement",
+   "normalised": "Batch size raised from 24 to 36; earlier records had 12 skaters per hourly slot and one public session a day",
+   "accept": [
+    "36 players",
+    "24 persons per batch"
+   ],
+   "about": "Capacity and safety change",
+   "pages": [
+    4,
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k27",
+   "kind": "statement",
+   "normalised": "Technical criterion of 40 of 100 marks for 'Documents pertaining to Skating Rink experience, NOC & Additional Facilities' with no sub-marking; qualifying score 75 of 100",
+   "accept": [
+    "40 out of 100 marks",
+    "75 out of 100"
+   ],
+   "about": "Undisclosed marking matrix",
+   "pages": [
+    7,
+    8
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k28",
+   "kind": "statement",
+   "normalised": "Successful bidder gets exclusive rights to operate and collect entrance fees; users deal directly with it",
+   "accept": [
+    "exclusive rights"
+   ],
+   "about": "Concession terms",
+   "pages": [
+    3
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k29",
+   "kind": "statement",
+   "normalised": "Requests: corrigendum fixing the bid-opening date and a single timetable; postpone the pre-bid meeting; verify portal publication; extend dates; disclose the financial model; justify eligibility; joint technical-condition assessment; safeguards on fees, receipts, child protection and non-retaliation; sub-marking matrix; independent verification of the MRSA NOC; no evaluation or award until decided; action on the RTI non-compliance",
+   "accept": [
+    "issue an immediate corrigendum"
+   ],
+   "about": "Requests (a) to (r)",
+   "pages": [
+    8,
+    9,
+    10
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k30",
+   "kind": "law",
+   "normalised": "Tata Cellular v. Union of India (1994) 6 SCC 651",
+   "accept": [],
+   "about": "Judicial review of the decision-making process",
+   "pages": [
+    6,
+    7
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k31",
+   "kind": "law",
+   "normalised": "Jagdish Mandal v. State of Orissa 2006 INSC 989",
+   "accept": [],
+   "about": "Interference in tenders",
+   "pages": [
+    6
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k32",
+   "kind": "law",
+   "normalised": "Ramana Dayaram Shetty v. International Airport Authority of India (1979) 3 SCC 489",
+   "accept": [],
+   "about": "Adherence to stipulated tender conditions",
+   "pages": [
+    6,
+    8
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k33",
+   "kind": "law",
+   "normalised": "Krishan Lal Gera v. State of Haryana 2011 INSC 432",
+   "accept": [],
+   "about": "Public sports infrastructure",
+   "pages": [
+    6
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k34",
+   "kind": "law",
+   "normalised": "Akhil Bhartiya Upbhokta Congress v. State of Madhya Pradesh (2011) 5 SCC 29",
+   "accept": [],
+   "about": "Allocation of public resources",
+   "pages": [
+    6
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k35",
+   "kind": "law",
+   "normalised": "Afcons Infrastructure Ltd. v. Nagpur Metro Rail Corporation Ltd. 2016 INSC 874",
+   "accept": [
+    "Afçons Infrastructure"
+   ],
+   "about": "Tendering authority interprets its conditions",
+   "pages": [
+    7
+   ],
+   "importance": "minor"
+  }
+ ],
+ "tables": [],
+ "conflicts": [
+  {
+   "facts": [
+    "k11",
+    "k12"
+   ],
+   "why": "The RFP gives the technical bid opening as 28-01-2026 at 16:30 in the calendar of events and as 10-11-2025 at 11:00 in a later note, which is before the RFP's own date"
+  },
+  {
+   "facts": [
+    "k17",
+    "k18"
+   ],
+   "why": "EMD is Rs 1,24,800 in paragraph 8 but Rs 21,24,800 in request (m)"
+  }
+ ],
+ "not_facts": [
+  {
+   "value": "Receule",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Itala6)",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "411005",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "411052",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "17:00:26",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "Addendum to a representation to a municipal Executive Engineer asking that a skating-rink tender (RFP of 06-01-2026) be corrected and postponed: conflicting bid-opening dates, late portal publication, unexplained retention of the base rent, eligibility that may favour an existing academy, a larger batch size, an undisclosed 40-mark criterion, and an RTI transfer the state association has not answered. The text is a messy OCR with line breaks inside sentences; paragraphs 15 and 16 say the same thing twice; the request letters run out of order."
+}

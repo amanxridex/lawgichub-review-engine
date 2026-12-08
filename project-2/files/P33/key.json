@@ -1,0 +1,677 @@
+{
+ "file_id": "P33",
+ "file_kind": "judgment/order",
+ "facts": [
+  {
+   "id": "k1",
+   "kind": "court_case",
+   "normalised": "दीवानी विविध प्रार्थना-पत्र संख्या 41/2024",
+   "accept": [
+    "41/2024",
+    "Civil Misc. Application 41/2024"
+   ],
+   "about": "Temporary injunction application decided by this order",
+   "pages": [
+    1,
+    4,
+    5,
+    7,
+    10,
+    12,
+    13,
+    15,
+    17,
+    18
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k2",
+   "kind": "number",
+   "normalised": "133/2024",
+   "accept": [
+    "सी.आई.एस संख्या 133/2024"
+   ],
+   "about": "CIS number of the suit",
+   "pages": [
+    1,
+    2,
+    5,
+    12,
+    13,
+    15,
+    17,
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k3",
+   "kind": "number",
+   "normalised": "RJBL030004172024",
+   "accept": [],
+   "about": "CNR number",
+   "pages": [
+    1
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k4",
+   "kind": "statement",
+   "normalised": "अतिरिक्त वरिष्ठ सिविल न्यायाधीश एवं अतिरिक्त मुख्य न्यायिक मजिस्ट्रेट संख्या 03, बालोतरा",
+   "accept": [
+    "Additional Senior Civil Judge No. 03, Balotra"
+   ],
+   "about": "Court",
+   "pages": [
+    1,
+    2,
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k5",
+   "kind": "party",
+   "normalised": "भंवरलाल परिहार",
+   "accept": [
+    "भंवरलाल",
+    "Bhanwarlal Parihar"
+   ],
+   "about": "Petitioner/plaintiff; son of Hiraram; of Khetawas, Jagsa Road, district Balotra",
+   "pages": [
+    1,
+    18
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k6",
+   "kind": "party",
+   "normalised": "रमेश चन्द्र",
+   "accept": [
+    "रमेशचन्द्र",
+    "रमेसचन्द्र",
+    "Ramesh Chandra"
+   ],
+   "about": "Respondent 1; son of Ramkishore Sharma; of village Kundal, tehsil Siwana; holder of plot 87",
+   "pages": [
+    1,
+    18
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k7",
+   "kind": "party",
+   "normalised": "दिनेश कुमार",
+   "accept": [
+    "Dinesh Kumar"
+   ],
+   "about": "Respondent 2; son of Bheru Lal; of Gandhi Nagar Basti, Jasol; holder of plot 88",
+   "pages": [
+    1
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k8",
+   "kind": "party",
+   "normalised": "मुख्य अभियन्ता सार्वजनिक निर्माण विभाग",
+   "accept": [
+    "PWD"
+   ],
+   "about": "Respondent 3; the road (khasra 254) is under the PWD",
+   "pages": [
+    1,
+    2
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k9",
+   "kind": "party",
+   "normalised": "तहसीलदार एवं लैण्ड होल्डर",
+   "accept": [
+    "Tehsildar"
+   ],
+   "about": "Respondent 4",
+   "pages": [
+    1
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k10",
+   "kind": "party",
+   "normalised": "अंकित मीणा",
+   "accept": [
+    "Ankit Meena"
+   ],
+   "about": "Presiding judge who signed and pronounced the order",
+   "pages": [
+    18
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k11",
+   "kind": "party",
+   "normalised": "अब्दुल रशीद खान",
+   "accept": [],
+   "about": "Advocate for the petitioner",
+   "pages": [
+    1
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k12",
+   "kind": "party",
+   "normalised": "मनोज जोशी",
+   "accept": [],
+   "about": "Advocate for respondents 1 and 2",
+   "pages": [
+    1
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k13",
+   "kind": "party",
+   "normalised": "दिलीप चौधरी",
+   "accept": [],
+   "about": "Government advocate for the State respondents",
+   "pages": [
+    1
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k14",
+   "kind": "event",
+   "normalised": "2025-10-31",
+   "accept": [],
+   "about": "Order pronounced in open court; application dismissed",
+   "pages": [
+    2,
+    5,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k15",
+   "kind": "event",
+   "normalised": "2024-10-31",
+   "accept": [],
+   "about": "Order date as printed in the headers of pages 3, 4 and 15",
+   "pages": [
+    3,
+    4,
+    15
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k16",
+   "kind": "event",
+   "normalised": "2019-11-01",
+   "accept": [],
+   "about": "Order date as printed in the headers of pages 6 and 7",
+   "pages": [
+    6,
+    7
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k17",
+   "kind": "event",
+   "normalised": "2024-04-04",
+   "accept": [],
+   "about": "Suit presented",
+   "pages": [
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k18",
+   "kind": "event",
+   "normalised": "2024-08-20",
+   "accept": [],
+   "about": "District Judge's transfer order",
+   "pages": [
+    2
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k19",
+   "kind": "event",
+   "normalised": "2024-09-25",
+   "accept": [],
+   "about": "Case received in this court on transfer",
+   "pages": [
+    2
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k20",
+   "kind": "event",
+   "normalised": "2024-03-28",
+   "accept": [],
+   "about": "Respondents 1 and 2 dumping stone and gravel; petitioner objected and was threatened",
+   "pages": [
+    3
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k21",
+   "kind": "property",
+   "normalised": "Khasra 412/208 (0.0532, residential) and 377/291 (1.1784, barani 3) of village Khetawas",
+   "accept": [
+    "412/208",
+    "377/291"
+   ],
+   "about": "Petitioner's land",
+   "pages": [
+    2,
+    11,
+    13,
+    16
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k22",
+   "kind": "property",
+   "normalised": "Khasra 254 of village Jagsa, road under the PWD",
+   "accept": [
+    "खसरा नम्बर 254"
+   ],
+   "about": "Road said to be encroached",
+   "pages": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k23",
+   "kind": "property",
+   "normalised": "Plots 87 and 88 (40x30 each) under the village panchayat's residential scheme, north of the petitioner's land",
+   "accept": [
+    "भूखण्ड संख्या 87",
+    "40x30"
+   ],
+   "about": "Respondents' plots where the stones lie",
+   "pages": [
+    3,
+    5,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k24",
+   "kind": "statement",
+   "normalised": "3-4 trolleys of stone and gravel dumped",
+   "accept": [
+    "3-4 डोली पत्थर व बजरी",
+    "3-4 ट्रोली पत्थर"
+   ],
+   "about": "Alleged encroachment",
+   "pages": [
+    2,
+    11
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k25",
+   "kind": "event",
+   "normalised": "1983-03-24",
+   "accept": [],
+   "about": "Panchayat sale papers for plots 87 and 88 to the first owners",
+   "pages": [
+    5
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k26",
+   "kind": "event",
+   "normalised": "2007-11-29",
+   "accept": [],
+   "about": "Respondent 1 bought plot 87 by registered sale deed",
+   "pages": [
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k27",
+   "kind": "event",
+   "normalised": "2007-11-26",
+   "accept": [],
+   "about": "Respondent 2 bought plot 88 by registered sale deed",
+   "pages": [
+    5
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k28",
+   "kind": "event",
+   "normalised": "2007-07-09",
+   "accept": [],
+   "about": "Panchayat Samiti inquiry rejected the complaint of the petitioner's mother (ward panch)",
+   "pages": [
+    6,
+    13,
+    16
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k29",
+   "kind": "event",
+   "normalised": "2015-06-14",
+   "accept": [],
+   "about": "Naib Tehsildar's decision under s.91 finding no encroachment on khasra 254",
+   "pages": [
+    6,
+    7
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k30",
+   "kind": "event",
+   "normalised": "2024-02-26",
+   "accept": [],
+   "about": "Additional Collector dismissed the appeal; further appeal pending before the Divisional Commissioner, Jodhpur, without stay",
+   "pages": [
+    7
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k31",
+   "kind": "event",
+   "normalised": "2014-10-16",
+   "accept": [],
+   "about": "Patwari's report for s.91 proceedings (encroachment shown before this date)",
+   "pages": [
+    14,
+    15
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k32",
+   "kind": "event",
+   "normalised": "2014-10-23",
+   "accept": [],
+   "about": "Patwari's report to the Tehsildar",
+   "pages": [
+    14
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k33",
+   "kind": "event",
+   "normalised": "2015-02-08",
+   "accept": [],
+   "about": "Further patwari report",
+   "pages": [
+    14
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k34",
+   "kind": "number",
+   "normalised": "312/14",
+   "accept": [
+    "राजस्व प्रकरण संख्या 312/14"
+   ],
+   "about": "Revenue case under s.91 Land Revenue Act decided against the petitioner's side",
+   "pages": [
+    12,
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k35",
+   "kind": "number",
+   "normalised": "313/14",
+   "accept": [],
+   "about": "Revenue case under s.91 Land Revenue Act decided against the petitioner's side",
+   "pages": [
+    12,
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k36",
+   "kind": "statement",
+   "normalised": "Road is 35 feet wide and open on the spot per the plot pattas, layout plan and Google satellite photographs; stones lie inside the building line; the wall behind them is the petitioner's own",
+   "accept": [
+    "35 फीट",
+    "गूगल सेटलाईट"
+   ],
+   "about": "Court's findings on the spot position",
+   "pages": [
+    13,
+    14,
+    15,
+    16
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k37",
+   "kind": "statement",
+   "normalised": "Petitioner did not state how much of the road was encroached or why he waited from 2014 to 2024",
+   "accept": [
+    "कितने भू-भाग"
+   ],
+   "about": "Gaps in the petitioner's case",
+   "pages": [
+    14,
+    15
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k38",
+   "kind": "statement",
+   "normalised": "Prima facie case, balance of convenience and irreparable injury all decided against the petitioner; application under Order 39 Rules 1 and 2 dismissed",
+   "accept": [
+    "अस्वीकार कर खारिज किया जाता है"
+   ],
+   "about": "Result",
+   "pages": [
+    17,
+    18
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k39",
+   "kind": "statement",
+   "normalised": "Suit filed against State respondents without the two-month s.80 notice, with an application under s.80(2) CPC",
+   "accept": [
+    "धारा 80 (2)"
+   ],
+   "about": "Notice to Government",
+   "pages": [
+    4,
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k40",
+   "kind": "statement",
+   "normalised": "Respondents say the petitioner's side damaged the boundary wall of plot 86, leading to an FIR at PS Balotra Sadar and refusal of anticipatory bail",
+   "accept": [
+    "प्लाट संख्या 86"
+   ],
+   "about": "Respondents' allegation",
+   "pages": [
+    9,
+    10
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k41",
+   "kind": "law",
+   "normalised": "Code of Civil Procedure 1908 Order 39 Rules 1 and 2",
+   "accept": [
+    "आदेश 39 नियम 1 व 2"
+   ],
+   "about": "Temporary injunction",
+   "pages": [
+    1,
+    2,
+    18
+   ],
+   "importance": "critical"
+  },
+  {
+   "id": "k42",
+   "kind": "law",
+   "normalised": "Code of Civil Procedure 1908 151",
+   "accept": [
+    "धारा 151"
+   ],
+   "about": "Inherent powers",
+   "pages": [
+    1,
+    2,
+    18
+   ],
+   "importance": "minor"
+  },
+  {
+   "id": "k43",
+   "kind": "law",
+   "normalised": "Code of Civil Procedure 1908 80(2)",
+   "accept": [
+    "धारा 80 (2)"
+   ],
+   "about": "Suit against Government without notice",
+   "pages": [
+    4,
+    8
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k44",
+   "kind": "law",
+   "normalised": "Rajasthan Land Revenue Act 1956 91",
+   "accept": [
+    "धारा 91 भू राजस्व अधिनियम 1956"
+   ],
+   "about": "Encroachment proceedings",
+   "pages": [
+    6,
+    14
+   ],
+   "importance": "important"
+  },
+  {
+   "id": "k45",
+   "kind": "law",
+   "normalised": "Bharatiya Nyaya Sanhita 2023 324(4), 352, 329(3), 3(5)",
+   "accept": [],
+   "about": "FIR about the boundary wall",
+   "pages": [
+    9
+   ],
+   "importance": "minor"
+  }
+ ],
+ "tables": [],
+ "conflicts": [
+  {
+   "facts": [
+    "k14",
+    "k15",
+    "k16"
+   ],
+   "why": "The order is dated 31.10.2025 (pages 2, 18 and most headers), but headers print 31.10.2024 on pages 3, 4 and 15 and 01.11.2019 on pages 6 and 7"
+  }
+ ],
+ "not_facts": [
+  {
+   "value": "24605-13-",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "81/2024",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "47/2024",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "42/2024",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "44/2024",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "आगर",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "Bajriye",
+   "why": "not a fact (FACTS.md)"
+  },
+  {
+   "value": "- 5 NOV 2025",
+   "why": "not a fact (FACTS.md)"
+  }
+ ],
+ "unreadable_pages": [],
+ "grader_notes": "Hindi order of an Additional Senior Civil Judge refusing a temporary injunction against two neighbours said to have dumped stone and gravel on a PWD road next to the petitioner's land: earlier revenue proceedings went against the petitioner's side, the respondents' plots and a 35-foot road are shown in pattas, a layout plan and satellite photos, and the petitioner gave no extent of encroachment and no reason for the delay since 2014. The scan misprints the case number in several headers (81, 47, 42, 44 for 41/2024), the town name, the parties' names (the petitioner appears as Bhawarlal/Bhanwlal) and the order date. The header lists respondents 1 to 4 and the State, but the government advocate is recorded for respondents 3 to 6. A copying-branch stamp from another court appears on page 17."
+}
