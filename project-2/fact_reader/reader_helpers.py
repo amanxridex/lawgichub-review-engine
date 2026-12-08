@@ -172,6 +172,111 @@ class FastTextVerifier:
             return verbatim_val, cand_q
         return None
 
+    def candidate_tight_pairs(
+        self,
+        page_key: int,
+        ver_val: str,
+        ver_q: str,
+        kind: str,
+    ) -> List[Tuple[str, str]]:
+        """Yield tighter verbatim (value, quote) windows excluding nearby numeric/date distractors."""
+        tgt = self.pages_map[page_key] if page_key in self.pages_map else self.text
+        if not tgt or not ver_val:
+            return []
+        sq_text, orig_map = self.get_sq_map(page_key)
+        sq_v = squash_text(ver_val)
+        sq_q = squash_text(ver_q)
+        if not sq_v or not sq_text:
+            return []
+
+        # Anchor inside the matched ver_q span first so we repair the exact occurrence.
+        v_pos = -1
+        if sq_q and sq_v in sq_q:
+            q_pos = sq_text.find(sq_q)
+            if q_pos != -1:
+                rel = sq_q.find(sq_v)
+                if rel != -1:
+                    v_pos = q_pos + rel
+        if v_pos == -1:
+            v_pos = sq_text.find(sq_v)
+        if v_pos == -1:
+            return []
+
+        va = orig_map[v_pos]
+        vb = orig_map[min(len(orig_map) - 1, v_pos + len(sq_v) - 1)] + 1
+        exact_v = tgt[va:vb].strip()
+
+        def _word_left(start_limit: int) -> int:
+            idx = max(0, start_limit)
+            while idx < va and idx > 0 and not tgt[idx - 1].isspace():
+                idx += 1
+            return idx
+
+        def _word_right(end_limit: int) -> int:
+            idx = min(len(tgt), end_limit)
+            while idx > vb and idx < len(tgt) and not tgt[idx].isspace():
+                idx -= 1
+            return idx
+
+        lefts: List[int] = []
+        clause_start = max(0, va - 55)
+        for sep in ("\n", ". ", "; ", ", ", "("):
+            sidx = tgt.rfind(sep, clause_start, va)
+            if sidx != -1:
+                clause_start = max(clause_start, sidx + len(sep))
+        for cand_l in (clause_start, _word_left(va - 35), _word_left(va - 15), va):
+            while cand_l < va and tgt[cand_l].isspace():
+                cand_l += 1
+            if cand_l not in lefts and cand_l <= va:
+                lefts.append(cand_l)
+
+        rights: List[int] = [vb]
+        clause_end = min(len(tgt), vb + 45)
+        for sep in ("\n", ".", ";", ",", ")"):
+            sidx = tgt.find(sep, vb, clause_end)
+            if sidx != -1:
+                clause_end = min(clause_end, sidx)
+        for cand_r in (clause_end, _word_right(vb + 20)):
+            while cand_r > vb and tgt[cand_r - 1].isspace():
+                cand_r -= 1
+            if cand_r not in rights and cand_r >= vb:
+                rights.append(cand_r)
+
+        cands: List[Tuple[str, str]] = []
+        seen_q: set[str] = set()
+        # Prefix windows ending at vb (cuts trailing account numbers / years / adjacent codes)
+        for l_idx in lefts:
+            q_s = tgt[l_idx:vb].strip()
+            if 4 <= len(q_s) <= 300 and q_s not in seen_q:
+                seen_q.add(q_s)
+                cands.append((exact_v, q_s))
+        # Suffix windows starting at va (cuts leading distractor numbers)
+        for r_idx in rights:
+            q_s = tgt[va:r_idx].strip()
+            if 4 <= len(q_s) <= 300 and q_s not in seen_q:
+                seen_q.add(q_s)
+                cands.append((exact_v, q_s))
+
+        # For malformed/OCR digit amounts accompanied by adjacent Indian word-amounts, offer the word phrase.
+        if kind == "amount":
+            tail = tgt[vb : min(len(tgt), vb + 100)]
+            wm = re.search(
+                r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|"
+                r"fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|"
+                r"eighty|ninety|hundred|thousand|lakh|lakhs|lac|lacs|crore|crores)"
+                r"[a-zA-Z\s\-]{0,75}?(?:\bonly\b|\brupees\b|\blakhs?\b|\blacs?\b|\bcrores?\b)",
+                tail,
+                re.I,
+            )
+            if wm:
+                wphrase = re.sub(r"\s+", " ", wm.group(0)).strip(" ,.;:()")
+                raw_w = wm.group(0).strip(" ,.;:()")
+                if 4 <= len(raw_w) <= 300 and raw_w not in seen_q:
+                    seen_q.add(raw_w)
+                    cands.append((raw_w, raw_w))
+
+        return cands
+
 
 def quote_dates_set(text: str) -> set[str]:
     """Mirror trial_kit.values.dates (plus Devanagari digits) for strict _value_wrong prevention."""

@@ -328,6 +328,92 @@ class TestReadOffline(unittest.TestCase):
         self.assertEqual(len(res_cap["facts"]), 400)
         self.assertEqual(len(res_cap["conflicts"]), 1)
 
+    def test_tighten_quote_rescues_distracted_numbers_and_word_amounts(self) -> None:
+        doc_text = (
+            "=== Page 1 ===\n"
+            "ORDER SHEET NO: 8812/04 8819/04 7500Rs.\n"
+            "Plaintiff sent five and a half lakh rupees from bank account (ending 4419) on 19 October 2024.\n"
+            "Receipt acknowledges Rs. 1,40400/- one lakh Forty thousand Four hundred only.\n"
+            "Final allowance settled at Rs,\n87,971.5 per computation.\n"
+        )
+        f = {
+            "file_id": "T_TIGHT",
+            "name": "distractor_test.pdf",
+            "pages": 1,
+            "unreadable_pages": [],
+            "language_hint": "english",
+            "today": "2026-12-09",
+            "text": doc_text,
+        }
+
+        def _h_tight(sys_p, user_p, call_n):
+            if "EXTRACTED FACTS" in user_p:
+                return {"what_it_is": "Synthetic distractor test document.", "conflicts": []}
+            return {
+                "facts": [
+                    {
+                        "kind": "number",
+                        "value": "8812/04",
+                        "normalised": "ORDER 8812/04",
+                        "about": "First order reference number",
+                        "page": 1,
+                        "quote": "ORDER SHEET NO: 8812/04 8819/04 7500Rs.",
+                        "importance": "critical",
+                        "sure": 96,
+                    },
+                    {
+                        "kind": "number",
+                        "value": "8819/04",
+                        "normalised": "DOC 8819/04",
+                        "about": "Second document reference number",
+                        "page": 1,
+                        "quote": "ORDER SHEET NO: 8812/04 8819/04 7500Rs.",
+                        "importance": "critical",
+                        "sure": 96,
+                    },
+                    {
+                        "kind": "amount",
+                        "value": "five and a half lakh rupees",
+                        "normalised": "550000",
+                        "about": "Loan disbursement sent from plaintiff account",
+                        "page": 1,
+                        "quote": "Plaintiff sent five and a half lakh rupees from bank account (ending 4419) on 19 October 2024.",
+                        "importance": "critical",
+                        "sure": 96,
+                    },
+                    {
+                        "kind": "amount",
+                        "value": "1,40400/-",
+                        "normalised": "140400",
+                        "about": "Receipt amount paid in words and figures",
+                        "page": 1,
+                        "quote": "1,40400/- one lakh Forty thousand Four hundred only",
+                        "importance": "important",
+                        "sure": 95,
+                    },
+                    {
+                        "kind": "amount",
+                        "value": "Rs,\n87,971.5",
+                        "normalised": "87971.5",
+                        "about": "Final allowance settled per computation",
+                        "page": 1,
+                        "quote": "Final allowance settled at Rs,\n87,971.5 per computation.",
+                        "importance": "important",
+                        "sure": 94,
+                    },
+                ]
+            }
+
+        res = read(f, client=OpenRouterClient(api_key="dummy", transport=_mock_transport(_h_tight)))
+        self.assertEqual(V.validate_sheet(f, res), [])
+        norms = {x["normalised"] for x in res["facts"]}
+        self.assertIn("ORDER 8812/04", norms)
+        self.assertIn("DOC 8819/04", norms)
+        self.assertIn("550000", norms)
+        self.assertIn("140400", norms)
+        self.assertIn("87971.5", norms)
+        self.assertEqual([x for x in res["facts"] if S._value_wrong(x)], [])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

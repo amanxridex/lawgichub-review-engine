@@ -15,6 +15,7 @@ from .normalise import (
     flat_text,
     law_canonical_key,
     number_core_key,
+    parse_indian_number_words,
     squash_text,
 )
 from .reader_helpers import (
@@ -186,21 +187,21 @@ def _normalise_fact_value(kind: str, raw_norm: str, val: str, quote: str) -> Opt
         if _AMT_NORM_RE.fullmatch(n_clean):
             if n_clean.replace(".", "", 1).isdigit():
                 qa = quote_amounts_set(quote)
-                n_int = int(round(float(n_clean)))
+                n_int = int(float(n_clean))
                 if qa and n_int not in qa:
                     for m in extract_mentions(val):
                         if m.kind == "amount" and m.normalised.replace(".", "", 1).isdigit():
-                            if int(round(float(m.normalised))) in qa:
+                            if int(float(m.normalised)) in qa:
                                 return m.normalised
                     return None
                 if n_clean.endswith(".0") or n_clean.endswith(".00"):
-                    return str(n_int)
+                    return str(int(round(float(n_clean))))
             return n_clean
         for m in extract_mentions(n or val):
             if m.kind == "amount":
                 if m.normalised.replace(".", "", 1).isdigit():
                     qa = quote_amounts_set(quote)
-                    if qa and int(round(float(m.normalised))) not in qa:
+                    if qa and int(float(m.normalised)) not in qa:
                         continue
                 return m.normalised
         return None
@@ -307,8 +308,40 @@ def _verify_and_repair_fact(
             final_page = pgs[0]
         other_pages = [p for p in pgs if p != final_page]
 
-    # Normalise & enforce _value_wrong compatibility
-    norm_val = _normalise_fact_value(kind, str(raw.get("normalised") or ""), ver_val, ver_q)
+    # Normalise & enforce _value_wrong compatibility (retrying tighter verbatim windows around distractions)
+    raw_norm_str = str(raw.get("normalised") or "")
+    norm_val = _normalise_fact_value(kind, raw_norm_str, ver_val, ver_q)
+    if not norm_val:
+        pk = final_page if (has_pages and final_page is not None and final_page in verifier.pages_map) else -1
+        for cand_v, cand_q in verifier.candidate_tight_pairs(pk, ver_val, ver_q, kind):
+            if not (4 <= len(cand_q) <= 300) or not value_in_quote(cand_v, cand_q) or not verifier.quote_in_full(cand_q):
+                continue
+            cand_pg = final_page
+            cand_other = other_pages
+            if has_pages:
+                cpgs = verifier.pages_of_quote(cand_q)
+                if not cpgs:
+                    continue
+                if cand_pg not in cpgs:
+                    pref = [p for p in cpgs if p in batch_pages]
+                    cand_pg = pref[0] if pref else cpgs[0]
+                cand_other = [p for p in cpgs if p != cand_pg]
+            if kind == "amount" and re.fullmatch(r"\d+(?:\.\d+)?", raw_norm_str.replace(",", "").strip()):
+                target_num = float(raw_norm_str.replace(",", "").strip())
+                parsed_w = parse_indian_number_words(cand_v)
+                cand_digits = re.sub(r"\D", "", cand_v.translate(_OCR_TRANS))
+                tgt_digits = re.sub(r"\D", "", str(int(target_num)))
+                same_val = (
+                    (parsed_w is not None and abs(parsed_w - target_num) < 1.0)
+                    or (cand_v == ver_val and tgt_digits and (tgt_digits in cand_digits or cand_digits in tgt_digits))
+                )
+                if not same_val:
+                    continue
+            cand_norm = _normalise_fact_value(kind, raw_norm_str, cand_v, cand_q)
+            if cand_norm:
+                ver_val, ver_q, norm_val = cand_v, cand_q, cand_norm
+                final_page, other_pages = cand_pg, cand_other
+                break
     if not norm_val:
         return None
 

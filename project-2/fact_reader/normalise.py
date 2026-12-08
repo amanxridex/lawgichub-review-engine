@@ -304,6 +304,12 @@ def parse_indian_number_words(phrase: str) -> Optional[float]:
         elif tok in _HI_NUM_WORDS:
             current += _HI_NUM_WORDS[tok]
             matched_any = True
+        elif tok == "half":
+            current += 0.5
+            matched_any = True
+        elif tok == "quarter":
+            current += 0.25
+            matched_any = True
         elif tok == "hundred" or tok == "सौ":
             current = (current if current else 1) * 100
             matched_any = True

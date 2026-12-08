@@ -36,18 +36,21 @@ KINDS & EXACT `normalised` RULES:
 - `event` and dated `deadline`: ISO `YYYY-MM-DD` (or `YYYY-MM` if month/year only, `YYYY` if year only). Note `today` only helps resolve tense/years if genuinely stated in context.
 - undated `deadline`: duration phrase like `"15 days"`, `"30 days"`, `"6 months"`.
 - `amount`: digits only in whole INR (`"1087500"`), expanding lakh (*100000) and crore (*10000000). Keep decimals only when non-zero paise matter (`"1087500.50"`). Interest/penalty rate -> `"9% per annum"` or `"1.5% per month"`. Foreign currency -> `"USD 21482"`.
-- `number`: UPPERCASE with semantic prefix and NO extra spaces: `"FIR 112/2025"`, `"CC 1623/2024"`, `"WP 24082/2016"`, `"CHEQUE 004512"`, `"ACCOUNT 30451234567"`, `"VEHICLE MH12AB1234"`, `"SURVEY 45/2A"`, `"EX P-1"`.
+- `number`: EVERY distinct legal/record/property identifier (FIR, GD/crime, MR/muddemal, MLC, outward, case/suit/writ/appeal, cheque, UTR, bank account, vehicle reg, registration/document no., stamp serial, municipal/premises/flat/plot/survey/CTS no., exhibit mark `"EX P-1"`, video/computer file ID). Emit UPPERCASE with semantic prefix and NO extra spaces: `"FIR 112/2025"`, `"CC 1623/2024"`, `"WP 24082/2016"`, `"CHEQUE 004512"`, `"ACCOUNT 30451234567"`, `"VEHICLE MH12AB1234"`, `"SURVEY 45/2A"`, `"FLAT 303"`, `"PREMISES 10-2-318/3"`, `"EX P-1"`. Do NOT insert `-` or extra digits absent from print; keep every digit group 100% faithful to `quote`.
 - `law`: UPPERCASE standard Act short form + provision: `"BNS 318(4)"`, `"IPC 420"`, `"CRPC 438"`, `"BNSS 482"`, `"NI ACT 138"`, `"CPC O39 R1"`, `"CONSTITUTION ART 226"`, `"IEA 114"`, `"BSA 108"`, `"SARFAESI 13(8)"`. Spell out unfamiliar Acts cleanly in uppercase (e.g. `"MAHARASHTRA RENT CONTROL ACT 16"`). Emit ONE fact per statutory provision (if a sentence cites Sections 3/4, emit two separate facts). For cited precedents, put the exact citation (`"(2013) 3 SCC 330"`, `"AIR 2010 SC 1898"`) in `normalised` and the case title + ratio in `about`.
-- `party`: clean name without titles/honorifics (Shri/Smt/M/s) in `normalised`; put their role/capacity in `about`. For non-English (Hindi/Marathi) names, give clear standard English/Latin transliteration in `normalised`, while keeping `value` and `quote` verbatim from the text.
-- `court_case`, `property`, `statement`: short plain English factual summary in `normalised` and contextual detail in `about`. Use `statement` for key admissions, allegations, witness claims, notice demands, FSL/post-mortem/medical findings, and defence pleas.
+- `party`: clean name without titles/honorifics (Shri/Smt/M/s) in `normalised`; put their role/capacity in `about`. For non-English (Hindi/Marathi/Kannada) names, give clear standard English/Latin transliteration in `normalised`, while keeping `value` and `quote` verbatim from the text.
+- `court_case`: court/forum/police station name, suit/appeal/writ/FIR proceeding identity + nature/sections + current procedural stage (e.g. `"chargesheet filed under ..."`, `"charge framed under ..."`, pending trial/evidence/FSL, decreed, dismissed, linked/parallel proceedings). Keep separate from `statement`!
+- `property`: immovable property, land, flat, shop, survey/CTS/municipal boundaries, or disputed site/asset (NEVER routine residential/postal addresses of parties/witnesses in cause-title headers).
+- `statement`: key admissions, disputed allegations, notice demands, medico-legal/FSL findings, and defence pleas — written concisely in plain English `normalised` and contextual `about`.
 
 NON-FACTS & SIGNAL DISCIPLINE (DO NOT PAD WITH NOISE):
-- Never extract page numbers, paragraph numbers, telephone/mobile numbers (unless phone record itself is a disputed evidence fact), PIN codes, email addresses, bare form/annexure labels (`Annexure IV`, `Form-A`) without substantive legal content, advocate names/enrollment IDs, generic unnumbered vehicle labels, or bare age strings unless age itself is legally disputed.
-- Keep extraction sharp and lawyer-usable: NEVER pad with repetitive routine recitals, procedural adjournments, or passing background remarks. For `number`, every digit group in `normalised` MUST match the quote's digits (never guess or drop digits).
+- Never extract page numbers, paragraph numbers, telephone/mobile numbers (unless phone call/record itself is disputed), PIN codes, email addresses, bare form/annexure labels (`Annexure IV`, `Form-A`) without substantive legal content, advocate enrollment IDs, or bare age strings unless age itself is legally disputed.
+- BILINGUAL & MULTI-COPY BUNDLES: When a file contains BOTH a vernacular (Hindi/Marathi/Kannada/etc.) document AND its English translation (or duplicate annexed copies), NEVER double-extract the same fact in both languages — prefer the canonical/clearer version (extract vernacular separately ONLY for untranslated facts or genuine translation/date discrepancies between versions).
+- Keep signal-to-noise crisp: NEVER pad with routine witness-table rows' addresses/occupations, minor procedural exhibit sub-labels (`Ex-P6`..`Ex-P10`) unless pivotal, or duplicate echoes of rows already listed in `tables`. When multiple numbers share one line (e.g. `1437/01 1423/01`), keep `quote` tight around ONLY the target number so adjacent digits are excluded. For word-written amounts (e.g. `"one and a quarter lakh"`), keep `quote` tight so unrelated years or 4-digit account suffixes are excluded.
 
 STRICT QUOTE & MULTILINGUAL RULE:
-- `quote` MUST be copied CHARACTER-FOR-CHARACTER from the input text (in whatever language—English, Hindi, or Marathi—the passage uses), between 12 and 240 characters, and `value` MUST be an exact substring inside `quote`.
-- For non-English passages (Hindi/Marathi), keep `quote` and `value` verbatim in Devanagari/original script, and write `about` (and `normalised` for `party`/`court_case`/`property`/`statement`) in clear English.
+- `quote` MUST be copied CHARACTER-FOR-CHARACTER from the input text (in whatever language—English, Hindi, Marathi, or Kannada—the passage uses), between 12 and 240 characters, and `value` MUST be an exact substring inside `quote`.
+- For non-English passages (Hindi/Marathi/Kannada), keep `quote` and `value` verbatim in original script, and write `about` (and `normalised` for `party`/`court_case`/`property`/`statement`) in clear English.
 - Always write an informative `about` naming the exact event, payment purpose, charge, or party role (so someone reading `about` knows why the value matters without opening the file).
 - If the document has `=== Page N ===` headers, set `page` to integer `N`; if unpaginated, set `page` to `null`. Never invent facts for `NOT READ` pages.
 - JUDGMENTS QUOTING OTHER CASES: When a court judgment summarizes an earlier cited precedent's facts, NEVER extract the precedent's party names or dates as the present case's facts; extract cited precedents ONLY as `law` facts (citation in `normalised`, case name & legal point in `about`).
@@ -59,7 +62,8 @@ IMPORTANCE & SURENESS:
 - `sure`: calibrate honestly! `92-99` ONLY when crisp print unequivocally supports value and `about` (>=90% accurate); `80-89` when context is mildly ambiguous or date/amount converted (~80% accurate); `50-79` whenever `[illegible]`, scan O/0/l/1 doubt, or uncertain attribution applies (explain briefly in `doubt`).
 
 TABLES & LONG BUNDLES:
-- When you see structured schedules, computation tables, timelines, or vote tallies, emit them in `tables`. Convert table dates and amounts to `normalised` form. For repetitive long bank/ledger dumps, extract key opening/closing/disputed/total rows rather than repeating hundreds of trivial entries."""
+- When you see structured schedules, computation tables, timelines, or vote tallies, emit them in `tables`.
+- Keep each printed table cell faithful and unpadded: do NOT append semi-colon glosses onto a printed event/label cell (place separate notes in a separate column if present, or omit), and preserve single enumerated items (e.g. `"Full Name s/o Father"`) in one cell without splitting off `"s/o"` or altered spacing. Normalise table dates to `YYYY-MM-DD` and amounts to whole-rupee digits only. For repetitive long bank/ledger dumps, extract key opening/closing/disputed/total rows rather than repeating hundreds of trivial entries."""
 
 
 SYNTHESIS_SYSTEM_PROMPT = """You are a senior Indian litigation lawyer reviewing extracted facts from a single legal file end to end.
@@ -81,7 +85,10 @@ RULES:
    - Chronological impossibilities (e.g. inquiry report dated before the FIR or occurrence).
    - Conflicting case/FIR/cheque/survey numbers, conflicting claim/paid totals or item valuations, or conflicting party/witness assertions (e.g. count of voters/attendees differing between submissions and minutes/ballots, form saying X while forwarded copy adds Y).
    - ONLY list conflicts where 2+ distinct fact IDs from the provided list genuinely contradict each other. Each `conflicts[].facts` must have >= 2 valid `f*` IDs.
-2. Put clear non-facts (e.g. accidentally extracted phone numbers, PIN codes, boilerplate form labels) or missed near-identical duplicates into `drop_ids` (only if not needed in a conflict).
+2. Put into `drop_ids` (ONLY if NOT referenced in `conflicts`):
+   - Clear non-facts (accidentally extracted phone numbers, PIN codes, boilerplate form labels, routine cause-title residential addresses mislabelled as `property`).
+   - Bilingual duplicates where vernacular text and its English translation extract the exact same fact without discrepancy (drop the redundant duplicate!).
+   - Near-identical repeated statements/events/amounts across exhibit copies or low-signal boilerplate trivia so the sheet stays crisp and low-noise.
 3. List up to 35 most decisive core fact IDs in `critical_ids` if any were under-marked as minor/important."""
 
 
