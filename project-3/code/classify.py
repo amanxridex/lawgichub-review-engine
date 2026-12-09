@@ -34,7 +34,7 @@ def detect_actual_body(folder_code: str, cleaned_text: str) -> str:
         first_lines = "\n".join(head_up.splitlines()[:18])
         if re.search(
             r"BEFORE\s+THE\s+SECURITIES\s+APPELLATE\s+TRIBUNAL|"
-            r"^\s*SECURITIES\s+APPELLATE\s+TRIBUNAL\b",
+            r"^\s*IN\s+THE\s+SECURITIES\s+APPELLATE\s+TRIBUNAL\b",
             first_lines,
             re.M,
         ):
@@ -46,6 +46,8 @@ def detect_actual_body(folder_code: str, cleaned_text: str) -> str:
             or re.search(r"\b(?:WTM|ORDER|EAD)/[A-Z0-9/\-]+", head_up)
         ):
             return "SEBI"
+        if re.search(r"^\s*SECURITIES\s+APPELLATE\s+TRIBUNAL\b", first_lines, re.M):
+            return "SAT"
         return "SAT"
     mapping = {
         "atfp": "ATFP",

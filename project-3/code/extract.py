@@ -36,7 +36,7 @@ _MONTH_PAT = (
 )
 
 _RE_DMY_TEXT = re.compile(
-    rf"(?<![\d.\[/०])(\d{{1,2}})\s*(?:st|nd|rd|th|\"|'|‘|’)?\s*(?:Day\s+of\s+)?({_MONTH_PAT})\.?\s*,?\s*(\d{{4}})\b",
+    rf"(?<![\d.\[/०])(\d{{1,2}})\s*(?:st|nd|rd|th|\"|'|‘|’|“|”)?\s*(?:Day\s+of\s+)?({_MONTH_PAT})\.?\s*,?\s*(\d{{4}})\b",
     re.I,
 )
 _RE_MDY_TEXT = re.compile(
@@ -257,13 +257,13 @@ def extract_case_numbers(folder_code: str, cleaned: str, rel_path: str = "") -> 
         cap = "\n".join(cap_lines) or "\n".join(lines[:30])
         found: List[str] = []
         pat = re.compile(
-            r"(?:FPA|MP)(?:-[A-Z0-9]+)?[-/]\d+[A-Z]?(?:-\d+)?/[A-Z]{2,5}/?\d{4}|"
+            r"(?:FPA|MP)(?:-[A-Z0-9]+){0,3}[-/]\d+[A-Z]?(?:\s*(?:to|-)\s*\d+)?/\s*[A-Z]{2,5}(?:\s*[A-Z])?\s*/?\s*\d{4}|"
             r"(?:ND-)?DIARY\s+No[.-]?\s*\d+[-/]\d{4}|"
             r"DNO-\d{10,20}",
             re.I,
         )
         for m in pat.finditer(cap):
-            found.append(m.group(0).upper().replace(" ", " "))
+            found.append(" ".join(m.group(0).upper().split()))
         return _dedup_preserve(found)
 
     if fc == "rera":
@@ -297,6 +297,8 @@ def extract_case_numbers(folder_code: str, cleaned: str, rel_path: str = "") -> 
         found = []
         for m in re.finditer(
             r"\bC\s*-\s*\d{4}\s*/\s*\d{1,2}\s*/\s*\d{1,5}\b|"
+            r"\b(?:File\s+No\.?\s*)?C\s*-\s*\d{1,4}\s*/\s*\d{4}\s*/\s*DGIR(?:\s*\([^)]+\))?|"
+            r"(?:MRTP\s+Case\s*[-:]?\s*|Case\s+No\.?\s*)?(?:UTPE|RTPE|MTPE)[-\s]*\d+\s*(?:/|of)\s*\d{4}|"
             r"(?:Ref\.?\s*|Suo\s*Motu\s*)?(?:Case|C\.?)\s*No\.?\s*\d+\s*(?:of|/)\s*\d{4}",
             cap,
             re.I,
@@ -332,14 +334,194 @@ def extract_case_numbers(folder_code: str, cleaned: str, rel_path: str = "") -> 
     return []
 
 
+def infer_case_type_and_year(case_numbers: List[str], folder_code: str = "", actual_body: str = "") -> Tuple[str, Optional[int]]:
+    """Infer structured (case_type, case_year) strictly from extracted case_numbers; return None year if absent."""
+    case_year: Optional[int] = None
+    for cn in case_numbers or []:
+        # Skip 15-digit MahaRERA complaint IDs (CC006...) which do not encode filing year
+        if re.match(r"^CC\d{6,18}$", cn, re.I):
+            continue
+        m_yr = (
+            re.search(r"(?:/|of\s+)(199\d|20[0-2]\d)\b", cn, re.I)
+            or re.search(r"\bC-(199\d|20[0-2]\d)/", cn, re.I)
+            or re.search(r"\b(199\d|20[0-2]\d)\b", cn)
+        )
+        if m_yr:
+            case_year = int(m_yr.group(1))
+            break
+
+    case_type = ""
+    first_cn = (case_numbers[0] if case_numbers else "").strip()
+    fc = (folder_code or "").lower()
+    ab = (actual_body or "").upper()
+
+    if first_cn:
+        if fc == "atfp" or first_cn.upper().startswith(("FPA", "MP", "DNO", "DIARY")):
+            m_tp = re.match(r"^((?:FPA|MP)(?:-[A-Z]+)?|DNO|DIARY)", first_cn, re.I)
+            case_type = m_tp.group(1).upper() if m_tp else "FPA"
+        elif fc == "rera" or re.match(r"^CC\d+", first_cn, re.I):
+            case_type = "Suo Motu" if first_cn.upper().startswith("SM") else "Complaint"
+        elif fc == "cci":
+            if re.match(r"^C-\d{4}/", first_cn, re.I):
+                case_type = "Combination"
+            elif re.search(r"\b(?:UTPE|RTPE|MTPE|DGIR)\b", first_cn, re.I):
+                case_type = "MRTP Transfer"
+            elif "suo motu" in first_cn.lower():
+                case_type = "Suo Motu Case"
+            else:
+                case_type = "Case"
+        elif fc == "tdsat" or ab == "SAT":
+            m_tp = re.match(
+                r"^((?:Telecommunication|Telecom|Broadcasting|Execution|Review|Misc\.?|AERA|SAT)?\s*"
+                r"(?:Petition|Appeal|Application|R\.A\.|M\.A\.|E\.A\.))",
+                first_cn,
+                re.I,
+            )
+            case_type = re.sub(r"\s+", " ", m_tp.group(1)).strip() if m_tp else ("Appeal" if ab == "SAT" else "Petition")
+        elif ab == "SEBI":
+            if first_cn.upper().startswith("WTM"):
+                case_type = "WTM Order"
+            elif "EAD" in first_cn.upper() or "ORDER/" in first_cn.upper():
+                case_type = "Adjudication Order"
+            else:
+                case_type = "Order"
+    else:
+        default_map = {"ATFP": "FPA", "CCI": "Case", "MAHARERA": "Complaint", "SAT": "Appeal", "SEBI": "Order", "TDSAT": "Petition"}
+        case_type = default_map.get(ab, "")
+
+    return case_type, case_year
+
+
+def detect_language_and_hindi_share(text: str) -> Tuple[str, float]:
+    """Return ('en'|'hi'|'mixed', devanagari_char_share) over alphabetic characters."""
+    if not text:
+        return "en", 0.0
+    sample = text[:50000]
+    hi = sum(1 for c in sample if "\u0900" <= c <= "\u097f")
+    alpha = sum(1 for c in sample if c.isalpha())
+    if alpha == 0:
+        return "en", 0.0
+    share = round(hi / alpha, 4)
+    if share >= 0.30:
+        lang = "hi"
+    elif share >= 0.05:
+        lang = "mixed"
+    else:
+        lang = "en"
+    return lang, share
+
+
 def _clean_party_token(s: str) -> str:
     s = re.sub(r"\.{2,}|…+", " ", s)
-    s = re.sub(r"\s*(?:Appellant|Appellants|Petitioner|Petitioners|Complainant|Complainants|Respondent|Respondents|Opposite\s+Party|Informant)s?\s*(?:No\.?\s*\d+)?\s*$", "", s, flags=re.I)
+    s = re.sub(
+        r"\s*(?:Appellant|Appellants|Petitioner|Petitioners|Complainant|Complainants|Respondent|Respondents|Opposite\s+Party|Informant)s?(?:\s*/\s*s)?\s*(?:No\.?\s*\d+)?\s*$",
+        "",
+        s,
+        flags=re.I,
+    )
     s = re.sub(r"^\s*\d{1,3}\.\s*", "", s)
-    s = re.sub(r"^\s*(?:FPA|MP)-[A-Z0-9\-/]+\s*", "", s, flags=re.I)
-    s = re.sub(r"^\s*CC\d{6,18}\s*", "", s, flags=re.I)
+    s = re.sub(r"^\s*\(?With\s+(?:M\.?A\.?|E\.?A\.?|I\.?A\.?|Review|Execution|Misc\.?)\s+Nos?\.?\s*[^)\n]+\)?\s*", "", s, flags=re.I)
+    s = re.sub(r"^\s*(?:FPA|MP)(?:-[A-Z0-9]+){1,3}[-/]\d+[^\s]*\s*", "", s, flags=re.I)
+    s = re.sub(r"^\s*(?:Compl[a-z]{2,4}[nt]\s+No\.?\s*)?CC[0Oo]{2}[0Oo\d]{5,16}(?:\s*\([^)]+\))?\s*", "", s, flags=re.I)
+    s = re.sub(r"^\s*(?:Informants?|Opposite\s+Part(?:y|ies))\s*[:\-–—]?\s+", "", s, flags=re.I)
+    s = re.sub(r"\s+The\s+notice\s+(?:was\s+)?given.*$", "", s, flags=re.I)
     s = helpers.tidy_party(s)
     return s.strip(" ,;:-")
+
+
+def _extract_cci_legacy_parties(cap_lines: List[str], infs: List[str], ops: List[str]) -> Tuple[List[str], List[str]]:
+    """Fallback party parser for legacy (2009-2012) CCI / transferred MRTP orders."""
+    head_block = "\n".join(cap_lines)
+    new_infs = list(infs)
+    new_ops = list(ops)
+
+    # 1. "Information Filed by X ... Against ... Y" or "Filed by: X ... Against: Y"
+    if not new_infs or not new_ops:
+        m_fb = re.search(
+            r"(?:Information\s+)?Filed\s+by\s*:?\s*([\s\S]+?)(?:\n\s*Against\b|\n\s*O\s*R\s*D\s*E\s*R\b|\n\s*ORDER\b|$)",
+            head_block,
+            re.I,
+        )
+        if m_fb and not new_infs:
+            for ln in m_fb.group(1).splitlines():
+                s = ln.strip()
+                if not s or re.match(r"^(?:Filed\s+by|Through\b|[A-Z]-\d+|Sector\b|\d+[a-z]*\s+Floor|PIN\b)", s, re.I):
+                    continue
+                if re.search(r"\b(?:Apartment|Sector\s*\d+|Rohini|PIN|Delhi-\d{6}|Road|Street)\b", s, re.I):
+                    continue
+                s = re.sub(r",?\s*through\s+(?:its\s+)?(?:Proprietor|Advocate|Partner|Director|Shri).*$", "", s, flags=re.I)
+                c = _clean_party_token(s)
+                if c and len(c) > 2:
+                    new_infs.append(c)
+        m_ag = re.search(
+            r"\n\s*Against\s*:?\s*([\s\S]+?)(?:\n\s*(?:Order\s+under|O\s*R\s*D\s*E\s*R|ORDER|CORAM)\b|$)",
+            head_block,
+            re.I,
+        )
+        if m_ag and not new_ops:
+            blk = re.sub(r"\n(?=[a-z(])", " ", m_ag.group(1))
+            for raw_ln in blk.splitlines():
+                s = raw_ln.strip()
+                if not s:
+                    continue
+                for seg in re.split(r"(?:\(\d{1,2}\)|\b\d{1,2}\.)\s*", s):
+                    seg = re.sub(r"\band\s*$", "", seg.strip(), flags=re.I)
+                    c = _clean_party_token(seg)
+                    if c and len(c) > 3 and not re.match(r"^(?:Ambala|Bilaspur|Shimla|Patna|Delhi|Mumbai)$", c, re.I):
+                        new_ops.append(c)
+
+    # 2. Inline prefix "Informant <Name>" / "Opposite Party <Name>" without colon
+    if not new_infs:
+        for m in re.finditer(r"^\s*Informants?\s*[:\-–—]?\s+([^\n]+)", head_block, re.I | re.M):
+            c = _clean_party_token(m.group(1))
+            if c and len(c) > 2:
+                new_infs.append(c)
+    if not new_ops:
+        for m in re.finditer(r"^\s*Opposite\s+Part(?:y|ies)\s*[:\-–—]?\s+([^\n]+)", head_block, re.I | re.M):
+            c = _clean_party_token(m.group(1))
+            if c and len(c) > 2:
+                new_ops.append(c)
+
+    # 3. Legacy Complainant v. Respondent block inside caption
+    if not new_infs or not new_ops:
+        vs_i = next((i for i, ln in enumerate(cap_lines) if re.match(r"^(?:Versus|Vs\.?|V/s\.?|v\.)\s*$", ln, re.I)), None)
+        if vs_i is not None and vs_i > 0:
+            left = []
+            for j in range(vs_i - 1, -1, -1):
+                ln = cap_lines[j].strip()
+                if not ln or _parse_valid_date(ln) or re.match(r"^(?:COMPETITION\s+COMMISSION|Case\s+No|File\s+No|MRTP|\d{1,2}\.\d{1,2}\.\d{4}|Dated)", ln, re.I):
+                    if left:
+                        break
+                    continue
+                if re.search(r"\b(?:Chamber\s+No|High\s+Court|District\s+Court|Pin\s*\d{6}|New\s+Delhi\s*[-—]\s*\d{6})\b", ln, re.I):
+                    continue
+                ln_c = re.sub(r"\bInformants?\b", "", ln, flags=re.I).strip()
+                c = _clean_party_token(ln_c)
+                if c and len(c) > 2:
+                    left.append(c)
+            left.reverse()
+            right = []
+            for j in range(vs_i + 1, len(cap_lines)):
+                ln = cap_lines[j].strip()
+                if not ln:
+                    continue
+                c = _clean_party_token(ln)
+                if c and len(c) > 2:
+                    right.append(c)
+            if not new_infs:
+                new_infs.extend(left)
+            if not new_ops:
+                new_ops.extend(right)
+
+    # 4. Legacy "InRe : <Party>" (with optional missing space)
+    if not new_infs and not new_ops:
+        m_re = re.search(r"\bIn\s*Re\s*[:\-–—]+\s*([^\n]+)", head_block, re.I)
+        if m_re:
+            c = _clean_party_token(m_re.group(1))
+            if c and len(c) > 2:
+                new_infs.append(c)
+
+    return _dedup_preserve(new_infs), _dedup_preserve(new_ops)
 
 
 def extract_parties(folder_code: str, actual_body: str, cleaned: str) -> Tuple[List[str], List[str]]:
@@ -349,11 +531,67 @@ def extract_parties(folder_code: str, actual_body: str, cleaned: str) -> Tuple[L
 
     if fc in ("atfp", "tdsat", "rera"):
         vs_idx = None
+        role_split_mode = False
         end_idx = min(len(lines), 2500)
+        # Pass 1: explicit Versus / Vs. / V/s. / V. / V separator line
         for i in range(min(len(lines), 2400)):
-            if re.match(r"^(?:Versus|Vs\.?|V/s\.?|AND)\s*$", lines[i], re.I):
+            if re.match(r"^(?:Versus|Vs\.?|V/s\.?|V\.?)\s*$", lines[i], re.I):
                 vs_idx = i
                 break
+
+        # Pass 2a: role-marker split when Vs separator is missing or OCR-corrupted
+        if vs_idx is None:
+            for i in range(0, min(len(lines), 160)):
+                ln = lines[i]
+                if re.match(
+                    r"^(?:CORAM\b|BEFORE\b\s*:?|ORDER\b|FINAL\s+ORDER\b|INTERIM\s+ORDER\b|ROZNAMA\b|JUDG(?:E)?MENT\b|MahaRERA\s+Project\b)",
+                    ln,
+                    re.I,
+                ):
+                    break
+                if re.match(r"^(?:For\s+|Appearance|Complainant\s*:|Petitioner\s*:|Appellant\s*:|\d+\.\s+(?:The|That)\s)", ln, re.I):
+                    continue
+                if re.match(r"^(?:.*?\s+)?\.{0,4}\s*(?:Complainant|Petitioner|Appellant)s?(?:\s*/\s*s)?\s*$", ln, re.I):
+                    tail_win = "\n".join(lines[i + 1 : min(len(lines), i + 20)])
+                    if re.search(r"(?:Respondent|Opponent|BEFORE\s*:|CORAM|MahaRERA\s+Project|\bORDER\b|\bROZNAMA\b)", tail_win, re.I):
+                        vs_idx = i
+                        role_split_mode = True
+                        break
+
+        # Pass 2b: standalone AND separator only when next line is not another petition/complaint heading
+        if vs_idx is None:
+            for i in range(2, min(len(lines), 160)):
+                if re.match(r"^AND\s*$", lines[i], re.I):
+                    nxt = next((lines[k] for k in range(i + 1, min(len(lines), i + 5)) if lines[k]), "")
+                    if nxt and not re.match(r"^(?:Petition|Appeal|Telecom|Broadcasting|Complaint|FPA|MP|M\.A\.|E\.A\.|R\.A\.)\b", nxt, re.I):
+                        vs_idx = i
+                        break
+
+        banner_pat = re.compile(
+            r"^(?:APPELLATE\s+TRIBUNAL|AT\s+NEW\s+DELHI|TELECOM\s+DISPUTES|BEFORE\s+THE\s+MAHARASHTRA|"
+            r"REAL\s+ESTATE\s+REGULATORY|AUTHORITY\s*$|MUMBAI\s*$|NEW\s+DELHI\s*$|DELHI\s*$|Page\s+\d+|Dated\b|DATED\b|"
+            r"Virtual\s+Hearing|Hearing\s+held|MahaRERA\s+Circular|In\s+respect\s+of|CORAM|Video\s+Conferencing|"
+            r"NON-COMPLIANCE\s+APPLICATION|In\s*$|S\.?\s*No\.|Sr\.?\s*No\.|"
+            r"\(?With\s+(?:M\.?A\.?|E\.?A\.?|I\.?A\.?|Review|Execution|Misc\.?|Diary)|"
+            r"(?:\d+\.\s*)?Compl[a-z]{2,4}[nt]\s+No\.|Petition\s+No\.|Telecom(?:munication)?\s+Petition|Broadcasting\s+Petition|"
+            r"AERA\s+Appeal|Appeal\s+No\.|R\.A\.|M\.A\.|E\.A\.)",
+            re.I,
+        )
+
+        def _group_party_lines(raw_lines: List[str]) -> List[str]:
+            out = []
+            for ln in raw_lines:
+                cleaned_p = _clean_party_token(ln)
+                if not cleaned_p or len(cleaned_p) < 2 or len(re.sub(r"[^A-Za-z]", "", cleaned_p)) < 2:
+                    continue
+                if re.match(r"^(?:\(?\s*(?:Exem\.?|Stay|CoD|Misc\.?)\s*\)?|Compi?a?r?n?ant\s*/?\s*s?|Respondent\s*/?\s*s?)$", cleaned_p, re.I):
+                    continue
+                if out and re.match(r"^(?:Directorate\s+of\s+Enforcement|Benami\s+Prohibition|BPU\b|Competent\s+Authority)", cleaned_p, re.I):
+                    out[-1] = f"{out[-1]}, {cleaned_p}"
+                else:
+                    out.append(cleaned_p)
+            return _dedup_preserve(out)
+
         if vs_idx is None:
             # Handle Suo Motu RERA
             if fc == "rera" and "suo motu" in cleaned[:800].lower():
@@ -365,26 +603,36 @@ def extract_parties(folder_code: str, actual_body: str, cleaned: str) -> Tuple[L
                         resps.append(_clean_party_token(m.group(0)))
                         break
                 return apps, _dedup_preserve(resps)
+            # Handle ATFP orders/judgements that omit Versus & Respondent line
+            if fc == "atfp":
+                solo_raw: List[str] = []
+                for ln in lines[:120]:
+                    if not ln:
+                        continue
+                    if re.match(r"^(?:Advocates?(?:/Authorized)?|For\s+the\s+Appellant|CORAM\b|FINAL\s+ORDER|INTERIM\s+ORDER|ORDER\b|JUDG(?:E)?MENT\b)", ln, re.I):
+                        break
+                    if banner_pat.match(ln) or re.match(r"^(?:\(\d+\)|\d+\.)?\s*(?:FPA|MP|DNO|DIARY)[-\w\s./]*(?:\([^)]+\))?$", ln, re.I):
+                        continue
+                    if re.match(r"^\(\s*(?:Exem\.?|Stay|CoD|Misc\.?)\s*\)$", ln, re.I) or re.match(r"^(?:\(\d+\)|\d+\.)$", ln):
+                        continue
+                    solo_raw.append(ln)
+                solo = _group_party_lines(solo_raw)
+                if solo:
+                    return solo, []
             return [], []
 
         for i in range(vs_idx + 1, min(len(lines), vs_idx + 60)):
             if re.match(
-                r"^(?:CORAM|BEFORE\s*:|Present\s*:|Advocates?|For\s+the|Counsel|JUDG(?:E)?MENT|FINAL\s+ORDER|INTERIM\s+ORDER|ORDER)\b",
+                r"^(?:CORAM\b|BEFORE\b\s*:?|Present\b\s*:?|Advocates?\b|For\s+the\b|Counsel\b|MahaRERA\s+Project\b|Appearance\b|ROZNAMA\b|JUDG(?:E)?MENT\b|FINAL\s+ORDER\b|INTERIM\s+ORDER\b|ORDER\b)",
                 lines[i],
                 re.I,
             ):
                 end_idx = i
                 break
 
-        banner_pat = re.compile(
-            r"^(?:APPELLATE\s+TRIBUNAL|AT\s+NEW\s+DELHI|TELECOM\s+DISPUTES|BEFORE\s+THE\s+MAHARASHTRA|"
-            r"REAL\s+ESTATE\s+REGULATORY|AUTHORITY\s*$|MUMBAI\s*$|NEW\s+DELHI\s*$|DELHI\s*$|Page\s+\d+|Dated\b|DATED\b|"
-            r"Virtual\s+Hearing|Hearing\s+held|MahaRERA\s+Circular|In\s+respect\s+of|CORAM|"
-            r"Complaint\s+No\.|Petition\s+No\.|Telecom(?:munication)?\s+Petition|Broadcasting\s+Petition|AERA\s+Appeal|Appeal\s+No\.|R\.A\.)",
-            re.I,
-        )
+        left_start = vs_idx if role_split_mode else vs_idx - 1
         left_raw: List[str] = []
-        for i in range(max(0, vs_idx - 1), -1, -1):
+        for i in range(max(0, left_start), -1, -1):
             ln = lines[i]
             if not ln:
                 continue
@@ -398,11 +646,11 @@ def extract_parties(folder_code: str, actual_body: str, cleaned: str) -> Tuple[L
                 continue
             if fc == "atfp" and re.match(r"^\(\s*(?:Exem\.?|Stay|CoD|Misc\.?)\s*\)$", ln, re.I):
                 continue
-            if re.match(r"^(?:CC\d{6,18}|\(?\s*M\.?A\.?\s*No\.?\s*\d+.*)$", ln, re.I):
+            if re.match(r"^(?:CC[0Oo]{2}[0Oo\d]{5,16}|\(?\s*(?:With\s+)?(?:M\.?A\.?|E\.?A\.?)\s+Nos?\.?.*)$", ln, re.I):
                 continue
             if re.match(r"^[.…\s]*(?:Appellant|Petitioner|Compi?a?r?n?ant|Applicant)s?(?:\s*/\s*s)?\s*$", ln, re.I):
                 continue
-            if re.match(r"^(?:Versus|Vs\.?|V/s\.?)$", ln, re.I):
+            if re.match(r"^(?:Versus|Vs\.?|V/s\.?|V\.?)$", ln, re.I):
                 continue
             if fc == "atfp" and re.match(r"^(?:\(\d+\)|\d+\.)$", ln):
                 continue
@@ -414,25 +662,13 @@ def extract_parties(folder_code: str, actual_body: str, cleaned: str) -> Tuple[L
         right_raw: List[str] = []
         for i in range(vs_idx + 1, end_idx):
             ln = lines[i]
-            if not ln or re.match(r"^[.…\s]*(?:Respondent)s?(?:\s*/\s*s)?\s*$", ln, re.I):
+            if not ln or re.match(r"^[.…\s]*(?:Respondent|Opponent)s?(?:\s*/\s*s)?\s*$", ln, re.I):
+                continue
+            if role_split_mode and not right_raw and re.match(r"^(?:V[a-z]{1,6}|\\\\|V/?S\.?|AND)$", ln, re.I):
                 continue
             if fc == "tdsat" and re.match(r"^(?:AERA\s+Appeal|Telecom|Broadcasting|Petition|Appeal|R\.A\.)\b", ln, re.I):
                 break
             right_raw.append(ln)
-
-        def _group_party_lines(raw_lines: List[str]) -> List[str]:
-            out = []
-            for ln in raw_lines:
-                cleaned_p = _clean_party_token(ln)
-                if not cleaned_p or len(cleaned_p) < 2:
-                    continue
-                if re.match(r"^(?:\(?\s*(?:Exem\.?|Stay|CoD|Misc\.?)\s*\)?|Compi?a?r?n?ant\s*/?\s*s?|Respondent\s*/?\s*s?)$", cleaned_p, re.I):
-                    continue
-                if out and re.match(r"^(?:Directorate\s+of\s+Enforcement|Benami\s+Prohibition|BPU\b|Competent\s+Authority)", cleaned_p, re.I):
-                    out[-1] = f"{out[-1]}, {cleaned_p}"
-                else:
-                    out.append(cleaned_p)
-            return _dedup_preserve(out)
 
         return _group_party_lines(left_raw), _group_party_lines(right_raw)
 
@@ -449,9 +685,15 @@ def extract_parties(folder_code: str, actual_body: str, cleaned: str) -> Tuple[L
             t = re.sub(r"\s+having\s+addresses?\s+at.*$", "", t, flags=re.I)
             return t.strip(" ,;:-–—")
 
-        # 1. Multi-line "In respect of [Noticees]: / :- / –" block above "In the matter of / BACKGROUND / FACTS / Appearances / ____"
+        # 1. Multi-line "In respect of [Noticees] [: / ; / :- / –]" block above "In the matter of / BACKGROUND / FACTS / Appearances / ____"
+        _sebi_hdr_noise = re.compile(
+            r"^(?:Sr\.?\s*No\.?|Sl\.?\s*No\.?|No\.?|PAN(?:\s+No\.?)?|CIN|Serial|"
+            r"Name\s+of\s+(?:the\s+)?(?:Noticees?|Entities?|Company|Appellant)\b.*|"
+            r"Registration|Number|Address|Part\s*[-–]\s*[A-Z]|Amount|[A-Z]{2,5}\d{5,}[A-Z0-9]*)$",
+            re.I,
+        )
         m_ir = re.search(
-            r"(?:In\s+respect\s+of\s*(?:Noticees?)?)\s*[:\-–—]+\s*\n([\s\S]{3,3500}?)(?:\n\s*(?:In\s+the\s+matter\s+of|BACKGROUND|FACTS|\(hereinafter|Date\s+of\s+hearing|Appearances|ORDER|____))",
+            r"(?:In\s+respect\s+of\s*(?:Noticees?)?)\s*[:;,\-–—]*\s*\n([\s\S]{3,3500}?)(?:\n\s*(?:In\s+the\s+matter\s+of|BACKGROUND|FACTS|\(hereinafter|Date\s+of\s+hearing|Appearances|ORDER|____))",
             head,
             re.I,
         )
@@ -461,32 +703,33 @@ def extract_parties(folder_code: str, actual_body: str, cleaned: str) -> Tuple[L
             if numbered:
                 for n in numbered:
                     nc = _clean_party_token(_strip_pan_addr(n))
-                    if nc and not re.match(r"^(?:PAN|CIN|Noticee|Sr\.?\s*No|Name)", nc, re.I):
+                    if nc and len(nc) >= 3 and not _sebi_hdr_noise.match(nc):
                         apps.append(nc)
             else:
                 for ln in blk.splitlines():
                     s = ln.strip()
-                    if not s or re.match(r"^(?:\(?PAN\b|PIN|Address|Serial|Sr\.|Noticee|\d+$|\d+,\s|[A-Z]{5}\d{4}[A-Z])", s, re.I):
+                    if not s or re.match(r"^(?:\(?PAN\b|PIN|Address|Serial|Sr\.|Sl\.|No\.|Noticee|\d+$|\d+,\s|[A-Z]{5}\d{4}[A-Z])", s, re.I):
                         continue
                     s_nopan = _strip_pan_addr(s)
-                    if not s_nopan or re.search(r"^[A-Z],\s+|\b(?:Samadhi|Road|Street|Gali|Floor|Nagar|Extension|Colony|Sector|Mumbai|Kolkata|Delhi|Bengaluru|Chennai|PIN|\d{6})\b", s_nopan, re.I):
+                    if not s_nopan or _sebi_hdr_noise.match(s_nopan) or re.search(r"^[A-Z],\s+|\b(?:Samadhi|Road|Street|Gali|Floor|Nagar|Extension|Colony|Sector|Mumbai|Kolkata|Delhi|Bengaluru|Chennai|PIN|\d{6})\b", s_nopan, re.I):
                         continue
                     nc = _clean_party_token(s_nopan)
-                    if nc and len(nc) >= 3:
+                    if nc and len(nc) >= 3 and not _sebi_hdr_noise.match(nc):
                         apps.append(nc)
 
-        # 2. Inline "Order Against <X>", "Order passed in respect of <X>", "in respect of <X> in the matter of"
+        # 2. Inline "Order Against <X>", "Order passed in respect of <X>", "Order: <X> in the matter of"
         if not apps:
             head_flat = " ".join(lines[:28])
             for pat_inline in (
-                r"(?:Adjudication\s+|Final\s+)?Order\s+(?:passed\s+)?(?:Against|in\s+respect\s+of)\s*[:\-–—]*\s*(.+?)\s+(?:in\s+the\s+matter\s+of\b|Page\s+\d+\s+of)",
+                r"(?:Adjudication\s+|Final\s+)?Order\s+(?:passed\s+)?(?:Against|in\s+respect\s+of)\s*[:;,\-–—]*\s*(.+?)\s+(?:in\s+the\s+matter\s+of\b|Page\s+\d+\s+of)",
+                r"(?:Adjudication\s+|Final\s+)?Order\s*:\s*([A-Z][^:\n]{2,100}?)\s+in\s+the\s+matter\s+of\b",
                 r"\bIn\s+respect\s+of\s+(.+?)\s+(?:in\s+the\s+matter\s+of\b|[-–—]+\s*in\s+the\s+matter\s+of\b)",
                 r"(?:Final\s+|Adjudication\s+)?Order\s+in\s+the\s+matter\s+of\s+(?:inspection\s+of\s+|the\s+)?(.+?)(?:\s+Page\s+\d+|\n|$)",
             ):
                 m = re.search(pat_inline, head_flat if "Order" in pat_inline else head, re.I)
                 if m:
                     cand = _clean_party_token(_strip_pan_addr(m.group(1)))
-                    if cand and len(cand) >= 3 and not re.search(r"^\d+\s+entities", cand, re.I):
+                    if cand and len(cand) >= 3 and not _sebi_hdr_noise.match(cand) and not re.search(r"^\d+\s+entities", cand, re.I):
                         apps.append(cand)
                         break
 
@@ -494,14 +737,40 @@ def extract_parties(folder_code: str, actual_body: str, cleaned: str) -> Tuple[L
         if not apps or re.search(r"\d+\s+entities|In\s+respect\s+of\s+all", " ".join(apps), re.I):
             for lm in re.finditer(r"Noticee(?:\s+No\.?\s*\d+)?\s*[-:]\s*([^\n]+)", head, re.I):
                 c = _clean_party_token(_strip_pan_addr(lm.group(1)))
-                if c:
+                if c and len(c) >= 3 and not _sebi_hdr_noise.match(c):
                     apps.append(c)
+
+        # 4. Legacy pre-2013 SEBI headers ("REGULATIONS, 2003 AGAINST <X>", "IN THE CASE OF <X>", "IN THE MATTER OF <X>")
+        if not apps:
+            head_leg = "\n".join(lines[:45])
+            m_cut = re.search(r"\n\s*(?:1\.0?\s|BACKGROUND\b|FACTS\b)", head_leg, re.I)
+            if m_cut and m_cut.start() > 40:
+                head_leg = head_leg[: m_cut.start()]
+            for pat_leg in (
+                r"\bREGULATIONS?,?\s*\d{4}[^\n]{0,60}?\bAGAINST\s+([A-Z0-9][A-Za-z0-9 &.,()'/-]{2,100}?)(?=\s+(?:IN\s+THE\s+MATTER|ON\s+\d|UNDER\s+SECTION|FOR\s+)|\.?\s*(?:\n|$))",
+                r"\bIN\s+THE\s+CASE\s+OF\s*[:\-–—]?\s*(?:\n\s*)?([A-Z0-9][A-Za-z0-9 &.,()'/-]{2,100}?)(?=\s+(?:UNDER\s+SECTION|PURSUANT|IN\s+THE\s+MATTER|ON\s+\d|Page\s+\d)|\.?\s*(?:\n|$))",
+                r"\bIN\s+THE\s+MATTER\s+OF\s*[:\-–—]?\s*(?:\n\s*)?([A-Z0-9][A-Za-z0-9 &.,()'/-]{2,100}?)(?=\s+(?:UNDER\s+SECTION|PURSUANT|SEBI\s+ACT|PROHIBITION|REGULATIONS|IN\s+TERMS|Page\s+\d)|\.?\s*(?:\n|$))",
+            ):
+                m_leg = re.search(pat_leg, head_leg, re.I)
+                if m_leg:
+                    cand = _clean_party_token(_strip_pan_addr(m_leg.group(1)))
+                    if (
+                        cand
+                        and len(cand) >= 3
+                        and not re.match(
+                            r"^(?:SEBI\s+Act|Directions?\s+under|Section\s+\d+|Regulations?\b|Order\s+under|Securities\s+and\s+Exchange\s+Board)",
+                            cand,
+                            re.I,
+                        )
+                    ):
+                        apps.append(cand)
+                        break
         return _dedup_preserve(apps), []
 
     if fc == "cci":
         cap_lines = []
         for ln in lines[:85]:
-            if re.match(r"^(?:CORAM\s*:|Order\s+under\s+Section|FINAL\s+ORDER\s*$)", ln, re.I):
+            if re.match(r"^(?:CORAM\s*:|Order\s+under\s+Section|FINAL\s+ORDER\s*$|O\s+R\s+D\s+E\s+R\s*$|ORDER\s*$)", ln, re.I):
                 break
             cap_lines.append(ln)
         head_block = "\n".join(cap_lines)
@@ -579,7 +848,11 @@ def extract_parties(folder_code: str, actual_body: str, cleaned: str) -> Tuple[L
                 ops.append(c)
         if not ops:
             m_op = re.search(
-                r"(?:\n\s*(?:And|Versus|Vs\.?)\s*\n|information\s+against\s*:?|Informant[^\n]*\n)([\s\S]+)",
+                r"(?:\n\s*(?:And|Versus|Vs\.?|V/s\.?|v\.)\s*\n|information\s+against\s*:?)([\s\S]+)",
+                head_block,
+                re.I,
+            ) or re.search(
+                r"(?:Informant[^\n]*\n)([\s\S]+)",
                 head_block,
                 re.I,
             )
@@ -588,11 +861,13 @@ def extract_parties(folder_code: str, actual_body: str, cleaned: str) -> Tuple[L
                 for ln in op_blk.splitlines():
                     if not ln or re.match(r"^(?:And|Opposite\s+Part(?:y|ies)|CORAM|Date|\d+[a-z]*\s+Floor|SM\s+Center|[A-Z]-\d+|RESPONDENTS?\s*:-)", ln, re.I):
                         continue
-                    if re.search(r"\b(?:Road|Street|Colony|Extension|Sector|Block|Nagar|Vihar|Marg|Floor|PIN|\d{6}|New\s+Delhi|Mumbai|Bangalore|Kolkata|Jaipur|Bhubaneswar|@)\b", ln, re.I):
+                    if re.search(r"\b(?:Road|Street|Colony|Extension|Sector|Block|Nagar|Vihar|Marg|Floor|Chamber\s+No|High\s+Court|PIN|\d{6}|New\s+Delhi|Mumbai|Bangalore|Kolkata|Jaipur|Bhubaneswar|@)\b", ln, re.I):
                         continue
                     c = _clean_party_token(ln)
                     if c and len(c) > 3 and "informant" not in c.lower():
                         ops.append(c)
+        if not infs or not ops:
+            infs, ops = _extract_cci_legacy_parties(cap_lines, infs, ops)
         return _dedup_preserve(infs), _dedup_preserve(ops)
 
     return [], []
@@ -643,9 +918,11 @@ def build_h2_2(appellants: List[str], respondents: List[str], iso_date: str) -> 
 def _clean_member_name(name: str) -> str:
     s = re.sub(r"[()\[\]]", " ", name or "")
     s = re.sub(
-        r"\b(?:Hon['’]?ble|Justice|Retd\.?|Mr\.?|Mrs\.?|Ms\.?|Shri\.?|Smt\.?|Dr\.?|Prof\.?|"
+        r"(?<![A-Za-z])(?:Hon['’]?ble\s*(?:Mr\.?|Mrs\.?|Ms\.?|Dr\.?|Shri\.?|Smt\.?|Justice)?|Justice|Retd\.?|Lt\.?\s*Gen\.?|Maj\.?\s*Gen\.?|Air\s+Marshal|Brig\.?|Col\.?|"
+        r"Mr\.?|Mrs\.?|Ms\.?|Shri\.?|Smt\.?|Dr\.?|Prof\.?|"
         r"Acting\s+Chairman|Chairman|Chairperson|Whole\s+Time\s+Member|Adjudicating\s+Officer|"
-        r"Member(?:\s*-\s*\d+/MahaRERA|\s*\([A-Z]\))?|Registrar(?:\s*-?\s*in\s*-?\s*Charge)?|J\.?)\b",
+        r"Judicial\s+Member|Technical\s+Member|Expert\s+Member|"
+        r"Member(?:\s*-\s*\d+/MahaRERA|\s*\([A-Z]\))?|Registrar(?:\s*-?\s*in\s*-?\s*Charge)?|J\.?)(?=$|[\s,;:])",
         " ",
         s,
         flags=re.I,
@@ -763,10 +1040,10 @@ def extract_bench_and_author(folder_code: str, actual_body: str, cleaned: str, h
                     break
                 if not s or re.match(r"^(?:Chairperson|Chairman|Member)$", s, re.I):
                     continue
-                if re.match(r"^(?:Case\s+No|C-\d{4}|Ref\.|C\.\s*No\.|Page\s+\d+|Present\s*:)", s, re.I):
+                if re.match(r"^(?:Case\s+No|C-\d{4}|Ref\.|C\.\s*No\.|Page\s+\d+|Present\s*:|Fair\s+Competition|For\s+Greater\s+Good)", s, re.I):
                     continue
                 cand = _clean_member_name(s)
-                if len(cand) >= 4:
+                if len(cand) >= 4 and not re.search(r"fair\s+competition|for\s+greater\s+good", cand, re.I):
                     bench.append(cand)
         if not bench:
             for m in re.finditer(r"\(([^()\n]{4,45})\)\s*(?:\n\s*)?(?:Member|Chairperson)\b", tail, re.I):
@@ -788,7 +1065,7 @@ def extract_bench_and_author(folder_code: str, actual_body: str, cleaned: str, h
 
 
 def extract_outcome(folder_code: str, order_type: Optional[str], cleaned: str) -> str:
-    """Extract conservative outcome tag ('allowed', 'partly allowed', 'dismissed', or '')."""
+    """Extract conservative outcome tag ('allowed', 'partly allowed', 'dismissed', 'remanded', or '')."""
     if not order_type:
         return ""
     if order_type == "interim":
@@ -799,6 +1076,8 @@ def extract_outcome(folder_code: str, order_type: Optional[str], cleaned: str) -
     tail = re.sub(r"Digitally\s+signed\s+by[\s\S]*$", "", cleaned[-3000:], flags=re.I).lower()
     fc = (folder_code or "").lower()
 
+    if re.search(r"\bremand(?:ed|s|ing)?\b|\bremit\s+(?:the\s+)?(?:matter|case|issue|appeal)\s+(?:back|for\s+fresh|for\s+de\s+novo)", tail):
+        return "remanded"
     if re.search(r"partly\s+allow|allow(?:ed|s)?\s+in\s+part|penalty\s+(?:is\s+)?reduced", tail):
         return "partly allowed"
     if fc == "cci":

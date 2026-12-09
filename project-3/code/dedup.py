@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Dict, List, Tuple
 
 
@@ -16,14 +17,21 @@ def _merge_unique(target: List[str], incoming: List[str]) -> List[str]:
     return out
 
 
+def _listing_date_from_rel(rel_path: str) -> str:
+    parts = (rel_path or "").replace("\\", "/").split("/")
+    if len(parts) >= 4 and re.match(r"^(?:199\d|20[0-2]\d)$", parts[3]):
+        return parts[3]
+    return ""
+
+
 def deduplicate_kept_records(
     records: List[dict],
 ) -> Tuple[List[dict], List[dict]]:
     """Deduplicate kept decision rows sharing the exact canonical `_meta.text_hash`.
 
-    Consolidates all `case_numbers`, `appellants`, `respondents`, and source PDF paths
-    onto the canonical (first-seen or best-populated) row and produces manifest
-    entries with `status = "duplicate of <canonical_url>"` for duplicates.
+    Consolidates all `case_numbers`, `parties` (`appellants`, `respondents`), and
+    source PDF paths onto the canonical row, computes its output `file_path`, and
+    produces manifest entries conforming to FORMAT.md.
     """
     by_hash: Dict[str, List[dict]] = {}
     for rec in records:
@@ -36,55 +44,64 @@ def deduplicate_kept_records(
     for h, group in by_hash.items():
         # Prefer row whose filename contains one of its case numbers (primary filing), then earliest rel_path
         def _rank(r: dict) -> tuple:
-            pdf = r["_meta"]["pdf"].lower()
-            cns = [c.lower() for c in r["_meta"].get("case_numbers", [])]
+            m = r["_meta"]
+            pdf = m["pdf_url"].lower()
+            cns = [c.lower() for c in m.get("case_numbers", [])]
             stem = pdf.rsplit("/", 1)[-1].split(".")[0]
             matches_primary = 0 if any(stem in c or c in stem for c in cns) else 1
-            return (matches_primary, r["original_id"], pdf)
+            return (matches_primary, m.get("source_id", ""), pdf)
 
         group_sorted = sorted(group, key=_rank)
         keeper = group_sorted[0]
-        all_cns = list(keeper["_meta"].get("case_numbers", []))
-        all_apps = list(keeper["_meta"].get("appellants", []))
-        all_resps = list(keeper["_meta"].get("respondents", []))
+        km = keeper["_meta"]
+        all_cns = list(km.get("case_numbers", []))
+        all_apps = list(km["parties"].get("appellants", []))
+        all_resps = list(km["parties"].get("respondents", []))
         dup_pdfs: List[str] = []
 
         for dup in group_sorted[1:]:
-            all_cns = _merge_unique(all_cns, dup["_meta"].get("case_numbers", []))
-            all_apps = _merge_unique(all_apps, dup["_meta"].get("appellants", []))
-            all_resps = _merge_unique(all_resps, dup["_meta"].get("respondents", []))
-            dup_pdfs.append(dup["_meta"]["pdf"])
+            dm = dup["_meta"]
+            all_cns = _merge_unique(all_cns, dm.get("case_numbers", []))
+            all_apps = _merge_unique(all_apps, dm["parties"].get("appellants", []))
+            all_resps = _merge_unique(all_resps, dm["parties"].get("respondents", []))
+            dup_pdfs.append(dm["pdf_url"])
             manifest_updates.append({
-                "pdf": dup["_meta"]["pdf"],
-                "tribunal": dup["_meta"]["folder_tribunal"],
-                "actual_body": dup["_meta"]["actual_body"],
-                "bench": dup["_meta"]["bench_code"],
-                "year": dup["_meta"]["partition_year"],
-                "status": f"duplicate of {keeper['url']}",
-                "reason": "Exact cleaned text match (_meta.text_hash)",
+                "source_id": dm["source_id"],
+                "tribunal": dm["tribunal"],
+                "bench": dm["bench"],
+                "year": dm["partition_year"],
+                "listing_date": _listing_date_from_rel(dm["pdf_url"]),
+                "pdf_url": dm["pdf_url"],
+                "file_path": "",
                 "text_hash": h,
+                "status": f"duplicate of {keeper['url']}",
                 "url": dup["url"],
+                "actual_body": dm["actual_body"],
                 "date": dup["date"],
+                "reason": "Exact cleaned text match (_meta.text_hash)",
             })
 
-        keeper["_meta"]["case_numbers"] = all_cns
-        keeper["_meta"]["appellants"] = all_apps
-        keeper["_meta"]["respondents"] = all_resps
+        km["case_numbers"] = all_cns
+        km["parties"] = {"appellants": all_apps, "respondents": all_resps}
         if dup_pdfs:
-            keeper["_meta"]["duplicate_pdfs"] = dup_pdfs
-            # Keep consolidated list reflected in doc_citations/metadata if helpful
+            km["duplicate_pdfs"] = dup_pdfs
+
+        file_path = f"{km['tribunal']}/rows/{km['bench']}/{km['partition_year']}.jsonl.gz"
         canonical_rows.append(keeper)
         manifest_updates.append({
-            "pdf": keeper["_meta"]["pdf"],
-            "tribunal": keeper["_meta"]["folder_tribunal"],
-            "actual_body": keeper["_meta"]["actual_body"],
-            "bench": keeper["_meta"]["bench_code"],
-            "year": keeper["_meta"]["partition_year"],
-            "status": "loaded",
-            "reason": keeper["_meta"]["sort_reason"],
+            "source_id": km["source_id"],
+            "tribunal": km["tribunal"],
+            "bench": km["bench"],
+            "year": km["partition_year"],
+            "listing_date": _listing_date_from_rel(km["pdf_url"]),
+            "pdf_url": km["pdf_url"],
+            "file_path": file_path,
             "text_hash": h,
+            "status": "loaded",
             "url": keeper["url"],
+            "actual_body": km["actual_body"],
             "date": keeper["date"],
+            "reason": km["sort"]["reason"],
         })
 
     return canonical_rows, manifest_updates

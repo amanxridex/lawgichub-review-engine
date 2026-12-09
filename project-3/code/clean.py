@@ -101,7 +101,9 @@ def clean_decision_text(raw_text: str, tribunal: str = "") -> Tuple[str, dict]:
     if not raw_text:
         return "", {"dsig": {"signer": "", "date": ""}, "browser_print": False}
 
-    raw = raw_text.replace("\xa0", " ").replace("\u200b", "")
+    raw = re.sub(r"[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]", "", raw_text)
+    raw = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", raw)
+    raw = raw.replace("\xa0", " ")
     dsig = extract_digital_signature_info(raw)
     has_browser_print = bool(_RE_FILE_URI.search(raw) or _RE_PRINT_DATE_TOP.search(raw))
 

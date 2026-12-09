@@ -21,7 +21,10 @@ from extract import (  # noqa: E402
     build_h2_2,
     check_and_anonymise_victim,
     extract_case_numbers,
+    extract_outcome,
+    extract_parties,
     extract_pronounced_date,
+    infer_case_type_and_year,
 )
 from pipeline import process_single_document  # noqa: E402
 
@@ -183,18 +186,77 @@ class TestExtractAndDedup(unittest.TestCase):
             + ("1. Detailed merits analysis under Section 18 RERA Act, 2016 directing execution of agreement. " * 20)
             + "\n(Manoj Saunik)\nChairperson, MahaRERA"
         )
-        r1, _ = process_single_document("rera/pdf/maharashtra/unknown/CC006000000262023.pdf", common_text, pages=5)
-        r2, _ = process_single_document("rera/pdf/maharashtra/unknown/CC006000000262040.pdf", common_text, pages=5)
+        r1, _ = process_single_document("rera/pdf/maharashtra/unknown/CC006000000262023.pdf", common_text, pages=5, delivery_date="20261210")
+        r2, _ = process_single_document("rera/pdf/maharashtra/unknown/CC006000000262040.pdf", common_text, pages=5, delivery_date="20261210")
         self.assertIsNotNone(r1)
         self.assertIsNotNone(r2)
         kept, man = deduplicate_kept_records([r1, r2])
         self.assertEqual(len(kept), 1)
         self.assertEqual(len(kept[0]["_meta"]["case_numbers"]), 2)
         dup_entries = [m for m in man if str(m["status"]).startswith("duplicate of ")]
+        loaded_entries = [m for m in man if m["status"] == "loaded"]
         self.assertEqual(len(dup_entries), 1)
+        self.assertEqual(len(loaded_entries), 1)
         self.assertEqual(dup_entries[0]["status"], f"duplicate of {kept[0]['url']}")
+        self.assertEqual(dup_entries[0]["file_path"], "")
+        self.assertEqual(loaded_entries[0]["file_path"], "rera/rows/maharashtra/2025.jsonl.gz")
         for col in helpers.COLS:
             self.assertIn(col, kept[0])
+
+    def test_format_md_schema_and_held_recoveries(self):
+        # 1. Strict row + 24-key _meta schema check on TDSAT stacked petition + V.
+        tdsat_raw = (
+            "TELECOM DISPUTES SETTLEMENT & APPELLATE TRIBUNAL\nNEW DELHI\n"
+            "Petition No. 111 of 2011\nAND\nPetition No. 136 of 2011\n"
+            "Alpha Cable Network\nV.\nBeta Broadcasters Ltd.\n"
+            "BEFORE:\nHON'BLE MR. JUSTICE S.K. SINHA, CHAIRPERSON\n"
+            "ORDER\n14th October, 2011\n"
+            + ("1. Detailed tariff dispute analysis under TRAI Act, 1997 with reasoned findings. " * 20)
+            + "\nThe appeal is allowed and the matter is remanded back for fresh computation."
+        )
+        row, _ = process_single_document("tdsat/pdf/delhi/2011/tdsat_070110005572011_557.pdf", tdsat_raw, pages=3, delivery_date="20261210")
+        self.assertIsNotNone(row)
+        self.assertEqual(row["h2_1"], row["court_name"])
+        self.assertIsInstance(row["doc_citations"], str)
+        self.assertIsInstance(row["doc_bench"], str)
+        self.assertEqual(row["source_database"], "tribunal_tdsat_20261210")
+        self.assertEqual(row["original_id"], "557")
+        self.assertIn("Alpha Cable Network vs Beta Broadcasters Ltd.", row["h2_2"])
+        expected_meta_keys = {
+            "tribunal", "bench", "source_id", "case_numbers", "case_type", "case_year",
+            "parties", "order_type", "outcome", "sort", "date_evidence", "text_hash",
+            "victim_check", "language", "hindi_share", "pdf_url", "source_page_url",
+            "fetched_at", "pdf_sha256", "pages", "chars", "ocr", "ocr_engine", "problems",
+        }
+        self.assertTrue(expected_meta_keys.issubset(set(row["_meta"].keys())))
+        self.assertEqual(row["_meta"]["outcome"], "remanded")
+        self.assertEqual(row["_meta"]["case_year"], 2011)
+        self.assertEqual(row["_meta"]["language"], "en")
+
+        # 2. Inline Petitioner/Respondent without separator + ATFP solo + RERA numbered/bidi + CCI MRTP + SEBI legacy
+        c_tdsat, _ = clean_decision_text("Home Cable Pvt. Ltd. Petitioner\nMedia Pro Pvt. Ltd. Respondent\nBEFORE:\nORDER", "tdsat")
+        self.assertEqual(extract_parties("tdsat", "TDSAT", c_tdsat), (["Home Cable Pvt. Ltd."], ["Media Pro Pvt. Ltd."]))
+
+        c_rera, _ = clean_decision_text("\u202d1. Complaint No. CC006000000192842\u202c\n\u202dJohn Doe\u202c\n\u202dV\u202c\n\u202dABC Builders\u202c\nCORAM", "rera")
+        self.assertEqual(extract_parties("rera", "MAHARERA", c_rera), (["John Doe"], ["ABC Builders"]))
+
+        c_sebi, _ = clean_decision_text("BEFORE THE ADJUDICATING OFFICER\nSECURITIES AND EXCHANGE BOARD OF INDIA\nIn respect of \nMCS Share Transfer Agent Limited\nIn the matter of MCS", "sat")
+        self.assertEqual(extract_parties("sat", "SEBI", c_sebi), (["MCS Share Transfer Agent Limited"], []))
+
+        c_sebi_tbl, _ = clean_decision_text("BEFORE THE ADJUDICATING OFFICER\nSECURITIES AND EXCHANGE BOARD OF INDIA\nIN RESPECT OF;\nSr.\nNo.\nName of the Entities and PAN No.\n1\nChetan Dogra\nPAN No. ABNPD1798C\nIn the matter of Nature Hue", "sat")
+        self.assertEqual(extract_parties("sat", "SEBI", c_sebi_tbl), (["Chetan Dogra"], []))
+
+        sebi_w_sat_cite = "Order in OPG Securities\nWTM/KV/MRD/MRD-PoD-3/30755/2024-25\nBEFORE THE SECURITIES AND EXCHANGE BOARD OF INDIA\nCORAM: KAMLESH C. VARSHNEY, WHOLE TIME MEMBER\nPASSED BY HON'BLE\nSECURITIES APPELLATE TRIBUNAL"
+        self.assertEqual(detect_actual_body("sat", sebi_w_sat_cite), "SEBI")
+
+        cns_cci = extract_case_numbers("cci", "Case No. RTPE 3/2008", "cci/pdf/cci/2010/antitrust-599-0.pdf")
+        self.assertEqual(cns_cci, ["Case No. RTPE 3/2008"])
+        self.assertEqual(infer_case_type_and_year(cns_cci, "cci", "CCI"), ("MRTP Transfer", 2008))
+
+        # 3. Dropped status prefix matches FORMAT.md ("not loaded: ...")
+        _, d_manifest = process_single_document("atfp/pdf/delhi/2024/order-short.pdf", "ORDER\nAdjourned.", delivery_date="20261210")
+        self.assertTrue(d_manifest["status"].startswith("not loaded: "))
+        self.assertEqual(d_manifest["file_path"], "")
 
 
 if __name__ == "__main__":

@@ -31,13 +31,17 @@ from dedup import deduplicate_kept_records  # noqa: E402
 from extract import (  # noqa: E402
     build_h2_2,
     check_and_anonymise_victim,
+    detect_language_and_hindi_share,
     extract_bench_and_author,
     extract_case_numbers,
     extract_citations,
     extract_outcome,
     extract_parties,
     extract_pronounced_date,
+    infer_case_type_and_year,
 )
+
+_DEFAULT_DELIVERY_YMD = datetime.now(timezone.utc).strftime("%Y%m%d")
 
 COURT_NAMES = {
     "ATFP": "Appellate Tribunal under SAFEMA",
@@ -48,43 +52,41 @@ COURT_NAMES = {
     "TDSAT": "Telecom Disputes Settlement and Appellate Tribunal",
 }
 
-H2_1_HEADERS = {
-    "ATFP": "Appellate Tribunal under SAFEMA, New Delhi",
-    "CCI": "Competition Commission of India, New Delhi",
-    "MAHARERA": "Maharashtra Real Estate Regulatory Authority, Mumbai",
-    "SEBI": "Securities and Exchange Board of India, Mumbai",
-    "SAT": "Securities Appellate Tribunal, Mumbai",
-    "TDSAT": "Telecom Disputes Settlement & Appellate Tribunal, New Delhi",
-}
+
+def _strip_nul(text: str) -> str:
+    return (text or "").replace("\x00", "")
 
 
 def extract_source_id_and_original_id(folder_code: str, rel_path: str, pdf_sha256: str = "") -> Tuple[str, str]:
-    """Derive deterministic unique source-id (for `tribunal://...`) and portal original_id."""
+    """Derive deterministic unique source-id (for `tribunal://...`) and numeric portal original_id (else '')."""
     stem = os.path.splitext(os.path.basename(rel_path))[0]
     fc = (folder_code or "").lower()
+    source_id = stem
+    raw_oid = ""
     if fc == "tdsat":
         m = re.search(r"_(\d+)$", stem)
-        oid = m.group(1) if m else stem
-        return oid, oid
-    if fc in ("sat", "sebi"):
+        raw_oid = m.group(1) if m else ""
+        source_id = raw_oid or stem
+    elif fc in ("sat", "sebi"):
         m = re.search(r"(?:ao|chair)-([A-Za-z0-9_\-]+)$", stem, re.I)
-        oid = m.group(1) if m else stem
-        return stem, oid
-    if fc == "cci":
+        raw_oid = m.group(1) if m else stem
+        source_id = stem
+    elif fc == "cci":
         m = re.search(r"(?:antitrust|combination)-(.+)$", stem, re.I)
-        oid = m.group(1) if m else stem
-        return stem, oid
-    if fc == "rera":
-        return stem, stem
-    if fc == "atfp":
-        # Format: order-Order_<CODE>_<TS> or Judgement_<CODE>_<TS>
+        raw_oid = m.group(1) if m else stem
+        source_id = stem
+    elif fc == "rera":
+        raw_oid = ""
+        source_id = stem
+    elif fc == "atfp":
         parts = stem.split("_")
-        if len(parts) >= 2:
-            oid = parts[1]
-            # Use full stem as source-id so rare duplicate codes stay 1:1 with source file
-            return stem, oid
-        return stem, stem
-    return stem, (pdf_sha256[:12] if pdf_sha256 else stem)
+        raw_oid = parts[1] if len(parts) >= 2 else ""
+        source_id = stem
+    elif pdf_sha256:
+        raw_oid = ""
+        source_id = stem
+    orig_id = raw_oid if raw_oid.isdigit() else ""
+    return source_id, orig_id
 
 
 def parse_rel_path(rel_path: str) -> Tuple[str, str, str]:
@@ -115,8 +117,10 @@ def process_single_document(
     pages: int = 0,
     pdf_sha256: str = "",
     ocr_pages: int = 0,
+    delivery_date: Optional[str] = None,
 ) -> Tuple[Optional[dict], dict]:
     """Process one tribunal document into a `(FORMAT.md row | None, manifest_entry)` pair."""
+    ymd = delivery_date or os.environ.get("P3_DELIVERY_DATE") or _DEFAULT_DELIVERY_YMD
     folder_tb, bench_code, dir_year = parse_rel_path(rel_path)
     cleaned, hints = clean_decision_text(raw_text, tribunal=folder_tb)
     clf = classify_decision(folder_tb, rel_path, raw_text, cleaned)
@@ -128,6 +132,7 @@ def process_single_document(
 
     iso_date, date_ev, date_problems = extract_pronounced_date(actual_body, folder_tb, cleaned, raw_text, hints)
     part_year = iso_date[:4] if iso_date else (dir_year if re.match(r"^(?:199\d|20[0-2]\d)$", dir_year) else "unknown")
+    listing_date = dir_year if re.match(r"^(?:199\d|20[0-2]\d)$", dir_year) else ""
 
     source_id, orig_id = extract_source_id_and_original_id(folder_tb, rel_path, pdf_sha256)
     url = f"tribunal://{out_tribunal}/{out_bench}/{source_id}"
@@ -143,38 +148,46 @@ def process_single_document(
         problems.append(f"ocr_pages:{ocr_pages}")
 
     if not clf.should_load:
+        skip_lbl = (clf.skip_reason or "other").replace("_", " ")
         manifest_row = {
-            "pdf": rel_path,
-            "tribunal": folder_tb,
-            "actual_body": actual_body,
+            "source_id": source_id,
+            "tribunal": out_tribunal,
             "bench": out_bench,
             "year": part_year,
-            "status": f"dropped:{clf.skip_reason}",
-            "reason": clf.reason,
+            "listing_date": listing_date,
+            "pdf_url": rel_path,
+            "file_path": "",
             "text_hash": canonical_text_hash(cleaned),
+            "status": f"not loaded: {skip_lbl}",
             "url": "",
+            "actual_body": actual_body,
             "date": iso_date,
+            "reason": clf.reason,
         }
         return None, manifest_row
 
     case_numbers = extract_case_numbers(folder_tb, cleaned, rel_path)
+    case_type, case_year = infer_case_type_and_year(case_numbers, folder_tb, actual_body)
     appellants, respondents = extract_parties(folder_tb, actual_body, cleaned)
 
     safe_text, safe_apps, safe_resps, victim_meta = check_and_anonymise_victim(cleaned, appellants, respondents)
-    h2_2 = build_h2_2(safe_apps, safe_resps, iso_date)
+    h2_2 = _strip_nul(build_h2_2(safe_apps, safe_resps, iso_date))
     if not h2_2:
         # FORMAT.md: "Never empty: a decision with no title is held."
         manifest_row = {
-            "pdf": rel_path,
-            "tribunal": folder_tb,
-            "actual_body": actual_body,
+            "source_id": source_id,
+            "tribunal": out_tribunal,
             "bench": out_bench,
             "year": part_year,
-            "status": "held:no_title",
-            "reason": "Unable to extract party/case title cleanly; held per FORMAT.md.",
+            "listing_date": listing_date,
+            "pdf_url": rel_path,
+            "file_path": "",
             "text_hash": canonical_text_hash(safe_text),
+            "status": "held: no title",
             "url": "",
+            "actual_body": actual_body,
             "date": iso_date,
+            "reason": "Unable to extract party/case title cleanly; held per FORMAT.md.",
         }
         return None, manifest_row
 
@@ -182,42 +195,61 @@ def process_single_document(
     outcome = extract_outcome(folder_tb, clf.order_type, safe_text)
     citations = extract_citations(safe_text)
     pre_tag, p_tag = split_pre_and_p_tag(safe_text, tribunal=folder_tb)
+    pre_tag = _strip_nul(pre_tag)
+    p_tag = _strip_nul(p_tag)
     text_hash = canonical_text_hash(safe_text)
+    lang, hindi_share = detect_language_and_hindi_share(safe_text)
+    court_name = COURT_NAMES.get(actual_body, actual_body)
 
     row = {
         "url": url,
-        "h2_1": H2_1_HEADERS.get(actual_body, actual_body),
+        "h2_1": court_name,
         "h2_2": h2_2,
-        "doc_citations": citations,
-        "doc_author": author,
-        "doc_bench": bench_list,
+        "doc_citations": _strip_nul(", ".join(citations)),
+        "doc_author": _strip_nul(author),
+        "doc_bench": _strip_nul(", ".join(bench_list)),
         "pre_tag": pre_tag,
         "p_tag": p_tag,
         "date": iso_date,
-        "court_name": COURT_NAMES.get(actual_body, actual_body),
-        "source_database": "tribunal_ocr",
+        "court_name": court_name,
+        "source_database": f"tribunal_{out_tribunal}_{ymd}",
         "original_id": orig_id,
         "_meta": {
-            "pdf": rel_path,
-            "pdf_sha256": pdf_sha256,
-            "text_hash": text_hash,
-            "folder_tribunal": folder_tb,
-            "out_tribunal": out_tribunal,
-            "bench_code": out_bench,
-            "partition_year": part_year,
-            "actual_body": actual_body,
-            "order_type": clf.order_type,
-            "sort_confidence": clf.confidence,
-            "sort_reason": clf.reason,
+            "tribunal": out_tribunal,
+            "bench": out_bench,
+            "source_id": source_id,
             "case_numbers": case_numbers,
-            "appellants": safe_apps,
-            "respondents": safe_resps,
+            "case_type": case_type,
+            "case_year": case_year,
+            "parties": {
+                "appellants": safe_apps,
+                "respondents": safe_resps,
+            },
+            "order_type": clf.order_type,
             "outcome": outcome,
+            "sort": {
+                "label": "load",
+                "score": clf.confidence,
+                "decided_by": "rule",
+                "reason": clf.reason,
+            },
             "date_evidence": date_ev,
+            "text_hash": text_hash,
             "victim_check": victim_meta,
+            "language": lang,
+            "hindi_share": hindi_share,
+            "pdf_url": rel_path,
+            "source_page_url": "",
+            "fetched_at": "",
+            "pdf_sha256": pdf_sha256,
             "pages": pages,
-            "ocr_pages": ocr_pages,
+            "chars": len(safe_text),
+            "ocr": bool(ocr_pages and ocr_pages > 0),
+            "ocr_engine": "tesseract" if (ocr_pages and ocr_pages > 0) else "",
             "problems": problems,
+            "actual_body": actual_body,
+            "folder_tribunal": folder_tb,
+            "partition_year": part_year,
         },
     }
     # Verify every helpers.COLS key resolves cleanly
@@ -225,16 +257,19 @@ def process_single_document(
         _ = helpers.insert_value(row, col)
 
     manifest_row = {
-        "pdf": rel_path,
-        "tribunal": folder_tb,
-        "actual_body": actual_body,
+        "source_id": source_id,
+        "tribunal": out_tribunal,
         "bench": out_bench,
         "year": part_year,
-        "status": "candidate",
-        "reason": clf.reason,
+        "listing_date": listing_date,
+        "pdf_url": rel_path,
+        "file_path": "",
         "text_hash": text_hash,
+        "status": "candidate",
         "url": url,
+        "actual_body": actual_body,
         "date": iso_date,
+        "reason": clf.reason,
     }
     return row, manifest_row
 
@@ -338,7 +373,7 @@ def write_outputs(
     grouped: Dict[Tuple[str, str, str], List[dict]] = defaultdict(list)
     for r in canonical_rows:
         m = r["_meta"]
-        grouped[(m["out_tribunal"], m["bench_code"], m["partition_year"])].append(r)
+        grouped[(m["tribunal"], m["bench"], m["partition_year"])].append(r)
 
     files_written = 0
     for (tb, bench, yr), batch in sorted(grouped.items()):
@@ -351,7 +386,11 @@ def write_outputs(
         files_written += 1
 
     # Write manifest.parquet (via pyarrow if available) + manifest.csv.gz
-    manifest_cols = ["pdf", "tribunal", "actual_body", "bench", "year", "status", "reason", "text_hash", "url", "date"]
+    manifest_cols = [
+        "source_id", "tribunal", "bench", "year", "listing_date",
+        "pdf_url", "file_path", "text_hash", "status", "url",
+        "actual_body", "date", "reason",
+    ]
     csv_path = os.path.join(out_dir, "manifest.csv.gz")
     with gzip.open(csv_path, "wt", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=manifest_cols)
@@ -514,7 +553,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--only-file", default=None, help="Text file listing exact rel_paths to process (e.g. SAMPLE.txt)")
     ap.add_argument("--status-interval", type=int, default=2000, help="Write status.json every N documents")
     ap.add_argument("--workers", type=int, default=1, help="Number of worker processes (1 = single process)")
+    ap.add_argument("--delivery-date", default=None, help="Delivery YYYYMMDD suffix for source_database (default UTC today)")
     args = ap.parse_args(argv)
+
+    if args.delivery_date:
+        os.environ["P3_DELIVERY_DATE"] = args.delivery_date
 
     summary = run_pipeline(
         out_dir=args.out_dir,

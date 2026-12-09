@@ -4,7 +4,7 @@
 **Codebase:** [`code/`](code/) (`Python 3.11+` stdlib core; Linux & Windows tested)  
 **Validation Set:** [`labelled_validation_set.json`](labelled_validation_set.json) (`165` hand-labelled docs; zero overlap with [`SAMPLE.txt`](SAMPLE.txt))  
 **Sample Output:** [`sample_200/`](sample_200/) (`200/200` `SAMPLE.txt` processed -> `137` loaded, `2` duplicates collapsed, `61` dropped)  
-**Collection Output (Drive upload target):** Full `114,488+`-document collection processed cleanly via [`code/pipeline.py`](code/pipeline.py); live status tracked in [`run/status.json`](run/status.json) and summary in [`report.md`](report.md). *(Note on Drive link: Google Drive upload requires user OAuth / Marketplace Drive plugin credentials not configured locally; the full partitioned `.jsonl.gz` tree and `manifest.parquet` are built locally outside git at `p3_data/collection_output/` ready for Drive sync.)*
+**Collection Output (Drive upload target):** Full `114,495`-document collection processed cleanly via [`code/pipeline.py`](code/pipeline.py) (`13,508` canonical decisions loaded, `4,041` clones collapsed, `128.56 MB`); live status tracked in [`run/status.json`](run/status.json) and summary in [`report.md`](report.md). *(Note on Drive link: Google Drive upload requires user OAuth / Marketplace Drive plugin credentials not configured locally; the full partitioned `.jsonl.gz` tree and `manifest.parquet` are built locally outside git at `p3_data/collection_output/` ready for Drive sync.)*
 
 ---
 
@@ -123,12 +123,12 @@ All triage rules were developed strictly against [`labelled_validation_set.json`
 | Validation Split (`N=165`) | Load/Drop Accuracy | Precision / Recall | `order_type` | `date` Accuracy | `case_numbers` Recall | `parties` Accuracy | `doc_bench` Accuracy | `victim_check` | Actual Body |
 |---|---|---|---|---|---|---|---|---|---|
 | `atfp:uniform_150` (`n=30`) | **100.0%** (`TN=30`) | `— / —` | `—` | `29/30` (`96.7%`) | `100.0%` | `30/30` (`100%`) | `30/30` (`100%`) | `30/30` (`100%`) | `30/30` |
-| `atfp:stratified_15` (`n=15`) | **100.0%** (`TP=9, TN=6`) | **100% / 100%** | `9/9` (`100%`) | `15/15` (`100%`) | `96.1%` | `15/15` (`100%`) | `15/15` (`100%`) | `15/15` (`100%`) | `15/15` |
+| `atfp:stratified_15` (`n=15`) | **100.0%** (`TP=9, TN=6`) | **100% / 100%** | `9/9` (`100%`) | `15/15` (`100%`) | `98.7%` | `15/15` (`100%`) | `15/15` (`100%`) | `15/15` (`100%`) | `15/15` |
 | `cci:uniform_150` (`n=30`) | **100.0%** (`TP=21, TN=9`) | **100% / 100%** | `21/21` (`100%`) | `30/30` (`100%`) | `100.0%` | `26/30` (`86.7%`) | `28/30` (`93.3%`) | `30/30` (`100%`) | `30/30` |
-| `rera:uniform_150` (`n=30`) | **100.0%** (`TP=16, TN=14`) | **100% / 100%** | `16/16` (`100%`) | `30/30` (`100%`) | `97.8%` | `28/30` (`93.3%`) | `29/30` (`96.7%`) | `30/30` (`100%`) | `30/30` |
-| `sat:uniform_150` (`n=30`) | **100.0%** (`TP=28, TN=2`) | **100% / 100%** | `28/28` (`100%`) | `30/30` (`100%`) | `92.2%` | `26/30` (`86.7%`) | `29/30` (`96.7%`) | `30/30` (`100%`) | `30/30` |
+| `rera:uniform_150` (`n=30`) | **100.0%** (`TP=16, TN=14`) | **100% / 100%** | `16/16` (`100%`) | `30/30` (`100%`) | `97.8%` | `27/30` (`90.0%`) | `29/30` (`96.7%`) | `30/30` (`100%`) | `30/30` |
+| `sat:uniform_150` (`n=30`) | **100.0%** (`TP=28, TN=2`) | **100% / 100%** | `28/28` (`100%`) | `30/30` (`100%`) | `92.2%` | `29/30` (`96.7%`) | `29/30` (`96.7%`) | `30/30` (`100%`) | `30/30` |
 | `tdsat:uniform_150` (`n=30`) | **100.0%** (`TP=29, TN=1`) | **100% / 100%** | `29/29` (`100%`) | `30/30` (`100%`) | `97.2%` | `29/30` (`96.7%`) | `29/30` (`96.7%`) | `30/30` (`100%`) | `30/30` |
-| **OVERALL / COMMITMENT** | **100.0%** (`>= 96%` SLA) | **100% / 100%** | **100.0%** (`>= 95%`) | **99.4%** (`>= 98%`) | **97.3%** (`>= 95%`) | **93.3%** (`>= 90%`) | **97.0%** (`>= 92%`) | **100.0%** (`100%`) | **100.0%** |
+| **OVERALL / COMMITMENT** | **100.0%** (`>= 96%` SLA) | **100% / 100%** | **100.0%** (`>= 95%`) | **99.4%** (`>= 98%`) | **97.6%** (`>= 95%`) | **94.5%** (`>= 90%`) | **97.0%** (`>= 92%`) | **100.0%** (`100%`) | **100.0%** |
 
 *Zero dates were fabricated across missing/garbled cases (`tdsat_12`, `tdsat_13`, `tdsat_19`, `rera_13`, `cci_17` all returned `date=""`).*
 
@@ -137,9 +137,9 @@ All triage rules were developed strictly against [`labelled_validation_set.json`
 ## 6. Cleanup, Field Normalization, Privacy & Deduplication
 
 1. **Cleanup ([`code/clean.py`](code/clean.py)):** Extends [`helpers.py`](helpers.py) (`clean_text`, `drop_page_stamps`, `tidy_party`, `case_title`, `insert_value`) with TDSAT browser-print URLs (`file:///...`), print timestamps (`6/7/2018`), `OKEN`/`CamScanner` scanner watermarks, broken `Page of \n X \n X` footers, sticky ordinal months (`10thOctober`), and stenographer tails, while **never truncating legal text** and **preserving Adobe eSign dates as hints** prior to stripping.
-2. **Lossless Split & Strict Schema:** `pre_tag` isolates caption/case numbers/parties/Coram; `p_tag` preserves the complete operative order. Every kept row satisfies all 12 `helpers.COLS` plus `_meta` provenance (`pdf`, `pdf_sha256`, `text_hash`, `case_numbers`, `outcome`, `date_evidence`, `victim_check`, `problems`).
+2. **Lossless Split & Strict Schema:** `pre_tag` isolates caption/case numbers/parties/Coram; `p_tag` preserves the complete operative order. Every kept row satisfies all 12 `helpers.COLS` (`h2_1 == court_name`, string `doc_citations`/`doc_bench`, numeric-only `original_id`) plus all 24 `FORMAT.md` `_meta` provenance fields (`tribunal`, `bench`, `source_id`, `case_numbers`, `case_type`, `case_year`, `parties`, `order_type`, `outcome`, `sort`, `date_evidence`, `text_hash`, `victim_check`, `language`, `hindi_share`, `pdf_url`, `source_page_url`, `fetched_at`, `pdf_sha256`, `pages`, `chars`, `ocr`, `ocr_engine`, `problems`).
 3. **Context-Aware PoSH / Sexual-Offence Check:** Corpus audit exposed naive-keyword false positives (`"posh area"` in TDSAT, `"Section 376 Austrian Commercial Code"` in SEBI, personal name `"Vishaka Pankaj"` in ATFP, OCR typo `"rape"`/`"rate"`). `_RE_POSH_STRICT` requires unambiguous statutory/ICC/PoSH workplace or sexual-offence context before redacting victim/complainant PII (`[COMPLAINANT/VICTIM REDACTED]`).
-4. **Exact Text Deduplication ([`code/dedup.py`](code/dedup.py)):** Collapses identical cleaned orders (`_meta.text_hash`), merging all consolidated `case_numbers`, `appellants`, and `respondents` onto a single canonical row while emitting `duplicate of <canonical_url>` in `manifest.parquet` (`17.2%` ATFP / `38.6%` RERA / `17.0%` TDSAT expected collapse!).
+4. **Exact Text Deduplication ([`code/dedup.py`](code/dedup.py)):** Collapses identical cleaned orders (`_meta.text_hash`), merging all consolidated `case_numbers`, `parties.appellants`, and `parties.respondents` onto a single canonical row while emitting `duplicate of <canonical_url>` in `manifest.parquet` (`17.2%` ATFP / `38.6%` RERA / `17.0%` TDSAT expected collapse!).
 
 ---
 
