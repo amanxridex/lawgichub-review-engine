@@ -1,46 +1,55 @@
 {
-  "run_id": "tribunal_ocr_20261210",
-  "state": "completed_cached_plus_sample_format_compliant",
-  "completed_at": "2026-12-09T19:51:57.256246+00:00",
-  "elapsed_seconds": 340.4,
+  "run_id": "tribunal_ocr_20261210_streamed",
+  "state": "completed_cached_plus_streamed_1_25k_judgements",
+  "completed_at": "2026-12-09T20:21:08.123145+00:00",
+  "elapsed_seconds": 489.29,
   "workers": 8,
   "upstream_manifest_total": 139679,
-  "processed_total": 114495,
-  "pending_unarchived_raw_pdfs": {
-    "count": 25184,
-    "range": "manifest indices 1..25000 (atfp/pdf/delhi inside ocr-section-2.zip; missing json_1-25000.zip upstream; PyMuPDF fallback verified on 7 SAMPLE PDFs)"
+  "processed_total": 115973,
+  "streamed_1_25k_judgements": {
+    "count": 1478,
+    "archive": "p3_data/zips/json_atfp_1-25000_judgements.zip",
+    "source_zip": "ocr-section-2.zip (Google Drive Range streaming via code/stream_atfp_zip.py)",
+    "loaded_added": 711,
+    "duplicates_collapsed_added": 750,
+    "dropped_added": 17,
+    "held_added": 0
   },
-  "kept_loaded": 13508,
-  "duplicates_collapsed": 4041,
-  "dropped_total": 96946,
-  "partition_files": 93,
+  "pending_unarchived_raw_pdfs": {
+    "count": 23706,
+    "range": "ATFP daily order-*.pdf files from manifest indices 1..25,000 (~99.5% procedural/adjournment drops; indexed in p3_data/missing_atfp_cd.json for optional --mode orders streaming)"
+  },
+  "kept_loaded": 14219,
+  "duplicates_collapsed": 4791,
+  "dropped_total": 96963,
+  "partition_files": 99,
   "manifest_parquet_written": true,
-  "output_size_mb": 128.56,
+  "output_size_mb": 135.32,
   "body_counts_loaded": {
-    "ATFP": 2318,
+    "ATFP": 3029,
     "CCI": 2070,
     "MAHARERA": 3631,
     "SEBI": 4226,
     "TDSAT": 1263
   },
   "order_type_counts": {
-    "final": 12970,
-    "interim": 471,
-    "review": 67
+    "final": 13669,
+    "interim": 475,
+    "review": 75
   },
   "outcome_counts": {
-    "allowed": 4748,
-    "dismissed": 2021,
-    "partly allowed": 1000,
-    "remanded": 144,
-    "unspecified": 5595
+    "allowed": 4973,
+    "dismissed": 2113,
+    "partly allowed": 1047,
+    "remanded": 194,
+    "unspecified": 5892
   },
   "language_counts": {
-    "en": 13504,
-    "mixed": 4
+    "en": 14214,
+    "mixed": 5
   },
   "blank_dates_on_loaded": {
-    "atfp": 8,
+    "atfp": 18,
     "cci": 217,
     "rera": 223,
     "sebi": 30,
@@ -49,11 +58,11 @@
   "status_summary": {
     "not loaded: procedural order": 69451,
     "not loaded: adjournment": 23329,
-    "loaded": 13508,
-    "duplicates_collapsed": 4041,
-    "not loaded: withdrawn": 1336,
+    "loaded": 14219,
+    "duplicates_collapsed": 4791,
+    "not loaded: withdrawn": 1337,
     "not loaded: settled": 1239,
-    "not loaded: unreasoned order": 408,
+    "not loaded: unreasoned order": 424,
     "not loaded: infructuous": 317,
     "not loaded: routine approval": 313,
     "held: no title": 242,
@@ -70,13 +79,13 @@
     "tribunal://rera/maharashtra/CC006000000396982": 42,
     "tribunal://rera/maharashtra/CC006000000199212": 41,
     "tribunal://rera/maharashtra/CC006000000194409": 40,
+    "tribunal://atfp/delhi/Judgement_11UCTIEAP2_9262024112254AM": 36,
     "tribunal://rera/maharashtra/CC006000000397145": 35,
     "tribunal://rera/maharashtra/CC006000000292802": 34,
     "tribunal://rera/maharashtra/CC006000000292811": 31,
     "tribunal://rera/maharashtra/CC006000000194080": 29,
     "tribunal://rera/maharashtra/CC12500821": 29,
-    "tribunal://atfp/delhi/Judgement_073HXSRJWL_710202432020PM": 28,
-    "tribunal://rera/maharashtra/CC006000000192392": 27
+    "tribunal://atfp/delhi/Judgement_073HXSRJWL_710202432020PM": 28
   },
   "validation_benchmark": {
     "dataset": "project-3/labelled_validation_set.json",

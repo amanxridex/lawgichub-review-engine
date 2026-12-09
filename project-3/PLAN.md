@@ -4,7 +4,7 @@
 **Codebase:** [`code/`](code/) (`Python 3.11+` stdlib core; Linux & Windows tested)  
 **Validation Set:** [`labelled_validation_set.json`](labelled_validation_set.json) (`165` hand-labelled docs; zero overlap with [`SAMPLE.txt`](SAMPLE.txt))  
 **Sample Output:** [`sample_200/`](sample_200/) (`200/200` `SAMPLE.txt` processed -> `137` loaded, `2` duplicates collapsed, `61` dropped)  
-**Collection Output (Drive upload target):** Full `114,495`-document collection processed cleanly via [`code/pipeline.py`](code/pipeline.py) (`13,508` canonical decisions loaded, `4,041` clones collapsed, `128.56 MB`); live status tracked in [`run/status.json`](run/status.json) and summary in [`report.md`](report.md). *(Note on Drive link: Google Drive upload requires user OAuth / Marketplace Drive plugin credentials not configured locally; the full partitioned `.jsonl.gz` tree and `manifest.parquet` are built locally outside git at `p3_data/collection_output/` ready for Drive sync.)*
+**Collection Output (Drive upload target):** Full `115,973`-document collection processed cleanly via [`code/pipeline.py`](code/pipeline.py) + [`code/stream_atfp_zip.py`](code/stream_atfp_zip.py) (`114,488` cached JSONs + all `1,478` streamed `1..25k` ATFP `Judgement_*.pdf` files + `7` raw PDFs -> **`14,219` canonical decisions loaded**, `4,791` clones collapsed, **`135.32 MB`**); live status tracked in [`run/status.json`](run/status.json) and summary in [`report.md`](report.md). *(Note on Drive link: Google Drive upload awaits connecting the Marketplace Google Drive plugin / OAuth; the full partitioned `.jsonl.gz` tree and `manifest.parquet` are built locally outside git at `p3_data/collection_output/` ready for Drive sync.)*
 
 ---
 
