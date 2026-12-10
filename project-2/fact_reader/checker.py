@@ -8,6 +8,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from .normalise import (
     Mention,
     context_tokens,
+    cross_script_phonetic_key,
     devanagari_digits,
     expand_org_abbrevs,
     extract_mentions,
@@ -118,6 +119,32 @@ def _digits_edit_distance(a: str, b: str) -> int:
     return dp[-1]
 
 
+_PRECEDENT_LINE_RE = re.compile(
+    r"(?:\(\d{4}\)|\b\d{4})\s*\(?\d+\)?\s*(?:SCC|SCR|SCALE)|AIR\s+\d{4}\s+[A-Z]|\b\d{4}\s+(?:INSC|SCC\s+OnLine|CrLJ)\b",
+    re.I,
+)
+_VS_CLAUSE_RE = re.compile(r"\b(?:v\.?|vs\.?|versus)\s+[^:;\n(]{2,80}", re.I)
+
+
+def _precedent_party_spans(text: str) -> List[Tuple[int, int]]:
+    """Return character spans of cited-precedent party names (e.g. 'v. State of U.P.' on reporter-citation lines)."""
+    blocked: List[Tuple[int, int]] = []
+    pos = 0
+    for raw_ln in (text or "").splitlines(keepends=True):
+        if _PRECEDENT_LINE_RE.search(raw_ln):
+            for vm in _VS_CLAUSE_RE.finditer(raw_ln):
+                # Mask the respondent after 'v.' and petitioner before 'v.' stopping at clause punctuation!
+                a = max(0, vm.start() - 50)
+                for sep in (";", ":", ". "):
+                    sidx = raw_ln.rfind(sep, a, vm.start())
+                    if sidx != -1:
+                        a = max(a, sidx + len(sep))
+                b = vm.end()
+                blocked.append((pos + a, pos + b))
+        pos += len(raw_ln)
+    return blocked
+
+
 class DraftPartyIndex:
     """Pre-tokenised draft scan index so 50+ party checks on 40-page drafts take < 0.05s."""
 
@@ -125,22 +152,38 @@ class DraftPartyIndex:
         self.text = text
         self.text_ascii_digs = text.translate({ord("०") + i: ord("0") + i for i in range(10)})
         self.text_lower = self.text_ascii_digs.lower()
-        clean_scan = re.sub(r"\bm\s*/\s*s\.?\b", "  ", self.text_ascii_digs, flags=re.I)
+        self.blocked_spans = _precedent_party_spans(self.text_ascii_digs)
+        clean_scan = devanagari_digits(self.text)
+        clean_scan = re.sub(r"\bco[\-\s]*operative\b", "cooperative", clean_scan, flags=re.I)
+        clean_scan = re.sub(r"\(\s*p\s*\)\s*(?=ltd|limited)", " private ", clean_scan, flags=re.I)
+        clean_scan = re.sub(r"\bm\s*/\s*s\.?\b", "  ", clean_scan, flags=re.I)
+        clean_scan = re.sub(r"\b(?:s|d|w|c|r)\s*/\s*o\.?\b", "  ", clean_scan, flags=re.I)
         word_spans = [
             (m.start(), m.end(), m.group(0))
             for m in re.finditer(r"[A-Za-z\u0900-\u097f']+", clean_scan)
+            if not any(ba <= m.start() and m.end() <= bb for ba, bb in self.blocked_spans)
         ]
         skip_titles = {
-            "shri", "smt", "sri", "mr", "mrs", "ms", "mst", "dr", "prof", "late", "adv", "hon'ble", "honble",
-            "kum", "kumari", "ku", "messrs", "capt", "col", "maj", "श्री", "श्रीमती", "डॉ", "स्व", "कु",
+            "shri", "smt", "sri", "sh", "mr", "mrs", "ms", "mst", "dr", "prof", "late", "adv", "advocate",
+            "justice", "hon'ble", "honble", "ld", "learned", "kum", "kumari", "ku", "messrs", "capt", "col", "maj",
+            "er", "ca", "the", "of", "and",
+            "श्री", "श्रीमती", "डॉ", "स्व", "कु",
         }
-        rep = {"pvt": "private", "ltd": "limited", "corp": "corporation", "co": "company"}
+        rep = {
+            "pvt": "private", "ltd": "limited", "corp": "corporation", "co": "company",
+            "govt": "government", "dept": "department", "univ": "university", "assn": "association",
+            "assoc": "association", "soc": "society", "coop": "cooperative", "dist": "district",
+            "hosp": "hospital", "inst": "institute", "edu": "education", "natl": "national",
+            "secy": "secretary", "commr": "commissioner", "engg": "engineering",
+        }
         self.spans: List[Tuple[int, int, str]] = []
         self.phon: List[str] = []
         self.tok_pos: Dict[str, List[int]] = {}
         self.phon_pos: Dict[str, List[int]] = {}
+        self.cross_phon_pos: Dict[str, List[int]] = {}
         self.init_pos: Dict[str, List[int]] = {}
         self._phon_cache: Dict[str, str] = {}
+        self._cross_phon_cache: Dict[str, str] = {}
         for a, b, w in word_spans:
             wl = w.strip(".").lower()
             if not wl or wl in skip_titles:
@@ -148,18 +191,28 @@ class DraftPartyIndex:
             wl = rep.get(wl, wl)
             idx = len(self.spans)
             pk = self.get_phon(wl)
+            ck = self.get_cross_phon(wl)
             self.spans.append((a, b, wl))
             self.phon.append(pk)
             self.tok_pos.setdefault(wl, []).append(idx)
             if pk:
                 self.phon_pos.setdefault(pk, []).append(idx)
                 self.init_pos.setdefault(pk[0], []).append(idx)
+            if ck:
+                self.cross_phon_pos.setdefault(ck, []).append(idx)
 
     def get_phon(self, tok: str) -> str:
         res = self._phon_cache.get(tok)
         if res is None:
             res = phonetic_name_key(tok)
             self._phon_cache[tok] = res
+        return res
+
+    def get_cross_phon(self, tok: str) -> str:
+        res = self._cross_phon_cache.get(tok)
+        if res is None:
+            res = cross_script_phonetic_key(tok)
+            self._cross_phon_cache[tok] = res
         return res
 
 
@@ -181,8 +234,8 @@ def _party_token_matches(sheet_toks: List[str], window_toks: List[str], idx_obj:
                 continue
             return False
         else:
-            sk = idx_obj.get_phon(st) if idx_obj else phonetic_name_key(st)
-            wk = idx_obj.get_phon(wt) if idx_obj else phonetic_name_key(wt)
+            sk = idx_obj.get_cross_phon(st) if idx_obj else cross_script_phonetic_key(st)
+            wk = idx_obj.get_cross_phon(wt) if idx_obj else cross_script_phonetic_key(wt)
             if not sk or not wk:
                 return False
             if sk == wk:
@@ -217,8 +270,9 @@ def _find_party_in_text(
                 r"(?<![A-Za-z0-9\u0900-\u097f])" + r"[\s,.\-]+".join(re.escape(p) for p in parts) + r"(?![A-Za-z0-9\u0900-\u097f])",
                 re.I,
             )
-            m = pat.search(didx.text_ascii_digs)
-            if m:
+            for m in pat.finditer(didx.text_ascii_digs):
+                if any(ba <= m.start() and m.end() <= bb for ba, bb in didx.blocked_spans):
+                    continue
                 matched_sub = text[m.start():m.end()]
                 clean_val = " ".join(
                     (w.capitalize() if w.isascii() else w)
@@ -231,6 +285,28 @@ def _find_party_in_text(
     candidate_seqs: List[List[str]] = [s_toks]
     if n_st >= 3:
         candidate_seqs.append([s_toks[0], s_toks[-1]])
+        # Joined leading initials ("S. K. Verma" <-> "SK Verma", "M. P. Arya" <-> "MP Arya")
+        if all(len(t) == 1 for t in s_toks[:-1]):
+            joined_init = ["".join(s_toks[:-1]), s_toks[-1]]
+            if joined_init not in candidate_seqs:
+                candidate_seqs.append(joined_init)
+        elif len(s_toks[0]) >= 2 and len(s_toks[1]) >= 2:
+            # First+middle initials joined ("Sunita Vilas Deshmukh" -> "sv deshmukh")
+            init_pair = [s_toks[0][0] + s_toks[1][0], s_toks[-1]]
+            if init_pair not in candidate_seqs:
+                candidate_seqs.append(init_pair)
+    elif n_st == 2 and len(s_toks[0]) in (2, 3) and s_toks[0].isascii():
+        # Split joined initials ("SK Verma" -> ["s", "k", "verma"])
+        split_init = list(s_toks[0]) + [s_toks[1]]
+        if split_init not in candidate_seqs:
+            candidate_seqs.append(split_init)
+    # Drop trailing corporate legal suffixes when remaining name has >= 2 tokens
+    _corp_tail = {"private", "limited", "llp", "corporation", "company", "inc", "ltd", "pvt"}
+    core_org = list(s_toks)
+    while len(core_org) > 2 and core_org[-1] in _corp_tail:
+        core_org.pop()
+    if core_org != s_toks and len(core_org) >= 2 and core_org not in candidate_seqs:
+        candidate_seqs.append(core_org)
     # Also support multi-alias names like "Gollara Bheemaiah @ Gollara Sannabheemaiah" or "(through ...)"
     if "@" in party_name or " alias " in party_name.lower():
         for part in re.split(r"\s*(?:@|\balias\b)\s*", party_name, flags=re.I):
@@ -243,6 +319,62 @@ def _find_party_in_text(
         if len(stoks) >= 2 and stoks not in candidate_seqs:
             candidate_seqs.append(stoks)
 
+    # Expand common Indian state / institutional abbreviations bidirectionally
+    _abbrev_expansions = {
+        ("up",): ["uttar", "pradesh"],
+        ("u", "p"): ["uttar", "pradesh"],
+        ("uttar", "pradesh"): ["up"],
+        ("mp",): ["madhya", "pradesh"],
+        ("m", "p"): ["madhya", "pradesh"],
+        ("madhya", "pradesh"): ["mp"],
+        ("ap",): ["andhra", "pradesh"],
+        ("a", "p"): ["andhra", "pradesh"],
+        ("hp",): ["himachal", "pradesh"],
+        ("h", "p"): ["himachal", "pradesh"],
+        ("uoi",): ["union", "india"],
+        ("union", "india"): ["uoi"],
+        ("cpio",): ["central", "public", "information", "officer"],
+        ("central", "public", "information", "officer"): ["cpio"],
+        ("pio",): ["public", "information", "officer"],
+        ("public", "information", "officer"): ["pio"],
+        ("sbi",): ["state", "bank", "india"],
+        ("state", "bank", "india"): ["sbi"],
+        ("rbi",): ["reserve", "bank", "india"],
+        ("pnb",): ["punjab", "national", "bank"],
+        ("punjab", "national", "bank"): ["pnb"],
+        ("bob",): ["bank", "baroda"],
+        ("bank", "baroda"): ["bob"],
+        ("boi",): ["bank", "india"],
+        ("wb",): ["west", "bengal"],
+        ("west", "bengal"): ["wb"],
+        ("mh",): ["maharashtra"],
+        ("tn",): ["tamil", "nadu"],
+        ("rj",): ["rajasthan"],
+        ("gj",): ["gujarat"],
+        ("dl",): ["delhi"],
+        ("lic",): ["life", "insurance", "corporation"],
+        ("cbi",): ["central", "bureau", "investigation"],
+        ("sho",): ["station", "house", "officer"],
+        ("io",): ["investigating", "officer"],
+        ("dm",): ["district", "magistrate"],
+        ("sdo",): ["sub", "divisional", "officer"],
+        ("bdo",): ["block", "development", "officer"],
+    }
+    # Compound Indian name joins (e.g. "Ram Kumar Sharma" <-> "Ramkumar Sharma")
+    for k_j in range(len(s_toks) - 1):
+        if len(s_toks[k_j]) >= 2 and len(s_toks[k_j + 1]) >= 2 and s_toks[k_j].isascii() and s_toks[k_j + 1].isascii():
+            joined_seq = s_toks[:k_j] + [s_toks[k_j] + s_toks[k_j + 1]] + s_toks[k_j + 2 :]
+            if joined_seq not in candidate_seqs:
+                candidate_seqs.append(joined_seq)
+    for base_seq in list(candidate_seqs):
+        for pat_t, rep_t in _abbrev_expansions.items():
+            plen = len(pat_t)
+            for idx_k in range(len(base_seq) - plen + 1):
+                if tuple(base_seq[idx_k : idx_k + plen]) == pat_t:
+                    alt_seq = base_seq[:idx_k] + rep_t + base_seq[idx_k + plen :]
+                    if alt_seq and alt_seq not in candidate_seqs:
+                        candidate_seqs.append(alt_seq)
+
     spans = didx.spans
     n_spans = len(spans)
     for seq in candidate_seqs:
@@ -251,17 +383,17 @@ def _find_party_in_text(
             continue
         anchor_offset = L - 1
         anchor_tok = seq[anchor_offset]
-        cand_positions = list(didx.phon_pos.get(didx.get_phon(anchor_tok), ()))
+        cand_positions = list(didx.cross_phon_pos.get(didx.get_cross_phon(anchor_tok), ()))
         starts = [pos - anchor_offset for pos in cand_positions]
         if L >= 2 and len(seq[0]) >= 2:
-            starts.extend(didx.phon_pos.get(didx.get_phon(seq[0]), ()))
+            starts.extend(didx.cross_phon_pos.get(didx.get_cross_phon(seq[0]), ()))
         seen_s: set[int] = set()
         for i in starts:
             if i < 0 or i + L > n_spans or i in seen_s:
                 continue
             seen_s.add(i)
             win = spans[i : i + L]
-            if any(win[k + 1][0] - win[k][1] > 12 for k in range(L - 1)):
+            if any(win[k + 1][0] - win[k][1] > 18 for k in range(L - 1)):
                 continue
             win_toks = [t[2] for t in win]
             if _party_token_matches(seq, win_toks, didx):
@@ -285,8 +417,8 @@ def _find_party_in_text(
     # 2. Check for single-token unique name
     if n_st == 1:
         st0 = s_toks[0]
-        sk = didx.get_phon(st0)
-        for pos in didx.phon_pos.get(sk, ()):
+        ck = didx.get_cross_phon(st0)
+        for pos in didx.cross_phon_pos.get(ck, ()):
             a, b, wl = spans[pos]
             if st0.isascii() and wl.isascii():
                 if wl == st0:
@@ -323,7 +455,7 @@ def _find_party_in_text(
             continue
         win_toks = [t[2] for t in win]
         cand_norm = " ".join(win_toks)
-        if cand_norm in other_party_norms:
+        if cand_norm in other_party_norms or any(f" {cand_norm} " in f" {op} " for op in other_party_norms):
             continue
         c_phon = "".join(didx.get_phon(t) for t in win_toks)
         if not c_phon:
@@ -358,11 +490,11 @@ def _date_close_reason(sheet_d: str, draft_d: str, ctx_score: float) -> Optional
         return None
     if diff == 1:
         return f"one day off from {sheet_d}"
-    if 2 <= diff <= 14:
+    if 2 <= diff <= 3 or (4 <= diff <= 14 and ctx_score > 0.0):
         return f"{diff} days off from {sheet_d}"
     if sm == dm and sd == dd and abs(sy - dy) == 1:
         return f"year off by 1 from {sheet_d}"
-    if sy == dy and sm == dm and _digits_edit_distance(f"{sd:02d}", f"{dd:02d}") <= 1:
+    if sy == dy and sm == dm and _digits_edit_distance(f"{sd:02d}", f"{dd:02d}") <= 1 and (ctx_score > 0.0 or diff <= 10):
         return f"day digit changed from {sheet_d}"
     if ctx_score >= 0.45:
         return f"date differs from {sheet_d}"
@@ -424,13 +556,20 @@ def _law_close_reason(sheet_n: str, draft_n: str, ctx_score: float) -> Optional[
     ms = re.match(r"^([a-z]+)(.+)$", sheet_n)
     md = re.match(r"^([a-z]+)(.+)$", draft_n)
     if ms and md and ms.group(1) == md.group(1) and ms.group(2) != md.group(2):
-        return f"different provision of same Act ({sheet_n})"
+        # Require either context overlap or close provision number so unrelated added sections aren't stolen
+        if ctx_score > 0.0 or _digits_edit_distance(ms.group(2), md.group(2)) <= 1:
+            return f"different provision of same Act ({sheet_n})"
+        return None
     # Citations e.g. 20133scc330 vs 20133scc339
     if _digits_edit_distance(sheet_n, draft_n) == 1 and len(sheet_n) >= 8:
         return f"citation differs from {sheet_n}"
     if ctx_score >= 0.7:
         return f"provision differs from {sheet_n}"
     return None
+
+
+_BARE_TABLE_AMT_RE = re.compile(r"^(?:[A-Z]{3}\s+)?\d[\d,]*(?:\.\d+)?(?:\s*%.*)?$", re.I)
+_INDIAN_COMMA_AMT_RE = re.compile(r"(?<![\d./-])(\d{1,3}(?:,\d{2})+,\d{3}|\d{1,3},\d{3})(?:\.\d{1,2})?(?![\d])")
 
 
 def _build_sheet_source_pools(sheets: Sequence[Dict[str, Any]], typed_text: str) -> Tuple[set[str], set[str], set[str], set[str]]:
@@ -468,8 +607,16 @@ def _build_sheet_source_pools(sheets: Sequence[Dict[str, Any]], typed_text: str)
             for row in tb.get("rows") or []:
                 for cell in (row.get("cells") or []) if isinstance(row, dict) else []:
                     cs = str(cell).strip()
-                    if cs:
-                        raw_snippets.append(cs)
+                    if not cs:
+                        continue
+                    raw_snippets.append(cs)
+                    # Table cells store normalised dates & bare numeric amounts without 'Rs.' per FORMAT.md
+                    if re.fullmatch(r"\d{4}-\d{2}-\d{2}|\d{4}-\d{2}", cs):
+                        sourced_dates.add(cs)
+                    elif _BARE_TABLE_AMT_RE.fullmatch(cs):
+                        ak = _clean_amount_key(cs)
+                        if ak:
+                            sourced_amounts.add(ak)
 
     if raw_snippets:
         # Deduplicate strings and join with newlines to scan once via extract_mentions
@@ -485,17 +632,22 @@ def _build_sheet_source_pools(sheets: Sequence[Dict[str, Any]], typed_text: str)
                     sourced_numbers.add(nk)
             elif m.kind == "law":
                 sourced_laws.add(law_canonical_key(m.normalised))
+        # Also absorb bare Indian comma-formatted numbers in typed text, about, or table cells
+        for cm in _INDIAN_COMMA_AMT_RE.finditer(devanagari_digits(joined)):
+            sourced_amounts.add(_clean_amount_key(cm.group(0)))
     return sourced_dates, sourced_amounts, sourced_numbers, sourced_laws
 
 
 _NUM_SYNONYM_GROUPS = [
-    {"FIR", "CRIME", "CASE", "CC", "CR", "GR", "GD", "DISPUTE", "APPLICATION", "APPEAL", "SUIT", "CS", "RCS", "OS", "WP", "SLP", "MA", "MAC", "MC", "SC", "ST", "IA"},
+    {"FIR", "CRIME", "CASE", "CC", "CR", "GR", "GD", "DD", "DIARY", "DY", "COMPLAINT", "DISPUTE", "APPLICATION", "APPEAL", "SUIT", "CS", "RCS", "OS", "WP", "CWP", "SLP", "MA", "MAC", "MACP", "MC", "SC", "ST", "IA", "OA", "SA", "TA", "CP", "CT"},
     {"ACCOUNT", "AC", "BANK"},
-    {"CHEQUE", "CHQ", "DD"},
+    {"CHEQUE", "CHQ", "DD", "UTR", "NEFT", "RTGS"},
     {"LICENCE", "LICENSE", "DL"},
     {"LOAN", "ID"},
-    {"SURVEY", "SY", "CTS", "PLOT", "PREMISES", "FLAT", "HOUSE", "H", "KHATA", "KHASRA"},
+    {"SURVEY", "SY", "CTS", "GAT", "GUT", "PLOT", "PREMISES", "FLAT", "HOUSE", "H", "KHATA", "KHASRA", "PATTA"},
     {"DOC", "DOCUMENT", "REG", "DEED", "SALE"},
+    {"SPEED", "POST", "ARTICLE", "TRACKING", "CONSIGNMENT"},
+    {"MLC", "PMR", "FSL", "MR"},
 ]
 
 
@@ -505,6 +657,27 @@ def _compatible_num_prefixes(p1: str, p2: str) -> bool:
     for grp in _NUM_SYNONYM_GROUPS:
         if p1 in grp and p2 in grp:
             return True
+    return False
+
+
+def _num_tokens_equivalent(a: str, b: str) -> bool:
+    """Compare numeric identifier cores tolerating hyphen/space removal, leading zeros, and 2-vs-4 digit year suffix."""
+    if a == b:
+        return True
+    ca = re.sub(r"[\s\-]", "", a)
+    cb = re.sub(r"[\s\-]", "", b)
+    if ca == cb:
+        return True
+    # Leading-zero equivalence on pure digit IDs >= 4 chars (e.g. '004512' <-> '4512')
+    if ca.isdigit() and cb.isdigit() and max(len(ca), len(cb)) >= 4 and ca.lstrip("0") == cb.lstrip("0"):
+        return True
+    # 2-digit vs 4-digit year suffix after slash (e.g. '238/25' <-> '238/2025')
+    if "/" in ca and "/" in cb:
+        a1, a2 = ca.split("/", 1)
+        b1, b2 = cb.split("/", 1)
+        if a1.lstrip("0") == b1.lstrip("0") and a2.isdigit() and b2.isdigit():
+            if (len(a2) == 4 and len(b2) == 2 and a2.endswith(b2)) or (len(b2) == 4 and len(a2) == 2 and b2.endswith(a2)):
+                return True
     return False
 
 
@@ -520,14 +693,16 @@ def _match_mention_exact(kind: str, sheet_norm: str, m: Mention) -> Tuple[bool, 
     if kind == "number":
         if m.kind != "number":
             return False, 0.0
-        if m.normalised == sheet_norm:
+        if _num_tokens_equivalent(m.normalised, sheet_norm):
             return True, 0.5
-        if " " not in m.normalised and sheet_norm.endswith(" " + m.normalised):
-            return True, 0.0
+        if " " not in m.normalised and " " in sheet_norm:
+            _, score_s = sheet_norm.rsplit(" ", 1)
+            if _num_tokens_equivalent(m.normalised, score_s):
+                return True, 0.0
         if " " in sheet_norm and " " in m.normalised:
             sp, score_s = sheet_norm.rsplit(" ", 1)
             mp, score_m = m.normalised.rsplit(" ", 1)
-            if score_s == score_m and _compatible_num_prefixes(sp, mp):
+            if _num_tokens_equivalent(score_s, score_m) and _compatible_num_prefixes(sp, mp):
                 return True, 0.25
         return False, 0.0
     if kind == "law":
@@ -679,44 +854,114 @@ def check(draft: Dict[str, Any], sheets: List[Dict[str, Any]]) -> Dict[str, Any]
         f = it["fact"]
         if nk == "number":
             m_tail = re.search(r"^(?:([A-Z]+)\s+)?(\d{1,7})$", nt)
-            if not m_tail:
-                continue
-            pref_word, tail_dig = (m_tail.group(1) or "").lower(), m_tail.group(2)
-            dig_re = re.compile(r"(?<!\d)" + re.escape(tail_dig) + r"(?!\d)")
-            best_hit: Optional[Tuple[int, str, int, int]] = None
+            if m_tail:
+                pref_word, tail_dig = (m_tail.group(1) or "").lower(), m_tail.group(2)
+                dig_re = re.compile(r"(?<!\d)" + re.escape(tail_dig) + r"(?!\d)")
+                best_hit: Optional[Tuple[int, str, int, int]] = None
+                for a, b, txt, ltoks in line_records:
+                    if not dig_re.search(txt):
+                        continue
+                    ov = len(about_t & ltoks)
+                    if pref_word and len(pref_word) >= 3 and pref_word in ltoks:
+                        ov += 2
+                    if ov >= 2:
+                        m_dig = dig_re.search(txt)
+                        if best_hit is None or ov > best_hit[0]:
+                            best_hit = (ov, m_dig.group(0), a + m_dig.start(), a + m_dig.end())
+                if best_hit is not None:
+                    _, msub, sa, sb = best_hit
+                    matched_ci.add(c_i)
+                    for m_i, dm in enumerate(draft_mentions):
+                        if not (dm.end <= sa or dm.start >= sb):
+                            used_mention_indices.add(m_i)
+                    report_by_key[(it["file_id"], str(f.get("id")))] = {
+                        "file_id": it["file_id"],
+                        "fact_id": str(f.get("id")),
+                        "importance": str(f.get("importance") or "important"),
+                        "status": "present",
+                        "in_draft": msub,
+                        "draft_value": str(f.get("normalised") or nt),
+                    }
+            else:
+                # Alphanumeric exhibit/survey/gat/parcel codes like P-8, 45/2A, CW1/E
+                parts_nt = nt.split(" ", 1)
+                core_id = parts_nt[-1]
+                pref_word = parts_nt[0].lower() if len(parts_nt) == 2 else ""
+                if re.search(r"[/-]", core_id) and len(core_id) >= 3 and re.search(r"\d", core_id):
+                    pat_parts = [re.escape(seg) for seg in re.split(r"[\s\-]+", core_id) if seg]
+                    id_re = re.compile(r"(?<![A-Za-z0-9])" + r"[\s\-]*".join(pat_parts) + r"(?![A-Za-z0-9])", re.I)
+                    best_alpha: Optional[Tuple[int, str, int, int]] = None
+                    for a, b, txt, ltoks in line_records:
+                        m_id = id_re.search(devanagari_digits(txt))
+                        if not m_id:
+                            continue
+                        ov = len(about_t & ltoks)
+                        if pref_word and len(pref_word) >= 2 and pref_word in ltoks:
+                            ov += 2
+                        if ov >= 1 or len(core_id) >= 6 or (re.search(r"[A-Za-z]", core_id) and re.search(r"\d", core_id) and len(core_id) >= 4):
+                            if best_alpha is None or ov > best_alpha[0]:
+                                best_alpha = (ov, txt[m_id.start():m_id.end()], a + m_id.start(), a + m_id.end())
+                    if best_alpha is not None:
+                        _, msub, sa, sb = best_alpha
+                        matched_ci.add(c_i)
+                        for m_i, dm in enumerate(draft_mentions):
+                            if not (dm.end <= sa or dm.start >= sb):
+                                used_mention_indices.add(m_i)
+                        report_by_key[(it["file_id"], str(f.get("id")))] = {
+                            "file_id": it["file_id"],
+                            "fact_id": str(f.get("id")),
+                            "importance": str(f.get("importance") or "important"),
+                            "status": "present",
+                            "in_draft": msub,
+                            "draft_value": str(f.get("normalised") or nt),
+                        }
+        elif nk in ("event", "deadline") and re.fullmatch(r"(?:18|19|20)\d{2}", nt):
+            yr_re = re.compile(r"(?<![\d./-])" + re.escape(nt) + r"(?![\d/-])(?!\.\d)")
+            best_yr: Optional[Tuple[int, str]] = None
             for a, b, txt, ltoks in line_records:
-                if not dig_re.search(txt):
-                    continue
                 ov = len(about_t & ltoks)
-                if pref_word and len(pref_word) >= 3 and pref_word in ltoks:
-                    ov += 2
-                if ov >= 2:
-                    m_dig = dig_re.search(txt)
-                    if best_hit is None or ov > best_hit[0]:
-                        best_hit = (ov, m_dig.group(0), a + m_dig.start(), a + m_dig.end())
-            if best_hit is not None:
-                _, msub, sa, sb = best_hit
+                if ov < 2:
+                    continue
+                for m_yr in yr_re.finditer(devanagari_digits(txt)):
+                    abs_a, abs_b = a + m_yr.start(), a + m_yr.end()
+                    # Never match a year inside an already-extracted full date or case/FIR number!
+                    if any(not (abs_b <= dm.start or abs_a >= dm.end) for dm in draft_mentions):
+                        continue
+                    raw_yr = txt[m_yr.start() : m_yr.end()]
+                    if best_yr is None or ov > best_yr[0]:
+                        best_yr = (ov, raw_yr)
+            if best_yr is not None:
                 matched_ci.add(c_i)
-                for m_i, dm in enumerate(draft_mentions):
-                    if not (dm.end <= sa or dm.start >= sb):
-                        used_mention_indices.add(m_i)
                 report_by_key[(it["file_id"], str(f.get("id")))] = {
                     "file_id": it["file_id"],
                     "fact_id": str(f.get("id")),
                     "importance": str(f.get("importance") or "important"),
                     "status": "present",
-                    "in_draft": msub,
-                    "draft_value": str(f.get("normalised") or nt),
+                    "in_draft": best_yr[1],
+                    "draft_value": nt,
                 }
         elif nk == "law":
             raw_law = str(f.get("normalised") or f.get("value") or "")
-            if (" v. " in raw_law.lower() or " vs " in raw_law.lower()) and not re.search(r"\b(?:SCC|AIR|INSC|SCR)\b", raw_law, re.I):
+            raw_low = raw_law.lower()
+            is_unrep_cit = (" v. " in raw_low or " vs " in raw_low) and not re.search(r"\b(?:SCC|AIR|INSC|SCR)\b", raw_law, re.I)
+            # Non-code legal authorities: GRs, notifications, circulars, High Court Rules, doctrines (never standard Act codes!)
+            is_std_act = any(nt.startswith(ak) and nt[len(ak):len(ak) + 1].isdigit() for ak in ("bns", "bnss", "bsa", "ipc", "crpc", "cpc", "ni", "dpa", "iea", "constitution", "mva", "sra", "tpa"))
+            is_non_code_law = (not is_std_act) and (
+                is_unrep_cit
+                or bool(re.search(r"\b(?:resolution|notification|circular|rules?|unreasonableness|estoppel|res\s+judicata|natural\s+justice|department\s+order)\b", raw_low))
+            )
+            if is_non_code_law:
                 law_toks = context_tokens(raw_law)
-                if len(law_toks) >= 2:
+                dig_groups = re.findall(r"\d+", flat_text(raw_law))
+                # Strip standard year variants when comparing rules/notifications with dated GRs
+                req_toks = {t for t in law_toks if not re.fullmatch(r"(?:18|19|20)\d{2}", t)} or law_toks
+                if len(req_toks) >= 2:
                     best_ln: Optional[Tuple[float, str]] = None
                     for _, _, txt, ltoks in line_records:
-                        sh = len(law_toks & ltoks) / len(law_toks)
-                        if sh >= 0.55 and (best_ln is None or sh > best_ln[0]):
+                        if dig_groups and not any(d in flat_text(txt) for d in dig_groups):
+                            continue
+                        sh = len(req_toks & ltoks) / len(req_toks)
+                        if sh >= (0.55 if is_unrep_cit else 0.70) and (best_ln is None or sh > best_ln[0]):
                             best_ln = (sh, txt.strip())
                     if best_ln is not None:
                         matched_ci.add(c_i)
@@ -865,6 +1110,8 @@ def check(draft: Dict[str, Any], sheets: List[Dict[str, Any]]) -> Dict[str, Any]
         if u_kind == "number":
             nk = number_core_key(norm_u)
             if nk in s_nums or nk in changed_nums:
+                continue
+            if any(_num_tokens_equivalent(nk, sn) for sn in s_nums) or any(_num_tokens_equivalent(nk, cn) for cn in changed_nums):
                 continue
             np_pref, np_core = (nk.rsplit(" ", 1)[0], nk.rsplit(" ", 1)[1]) if " " in nk else ("", nk)
             if np_core in s_num_parts and any(not np_pref or not sp or _compatible_num_prefixes(np_pref, sp) for sp in s_num_parts[np_core]):

@@ -91,7 +91,13 @@ def run_read(target: str, out_dir: str) -> int:
         os.makedirs(out_dir, exist_ok=True)
         json.dump(out if status == "ok" else None, open(os.path.join(out_dir, f"{file['file_id']}.json"), "w", encoding="utf-8"),
                   ensure_ascii=False, indent=1)
-        rows.append(dict(file_id=file["file_id"], seconds=secs, usd=spend, fits=not errs, problems=errs[:20], status=status))
+        checked = (out.get("checked") or {}) if isinstance(out, dict) else {}
+        rows.append(dict(
+            file_id=file["file_id"], seconds=secs, usd=spend, fits=not errs,
+            problems=errs[:20], status=status, pages_read=checked.get("pages_read"),
+            unreadable_pages=out.get("unreadable_pages") if isinstance(out, dict) else None,
+            failed_batches=checked.get("failed_batches", []),
+        ))
         print(f"{file['file_id']}: {'fits' if not errs else 'FAIL'}  {secs}s  ${spend if spend is not None else '?'}"
               + ("" if not errs else "\n    - " + "\n    - ".join(errs[:8])))
     spends = [r["usd"] for r in rows if r["usd"] is not None]

@@ -234,8 +234,9 @@ def build_corpus(out_dir: Path) -> list[dict]:
             header = f"=== Page {p} ===\n"
             if p == p_early:
                 if mode == "hindi_marathi" or mode == "hindi_marathi_keyed":
+                    dev_d_early = d_early.translate(str.maketrans("0123456789", "०१२३४५६७८९"))
                     body = (
-                        f"प्रथम सूचना रिपोर्ट संख्या FIR {case_no} दिनांक १८.०४.{yr} थाना कोतवाली, पुणे।\n"
+                        f"प्रथम सूचना रिपोर्ट संख्या FIR {case_no} दिनांक {dev_d_early} थाना कोतवाली, पुणे।\n"
                         f"शिकायतकर्ता: {party_a}। अभियुक्त: {party_b}।\n"
                         f"कथित राशि: रु. {amt1:,}/- (धारा 420 भा.दं.सं. / Section 318 BNS)।\n"
                         f"मोबाइल: 98200{s_idx:05d}, पिन: 4000{(s_idx % 89)+10}।\n"
@@ -270,7 +271,10 @@ def build_corpus(out_dir: Path) -> list[dict]:
                 else:
                     body = (
                         f"MIDDLE RECORD SECTION (Page {p}): Inspection & Verification dated {d_mid}.\n"
-                        f"Computation Table: Item A = Rs. {amt1:,}/-; Statutory Deposit = Rs. 50,000/-.\n"
+                        f"Computation Table:\n"
+                        f"Item | Amount (INR)\n"
+                        f"Item A | Rs. {amt1:,}/-\n"
+                        f"Statutory Deposit | Rs. 50,000/-\n"
                         f"Defence Material / Independent Witness Statement: Audit showed no receipt by {party_a} prior to {d_mid}.\n"
                     )
             elif p == p_end:

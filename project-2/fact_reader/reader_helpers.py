@@ -44,10 +44,10 @@ def words_cover(key_s: str, got_s: str) -> float:
         "is", "was", "be", "no", "nos", "s", "r", "v", "vs", "versus", "shri", "smt", "sri", "mr",
         "mrs", "ms", "dr", "late", "through", "its", "his", "her", "their", "this", "that", "which", "who",
     }
-    kw = {w for w in re.findall(r"[a-z0-9\u0900-\u097f]+", flat_text(key_s)) if len(w) > 1 and w not in stop}
+    kw = {w for w in re.findall(r"[a-z0-9\u0900-\u0d7f]+", flat_text(key_s)) if len(w) > 1 and w not in stop}
     if not kw:
         return 0.0
-    gw = {w for w in re.findall(r"[a-z0-9\u0900-\u097f]+", flat_text(got_s)) if len(w) > 1 and w not in stop}
+    gw = {w for w in re.findall(r"[a-z0-9\u0900-\u0d7f]+", flat_text(got_s)) if len(w) > 1 and w not in stop}
     return len(kw & gw) / len(kw)
 
 

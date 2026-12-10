@@ -352,7 +352,7 @@ class Test50SyntheticDrafts(unittest.TestCase):
         total_errs = 0
         t_start = time.perf_counter()
 
-        for i in range(50):
+        for i in range(75):
             y1 = 2016 + (i % 9)
             m1 = 1 + (i % 11)
             d1 = 10 + (i % 15)  # ensures day != month and safe +-1
@@ -447,13 +447,148 @@ class Test50SyntheticDrafts(unittest.TestCase):
 
         dt_total = time.perf_counter() - t_start
         print(
-            f"\n[50 SYNTHETIC DRAFTS]: val_errs={total_errs} | caught={total_caught}/{total_planted} | "
+            f"\n[75 SYNTHETIC DRAFTS]: val_errs={total_errs} | caught={total_caught}/{total_planted} | "
             f"respelt={total_respelt_ok}/{total_respelt} | false_alarms={total_fa} | total_time={dt_total:.3f}s"
         )
         self.assertEqual(total_errs, 0)
         self.assertEqual(total_caught, total_planted)
         self.assertEqual(total_respelt_ok, total_respelt)
         self.assertEqual(total_fa, 0)
+
+    def test_independent_synthetic_false_alarm_fixes(self) -> None:
+        sh = [
+            {
+                "file_id": "SYN_FA",
+                "what_it_is": "Independent synthetic verification sheet",
+                "documents": [],
+                "facts": [
+                    _fact("p1", "party", "Sunita Deshmukh", "Sunita Deshmukh", "Petitioner", "critical"),
+                    _fact("p2", "party", "S. K. Verma", "S. K. Verma", "Respondent officer", "important"),
+                    _fact("p3", "party", "M/s Ram & Sons", "Ram & Sons", "Vendor firm", "important"),
+                    _fact("p4", "party", "Apex Infra Pvt. Ltd.", "Apex Infra Pvt. Ltd.", "Contractor", "important"),
+                    _fact("p5", "party", "State of Uttar Pradesh", "State of Uttar Pradesh", "Removed state respondent", "critical"),
+                    _fact("p6", "party", "State of Maharashtra", "State of Maharashtra", "Present state respondent", "critical"),
+                    _fact("e1", "event", "12.03.2024", "2024-03-12", "Agreement date", "critical"),
+                    _fact("e2", "event", "2014", "2014", "Year of filing of original suit", "important"),
+                    _fact("dl1", "deadline", "45 days", "45 days", "Statutory compliance window", "important"),
+                    _fact("dl2", "deadline", "30 days", "30 days", "Working-day notice window", "important"),
+                    _fact("dl3", "deadline", "48 hours", "48 hours", "Life and liberty RTI timeline", "critical"),
+                    _fact("a1", "amount", "Rs. 7,40,000", "740000", "Invoice balance", "critical"),
+                    _fact("a2", "amount", "Rs. 7,50,000", "750000", "Hindi fraction deposit", "important"),
+                    _fact("a3", "amount", "Rs. 2,25,000", "225000", "Hindi quarter payment", "important"),
+                    _fact("a4", "amount", "Rs. 75,000", "75000", "Hindi seventy-five thousand fee", "minor"),
+                    _fact("n1", "number", "CIC/SA/A/2021/001234", "CIC/SA/A/2021/001234", "Second appeal file number", "critical"),
+                    _fact("n2", "number", "VEHICLE MH12AB1234", "VEHICLE MH12AB1234", "Seized truck number", "important"),
+                    _fact("n3", "number", "CHEQUE 004512", "CHEQUE 004512", "Dishonoured cheque", "critical"),
+                    _fact("n4", "number", "FIR 841/2025", "FIR 841/2025", "Police FIR", "critical"),
+                    _fact("n5", "number", "HOUSE 10-2-25", "HOUSE 10-2-25", "Disputed house number", "important"),
+                    _fact("l1", "law", "Section 420 IPC", "IPC 420", "Cheating charge", "critical"),
+                    _fact("l2", "law", "Section 482 CrPC", "CRPC 482", "Quashing jurisdiction", "important"),
+                    _fact("l3", "law", "Order 7 Rule 11(d) CPC", "CPC O7 R11(D)", "Plaint rejection", "important"),
+                    _fact("l4", "law", "Article 19 Constitution", "CONSTITUTION ART 19", "Freedom right", "important"),
+                    _fact("l5", "law", "Article 21 Constitution", "CONSTITUTION ART 21", "Life and liberty", "important"),
+                    _fact("l6", "law", "Rule 115 CMVR", "CMVR 115", "Emission rule", "minor"),
+                    _fact("l7", "law", "Section 4 Criminal Procedure (Identification) Act", "CRIMINAL PROCEDURE (IDENTIFICATION) ACT 4", "Biometric rule", "important"),
+                    _fact("l8", "law", "Section 302 IPC", "IPC 302", "Removed homicide section", "critical"),
+                    _fact("l9", "law", "(2013) 3 SCC (Cri) 456", "(2013) 3 SCC (Cri) 456", "Cited criminal precedent", "minor"),
+                ],
+                "tables": [
+                    {
+                        "id": "t1",
+                        "what": "Claim table",
+                        "pages": [2],
+                        "columns": ["Date", "Particulars", "Amount"],
+                        "rows": [{"page": 2, "cells": ["2024-06-01", "Total claim", "3850000"], "sure": 95}],
+                    }
+                ],
+                "conflicts": [],
+                "unreadable_pages": [],
+                "could_not_read": None,
+                "checked": {"model_calls": 1, "pages_read": 2},
+            }
+        ]
+        draft = {
+            "draft_id": "D_SYN_FA",
+            "text": (
+                "1. Petitioner श्रीमती देशमुख (Sunita) and Sh. SK Verma acted with Ram and Sons and Apex Infra.\n"
+                "2. Respondent The State of Maharashtra appeared; reliance on Suresh v. State of U.P., (2011) 4 SCC 210.\n"
+                "3. Agreement dated 12-Mar-2024; Year of filing of original suit: 2014.\n"
+                "4. Deadlines: forty-five days compliance, 30 working days notice, and 48 hours RTI reply.\n"
+                "5. Sums: 7,40,000/- balance, साढ़े सात लाख deposit, सवा दो लाख payment, पचहत्तर हजार fee, and table total ₹38,50,000.\n"
+                "6. Identifiers: Appeal CIC/SA/A/2021/001234, vehicle bearing registration No. MH-12-AB-1234, cheque bearing No. 4512, FIR 841/25, House No. 10-2-25.\n"
+                "7. Law: u/s 420 I.P.C., Section 482 Cr. P. C., Order VII Rule 11(d), CPC, Articles 14, 19 and 21, Rule 115 of Central Motor Vehicles Rules, "
+                "Sections 3 and 4 of Criminal Procedure (Identification) Act, 2022, and (2013) 3 SCC (Cri) 456.\n"
+                "8. Unrelated added section u/s 498A IPC on a wholly distinct matrimonial plea.\n"
+            ),
+            "typed_by_lawyer": "Article 14, Section 3 of Criminal Procedure (Identification) Act, (2011) 4 SCC 210",
+        }
+        rep1 = fact_reader.check(draft, sh)
+        rep2 = fact_reader.check(draft, sh)
+        self.assertEqual(json.dumps(rep1, sort_keys=True), json.dumps(rep2, sort_keys=True))
+        self.assertEqual(V.validate_report(draft, sh, rep1), [])
+        by_id = {r["fact_id"]: r["status"] for r in rep1["facts"]}
+        # Check every present respelt/tricky fact
+        for fid in (
+            "p2", "p3", "p4", "p6", "e1", "e2", "dl1", "dl2", "dl3",
+            "a1", "a2", "a3", "a4", "n1", "n2", "n3", "n4", "n5",
+            "l1", "l2", "l3", "l4", "l5", "l6", "l7", "l9",
+        ):
+            self.assertEqual(by_id[fid], "present", f"Expected present for {fid}, got {rep1}")
+        # Devanagari schwa-deletion check on separate full name (Sunita Deshmukh <-> सुनीता देशमुख)
+        sh_dev = [_sheet("DEV", [_fact("dp1", "party", "Sunita Deshmukh", "Sunita Deshmukh", "Complainant")])]
+        rep_dev = fact_reader.check({"draft_id": "D_DEV", "text": "श्रीमती सुनीता देशमुख ने शिकायत दर्ज की।", "typed_by_lawyer": ""}, sh_dev)
+        self.assertEqual(rep_dev["facts"][0]["status"], "present")
+        # Cited precedent party guard: State of Uttar Pradesh was REMOVED -> MUST be missing despite v. State of U.P.!
+        self.assertEqual(by_id["p5"], "missing")
+        # Removed IPC 302 must stay missing (NOT falsely paired with unrelated added IPC 498A!)
+        self.assertEqual(by_id["l8"], "missing")
+        uns_norms = {u["normalised"] for u in rep1["unsourced"]}
+        # Table amount 3850000 and "suit: 2014" and "House No. 10-2-25" (not a date!) must NOT be unsourced!
+        self.assertNotIn("3850000", uns_norms)
+        self.assertNotIn("2014", uns_norms)
+        self.assertNotIn("2025-02-10", uns_norms)
+        # Added IPC 498A MUST be flagged unsourced!
+        self.assertIn("IPC 498A", uns_norms)
+
+    def test_wave3_general_equivalences_cooperative_compound_names_gr_and_periods(self) -> None:
+        sh = [
+            _sheet(
+                "W3",
+                [
+                    _fact("p1", "party", "Pragati Co-operative Housing Society Ltd.", "Pragati Co-operative Housing Society Ltd.", "Claimant society", "critical"),
+                    _fact("p2", "party", "Sunshine Traders (P) Ltd.", "Sunshine Traders Pvt. Ltd.", "Supplier company", "important"),
+                    _fact("p3", "party", "Ram Kumar Sharma", "Ram Kumar Sharma", "Director", "important"),
+                    _fact("p4", "party", "State Bank of India", "State Bank of India", "Respondent bank", "important"),
+                    _fact("p5", "party", "Justice Abhay Kulkarni", "Justice Abhay Kulkarni", "Presiding Judge", "important"),
+                    _fact("e1", "event", "28th day of December in the year 2017", "2017-12-28", "Post-mortem report date", "important"),
+                    _fact("e2", "event", "14 सितंबर 2024", "2024-09-14", "Hindi notice date", "important"),
+                    _fact("dl1", "deadline", "120 days", "120 days", "Commercial written statement outer limit", "critical"),
+                    _fact("n1", "number", "Serial No. DL-994821-IND", "SERIAL DL-994821-IND", "Seized laptop serial number", "important"),
+                    _fact("n2", "number", "Ext.9", "EXT 9", "FIR Exhibit mark", "minor"),
+                    _fact("n3", "number", "Survey No. 45/2A", "SURVEY 45/2A", "Disputed agricultural plot", "critical"),
+                    _fact("l1", "law", "Rule 11(d) of Order VII CPC", "CPC O7 R11(D)", "Plaint rejection rule", "critical"),
+                    _fact("l2", "law", "Government Resolution dated 04.07.2019", "Government Resolution dated 04.07.2019", "Redevelopment regulatory GR", "important"),
+                    _fact("l3", "law", "Section 420 IPC", "IPC 420", "Hindi statutory section", "critical"),
+                ],
+            )
+        ]
+        draft = {
+            "draft_id": "D_W3",
+            "text": (
+                "1. Pragati Cooperative Housing Society Limited contracted with Sunshine Traders Private Limited.\n"
+                "2. Ramkumar Sharma and SBI appeared before Hon'ble Mr. Justice Abhay Kulkarni.\n"
+                "3. On 28th day of December in the year 2017 and १४ सप्टेंबर २०२४, notice within the 120-day limit.\n"
+                "4. Seized device Serial No. DL-994821-IND, FIR Ext.9, and land parcel 45/2A.\n"
+                "5. Under Rule 11(d) of Order 7 CPC, Government Resolution dated 04.07.2019, and धारा ४२० भा.दं.सं.।\n"
+            ),
+            "typed_by_lawyer": "",
+        }
+        rep = fact_reader.check(draft, sh)
+        self.assertEqual(V.validate_report(draft, sh, rep), [])
+        by_id = {r["fact_id"]: r["status"] for r in rep["facts"]}
+        for fid in ("p1", "p2", "p3", "p4", "p5", "e1", "e2", "dl1", "n1", "n2", "n3", "l1", "l2", "l3"):
+            self.assertEqual(by_id[fid], "present", f"Expected present for {fid}, got {rep}")
+        self.assertEqual(rep["unsourced"], [])
 
 
 if __name__ == "__main__":
