@@ -74,7 +74,7 @@ class OpenRouterClient:
         self,
         system_prompt: str,
         user_prompt: str,
-        max_tokens: int = 4096,
+        max_tokens: Optional[int] = None,
         deadline_ts: Optional[float] = None,
     ) -> LLMResult:
         t0 = time.perf_counter()
@@ -88,7 +88,6 @@ class OpenRouterClient:
                 {"role": "user", "content": user_prompt},
             ],
             "temperature": 0.0,
-            "max_tokens": max_tokens,
             "response_format": {"type": "json_object"},
             "provider": {
                 "order": ["amazon-bedrock", "azure", "openai"],
@@ -96,6 +95,8 @@ class OpenRouterClient:
                 "data_collection": "deny",
             },
         }
+        if max_tokens is not None:
+            payload["max_tokens"] = max_tokens
         if self.reasoning_effort:
             payload["reasoning"] = {"effort": self.reasoning_effort}
 

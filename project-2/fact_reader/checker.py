@@ -375,6 +375,8 @@ def _amount_close_reason(sheet_n: str, draft_n: str, ctx_score: float) -> Option
     if sc != dc or sv is None or dv is None:
         return None
     if sc == "RATE":
+        if sv == dv and sheet_n != draft_n and ctx_score >= 0.2:
+            return f"rate period differs from {sheet_n}"
         if sv != dv and (abs(sv - dv) <= 15.0 or ctx_score >= 0.2 or _digits_edit_distance(str(int(round(sv))), str(int(round(dv)))) <= 1):
             return f"rate differs from {sheet_n}"
         return None
@@ -448,7 +450,7 @@ def _build_sheet_source_pools(sheets: Sequence[Dict[str, Any]], typed_text: str)
             if not isinstance(f, dict):
                 continue
             kind, norm_val = _fact_canonical_targets(f)
-            if kind == "event":
+            if kind == "event" or (kind == "deadline" and re.fullmatch(r"\d{4}(?:-\d{2}(?:-\d{2})?)?", norm_val)):
                 sourced_dates.add(norm_val)
             elif kind == "amount":
                 sourced_amounts.add(norm_val)

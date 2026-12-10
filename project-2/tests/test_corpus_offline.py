@@ -5,6 +5,7 @@ import json
 import re
 import sys
 import unittest
+from tempfile import TemporaryDirectory
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -117,8 +118,12 @@ def _smart_mock_extractor(file_obj: dict):
 
 class TestCorpus105Offline(unittest.TestCase):
     def test_all_105_corpus_files_validate_and_keyed_score(self) -> None:
-        corpus_dir = ROOT / "tests" / "corpus_100"
-        manifest = json.loads((ROOT / "tests" / "corpus_100_manifest.json").read_text(encoding="utf-8"))
+        from build_corpus_100 import build_corpus
+
+        fixtures = TemporaryDirectory(prefix="project2-corpus-")
+        self.addCleanup(fixtures.cleanup)
+        corpus_dir = Path(fixtures.name)
+        manifest = build_corpus(corpus_dir)
         self.assertGreaterEqual(len(manifest), 100)
         over50 = sum(1 for m in manifest if (m["pages"] or 0) > 50)
         self.assertGreaterEqual(over50, len(manifest) / 3.0)

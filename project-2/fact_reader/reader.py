@@ -215,9 +215,6 @@ def _normalise_fact_value(kind: str, raw_norm: str, val: str, quote: str) -> Opt
             cand2 = number_core_key(val)
             if cand2 and not _number_digits_wrong(cand2, quote):
                 return cand2
-            for m in extract_mentions(quote):
-                if m.kind == "number" and not _number_digits_wrong(m.normalised, quote):
-                    return m.normalised
             return None
         return cand
 
@@ -275,8 +272,6 @@ def _verify_and_repair_fact(
         for bp in batch_pages:
             if bp != hint_page and bp in verifier.pages_map:
                 search_keys.append(bp)
-        if isinstance(hint_page, int) and hint_page in verifier.pages_map and hint_page not in batch_pages:
-            search_keys.append(hint_page)
     else:
         search_keys.append(-1)
 
@@ -385,7 +380,9 @@ def _dedup_key(f: Dict[str, Any]) -> Tuple[str, str]:
     return k, squash_text(n)
 
 
-def _deduplicate_facts(facts: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+def _deduplicate_facts(
+    facts: List[Dict[str, Any]], merged_into: Dict[int, Dict[str, Any]],
+) -> List[Dict[str, Any]]:
     """Merge truly identical repeated facts across pages without merging distinct same-date events or conflicting values."""
     out: List[Dict[str, Any]] = []
     by_key: Dict[Tuple[str, str], List[int]] = {}
@@ -395,9 +392,12 @@ def _deduplicate_facts(facts: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         for existing_idx in by_key.get(dk, []):
             ex = out[existing_idx]
             same_meaning = (
-                f["kind"] in ("party", "law", "number")
-                or words_cover(ex["about"], f["about"]) >= 0.45
-                or words_cover(f["about"], ex["about"]) >= 0.45
+                squash_text(ex["about"]) == squash_text(f["about"])
+                or f["kind"] == "law"
+                or (
+                    words_cover(ex["about"], f["about"]) >= 0.60
+                    and words_cover(f["about"], ex["about"]) >= 0.60
+                )
             )
             if same_meaning:
                 # Merge page metadata cleanly
@@ -410,15 +410,11 @@ def _deduplicate_facts(facts: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
                 if IMP_RANK[f["importance"]] > IMP_RANK[ex["importance"]] or (
                     IMP_RANK[f["importance"]] == IMP_RANK[ex["importance"]] and f["sure"] > ex["sure"]
                 ):
-                    if f["page"] is not None:
-                        all_pages.discard(f["page"])
-                    ex["importance"] = f["importance"]
-                    ex["sure"] = max(ex["sure"], f["sure"])
-                    if len(f["about"]) > len(ex["about"]):
-                        ex["about"] = f["about"]
-                elif ex["page"] is not None:
+                    ex.update(f)
+                if ex["page"] is not None:
                     all_pages.discard(ex["page"])
                 ex["other_pages"] = sorted(all_pages)
+                merged_into[id(f)] = ex
                 merged = True
                 break
         if not merged:
@@ -428,10 +424,12 @@ def _deduplicate_facts(facts: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return out
 
 
-def _clean_tables(raw_tables: List[Dict[str, Any]], has_pages: bool) -> List[Dict[str, Any]]:
+def _clean_tables(
+    raw_tables: List[Tuple[Dict[str, Any], List[int]]], has_pages: bool,
+) -> List[Dict[str, Any]]:
     cleaned: List[Dict[str, Any]] = []
     total_rows = 0
-    for idx, t in enumerate(raw_tables or [], 1):
+    for t, batch_pages in raw_tables:
         if not isinstance(t, dict) or total_rows >= 1000:
             continue
         what = str(t.get("what") or "").strip()
@@ -449,7 +447,11 @@ def _clean_tables(raw_tables: List[Dict[str, Any]], has_pages: bool) -> List[Dic
             if not isinstance(cells_raw, list) or not any(str(c).strip() for c in cells_raw):
                 continue
             cells = [str(c).strip() for c in cells_raw]
-            pg = r.get("page") if has_pages and isinstance(r.get("page"), int) else None
+            pg = r.get("page") if has_pages else None
+            if has_pages and (type(pg) is not int or pg not in batch_pages):
+                if len(batch_pages) != 1:
+                    continue
+                pg = batch_pages[0]
             if pg is not None:
                 pages_set.add(pg)
             try:
@@ -459,13 +461,12 @@ def _clean_tables(raw_tables: List[Dict[str, Any]], has_pages: bool) -> List[Dic
             rows_clean.append({"page": pg, "cells": cells, "sure": sr})
             total_rows += 1
         if rows_clean:
-            raw_pgs = [p for p in (t.get("pages") or []) if isinstance(p, int)] if has_pages else []
             cleaned.append(
                 {
                     "id": f"t{len(cleaned) + 1}",
                     "what": what,
-                    "pages": sorted(pages_set or set(raw_pgs)) if has_pages else [],
-                    "columns": [str(c).strip() for c in (t.get("columns") or []) if str(c).strip()],
+                    "pages": sorted(pages_set),
+                    "columns": [str(c).strip() for c in _list_field(t, "columns")],
                     "rows": rows_clean,
                 }
             )
@@ -481,7 +482,7 @@ def _norm_conflicts(
     for c in raw_confs or []:
         if not isinstance(c, dict):
             continue
-        fids = [str(x) for x in (c.get("facts") or []) if str(x) in valid_ids]
+        fids = [str(x) for x in _list_field(c, "facts") if str(x) in valid_ids]
         # Unique preserving order
         uniq = list(dict.fromkeys(fids))
         if len(uniq) < 2:
@@ -493,6 +494,11 @@ def _norm_conflicts(
         about = str(c.get("about") or c.get("why") or "Conflicting values found in document").strip()
         out.append({"facts": uniq, "about": about})
     return out
+
+
+def _list_field(obj: Dict[str, Any], field: str) -> List[Any]:
+    value = obj.get(field)
+    return value if isinstance(value, list) else []
 
 
 def read(file: Dict[str, Any], client: Optional[OpenRouterClient] = None) -> Dict[str, Any]:
@@ -534,7 +540,7 @@ def read(file: Dict[str, Any], client: Optional[OpenRouterClient] = None) -> Dic
     def _run_batch(b: Tuple[str, str, List[int]]) -> Tuple[Tuple[str, str, List[int]], Any]:
         lbl, btxt, pnums = b
         uprompt = build_chunk_user_prompt(file, btxt, lbl, has_pages, is_long_doc)
-        res = llm.call_json(CHUNK_SYSTEM_PROMPT, uprompt, max_tokens=4096, deadline_ts=deadline_ts)
+        res = llm.call_json(CHUNK_SYSTEM_PROMPT, uprompt, deadline_ts=deadline_ts)
         return b, res
 
     batch_results: List[Tuple[Tuple[str, str, List[int]], Any]] = []
@@ -553,33 +559,45 @@ def read(file: Dict[str, Any], client: Optional[OpenRouterClient] = None) -> Dic
     model_calls = 0
     errors: List[str] = []
     verified_facts: List[Dict[str, Any]] = []
-    raw_tables: List[Dict[str, Any]] = []
+    raw_tables: List[Tuple[Dict[str, Any], List[int]]] = []
     doc_hints: List[Dict[str, str]] = []
     local_conflicts: List[Dict[str, Any]] = []
+    failed_batches: List[Dict[str, Any]] = []
+    pages_read: set[int] = set()
 
     verifier = FastTextVerifier(text, pages_map)
 
     for (lbl, _, bpnums), res in batch_results:
         model_calls += 1
-        if res.error or not isinstance(res.data, dict):
-            if res.error:
-                errors.append(f"{lbl}: {res.error}")
+        if res.error or not isinstance(res.data, dict) or not isinstance(res.data.get("facts"), list):
+            reason = res.error or "model response did not contain a facts array"
+            errors.append(f"{lbl}: {reason}")
+            failed_batches.append({"batch": lbl, "pages": bpnums, "error": reason})
             continue
-        for rf in res.data.get("facts") or []:
+        pages_read.update(bpnums)
+        batch_facts = {}
+        for position, rf in enumerate(res.data["facts"], 1):
             vf = _verify_and_repair_fact(rf, verifier, bpnums)
             if vf is not None:
                 verified_facts.append(vf)
-        for tb in res.data.get("tables") or []:
+                batch_facts[position] = vf
+        for tb in _list_field(res.data, "tables"):
             if isinstance(tb, dict):
-                raw_tables.append(tb)
-        for ds in res.data.get("document_sections") or []:
+                raw_tables.append((tb, bpnums))
+        for ds in _list_field(res.data, "document_sections"):
             if isinstance(ds, dict) and ds.get("what"):
                 doc_hints.append({"pages": str(ds.get("pages") or lbl), "what": str(ds.get("what"))})
-        for lc in res.data.get("local_conflicts") or []:
+        for lc in _list_field(res.data, "local_conflicts"):
             if isinstance(lc, dict):
-                local_conflicts.append(lc)
+                facts = [
+                    batch_facts[pos] for pos in _list_field(lc, "fact_positions")
+                    if type(pos) is int and pos in batch_facts
+                ]
+                if len(facts) >= 2:
+                    local_conflicts.append({"facts": facts, "about": str(lc.get("about") or "")})
 
-    deduped = _deduplicate_facts(verified_facts)
+    merged_into: Dict[int, Dict[str, Any]] = {}
+    deduped = _deduplicate_facts(verified_facts, merged_into)
 
     # Assign temporary IDs for synthesis & cross-document conflict resolution
     for i, f in enumerate(deduped, 1):
@@ -589,7 +607,15 @@ def read(file: Dict[str, Any], client: Optional[OpenRouterClient] = None) -> Dic
     if doc_hints:
         what_it_is = "; ".join(list(dict.fromkeys(d["what"] for d in doc_hints[:4])))[:220]
     documents = doc_hints[:25]
-    conflicts_raw: List[Dict[str, Any]] = []
+    fact_ids = {f["id"] for f in deduped}
+    local_links = _norm_conflicts(
+        [
+            {"facts": [merged_into.get(id(f), f)["id"] for f in c["facts"]], "about": c["about"]}
+            for c in local_conflicts
+        ],
+        fact_ids,
+    )
+    conflicts_raw = list(local_links)
 
     if len(deduped) >= 2 and time.monotonic() < deadline_ts - 8.0:
         compact = [
@@ -600,10 +626,10 @@ def read(file: Dict[str, Any], client: Optional[OpenRouterClient] = None) -> Dic
                 "normalised": f["normalised"][:120],
                 "about": f["about"][:160],
             }
-            for f in deduped[:380]
+            for f in deduped
         ]
-        sprompt = build_synthesis_user_prompt(file, compact, doc_hints, local_conflicts)
-        sres = llm.call_json(SYNTHESIS_SYSTEM_PROMPT, sprompt, max_tokens=2048, deadline_ts=deadline_ts)
+        sprompt = build_synthesis_user_prompt(file, compact, doc_hints, local_links)
+        sres = llm.call_json(SYNTHESIS_SYSTEM_PROMPT, sprompt, deadline_ts=deadline_ts)
         model_calls += 1
         if sres.data and isinstance(sres.data, dict):
             if sres.data.get("what_it_is"):
@@ -614,15 +640,19 @@ def read(file: Dict[str, Any], client: Optional[OpenRouterClient] = None) -> Dic
                     for d in sres.data["documents"]
                     if isinstance(d, dict) and d.get("what")
                 ]
-            conflicts_raw = sres.data.get("conflicts") or []
-            crit_ids = {str(x) for x in (sres.data.get("critical_ids") or [])}
+            conflicts_raw.extend(_norm_conflicts(_list_field(sres.data, "conflicts"), fact_ids))
+            crit_ids = {str(x) for x in _list_field(sres.data, "critical_ids")}
             for f in deduped:
                 if f["id"] in crit_ids and f["importance"] != "critical":
                     f["importance"] = "critical"
-            protected_ids = {str(fid) for c in conflicts_raw if isinstance(c, dict) for fid in (c.get("facts") or [])}
+            protected_ids = {fid for c in conflicts_raw for fid in c["facts"]}
             drop_ids = {str(x) for x in (sres.data.get("drop_ids") or [])} - protected_ids
-            if drop_ids and len(deduped) > len(drop_ids):
-                deduped = [f for f in deduped if f["id"] not in drop_ids]
+            if drop_ids:
+                retained = [f for f in deduped if f["id"] not in drop_ids or f["importance"] == "critical"]
+                if retained:
+                    deduped = retained
+        else:
+            errors.append(f"Synthesis: {sres.error or 'empty model response'}")
 
     valid_ids_pre = {f["id"] for f in deduped}
     conflicts_clean = _norm_conflicts(conflicts_raw, valid_ids_pre)
@@ -664,7 +694,6 @@ def read(file: Dict[str, Any], client: Optional[OpenRouterClient] = None) -> Dic
         err_note = f" ({errors[0]})" if errors else ""
         could_not_read = f"Could not extract verified facts{err_note}."
 
-    pages_read = len(readable_pages) if has_pages else (1 if final_facts else 0)
     return {
         "file_id": file_id,
         "what_it_is": what_it_is,
@@ -676,7 +705,8 @@ def read(file: Dict[str, Any], client: Optional[OpenRouterClient] = None) -> Dic
         "could_not_read": could_not_read,
         "checked": {
             "model_calls": model_calls,
-            "pages_read": pages_read,
-            "errors": errors[:5] if errors else [],
+            "pages_read": len(pages_read) if has_pages else int(not failed_batches),
+            "errors": errors,
+            "failed_batches": failed_batches,
         },
     }

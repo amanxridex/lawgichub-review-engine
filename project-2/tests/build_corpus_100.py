@@ -1,7 +1,7 @@
 """Generate >= 100 diverse legal test files (public SC/HC judgments + messy/long/edge synthetic bundles).
 
 Covers every category in TESTING.md:
-- >= 100 files total (105 files: 30 public SC/HC judgments + 75 synthetic bundles)
+- 105 files total, using up to 30 optional public SC/HC judgments plus synthetic bundles
 - >= 1/3 over 50 pages (42 files > 50p, scaling up to a 500-page bundle)
 - Every document type: judgments, FIR+chargesheets, agreements/deeds, notices/replies,
   pleadings, bank/payment ledgers, medical/RTI/valuation reports, mixed bundles
@@ -16,12 +16,11 @@ import glob
 import json
 import os
 import random
-import shutil
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PARENT_REPO = ROOT.parents[1]
+PARENT_REPO = ROOT.parent
 OUT_DIR = ROOT / "tests" / "corpus_100"
 
 
@@ -54,11 +53,12 @@ def _page_filler(rng: random.Random, page_no: int, topic: str) -> str:
 
 
 def _add_file(
+    out_dir: Path,
     fid: str,
     file_obj: dict,
     key_obj: dict | None = None,
 ) -> None:
-    d = OUT_DIR / fid
+    d = out_dir / fid
     d.mkdir(parents=True, exist_ok=True)
     (d / "file.json").write_text(json.dumps(file_obj, ensure_ascii=False, indent=1), encoding="utf-8")
     if key_obj is not None:
@@ -78,10 +78,10 @@ def _fact(fid: str, kind: str, imp: str, val: str, norm: str, about: str, pages:
     }
 
 
-def main() -> None:
-    if OUT_DIR.exists():
-        shutil.rmtree(OUT_DIR)
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+def build_corpus(out_dir: Path) -> list[dict]:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    if any(out_dir.iterdir()):
+        raise ValueError(f"Choose an empty directory for generated fixtures: {out_dir}")
     rng = random.Random(4242)
 
     # 1. 30 Real Public SC/HC PDFs from test9, FOR-TEST, test8, test10
@@ -118,7 +118,7 @@ def main() -> None:
             "today": "2026-12-08",
             "text": txt,
         }
-        _add_file(fid, fobj)
+        _add_file(out_dir, fid, fobj)
         manifest.append({"file_id": fid, "source": "public_pdf", "kind": "judgment", "pages": pgs, "has_key": False})
 
     # 2. 75 Synthetic Diverse Files (42 total >50p across public+synthetic; 20 with answer keys)
@@ -147,11 +147,11 @@ def main() -> None:
         ("keyed_bail_40p.pdf", "fir", 40, "keyed_fir"),
         ("keyed_lease_deed_32p.pdf", "agreement", 32, "keyed_agreement"),
     ]
-    # Add 55 more spanning short (4-45p) and long (52-240p)
-    for k in range(55):
+    # Fill any unavailable public-PDF slots with additional synthetic documents.
+    for k in range(85 - len(public_pdfs)):
         ktype = kinds_cycle[k % len(kinds_cycle)]
         # Make 29 of these > 50 pages so total >50p across 105 files is >= 42 (> 40%!)
-        pgs = (52 + (k * 7) % 180) if k < 30 else (4 + (k * 5) % 42)
+        pgs = (52 + (k * 7) % 180) if k < 30 or 55 <= k < 70 else (4 + (k * 5) % 42)
         if ktype == "notice" and pgs > 60:
             pgs = 58
         specs.append((f"synth_{ktype}_{k+1:02d}.pdf", ktype, pgs, f"gen_{ktype}"))
@@ -161,7 +161,7 @@ def main() -> None:
         if mode == "empty":
             fobj = {"file_id": fid, "name": fname, "pages": 0, "unreadable_pages": [], "language_hint": "english", "today": "2026-12-08", "text": ""}
             kobj = {"file_id": fid, "file_kind": ktype, "facts": [], "tables": [], "conflicts": [], "not_facts": [], "unreadable_pages": []}
-            _add_file(fid, fobj, kobj)
+            _add_file(out_dir, fid, fobj, kobj)
             manifest.append({"file_id": fid, "source": "synthetic", "kind": ktype, "pages": 0, "has_key": True})
             continue
 
@@ -169,7 +169,7 @@ def main() -> None:
             txt = "\n".join(f"=== Page {p}: NOT READ (blank/illegible scan); nothing from it is here ===\n" for p in range(1, pgs + 1))
             fobj = {"file_id": fid, "name": fname, "pages": pgs, "unreadable_pages": list(range(1, pgs + 1)), "language_hint": "english", "today": "2026-12-08", "text": txt}
             kobj = {"file_id": fid, "file_kind": ktype, "facts": [], "tables": [], "conflicts": [], "not_facts": [], "unreadable_pages": list(range(1, pgs + 1))}
-            _add_file(fid, fobj, kobj)
+            _add_file(out_dir, fid, fobj, kobj)
             manifest.append({"file_id": fid, "source": "synthetic", "kind": ktype, "pages": pgs, "has_key": True})
             continue
 
@@ -195,7 +195,7 @@ def main() -> None:
                 ],
                 "tables": [], "conflicts": [], "not_facts": [], "unreadable_pages": [],
             }
-            _add_file(fid, fobj, kobj)
+            _add_file(out_dir, fid, fobj, kobj)
             manifest.append({"file_id": fid, "source": "synthetic", "kind": ktype, "pages": 0, "has_key": True})
             continue
 
@@ -324,10 +324,16 @@ def main() -> None:
             if facts_key
             else None
         )
-        _add_file(fid, fobj, kobj)
+        _add_file(out_dir, fid, fobj, kobj)
         manifest.append({"file_id": fid, "source": "synthetic", "kind": ktype, "pages": n_pg, "has_key": bool(kobj is not None)})
 
-    (ROOT / "tests" / "corpus_100_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    return manifest
+
+
+def main() -> None:
+    out_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT_DIR
+    manifest = build_corpus(out_dir)
+    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     over50 = sum(1 for m in manifest if (m["pages"] or 0) > 50)
     keyed = sum(1 for m in manifest if m["has_key"])
     print(f"BUILT CORPUS: total={len(manifest)} files | >50p={over50} ({over50*100/len(manifest):.1f}%) | max_pages={max(m['pages'] or 0 for m in manifest)} | keyed={keyed}")

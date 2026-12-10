@@ -469,7 +469,11 @@ _ART_BARE_RE = re.compile(
 _UNK_SEC_RE = re.compile(
     r"\b(?:Sections?|Secs?|S\.?|u/ss?\.?)\s*([0-9]+[A-Za-z\-]*(?:\([0-9A-Za-z\-]+\))*)\s*(?:,\s*)?(?:of\s+(?:the\s+)?)?([A-Z][A-Za-z&\-\s]{2,45}Act(?:\s*,?\s*(?:18|19|20)\d{2})?)",
 )
-_RATE_RE = re.compile(r"(?<!\d)(\d+(?:\.\d+)?)\s*(?:%|percent|per\s+cent)\s*(?:p\.?\s*a\.?|per\s+annum|per\s+month|p\.?\s*m\.?)", re.I)
+_RATE_RE = re.compile(
+    r"(?<!\d)(\d+(?:\.\d+)?)\s*(?:%|percent|per\s+cent)\s*"
+    r"(?:(?P<monthly>per\s+month\b|p\.?\s*m\b\.?)|per\s+annum\b|p\.?\s*a\b\.?)",
+    re.I,
+)
 _CURR_DIG_RE = re.compile(
     r"(?<![A-Za-z])(?:(USD|EUR|GBP|SGD|AED|\$)|(?:Rs\.?|INR|₹|रु\.?|रुपये))"
     r"(?:[ \t]*/?-?[ \t]*(\d[\d,]*(?:\.\d+)?)|[ \t]*\r?\n[ \t]*(\d[\d,]{2,}(?:\.\d+)?))"
@@ -650,7 +654,7 @@ def extract_mentions(text: str) -> List[Mention]:
         sp = m.span()
         if not _overlaps(sp, occupied):
             num_s = m.group(1)
-            unit = "per month" if ("month" in m.group(0).lower() or "p.m" in m.group(0).lower()) else "per annum"
+            unit = "per month" if m.group("monthly") else "per annum"
             _add(Mention("amount", text[sp[0]:sp[1]], f"{num_s}% {unit}", sp[0], sp[1]))
 
     # Currency + digits (+ optional scale) OR currency + Indian words

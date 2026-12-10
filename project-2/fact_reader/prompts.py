@@ -29,7 +29,7 @@ OUTPUT FORMAT: Return ONLY a valid JSON object matching this schema:
     }
   ],
   "document_sections": [{"pages": "1-4", "what": "Document title/type in this slice"}],
-  "local_conflicts": [{"values": ["valA", "valB"], "about": "One-sentence description of internal contradiction"}]
+  "local_conflicts": [{"fact_positions": [1, 3], "about": "One-sentence description of internal contradiction"}]
 }
 
 KINDS & EXACT `normalised` RULES:
@@ -46,7 +46,7 @@ KINDS & EXACT `normalised` RULES:
 NON-FACTS & SIGNAL DISCIPLINE (DO NOT PAD WITH NOISE):
 - Never extract page numbers, paragraph numbers, telephone/mobile numbers (unless phone call/record itself is disputed), PIN codes, email addresses, bare form/annexure labels (`Annexure IV`, `Form-A`) without substantive legal content, advocate enrollment IDs, or bare age strings unless age itself is legally disputed.
 - BILINGUAL & MULTI-COPY BUNDLES: When a file contains BOTH a vernacular (Hindi/Marathi/Kannada/etc.) document AND its English translation (or duplicate annexed copies), NEVER double-extract the same fact in both languages — prefer the canonical/clearer version (extract vernacular separately ONLY for untranslated facts or genuine translation/date discrepancies between versions).
-- Keep signal-to-noise crisp: NEVER pad with routine witness-table rows' addresses/occupations, minor procedural exhibit sub-labels (`Ex-P6`..`Ex-P10`) unless pivotal, or duplicate echoes of rows already listed in `tables`. When multiple numbers share one line (e.g. `1437/01 1423/01`), keep `quote` tight around ONLY the target number so adjacent digits are excluded. For word-written amounts (e.g. `"one and a quarter lakh"`), keep `quote` tight so unrelated years or 4-digit account suffixes are excluded.
+- Keep signal-to-noise crisp: omit routine witness-table addresses and occupations and minor procedural exhibit labels unless pivotal. A material fact in a table still needs its own fact with evidence. When multiple numbers share one line, keep the quote tight around the target number so adjacent identifiers are excluded. For word-written amounts, keep the quote tight enough to exclude unrelated years and account suffixes.
 
 STRICT QUOTE & MULTILINGUAL RULE:
 - `quote` MUST be copied CHARACTER-FOR-CHARACTER from the input text (in whatever language—English, Hindi, Marathi, or Kannada—the passage uses), between 12 and 240 characters, and `value` MUST be an exact substring inside `quote`.
@@ -62,8 +62,8 @@ IMPORTANCE & SURENESS:
 - `sure`: calibrate honestly! `92-99` ONLY when crisp print unequivocally supports value and `about` (>=90% accurate); `80-89` when context is mildly ambiguous or date/amount converted (~80% accurate); `50-79` whenever `[illegible]`, scan O/0/l/1 doubt, or uncertain attribution applies (explain briefly in `doubt`).
 
 TABLES & LONG BUNDLES:
-- When you see structured schedules, computation tables, timelines, or vote tallies, emit them in `tables`.
-- Keep each printed table cell faithful and unpadded: do NOT append semi-colon glosses onto a printed event/label cell (place separate notes in a separate column if present, or omit), and preserve single enumerated items (e.g. `"Full Name s/o Father"`) in one cell without splitting off `"s/o"` or altered spacing. Normalise table dates to `YYYY-MM-DD` and amounts to whole-rupee digits only. For repetitive long bank/ledger dumps, extract key opening/closing/disputed/total rows rather than repeating hundreds of trivial entries."""
+- Extract material rows of printed schedules, comparison tables, timelines, computations and registers, including continuation pages and tables broken across OCR lines. Keep printed column order, one cell per source column, and an empty string for a printed blank. Join wrapped lines within the same cell with spaces. Preserve the exact cell wording and punctuation apart from line wrapping and the required date and amount normalisation. Keep notes in their own column only when printed there. For repetitive bank or ledger dumps, take opening, closing, disputed and total rows.
+- When sources in this slice disagree, emit each conflicting version as a separate fact with its own quote and source attribution. Link them in `local_conflicts` using their 1-based positions in your final `facts` array. Never combine opposing versions into one fact."""
 
 
 SYNTHESIS_SYSTEM_PROMPT = """You are a senior Indian litigation lawyer reviewing extracted facts from a single legal file end to end.
@@ -88,7 +88,7 @@ RULES:
 2. Put into `drop_ids` (ONLY if NOT referenced in `conflicts`):
    - Clear non-facts (accidentally extracted phone numbers, PIN codes, boilerplate form labels, routine cause-title residential addresses mislabelled as `property`).
    - Bilingual duplicates where vernacular text and its English translation extract the exact same fact without discrepancy (drop the redundant duplicate!).
-   - Near-identical repeated statements/events/amounts across exhibit copies or low-signal boilerplate trivia so the sheet stays crisp and low-noise.
+   - Repeated facts across exhibit copies only when the same source, role, event and value are already represented. Preserve substantively different statements and independently material facts.
 3. List up to 35 most decisive core fact IDs in `critical_ids` if any were under-marked as minor/important."""
 
 
@@ -126,7 +126,7 @@ def build_synthesis_user_prompt(
         for f in facts_compact
     ]
     hints_str = "; ".join(f"{d.get('pages', '')}: {d.get('what', '')}" for d in doc_hints[:20])
-    loc_str = "; ".join(f"{c.get('values', [])}: {c.get('about', '')}" for c in local_conflicts[:20])
+    loc_str = "; ".join(f"{c['facts']}: {c['about']}" for c in local_conflicts)
     return (
         f"FILE: {file_meta.get('name', '')} | PAGES: {file_meta.get('pages')} | LANGUAGE: {file_meta.get('language_hint')}\n"
         f"SECTION_HINTS: {hints_str or 'none'}\n"

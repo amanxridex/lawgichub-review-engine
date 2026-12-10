@@ -44,6 +44,17 @@ def _fact(fid: str, kind: str, value: str, normalised: str, about: str, imp: str
 
 
 class TestCheckUnit(unittest.TestCase):
+    def test_interest_period_is_part_of_the_rate(self) -> None:
+        monthly = _fact("f1", "amount", "6% per month", "6% per month", "Default interest")
+        yearly = _fact("f1", "amount", "6% per annum", "6% per annum", "Default interest")
+        draft = {"draft_id": "D_RATE", "text": "Default interest is 6% p. m."}
+        present = fact_reader.check(draft, [_sheet("F_RATE", [monthly])])
+        changed = fact_reader.check(draft, [_sheet("F_RATE", [yearly])])
+        self.assertEqual(present["facts"][0]["status"], "present")
+        self.assertEqual(changed["facts"][0]["status"], "changed")
+        self.assertEqual(changed["facts"][0]["draft_value"], "6% per month")
+        self.assertEqual(changed["unsourced"], [])
+
     def test_dates_devanagari_words_and_swaps(self) -> None:
         sh = [
             _sheet(

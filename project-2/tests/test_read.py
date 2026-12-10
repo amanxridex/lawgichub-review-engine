@@ -33,6 +33,47 @@ def _mock_transport(handlers):
 
 
 class TestReadOffline(unittest.TestCase):
+    def test_partial_batch_failure_preserves_grounded_contradiction(self) -> None:
+        first = "The delivery date is recorded as 12.01.2026."
+        second = "The delivery date is recorded as 14.01.2026."
+        repeated = "The final receipt records the delivery date as 12.01.2026."
+        pages = [first, second, repeated] + ["Supporting material."] * 5
+        file = {
+            "file_id": "T_PARTIAL",
+            "pages": len(pages),
+            "text": "\n".join(f"=== Page {i} ===\n{body}" for i, body in enumerate(pages, 1)),
+        }
+
+        def handle(_system, prompt, _call):
+            if "EXTRACTED FACTS" in prompt:
+                return {"drop_ids": ["f1", "f2"]}
+            if "=== Page 8 ===" in prompt:
+                return {"facts": "malformed"}
+            return {
+                "facts": [
+                    {
+                        "kind": "event", "value": value, "normalised": normalised,
+                        "about": "Delivery date", "page": i, "quote": quote,
+                        "importance": "important", "sure": 94 if i == 3 else 90,
+                    }
+                    for i, value, normalised, quote in (
+                        (1, "12.01.2026", "2026-01-12", first),
+                        (2, "14.01.2026", "2026-01-14", second),
+                        (3, "12.01.2026", "2026-01-12", repeated),
+                    )
+                ],
+                "local_conflicts": [{"fact_positions": [2, 3], "about": "Conflicting delivery dates"}],
+            }
+
+        sheet = read(file, client=OpenRouterClient(transport=_mock_transport(handle)))
+        self.assertEqual(V.validate_sheet(file, sheet), [])
+        self.assertEqual(sheet["checked"]["pages_read"], 7)
+        self.assertEqual(sheet["checked"]["failed_batches"][0]["pages"], [8])
+        self.assertEqual(sheet["facts"][0]["page"], 3)
+        self.assertEqual(sheet["facts"][0]["quote"], repeated)
+        self.assertEqual(sheet["facts"][0]["other_pages"], [1])
+        self.assertEqual(set(sheet["conflicts"][0]["facts"]), {"f1", "f2"})
+
     def test_empty_and_all_unreadable_file(self) -> None:
         empty_f = {"file_id": "T_EMPTY", "name": "empty.pdf", "pages": 0, "unreadable_pages": [], "language_hint": "english", "today": "2026-12-08", "text": ""}
         res = read(empty_f)

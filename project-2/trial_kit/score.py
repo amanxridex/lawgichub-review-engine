@@ -248,7 +248,8 @@ def main(argv: List[str]) -> int:
                       caught=sum(r.get("caught", 0) for r in rows), planted=sum(r.get("planted", 0) for r in rows),
                       false_alarms=sum(r.get("false_alarms", 0) for r in rows),
                       by_kind=dict(sum((collections.Counter(r.get("by_kind") or {}) for r in rows), collections.Counter())))
-    json.dump(dict(totals=totals, rows=rows), open(os.path.join(run, f"{mode}-score.json"), "w"), indent=1, ensure_ascii=False)
+    with open(os.path.join(run, f"{mode}-score.json"), "w", encoding="utf-8") as score_file:
+        json.dump(dict(totals=totals, rows=rows), score_file, indent=1, ensure_ascii=False)
     print(json.dumps(totals, indent=1, ensure_ascii=False))
     return 0
 

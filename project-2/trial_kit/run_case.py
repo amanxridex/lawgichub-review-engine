@@ -40,11 +40,35 @@ def key_usage() -> Optional[float]:
         return None
 
 
-def _call_read(file, q):
-    try:
-        q.put(("ok", importlib.import_module("fact_reader").read(file)))
-    except Exception:
-        q.put(("crash", traceback.format_exc(limit=5)))
+def _call_read(file, sender):
+    with sender:
+        try:
+            result = ("ok", importlib.import_module("fact_reader").read(file))
+        except Exception:
+            result = ("crash", traceback.format_exc(limit=5))
+        sender.send(result)
+
+
+def _read_with_timeout(file):
+    receiver, sender = mp.Pipe(duplex=False)
+    with receiver, sender:
+        process = mp.Process(target=_call_read, args=(file, sender))
+        process.start()
+        sender.close()
+        try:
+            if not receiver.poll(LIMIT):
+                return "stopped", None
+            try:
+                return receiver.recv()
+            except EOFError:
+                return "crash", "no result"
+        finally:
+            if process.is_alive():
+                process.join(0.1)
+            if process.is_alive():
+                process.terminate()
+            process.join()
+            process.close()
 
 
 def _dirs(target: str, marker: str) -> List[str]:
@@ -58,11 +82,7 @@ def run_read(target: str, out_dir: str) -> int:
     for d in _dirs(target, "file.json"):
         file = json.load(open(os.path.join(d, "file.json"), encoding="utf-8"))
         before, t0 = key_usage(), time.time()
-        q = mp.Queue(); p = mp.Process(target=_call_read, args=(json.loads(json.dumps(file)), q)); p.start(); p.join(LIMIT)
-        if p.is_alive():
-            p.terminate(); status, out = "stopped", None
-        else:
-            status, out = q.get() if not q.empty() else ("crash", "no result")
+        status, out = _read_with_timeout(file)
         secs = round(time.time() - t0, 1)
         time.sleep(2 if before is not None else 0)
         after = key_usage()
