@@ -71,6 +71,8 @@ for income tax. Also, for each code, which of its sections are in force and from
 
 ### 3. A register of replaced and changed central Acts
 
+Central Acts only. State Acts come later.
+
 Every central Act that, since 1 January 2019, was:
 
 - replaced by a new Act;
@@ -86,6 +88,7 @@ For each entry:
 - what replaced or changed it;
 - the date each part came into force, with the notification;
 - which parts are enacted but not yet in force;
+- which parts a court has stayed or struck down, with the case, court and date;
 - what still runs under the old Act for older matters, with the section that says so;
 - the official sources for every point.
 
@@ -162,6 +165,7 @@ section, old subsection, old part, table page): `["103", "(1)", "302", null, nul
   "change": "replaced | repealed | partly repealed | renamed | substantially amended",
   "in_force": [{"provisions": "...", "from": "YYYY-MM-DD", "notification": "S.O. ... (E)", "source": "<url>"}],
   "not_in_force_yet": [{"provisions": "...", "why": "..."}],
+  "court_orders": [{"provisions": "...", "effect": "stayed | struck down | read down", "case": "...", "court": "...", "date": "YYYY-MM-DD", "source": "<url>"}],
   "older_matters": {"rule": "plain words", "section": "...", "source": "<url>"},
   "sources": ["<url>"],
   "notes": null
@@ -186,6 +190,8 @@ All of it in this repository under `project-4/`:
   - your own check of 100 random pairs against the texts, with the mistakes you found and fixed;
   - what you left out and why;
   - every conflict between official sources;
+  - how you would keep all of it current as new notifications, amendments and court orders come out, and what
+    that would cost;
   - anything surprising.
 
 Send income tax first, as soon as it's done, then labour, then the register.
