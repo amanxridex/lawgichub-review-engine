@@ -1,0 +1,3134 @@
+{
+  "file_id": "P23",
+  "what_it_is": "A discharge application under Section 262 BNSS with supporting affidavit, legal submissions, and annexures challenging FIR 238/2025, the investigation, and proposed charges under Sections 79 and 351(2) BNS.",
+  "documents": [
+    {
+      "pages": "1-45",
+      "what": "Main discharge application under Section 262 BNSS, including synopsis, chronology, factual background, legal grounds, evidentiary objections, and prayer for discharge."
+    },
+    {
+      "pages": "47-49",
+      "what": "Affidavit of Vinod Bhardwaj supporting the discharge application, including verification and defence allegations."
+    },
+    {
+      "pages": "50-52",
+      "what": "Cause title, annexure index, proof of service, and vakalatnama."
+    },
+    {
+      "pages": "53-55",
+      "what": "Annexure A-1: police notice requiring appearance under Section 35(3) BNSS."
+    },
+    {
+      "pages": "56-62",
+      "what": "Annexure A-2 and postal records: legal notice concerning circulation of FIR 238/2025, Speed Post receipts, and invoice material."
+    },
+    {
+      "pages": "63-87",
+      "what": "Further annexures comprising RWA records, police notices, preliminary-enquiry material, complaint papers, and related court-process documents."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "court_case",
+      "value": "FIR No. 238/2025, P.S. Navjeevan Nagar, Delhi",
+      "normalised": "FIR 238/2025, P.S. NAVJEEVAN NAGAR, DELHI",
+      "about": "Police case concerning the prosecution of Vinod Bhardwaj arising from FIR 238/2025",
+      "page": 1,
+      "other_pages": [
+        2,
+        6,
+        47,
+        50
+      ],
+      "quote": "FIR No. 238/2025, P.S. Navjeevan Nagar, Delhi",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f1"
+    },
+    {
+      "kind": "law",
+      "value": "U/s 79 and 351(2) of the Bharatiya Nyaya Sanhita, 2023",
+      "normalised": "BNS 79",
+      "about": "Charge alleging insult to a woman's modesty under Section 79 of the Bharatiya Nyaya Sanhita",
+      "page": 1,
+      "other_pages": [
+        2,
+        6,
+        14,
+        25,
+        37,
+        47,
+        50,
+        53,
+        56,
+        63,
+        74,
+        77,
+        79,
+        81,
+        83
+      ],
+      "quote": "U/s 79 and 351(2) of the Bharatiya Nyaya Sanhita, 2023",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f2"
+    },
+    {
+      "kind": "law",
+      "value": "U/s 79 and 351(2) of the Bharatiya Nyaya Sanhita, 2023",
+      "normalised": "BNS 3512",
+      "about": "Charge alleging criminal intimidation under Section 351(2) of the Bharatiya Nyaya Sanhita",
+      "page": 1,
+      "other_pages": [
+        2,
+        6,
+        14,
+        31,
+        47,
+        50,
+        53,
+        56,
+        63,
+        74,
+        77,
+        79,
+        81,
+        83
+      ],
+      "quote": "U/s 79 and 351(2) of the Bharatiya Nyaya Sanhita, 2023",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f3"
+    },
+    {
+      "kind": "party",
+      "value": "VINOD \nBHARDWAJ",
+      "normalised": "Vinod Bhardwaj",
+      "about": "Accused and applicant seeking discharge in FIR 238/2025",
+      "page": 1,
+      "other_pages": [
+        2,
+        6,
+        47,
+        50,
+        53,
+        56,
+        63,
+        67,
+        74,
+        77,
+        79,
+        81,
+        83
+      ],
+      "quote": "STATE (NCT OF DELHI) …Prosecution   VERSUS   VINOD \nBHARDWAJ …Accused/Applicant",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f4"
+    },
+    {
+      "kind": "party",
+      "value": "STATE (NCT OF DELHI)",
+      "normalised": "State (NCT of Delhi)",
+      "about": "Prosecution in FIR 238/2025",
+      "page": 1,
+      "other_pages": [
+        2,
+        6,
+        47,
+        50
+      ],
+      "quote": "STATE (NCT OF DELHI) …Prosecution   VERSUS   VINOD \nBHARDWAJ",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f5"
+    },
+    {
+      "kind": "court_case",
+      "value": "APPLICATION UNDER SECTION 262 OF THE \nBHARATIYA NAGARIK SURAKSHA SANHITA, 2022, \nSEEKING DISCHARGE",
+      "normalised": "Discharge application under BNSS 262",
+      "about": "Application seeking discharge before framing of charge in FIR 238/2025",
+      "page": 6,
+      "other_pages": [],
+      "quote": "APPLICATION UNDER SECTION 262 OF THE \nBHARATIYA NAGARIK SURAKSHA SANHITA, 2022, \nSEEKING DISCHARGE",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f6"
+    },
+    {
+      "kind": "law",
+      "value": "Section 262 BNSS",
+      "normalised": "BNSS 262",
+      "about": "Provision invoked for discharge where the proposed charge is groundless",
+      "page": 2,
+      "other_pages": [
+        53,
+        56,
+        63,
+        74,
+        77,
+        79,
+        81,
+        83
+      ],
+      "quote": "Test.  Section 262 BNSS asks only whether the police report and \ndocuments show grave suspicion of the offence.",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f7"
+    },
+    {
+      "kind": "event",
+      "value": "16.02.2025",
+      "normalised": "2025-02-16",
+      "about": "RWA General Body Meeting at which the applicant requested the 2024 audit reports and accounts",
+      "page": 4,
+      "other_pages": [],
+      "quote": "16.02.2025\nGeneral Body Meeting of the RWA: Applicant requests \nthe 2024 audit reports and accounts",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f8"
+    },
+    {
+      "kind": "event",
+      "value": "22.02.2025",
+      "normalised": "2025-02-22",
+      "about": "Alleged quarrel near the vegetable kiosk at an eye check-up camp",
+      "page": 4,
+      "other_pages": [],
+      "quote": "22.02.2025\nQuarrel near the vegetable kiosk at the eye check-up camp.",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f9"
+    },
+    {
+      "kind": "statement",
+      "value": "No call to the police and no DD entry",
+      "normalised": "No police call or daily diary entry was made on 22 February 2025",
+      "about": "Defence contention concerning the alleged quarrel near the vegetable kiosk",
+      "page": 4,
+      "other_pages": [],
+      "quote": "Quarrel near the vegetable kiosk at the eye check-up camp. \nNo call to the police and no DD entry",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f10"
+    },
+    {
+      "kind": "number",
+      "value": "LC-612",
+      "normalised": "COMPLAINT LC-612",
+      "about": "Complaint received at Police Station Navjeevan Nagar on 24 February 2025",
+      "page": 4,
+      "other_pages": [],
+      "quote": "Complaint LC-612 received at P.S. Navjeevan Nagar \n(receiving stamp)",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f11"
+    },
+    {
+      "kind": "event",
+      "value": "24.02.2025",
+      "normalised": "2025-02-24",
+      "about": "Date on the receiving stamp for Complaint LC-612",
+      "page": 4,
+      "other_pages": [],
+      "quote": "24.02.2025\nComplaint LC-612 received at P.S. Navjeevan Nagar",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f12"
+    },
+    {
+      "kind": "event",
+      "value": "03.03.2025",
+      "normalised": "2025-03-03",
+      "about": "Date of SI Naveen Kumar's notice requiring the applicant to join at Police Post Ashok Nagar",
+      "page": 4,
+      "other_pages": [
+        3,
+        27,
+        47,
+        80
+      ],
+      "quote": "03.03.2025\nNotice of SI Naveen Kumar",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f13"
+    },
+    {
+      "kind": "number",
+      "value": "533/SHO/NN",
+      "normalised": "DY 533/SHO/NN",
+      "about": "Diary number of SI Naveen Kumar's notice",
+      "page": 4,
+      "other_pages": [
+        17,
+        47,
+        51,
+        79,
+        80
+      ],
+      "quote": "Notice of SI Naveen Kumar (Dy. No. 533/SHO/NN, \nciting Complaint No.",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f14"
+    },
+    {
+      "kind": "event",
+      "value": "04.03.2025",
+      "normalised": "2025-03-04",
+      "about": "Date on which the applicant attended and gave a written statement allegedly omitted from the charge-sheet",
+      "page": 5,
+      "other_pages": [
+        3,
+        17,
+        40
+      ],
+      "quote": "04.03.2025\nApplicant attends and gives a written statement; not in the \ncharge-sheet",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f15"
+    },
+    {
+      "kind": "statement",
+      "value": "Registered 56 days after the complaint with “No delay” \nwritten",
+      "normalised": "FIR allegedly registered 56 days after the complaint despite endorsement of no delay",
+      "about": "Defence allegation concerning delay and the FIR registration endorsement",
+      "page": 3,
+      "other_pages": [],
+      "quote": "Registered 56 days after the complaint with “No delay” \nwritten;",
+      "importance": "critical",
+      "sure": 95,
+      "doubt": null,
+      "id": "f16"
+    },
+    {
+      "kind": "event",
+      "value": "15.03.2025",
+      "normalised": "2025-03-15",
+      "about": "Date shown in the Final Report and FIR text for Complaint LC-612, disputed against the 24 February receiving stamp",
+      "page": 5,
+      "other_pages": [],
+      "quote": "15.03.2025\nDate given in the Final Report (item 16) and the FIR text",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f17"
+    },
+    {
+      "kind": "event",
+      "value": "21.04.2025",
+      "normalised": "2025-04-21",
+      "about": "Date of FIR 238/2025, recorded with DD No. 87A at 20:56 hours",
+      "page": 5,
+      "other_pages": [
+        15,
+        57,
+        78
+      ],
+      "quote": "21.04.2025\nFIR No. 238/2025 (DD No. 87A, 20:56 hrs): “No delay”",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f18"
+    },
+    {
+      "kind": "number",
+      "value": "DD No. 87A",
+      "normalised": "DD 87A",
+      "about": "Daily diary entry associated with registration of FIR 238/2025",
+      "page": 5,
+      "other_pages": [],
+      "quote": "FIR No. 238/2025 (DD No. 87A, 20:56 hrs)",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f19"
+    },
+    {
+      "kind": "event",
+      "value": "29.04.2025",
+      "normalised": "2025-04-29",
+      "about": "Date of the complainant's statement before the Magistrate under Section 183 BNSS",
+      "page": 5,
+      "other_pages": [],
+      "quote": "29.04.2025\nComplainant’s statement before the Magistrate under \nSection 183 BNSS.",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f20"
+    },
+    {
+      "kind": "law",
+      "value": "Section 183 BNSS",
+      "normalised": "BNSS 183",
+      "about": "Provision under which the complainant's Magistrate statement was recorded",
+      "page": 5,
+      "other_pages": [
+        14
+      ],
+      "quote": "Complainant’s statement before the Magistrate under \nSection 183 BNSS.",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f21"
+    },
+    {
+      "kind": "event",
+      "value": "05.05.2025",
+      "normalised": "2025-05-05",
+      "about": "Date on which the applicant joined investigation under Section 35(3) BNSS",
+      "page": 6,
+      "other_pages": [
+        50,
+        53
+      ],
+      "quote": "He joined the investigation \non  05.05.2025  under  Section  35(3)  BNSS",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f22"
+    },
+    {
+      "kind": "law",
+      "value": "Section  35(3)  BNSS",
+      "normalised": "BNSS 353",
+      "about": "Provision authorising the police notice requiring Vinod Bhardwaj to appear for questioning",
+      "page": 6,
+      "other_pages": [
+        30,
+        78
+      ],
+      "quote": "He joined the investigation \non  05.05.2025  under  Section  35(3)  BNSS",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f23"
+    },
+    {
+      "kind": "statement",
+      "value": "was  never \narrested",
+      "normalised": "The applicant was never arrested",
+      "about": "Procedural status of Vinod Bhardwaj during investigation",
+      "page": 6,
+      "other_pages": [],
+      "quote": "under  Section  35(3)  BNSS  and  was  never \narrested.",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f24"
+    },
+    {
+      "kind": "event",
+      "value": "17.05.2025",
+      "normalised": "2025-05-17",
+      "about": "Date on which the charge-sheet was signed",
+      "page": 5,
+      "other_pages": [
+        20,
+        25,
+        41
+      ],
+      "quote": "17.05.2025\nCharge-sheet signed",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f25"
+    },
+    {
+      "kind": "event",
+      "value": "23.10.2025",
+      "normalised": "2025-10-23",
+      "about": "Date on which documents were supplied to the applicant under Section 230 BNSS",
+      "page": 5,
+      "other_pages": [
+        47,
+        50
+      ],
+      "quote": "23.10.2025\nDocuments supplied under Section 230 BNSS",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f26"
+    },
+    {
+      "kind": "deadline",
+      "value": "within 60 days of Section 230 \nBNSS supply (up to 22.12.2025)",
+      "normalised": "2025-12-22",
+      "about": "Stated deadline for filing the discharge application within 60 days after supply of documents",
+      "page": 6,
+      "other_pages": [],
+      "quote": "within 60 days of Section 230 \nBNSS supply (up to 22.12.2025).",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f27"
+    },
+    {
+      "kind": "statement",
+      "value": "No  word,  gesture  or  act  aimed  at  the \ncomplainant’s modesty is recorded in any paper",
+      "normalised": "The prosecution papers allegedly do not record any word, gesture, or act intended to insult the complainant's modesty",
+      "about": "Ground challenging the Section 79 BNS charge",
+      "page": 2,
+      "other_pages": [],
+      "quote": "No  word,  gesture  or  act  aimed  at  the \ncomplainant’s modesty is recorded in any paper.",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f28"
+    },
+    {
+      "kind": "statement",
+      "value": "The threat changes from paper to paper (to hit, \nthen  to  kill)",
+      "normalised": "The alleged threat varies between threatening to hit and threatening to kill",
+      "about": "Ground challenging the consistency and sufficiency of the Section 351(2) BNS allegation",
+      "page": 2,
+      "other_pages": [],
+      "quote": "The threat changes from paper to paper (to hit, \nthen  to  kill).",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f29"
+    },
+    {
+      "kind": "statement",
+      "value": "No  intent  to  cause  alarm  is  shown",
+      "normalised": "The prosecution papers allegedly do not show intent to cause alarm",
+      "about": "Defence challenge to the mens rea required for criminal intimidation under BNS 351(2)",
+      "page": 2,
+      "other_pages": [],
+      "quote": "No  intent  to  cause  alarm  is  shown.",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f30"
+    },
+    {
+      "kind": "statement",
+      "value": "The  clip  relied  on  by  the \nprosecution  shows  the  complainant  herself  loudly  abusing  the \nApplicant in public",
+      "normalised": "The relied-on video allegedly shows the complainant loudly abusing the applicant in public",
+      "about": "Defence account of the video and the alleged mutual public altercation",
+      "page": 2,
+      "other_pages": [],
+      "quote": "The  clip  relied  on  by  the \nprosecution  shows  the  complainant  herself  loudly  abusing  the \nApplicant in public.",
+      "importance": "critical",
+      "sure": 90,
+      "doubt": null,
+      "id": "f31"
+    },
+    {
+      "kind": "number",
+      "value": "Ct. Cases No. 2217/2023",
+      "normalised": "CT CASE 2217/2023",
+      "about": "Civil or criminal court case allegedly filed by Rakesh Khanna against the applicant",
+      "page": 3,
+      "other_pages": [
+        35,
+        41,
+        51,
+        83
+      ],
+      "quote": "Sh. Khanna, who gave the clip, is \nsuing the Applicant (Ct. Cases No. 2217/2023)",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f32"
+    },
+    {
+      "kind": "statement",
+      "value": "Unnamed source, no original, no valid Section 63(4) \nBSA certificate",
+      "normalised": "The pen-drive video allegedly lacks an identified source, original recording, and valid BSA Section 63(4) certificate",
+      "about": "Defence objection to the electronic evidence relied upon by the prosecution",
+      "page": 3,
+      "other_pages": [],
+      "quote": "Unnamed source, no original, no valid Section 63(4) \nBSA certificate",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f33"
+    },
+    {
+      "kind": "law",
+      "value": "Section 63(4) \nBSA",
+      "normalised": "BSA 634",
+      "about": "Electronic-record certification provision invoked in the challenge to the pen-drive clip",
+      "page": 3,
+      "other_pages": [
+        20,
+        38
+      ],
+      "quote": "no valid Section 63(4) \nBSA certificate (no Part A, hash value or Part B)",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f34"
+    },
+    {
+      "kind": "event",
+      "value": "08.07.2025",
+      "normalised": "2025-07-08",
+      "about": "Dossier Cell notice called the Applicant to attend for dossier-related proceedings.",
+      "page": 4,
+      "other_pages": [
+        4
+      ],
+      "quote": "a threatening notice \nof  HC  Devender  (08.07.2025)  made  the  Applicant  give  his \nmeasurements",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f35"
+    },
+    {
+      "kind": "event",
+      "value": "09.07.2025",
+      "normalised": "2025-07-09",
+      "about": "Date on which the applicant's fingerprints, palm and thumb impressions, eye scan, and photographs were taken",
+      "page": 5,
+      "other_pages": [
+        28,
+        48
+      ],
+      "quote": "09.07.2025\nApplicant attends the Dossier Cell, Mohanpura: finger, palm \nand thumb impressions",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f36"
+    },
+    {
+      "kind": "statement",
+      "value": "no arrest, no Magistrate’s order",
+      "normalised": "Measurements were taken without arrest and without a Magistrate's order",
+      "about": "Challenge to the lawfulness of biometric and photographic measurements taken at the Dossier Cell",
+      "page": 5,
+      "other_pages": [],
+      "quote": "eye scan and photographs taken; \nno arrest, no Magistrate’s order",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f37"
+    },
+    {
+      "kind": "law",
+      "value": "Sections  3,  4  and  5  of  the \nCriminal Procedure (Identification) Act, 2022",
+      "normalised": "CRIMINAL PROCEDURE (IDENTIFICATION) ACT 2022 3",
+      "about": "Identification Act provisions relied upon to challenge compulsory measurements from a person who was not arrested or convicted.",
+      "page": 4,
+      "other_pages": [
+        4
+      ],
+      "quote": "an  application  under  Sections  3,  4  and  5  of  the \nCriminal Procedure (Identification) Act, 2022",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": "Multiple provisions are cited together; this fact records Section 3.",
+      "id": "f38"
+    },
+    {
+      "kind": "law",
+      "value": "Sections  3,  4  and  5  of  the \nCriminal Procedure (Identification) Act, 2022",
+      "normalised": "CRIMINAL PROCEDURE (IDENTIFICATION) ACT 2022 4",
+      "about": "Provision cited in the separate application challenging use and retention of measurements taken on 9 July 2025",
+      "page": 4,
+      "other_pages": [],
+      "quote": "an  application  under  Sections  3,  4  and  5  of  the \nCriminal Procedure (Identification) Act, 2022",
+      "importance": "important",
+      "sure": 99,
+      "doubt": "Multiple provisions are cited together; this fact records Section 4.",
+      "id": "f39"
+    },
+    {
+      "kind": "law",
+      "value": "Sections  3,  4  and  5  of  the \nCriminal Procedure (Identification) Act, 2022",
+      "normalised": "CRIMINAL PROCEDURE (IDENTIFICATION) ACT 2022 5",
+      "about": "Provision cited in the separate application challenging use and retention of measurements taken on 9 July 2025",
+      "page": 4,
+      "other_pages": [],
+      "quote": "an  application  under  Sections  3,  4  and  5  of  the \nCriminal Procedure (Identification) Act, 2022",
+      "importance": "important",
+      "sure": 99,
+      "doubt": "Multiple provisions are cited together; this fact records Section 5.",
+      "id": "f40"
+    },
+    {
+      "kind": "law",
+      "value": "Section 33 of the Bharatiya \nNyaya Sanhita (BNS), 2023",
+      "normalised": "BNS 33",
+      "about": "General exception of triviality relied on for the alleged words uttered during the quarrel",
+      "page": 4,
+      "other_pages": [],
+      "quote": "falling squarely within \nthe general exception of triviality under Section 33 of the Bharatiya \nNyaya Sanhita (BNS), 2023.",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f41"
+    },
+    {
+      "kind": "law",
+      "value": "Section 174(2) BNSS",
+      "normalised": "BNSS 1742",
+      "about": "Provision cited in the objection that no Magistrate's order was obtained for the allegedly non-cognizable complaint",
+      "page": 2,
+      "other_pages": [
+        14,
+        43
+      ],
+      "quote": "There  is  no  Magistrate’s \norder under Section 174(2) BNSS",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f42"
+    },
+    {
+      "kind": "law",
+      "value": "Section \n173(3) BNSS",
+      "normalised": "BNSS 1733",
+      "about": "Provision cited in the objection that police permission was not obtained for investigation",
+      "page": 2,
+      "other_pages": [
+        15,
+        40
+      ],
+      "quote": "and no permission under Section \n173(3) BNSS.",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f43"
+    },
+    {
+      "kind": "court_case",
+      "value": "Union of India v. Prafulla Kumar Samal, (1979) 3 SCC 4",
+      "normalised": "(1979) 3 SCC 4",
+      "about": "Supreme Court precedent cited for the grave-suspicion and discharge test",
+      "page": 7,
+      "other_pages": [
+        37
+      ],
+      "quote": "Union of India v. Prafulla Kumar Samal, (1979) 3 SCC 4",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f44"
+    },
+    {
+      "kind": "court_case",
+      "value": "P. Vijayan v. State of \nKerala & Anr., (2010) 2 SCC 398",
+      "normalised": "(2010) 2 SCC 398",
+      "about": "Supreme Court precedent cited for distinguishing grave suspicion from mere suspicion at discharge",
+      "page": 7,
+      "other_pages": [],
+      "quote": "P. Vijayan v. State of \nKerala & Anr., (2010) 2 SCC 398",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f45"
+    },
+    {
+      "kind": "court_case",
+      "value": "Rupan Deol Bajaj & Anr. v. \nKanwar Pal Singh Gill & Anr., (1995) 6 SCC 194",
+      "normalised": "(1995) 6 SCC 194",
+      "about": "Supreme Court precedent cited for the test of conduct capable of shocking a woman's sense of decency",
+      "page": 10,
+      "other_pages": [],
+      "quote": "Rupan Deol Bajaj & Anr. v. \nKanwar Pal Singh Gill & Anr., (1995) 6 SCC 194",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f46"
+    },
+    {
+      "kind": "statement",
+      "value": "NO INTENT TO CAUSE ALARM",
+      "normalised": "The alleged threat was not uttered with intent to cause alarm",
+      "about": "Defence position on the mens rea element of criminal intimidation under BNS 351(2)",
+      "page": 12,
+      "other_pages": [],
+      "quote": "D. SECTION 351(2) BNS: NO INTENT TO CAUSE ALARM",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f47"
+    },
+    {
+      "kind": "statement",
+      "value": "A threat to kill \nappears  for  the  first  time  in  a  police  diary  statement  of \n05.05.2025",
+      "normalised": "The allegation of a threat to kill first appears in the police diary statement dated 2025-05-05",
+      "about": "Defence challenge to the changing versions of the alleged threat",
+      "page": 12,
+      "other_pages": [],
+      "quote": "A threat to kill \nappears  for  the  first  time  in  a  police  diary  statement  of \n05.05.2025",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f48"
+    },
+    {
+      "kind": "party",
+      "value": "Sh. Mohinder Pal Arya",
+      "normalised": "Mohinder Pal Arya",
+      "about": "Only independent eyewitness identified by the applicant",
+      "page": 12,
+      "other_pages": [],
+      "quote": "Sh. Mohinder Pal Arya (also referred to as Sh. M.P. Arya), a \nresident of the colony",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f49"
+    },
+    {
+      "kind": "statement",
+      "value": "he merely states that the \ncomplainant was passing by and that a mutual verbal exchange",
+      "normalised": "The independent eyewitness allegedly described only a mutual verbal exchange",
+      "about": "Defence characterisation of Mohinder Pal Arya's eyewitness statement",
+      "page": 12,
+      "other_pages": [],
+      "quote": "In his statement, he merely states that the \ncomplainant was passing by and that a mutual verbal exchange",
+      "importance": "critical",
+      "sure": 95,
+      "doubt": "Sentence continues beyond the supplied page excerpt.",
+      "id": "f50"
+    },
+    {
+      "kind": "statement",
+      "value": "16.05.2025",
+      "normalised": "The witness statement was recorded on 2025-05-16 after an alleged 81-day delay from the complaint.",
+      "about": "Recording of the witness statement relied upon by the prosecution",
+      "page": 13,
+      "other_pages": [],
+      "quote": "his \nstatement  was  recorded  only  on  16.05.2025,  after  an \nunexplained delay of 81 days from the date of the complaint.",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f51"
+    },
+    {
+      "kind": "statement",
+      "value": "interested person",
+      "normalised": "Rakesh Khanna is alleged to be an interested person and not an independent observer.",
+      "about": "Credibility objection against prosecution witness Rakesh Khanna",
+      "page": 13,
+      "other_pages": [],
+      "quote": "the only other witness relied upon, Sh. Rakesh Khanna, \nis an interested person and not an independent observer",
+      "importance": "important",
+      "sure": 98,
+      "doubt": null,
+      "id": "f52"
+    },
+    {
+      "kind": "statement",
+      "value": "the dispute started over permission \nand payment for the camp",
+      "normalised": "Arya's account says the quarrel began over permission and payment for the camp.",
+      "about": "Alleged cause of the quarrel according to Arya's statement",
+      "page": 13,
+      "other_pages": [],
+      "quote": "According to Sh. \nArya’s statement (p. 29), the dispute started over permission \nand payment for the camp.",
+      "importance": "critical",
+      "sure": 97,
+      "doubt": null,
+      "id": "f53"
+    },
+    {
+      "kind": "law",
+      "value": "Section 351(3) BNS",
+      "normalised": "BNS 3513",
+      "about": "Provision under which the alleged threat to kill was not charged",
+      "page": 14,
+      "other_pages": [
+        37
+      ],
+      "quote": "the alleged threat to kill was \nnever charged under Section 351(3) BNS.",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f54"
+    },
+    {
+      "kind": "event",
+      "value": "24.02.2025",
+      "normalised": "2025-02-24",
+      "about": "Date on which the complaint was allegedly received and the police enquiry was said to commence",
+      "page": 14,
+      "other_pages": [],
+      "quote": "the police did not register \nthe FIR on 24.02.2025, instead keeping the complaint pending \nfor 56 days",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f55"
+    },
+    {
+      "kind": "party",
+      "value": "SI Naveen Kumar",
+      "normalised": "Naveen Kumar",
+      "about": "Sub-Inspector alleged to have conducted the initial police enquiry",
+      "page": 15,
+      "other_pages": [],
+      "quote": "SI Naveen Kumar. Even assuming arguendo that a cognizable",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f56"
+    },
+    {
+      "kind": "deadline",
+      "value": "fourteen days",
+      "normalised": "14 days",
+      "about": "Statutory maximum period alleged for the preliminary enquiry under BNSS 173(3)",
+      "page": 15,
+      "other_pages": [],
+      "quote": "permits a preliminary enquiry \nonly within fourteen days and strictly with the prior permission",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f57"
+    },
+    {
+      "kind": "event",
+      "value": "24.02.2025 to 10.03.2025",
+      "normalised": "2025-02-24",
+      "about": "First calculation of the fourteen-day preliminary-enquiry period",
+      "page": 15,
+      "other_pages": [],
+      "quote": "The  14-day period ran from  24.02.2025 to 10.03.2025",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f58"
+    },
+    {
+      "kind": "event",
+      "value": "22.02.2025",
+      "normalised": "2025-02-22",
+      "about": "Date of the alleged incident",
+      "page": 16,
+      "other_pages": [],
+      "quote": "The incident is of 22.02.2025. The complaint was received on \n24.02.2025",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f59"
+    },
+    {
+      "kind": "number",
+      "value": "Unknown1",
+      "normalised": "UNKNOWN1",
+      "about": "Accused designation appearing in the FIR despite the Applicant allegedly having been named",
+      "page": 17,
+      "other_pages": [
+        40
+      ],
+      "quote": "The FIR shows the accused as “Unknown1”, although the \ncomplainant had named the Applicant",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f60"
+    },
+    {
+      "kind": "statement",
+      "value": "The  notice,  the  statement,  SI  Naveen  Kumar’s \nenquiry and the video said to be attached to the complaint are \nnot in the charge-sheet",
+      "normalised": "The Applicant's statement, initial enquiry records and complaint video were allegedly withheld from the charge-sheet.",
+      "about": "Alleged suppression of exculpatory and investigative material",
+      "page": 18,
+      "other_pages": [],
+      "quote": "The  notice,  the  statement,  SI  Naveen  Kumar’s \nenquiry and the video said to be attached to the complaint are \nnot in the charge-sheet",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f61"
+    },
+    {
+      "kind": "law",
+      "value": "Section 119, illustration (g), BSA",
+      "normalised": "BSA 119G",
+      "about": "Adverse-inference provision invoked for failure to cite material police witnesses",
+      "page": 18,
+      "other_pages": [],
+      "quote": "which invites an adverse inference under \nSection 119, illustration (g), BSA.",
+      "importance": "important",
+      "sure": 98,
+      "doubt": null,
+      "id": "f62"
+    },
+    {
+      "kind": "event",
+      "value": "30.03.2025",
+      "normalised": "2025-03-30",
+      "about": "Date on which the Applicant's mother complained to the SHO against Rakesh Khanna",
+      "page": 19,
+      "other_pages": [
+        40
+      ],
+      "quote": "On  30.03.2025,  the  Applicant’s  80-year-old  mother \ncomplained  to  the  SHO  against  Sh.  Rakesh  Khanna",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f63"
+    },
+    {
+      "kind": "event",
+      "value": "16.05.2025",
+      "normalised": "2025-05-16",
+      "about": "Date on which the pen drive and electronic-record certificate were produced",
+      "page": 20,
+      "other_pages": [],
+      "quote": "The pen drive and its certificate were produced on 16.05.2025, \n81 days after the complaint",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f64"
+    },
+    {
+      "kind": "statement",
+      "value": "The seizure memo records only a “vocal \nfight”",
+      "normalised": "The seizure memo describes the clip only as a vocal fight.",
+      "about": "Description of the pen-drive contents in the seizure memo",
+      "page": 20,
+      "other_pages": [],
+      "quote": "The seizure memo records only a “vocal \nfight”.",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f65"
+    },
+    {
+      "kind": "number",
+      "value": "237/2025",
+      "normalised": "FIR 237/2025",
+      "about": "FIR number printed on the certificate belonging to the FIR print-out",
+      "page": 22,
+      "other_pages": [],
+      "quote": "bears “FIR \nNo. 237/2025” and has another officer’s name struck out.",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f66"
+    },
+    {
+      "kind": "statement",
+      "value": "The clip is \nonly about 77 seconds long",
+      "normalised": "The pen-drive clip is approximately 77 seconds long.",
+      "about": "Alleged duration of the electronic clip relied upon by the prosecution",
+      "page": 22,
+      "other_pages": [],
+      "quote": "The clip is \nonly about 77 seconds long counsel to confirm from the pen \ndrive",
+      "importance": "important",
+      "sure": 85,
+      "doubt": "The document expressly says counsel must confirm the duration from the pen drive.",
+      "id": "f67"
+    },
+    {
+      "kind": "party",
+      "value": "Rakesh Khanna",
+      "normalised": "Rakesh Khanna",
+      "about": "RWA President, alleged transferee and certifier of the video clip, and prosecution witness",
+      "page": 23,
+      "other_pages": [
+        34,
+        41,
+        49,
+        64,
+        73,
+        82
+      ],
+      "quote": "Sh. Rakesh Khanna is the transferee of the clip, its certifier and \nthe second voice.",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f68"
+    },
+    {
+      "kind": "statement",
+      "value": "The Applicant’s face is \nnot visible in that video",
+      "normalised": "The Applicant's face is allegedly not visible in the RWA General Body Meeting video.",
+      "about": "Defence challenge to identification in the video allegedly supplied by Rakesh Khanna",
+      "page": 23,
+      "other_pages": [],
+      "quote": "The Applicant’s face is \nnot visible in that video, and no one can identify one voice",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f69"
+    },
+    {
+      "kind": "event",
+      "value": "16.05.2025",
+      "normalised": "2025-05-16",
+      "about": "Date on which Rakesh Khanna allegedly handed over the pen drive",
+      "page": 24,
+      "other_pages": [],
+      "quote": "Sh. Khanna hands over a pen drive \non 16.05.2025.",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f70"
+    },
+    {
+      "kind": "statement",
+      "value": "There  are  two  sources  of  the  video",
+      "normalised": "The defence alleges that the complaint and Rakesh Khanna supplied separate videos, while the charge-sheet mentions only one.",
+      "about": "Challenge to the prosecution's identification and disclosure of the video source",
+      "page": 24,
+      "other_pages": [],
+      "quote": "There  are  two  sources  of  the  video,  and  the  charge-sheet \nmentions only one.",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f71"
+    },
+    {
+      "kind": "statement",
+      "value": "बहनचोद",
+      "normalised": "The clip allegedly records the complainant loudly using the abusive expression 'behenchod' against the Applicant.",
+      "about": "Alleged abusive words audible in the pen-drive clip",
+      "page": 24,
+      "other_pages": [],
+      "quote": "बहनचोदto the Applicant",
+      "importance": "critical",
+      "sure": 96,
+      "doubt": "The source text contains the Devanagari expression immediately followed by the English words 'to the Applicant' without a separating space.",
+      "id": "f72"
+    },
+    {
+      "kind": "event",
+      "value": "22.02.2025",
+      "normalised": "2025-02-22",
+      "about": "Quarrel over RWA affairs allegedly occurred before the criminal complaint.",
+      "page": 25,
+      "other_pages": [],
+      "quote": "quarrel  on 22.02.2025;  complaint on \n24.02.2025",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f73"
+    },
+    {
+      "kind": "event",
+      "value": "24.02.2025",
+      "normalised": "2025-02-24",
+      "about": "Complainant allegedly submitted the initial complaint concerning the RWA quarrel.",
+      "page": 25,
+      "other_pages": [],
+      "quote": "complaint on \n24.02.2025; notice on 03.03.2025",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f74"
+    },
+    {
+      "kind": "event",
+      "value": "03.03.2025",
+      "normalised": "2025-03-03",
+      "about": "Police notice concerning the complaint was issued.",
+      "page": 25,
+      "other_pages": [],
+      "quote": "notice on 03.03.2025; the Applicant’s statement",
+      "importance": "important",
+      "sure": 98,
+      "doubt": null,
+      "id": "f75"
+    },
+    {
+      "kind": "event",
+      "value": "04.03.2025",
+      "normalised": "2025-03-04",
+      "about": "The Applicant’s statement was recorded or submitted after the police notice.",
+      "page": 25,
+      "other_pages": [],
+      "quote": "the Applicant’s statement \non 04.03.2025; nothing for 49 days",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f76"
+    },
+    {
+      "kind": "event",
+      "value": "30.03.2025",
+      "normalised": "2025-03-30",
+      "about": "The Applicant’s mother submitted a complaint to the police before registration of the FIR.",
+      "page": 25,
+      "other_pages": [
+        35
+      ],
+      "quote": "his mother’s complaint on \n30.03.2025; FIR on 21.04.2025",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f77"
+    },
+    {
+      "kind": "event",
+      "value": "21.04.2025",
+      "normalised": "2025-04-21",
+      "about": "FIR was registered, allegedly with Section 79 added after the prior complaint and delay.",
+      "page": 25,
+      "other_pages": [],
+      "quote": "FIR on 21.04.2025 with Section 79 added",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f78"
+    },
+    {
+      "kind": "event",
+      "value": "16.05.2025",
+      "normalised": "2025-05-16",
+      "about": "A video clip was handed over from Sh. Khanna’s side and was the subject of a seizure memo.",
+      "page": 25,
+      "other_pages": [],
+      "quote": "the clip \nfrom Sh. Khanna’s side on 16.05.2025",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f79"
+    },
+    {
+      "kind": "party",
+      "value": "Applicant",
+      "normalised": "Vinod Bharadwaj",
+      "about": "Applicant accused in the FIR and discharge application; the document states that he is 62 years old and was never arrested.",
+      "page": 25,
+      "other_pages": [],
+      "quote": "The Final Report gives the Applicant’s age as 44 and as 60 (he \nis 62)",
+      "importance": "critical",
+      "sure": 95,
+      "doubt": "The name Vinod Bharadwaj appears elsewhere in the supplied pages, while this quote identifies him only as the Applicant.",
+      "id": "f80"
+    },
+    {
+      "kind": "party",
+      "value": "Rekha Bajwa",
+      "normalised": "Rekha Bajwa",
+      "about": "Complainant who allegedly participated in the RWA quarrel and whose complaint led to the prosecution.",
+      "page": 25,
+      "other_pages": [
+        25
+      ],
+      "quote": "the legal notice \nA-2 is to Rekha Bajwa",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f81"
+    },
+    {
+      "kind": "party",
+      "value": "HC Devender",
+      "normalised": "HC Devender",
+      "about": "Head Constable alleged to have issued the Dossier Cell notice and taken the Applicant’s measurements.",
+      "page": 29,
+      "other_pages": [],
+      "quote": "The notice of 08.07.2025 (A-5), signed by HC Devender",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f82"
+    },
+    {
+      "kind": "party",
+      "value": "SI \nNaveen Kumar",
+      "normalised": "SI Naveen Kumar",
+      "about": "Police officer whom the Applicant asks the Court to summon concerning facts omitted from the charge-sheet.",
+      "page": 27,
+      "other_pages": [],
+      "quote": "HC  Devender,  SI \nNaveen Kumar, and the Daily Diary",
+      "importance": "important",
+      "sure": 98,
+      "doubt": null,
+      "id": "f83"
+    },
+    {
+      "kind": "number",
+      "value": "Book \nNo. 47306",
+      "normalised": "BOOK 47306",
+      "about": "Book number of the Inner Case Diary in the charge-sheet.",
+      "page": 26,
+      "other_pages": [],
+      "quote": "The Inner Case Diary (pp 27 to 29 of the charge-sheet, Book \nNo. 47306) is irregular on its face. Entries appear only under",
+      "importance": "important",
+      "sure": 88,
+      "doubt": "The quoted passage identifies the missing volumes; the book number appears immediately earlier in the paragraph.",
+      "id": "f84"
+    },
+    {
+      "kind": "number",
+      "value": "Dy. No. 1937/SHO/NN",
+      "normalised": "DY 1937/SHO/NN",
+      "about": "Diary number of the 08.07.2025 police notice signed by HC Devender",
+      "page": 28,
+      "other_pages": [
+        28,
+        77
+      ],
+      "quote": "HC Devender, Dy. No. 1937/SHO/NN; \nA-5",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f85"
+    },
+    {
+      "kind": "number",
+      "value": "2271/W",
+      "normalised": "POLICE NUMBER 2271/W",
+      "about": "Police identification number of HC Devender on the Dossier Cell notice.",
+      "page": 29,
+      "other_pages": [],
+      "quote": "signed by HC Devender (No. \n2271/W) on the SHO’s letterhead",
+      "importance": "important",
+      "sure": 98,
+      "doubt": null,
+      "id": "f86"
+    },
+    {
+      "kind": "law",
+      "value": "Section \n192(1)",
+      "normalised": "BNSS 1921",
+      "about": "Provision governing further investigation and supplementary police reports, which the Applicant says cannot cure the defects.",
+      "page": 26,
+      "other_pages": [
+        26
+      ],
+      "quote": "Section \n192(1) and (3) BNSS also requires the officer to keep a day-to-\nday record",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f87"
+    },
+    {
+      "kind": "law",
+      "value": "Section 189",
+      "normalised": "BNSS 189",
+      "about": "Discharge-threshold provision invoked on the basis that the record lacks sufficient evidence or reasonable suspicion.",
+      "page": 28,
+      "other_pages": [],
+      "quote": "reasonable ground of suspicion under Section 189 \nBNSS",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f88"
+    },
+    {
+      "kind": "law",
+      "value": "Section 349 BNSS",
+      "normalised": "BNSS 349",
+      "about": "Provision invoked to challenge taking of fingerprints, palm and thumb impressions, eye scan, and photographs without arrest or Magistrate’s order.",
+      "page": 28,
+      "other_pages": [],
+      "quote": "and Section 349 BNSS, measurements can be taken \nonly",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f89"
+    },
+    {
+      "kind": "law",
+      "value": "Article 21",
+      "normalised": "CONSTITUTION 21",
+      "about": "Constitutional privacy protection invoked regarding the Applicant’s body and biometric data.",
+      "page": 29,
+      "other_pages": [],
+      "quote": "also touches the Applicant’s privacy over his body \nand data under Article 21",
+      "importance": "important",
+      "sure": 98,
+      "doubt": null,
+      "id": "f90"
+    },
+    {
+      "kind": "statement",
+      "value": "No order of any Magistrate existed",
+      "normalised": "No Magistrate’s order authorised the dossier measurements.",
+      "about": "Applicant’s central challenge to the legality of the biometric and photographic measurements.",
+      "page": 31,
+      "other_pages": [],
+      "quote": "No order of any Magistrate existed and he had \nnot been arrested",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f91"
+    },
+    {
+      "kind": "statement",
+      "value": "The charge \nis groundless",
+      "normalised": "The Applicant submits that the prosecution record does not establish any offence or grave suspicion.",
+      "about": "Discharge contention based on contradictory versions, missing original video, defective investigation, and lack of mens rea.",
+      "page": 32,
+      "other_pages": [],
+      "quote": "The \nsame papers are equally consistent with innocence. The charge \nis groundless.",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f92"
+    },
+    {
+      "kind": "statement",
+      "value": "the  Applicant  should  be \ndischarged",
+      "normalised": "The Applicant seeks discharge because the investigation and evidence are allegedly faulty, suppressed, fabricated, and unreliable.",
+      "about": "Primary relief sought in the discharge application.",
+      "page": 32,
+      "other_pages": [],
+      "quote": "the \nabsence  of  the  original  video,  the  Applicant  should  be \ndischarged",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f93"
+    },
+    {
+      "kind": "statement",
+      "value": "The Applicant has no \ndocument or direct evidence of any call or instruction to the \npolice",
+      "normalised": "The Applicant admits he lacks direct documentary evidence of police influence by Sh. Khanna.",
+      "about": "Qualification to the allegation that Sh. Khanna used political influence with the police.",
+      "page": 34,
+      "other_pages": [],
+      "quote": "The Applicant has no \ndocument or direct evidence of any call or instruction to the \npolice",
+      "importance": "important",
+      "sure": 98,
+      "doubt": null,
+      "id": "f94"
+    },
+    {
+      "kind": "statement",
+      "value": "No action on her complaint is shown",
+      "normalised": "The police allegedly took no action on the Applicant’s mother’s complaint.",
+      "about": "Alleged police inaction on the pre-FIR complaint containing a threat by Sh. Khanna.",
+      "page": 35,
+      "other_pages": [],
+      "quote": "No action on her complaint is shown.",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f95"
+    },
+    {
+      "kind": "statement",
+      "value": "the complainant is a proxy of Sh. \nKhanna",
+      "normalised": "The Applicant alleges that the complainant acted as Sh. Khanna’s proxy.",
+      "about": "Defence allegation that the complainant and Sh. Khanna coordinated the complaint and supporting video.",
+      "page": 36,
+      "other_pages": [],
+      "quote": "The Applicant states that the complainant is a proxy of Sh. \nKhanna.",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f96"
+    },
+    {
+      "kind": "law",
+      "value": "Sections  79  and  351(1)  BNS",
+      "normalised": "BNS 3511",
+      "about": "Provision said by the Applicant to lack the necessary ingredients on the prosecution material",
+      "page": 37,
+      "other_pages": [],
+      "quote": "the  ingredients  of  Sections  79  and  351(1)  BNS  are \nmissing.",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f97"
+    },
+    {
+      "kind": "statement",
+      "value": "no word aimed at \nmodesty, no gesture and no intent to cause alarm is recorded",
+      "normalised": "The prosecution papers record no word, gesture, or intent to cause alarm.",
+      "about": "Applicant’s core contention that the record does not disclose the ingredients of the alleged modesty-insult or threat offences",
+      "page": 37,
+      "other_pages": [],
+      "quote": "no word aimed at \nmodesty, no gesture and no intent to cause alarm is recorded",
+      "importance": "critical",
+      "sure": 97,
+      "doubt": null,
+      "id": "f98"
+    },
+    {
+      "kind": "event",
+      "value": "05.05.2025",
+      "normalised": "2025-05-05",
+      "about": "Date of the police statement in which the alleged threat to kill first appears",
+      "page": 37,
+      "other_pages": [],
+      "quote": "it appears for the first time in the police statement of \n05.05.2025.",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f99"
+    },
+    {
+      "kind": "statement",
+      "value": "The  complaint  and  the  Section  183  BNSS \nstatement speak only of a threat to hit",
+      "normalised": "The complaint and Section 183 BNSS statement allege only a threat to hit, not to kill.",
+      "about": "Applicant’s challenge to the later-introduced threat-to-kill allegation",
+      "page": 37,
+      "other_pages": [],
+      "quote": "The  complaint  and  the  Section  183  BNSS \nstatement speak only of a threat to hit",
+      "importance": "critical",
+      "sure": 97,
+      "doubt": null,
+      "id": "f100"
+    },
+    {
+      "kind": "statement",
+      "value": "the charge-sheet was filed \nwithout it",
+      "normalised": "The charge-sheet was filed without the Section 63(4) BSA certificate.",
+      "about": "Applicant’s objection to the prosecution’s electronic evidence",
+      "page": 38,
+      "other_pages": [],
+      "quote": "the reply is that the charge-sheet was filed \nwithout it and the file is what the Court must look at today.",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f101"
+    },
+    {
+      "kind": "statement",
+      "value": "It was registered 56 days after the complaint \nwith “No delay” written",
+      "normalised": "The FIR was registered 56 days after the complaint despite the notation “No delay”.",
+      "about": "Applicant’s challenge to the timing and accuracy of FIR registration",
+      "page": 40,
+      "other_pages": [],
+      "quote": "It was registered 56 days after the complaint \nwith “No delay” written",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f102"
+    },
+    {
+      "kind": "statement",
+      "value": "The one certificate on file \nis headed under the repealed Evidence Act, is undated, and \nis signed by an interested person.",
+      "normalised": "The only certificate is under the repealed Evidence Act, undated, and signed by an interested person.",
+      "about": "Applicant’s objection to the electronic-evidence certificate relied upon by the prosecution",
+      "page": 40,
+      "other_pages": [],
+      "quote": "The one certificate on file \nis headed under the repealed Evidence Act, is undated, and \nis signed by an interested person.",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f103"
+    },
+    {
+      "kind": "statement",
+      "value": "The original \ndevice,  the  CCTV,  the  recorder  and  the  person  who \nrecorded it were never taken",
+      "normalised": "The original device, CCTV, recorder, and recorder’s identity were not obtained.",
+      "about": "Applicant’s challenge to the provenance and completeness of the video clip",
+      "page": 40,
+      "other_pages": [],
+      "quote": "The original \ndevice,  the  CCTV,  the  recorder  and  the  person  who \nrecorded it were never taken.",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f104"
+    },
+    {
+      "kind": "statement",
+      "value": "The  Dossier  Cell  took  the \nApplicant’s impressions on 09.07.2025 without arrest and \nwithout a Magistrate’s order",
+      "normalised": "The Applicant’s biometric impressions were taken without arrest or a Magistrate’s order.",
+      "about": "Applicant’s challenge to the legality of the Dossier Cell measurements",
+      "page": 41,
+      "other_pages": [],
+      "quote": "The  Dossier  Cell  took  the \nApplicant’s impressions on 09.07.2025 without arrest and \nwithout a Magistrate’s order",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f105"
+    },
+    {
+      "kind": "statement",
+      "value": "the charge is \ngroundless  within  the  meaning  of  Section  262(2)  BNSS",
+      "normalised": "The prosecution material does not create grave suspicion and the charge is groundless.",
+      "about": "Applicant’s principal basis for discharge",
+      "page": 43,
+      "other_pages": [],
+      "quote": "no \ngrave suspicion arises against the Applicant, and the charge is \ngroundless  within  the  meaning  of  Section  262(2)  BNSS.",
+      "importance": "critical",
+      "sure": 98,
+      "doubt": null,
+      "id": "f106"
+    },
+    {
+      "kind": "statement",
+      "value": "He denies the words, the threat and the intention \nattributed to him.",
+      "normalised": "The Applicant denies uttering the alleged words, making the alleged threat, and possessing the alleged intention.",
+      "about": "Applicant’s formal defence to the alleged verbal abuse, threat, and mens rea",
+      "page": 44,
+      "other_pages": [],
+      "quote": "He denies the words, the threat and the intention \nattributed to him.",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f107"
+    },
+    {
+      "kind": "law",
+      "value": "Section 230 BNSS",
+      "normalised": "BNSS 230",
+      "about": "Provision under which copies of the charge-sheet were supplied to the Applicant",
+      "page": 47,
+      "other_pages": [
+        50
+      ],
+      "quote": "its copies \nwere supplied to me under Section 230 BNSS on 23.10.2025.",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f108"
+    },
+    {
+      "kind": "court_case",
+      "value": "IN THE COURT OF SH. VIKRANT MOHAN SETHI, LD. \nJMFC, ROHINI COURTS, DELHI",
+      "normalised": "JMFC Rohini Courts, Delhi",
+      "about": "Court before which the discharge application and affidavit are filed",
+      "page": 47,
+      "other_pages": [
+        1,
+        2,
+        6,
+        50
+      ],
+      "quote": "IN THE COURT OF SH. VIKRANT MOHAN SETHI, LD. \nJMFC, ROHINI COURTS, DELHI",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f109"
+    },
+    {
+      "kind": "property",
+      "value": "Blue MIG Flats",
+      "normalised": "Blue MIG Flats, Navjeevan Nagar",
+      "about": "Residential society where the Applicant claims to have lived for approximately 52 years and where the RWA dispute arose",
+      "page": 47,
+      "other_pages": [],
+      "quote": "I have lived in Blue MIG Flats for about 52 \nyears with my wife and two children",
+      "importance": "important",
+      "sure": 98,
+      "doubt": null,
+      "id": "f110"
+    },
+    {
+      "kind": "statement",
+      "value": "the free eye check-up camp of 22.02.2025 was a community \nprogramme  organised  outside  the  Society  gate  without \nobstructing the road or passage",
+      "normalised": "The 22 February 2025 eye check-up camp was held outside the Society gate without obstruction.",
+      "about": "Applicant’s factual account of the community programme connected with the dispute",
+      "page": 48,
+      "other_pages": [],
+      "quote": "That the free eye check-up camp of 22.02.2025 was a community \nprogramme  organised  outside  the  Society  gate  without \nobstructing the road or passage.",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f111"
+    },
+    {
+      "kind": "event",
+      "value": "04.03.2025",
+      "normalised": "2025-03-04",
+      "about": "Applicant's statement giving the whole account of the incident",
+      "page": 49,
+      "other_pages": [],
+      "quote": "That in my statement of 04.03.2025 I gave the whole account \nof the incident",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f112"
+    },
+    {
+      "kind": "deadline",
+      "value": "49  days",
+      "normalised": "49 days",
+      "about": "Period during which SI Naveen Kumar allegedly took no action after the applicant's statement",
+      "page": 49,
+      "other_pages": [],
+      "quote": "SI Naveen Kumar took no action against \nme  for  49  days.",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f113"
+    },
+    {
+      "kind": "statement",
+      "value": "I have no document to \nshow any instruction to the police",
+      "normalised": "The applicant acknowledges having no document proving that Rakesh Khanna instructed the police.",
+      "about": "Applicant's qualification of the allegation that Rakesh Khanna influenced the police",
+      "page": 49,
+      "other_pages": [],
+      "quote": "I have no document to \nshow any instruction to the police, but I am sure, from what I \nsee daily, that he is behind this case",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f114"
+    },
+    {
+      "kind": "statement",
+      "value": "investigation was done by hiding \nimportant facts",
+      "normalised": "The applicant alleges that the investigation concealed important facts, including the 03.03.2025 notice and 04.03.2025 statement.",
+      "about": "Applicant's allegation of investigative suppression of material documents",
+      "page": 49,
+      "other_pages": [],
+      "quote": "I state that the investigation was done by hiding \nimportant facts, including the notice of 03.03.2025 and my \nstatement of 04.03.2025.",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f115"
+    },
+    {
+      "kind": "event",
+      "value": "December, \n2025",
+      "normalised": "2025-12",
+      "about": "Month in which the affidavit verification was stated to have been made at Delhi",
+      "page": 49,
+      "other_pages": [],
+      "quote": "Verified at Delhi on this ____ day of December, \n2025 that paragraphs 1 to 9 of the above affidavit are true",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f116"
+    },
+    {
+      "kind": "number",
+      "value": "ED507318245IN",
+      "normalised": "SPEED POST ED507318245IN",
+      "about": "Speed Post receipt for the legal notice sent to Rekha Bajwa",
+      "page": 50,
+      "other_pages": [
+        60
+      ],
+      "quote": "with Speed Post receipts ED507318245IN and \nED507317912IN",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f117"
+    },
+    {
+      "kind": "number",
+      "value": "ED507317912IN",
+      "normalised": "SPEED POST ED507317912IN",
+      "about": "Speed Post receipt for the legal notice sent to Anjali Mathur",
+      "page": 50,
+      "other_pages": [
+        61
+      ],
+      "quote": "with Speed Post receipts ED507318245IN and \nED507317912IN",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f118"
+    },
+    {
+      "kind": "event",
+      "value": "14.03.2025",
+      "normalised": "2025-03-14",
+      "about": "Date of the RWA letter included as Annexure A-3",
+      "page": 50,
+      "other_pages": [
+        63,
+        64
+      ],
+      "quote": "RWA letter of 14.03.2025 with minutes of the \nGeneral Body Meeting of 16.02.2025",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f119"
+    },
+    {
+      "kind": "event",
+      "value": "16.02.2025",
+      "normalised": "2025-02-16",
+      "about": "Date of the RWA General Body Meeting whose minutes are included in Annexure A-3",
+      "page": 50,
+      "other_pages": [
+        50,
+        63
+      ],
+      "quote": "with minutes of the \nGeneral Body Meeting of 16.02.2025",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f120"
+    },
+    {
+      "kind": "number",
+      "value": "FIR No. 112/2017",
+      "normalised": "FIR 112/2017",
+      "about": "Earlier Navjeevan Nagar FIR for which summons to witnesses are listed in Annexure A-9",
+      "page": 51,
+      "other_pages": [],
+      "quote": "Summons to witnesses in FIR No. 112/2017, P.S. \nNavjeevan Nagar",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f121"
+    },
+    {
+      "kind": "event",
+      "value": "25.04.2024",
+      "normalised": "2024-04-25",
+      "about": "Issue date of the court process in Ct. Cases No. 2217/2023",
+      "page": 51,
+      "other_pages": [
+        83
+      ],
+      "quote": "Court process in Ct. Cases No. 2217/2023 issued \n25.04.2024, returnable 08.08.2024",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f122"
+    },
+    {
+      "kind": "deadline",
+      "value": "08.08.2024",
+      "normalised": "2024-08-08",
+      "about": "Returnable date and next appearance date for the court process in Court Case 2217/2023",
+      "page": 51,
+      "other_pages": [
+        51
+      ],
+      "quote": "issued \n25.04.2024, returnable 08.08.2024",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f123"
+    },
+    {
+      "kind": "statement",
+      "value": "you are not being placed under arrest at this stage",
+      "normalised": "The notice stated that the accused was not being arrested at that stage.",
+      "about": "Police notice's express statement regarding non-arrest at the notice stage",
+      "page": 54,
+      "other_pages": [],
+      "quote": "Although you are not being placed under arrest at this stage in respect of the aforesaid FIR",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f124"
+    },
+    {
+      "kind": "law",
+      "value": "S. 35(6) of the Bharatiya Nagarik Suraksha Sanhita, 2023",
+      "normalised": "BNSS 356",
+      "about": "Provision cited in the notice as making failure to attend or comply capable of resulting in arrest",
+      "page": 55,
+      "other_pages": [],
+      "quote": "Failure to attend/comply with the terms of this Notice can render you liable for arrest\nunder S. 35(6) of the Bharatiya Nagarik Suraksha Sanhita, 2023.",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f125"
+    },
+    {
+      "kind": "event",
+      "value": "02.09.2025",
+      "normalised": "2025-09-02",
+      "about": "Date of the legal notice to Rekha Bajwa and Anjali Mathur concerning circulation of FIR 238/2025",
+      "page": 50,
+      "other_pages": [
+        56
+      ],
+      "quote": "Legal notice of 02.09.2025 to Smt. Rekha Bajwa",
+      "importance": "critical",
+      "sure": 90,
+      "doubt": "The date appears in the annexure index and heading but not in the displayed body heading on page 57.",
+      "id": "f126"
+    },
+    {
+      "kind": "party",
+      "value": "Smt. Anjali Mathur",
+      "normalised": "Anjali Mathur",
+      "about": "Noticee No. 2 and Community Admin of the RWA WhatsApp group",
+      "page": 57,
+      "other_pages": [
+        61
+      ],
+      "quote": "2. Smt. Anjali Mathur W/o R.S. Mathur\nR/o 102 -C, Blue MIG DDA Flats",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f127"
+    },
+    {
+      "kind": "statement",
+      "value": "an\nFIR bearing No. 238/2025, dated 21.04.2025",
+      "normalised": "The legal notice states that FIR 238/2025 was registered on 2025-04-21 on Rekha Bajwa's complaint naming Vinod Bhardwaj as accused.",
+      "about": "Notice's account of registration of FIR 238/2025 and its complainant",
+      "page": 57,
+      "other_pages": [],
+      "quote": "an\nFIR bearing No. 238/2025, dated 21.04.2025, under Sections 79,351(2) of the Bhartiya\nNyaya Sanhita, 2023",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f128"
+    },
+    {
+      "kind": "statement",
+      "value": "allegations contained in the said FIR are false, frivolous, motivated",
+      "normalised": "Vinod Bhardwaj denies the FIR allegations as false, frivolous and motivated.",
+      "about": "Defence denial in the defamation legal notice",
+      "page": 57,
+      "other_pages": [],
+      "quote": "That the allegations contained in the said FIR are false, frivolous, motivated and are\nemphatically denied by my client in their entirety.",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f129"
+    },
+    {
+      "kind": "statement",
+      "value": "caused a photographed/scanned copy of the aforesaid\nFIR to be circulated",
+      "normalised": "The notice alleges that Rekha Bajwa and Anjali Mathur circulated a photographed or scanned copy of FIR 238/2025 through RWA WhatsApp groups.",
+      "about": "Alleged publication and circulation forming the basis of the defamation notice",
+      "page": 58,
+      "other_pages": [],
+      "quote": "caused a photographed/scanned copy of the aforesaid\nFIR to be circulated on the WhatsApp group",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f130"
+    },
+    {
+      "kind": "statement",
+      "value": "constitute defamation\nwithin the provisions of the Bharatiya Nyaya Sanhita, 2023",
+      "normalised": "The legal notice alleges that the FIR circulation constitutes criminal and civil defamation.",
+      "about": "Legal characterisation of the alleged WhatsApp circulation",
+      "page": 58,
+      "other_pages": [],
+      "quote": "the aforesaid acts of the Noticees constitute defamation\nwithin the provisions of the Bharatiya Nyaya Sanhita, 2023",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f131"
+    },
+    {
+      "kind": "deadline",
+      "value": "within 7 (Seven) days from the date of receipt of this notice",
+      "normalised": "7 days",
+      "about": "Time allowed for the noticees to apologise, disclose circulation details, remove the FIR and reimburse legal expenses",
+      "page": 58,
+      "other_pages": [],
+      "quote": "within 7 (Seven) days from the date of receipt of this notice",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f132"
+    },
+    {
+      "kind": "statement",
+      "value": "Tender an unconditional written apology",
+      "normalised": "Noticees were demanded to issue an unconditional written apology in the same RWA groups and other forums.",
+      "about": "First demand in the legal notice concerning alleged FIR publication",
+      "page": 58,
+      "other_pages": [],
+      "quote": "Tender an unconditional written apology to my Client for the aforesaid defamatory\npublication",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f133"
+    },
+    {
+      "kind": "statement",
+      "value": "Immediately delete/remove the said FIR",
+      "normalised": "Noticees were demanded to delete and remove the FIR and related communications from WhatsApp and social media.",
+      "about": "Third remedial demand in the legal notice",
+      "page": 58,
+      "other_pages": [],
+      "quote": "Immediately delete/remove the said FIR and all messages, images and communications\nrelating thereto",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f134"
+    },
+    {
+      "kind": "statement",
+      "value": "initiate appropriate civil\nproceedings seeking damages, mandatory and prohibitory injunctions",
+      "normalised": "Failure to comply would lead to civil proceedings for damages and mandatory and prohibitory injunctions.",
+      "about": "Threatened legal consequence for non-compliance with the legal notice",
+      "page": 59,
+      "other_pages": [],
+      "quote": "my\nClient shall be constrained, without issuing any further notice, to initiate appropriate civil\nproceedings seeking damages, mandatory and prohibitory injunctions",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f135"
+    },
+    {
+      "kind": "event",
+      "value": "02-09-2019 10:29:44",
+      "normalised": "2019-09-02",
+      "about": "Booking timestamp printed on the Inland Speed Post document",
+      "page": 61,
+      "other_pages": [],
+      "quote": "Booking Office: Ashok Nagar North S.O.(110089)\nCounter No. 1, 02-09-2019 10:29:44",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f136"
+    },
+    {
+      "kind": "party",
+      "value": "MEENAL SONI ADV",
+      "normalised": "Meenal Soni",
+      "about": "Sender and advocate named on the Inland Speed Post document",
+      "page": 61,
+      "other_pages": [],
+      "quote": "Sender\nMEENAL SONI ADV\nMobile No. 9876541637\n3/41 L-S VIKAS NAGAR",
+      "importance": "important",
+      "sure": 98,
+      "doubt": null,
+      "id": "f137"
+    },
+    {
+      "kind": "number",
+      "value": "144172063581364/70",
+      "normalised": "BOOKING REF 144172063581364/70",
+      "about": "Booking reference identifier printed on the postal document",
+      "page": 61,
+      "other_pages": [],
+      "quote": "GST No. 07AAAGS0418N2ZV BkgRefID: 144172063581364/70\nCharges/Weight(gms):40",
+      "importance": "minor",
+      "sure": 99,
+      "doubt": null,
+      "id": "f138"
+    },
+    {
+      "kind": "amount",
+      "value": "23.75",
+      "normalised": "23.75",
+      "about": "Base tariff charged for the postal article",
+      "page": 61,
+      "other_pages": [],
+      "quote": "H.N.A.\nBas Tariff: 23.75\nMode of Payment: SQ C",
+      "importance": "minor",
+      "sure": 99,
+      "doubt": null,
+      "id": "f139"
+    },
+    {
+      "kind": "amount",
+      "value": "55.00",
+      "normalised": "55",
+      "about": "Total invoice amount in the postal invoice summary",
+      "page": 62,
+      "other_pages": [],
+      "quote": "Total IGST: 0.00\nTotal UTGST: 0.00\nTotal Invoice Amount: 55.00\nBooking Office Name",
+      "importance": "minor",
+      "sure": 99,
+      "doubt": null,
+      "id": "f140"
+    },
+    {
+      "kind": "number",
+      "value": "140058614358136407",
+      "normalised": "BOOKING REF 140058614358136407",
+      "about": "Booking reference identifier in the invoice summary",
+      "page": 62,
+      "other_pages": [],
+      "quote": "Booking Ref ID: 140058614358136407\nNumber of Articles: 2\nTotal Base Tariff",
+      "importance": "minor",
+      "sure": 99,
+      "doubt": null,
+      "id": "f141"
+    },
+    {
+      "kind": "event",
+      "value": "02-09-2025 10:28:10",
+      "normalised": "2025-09-02",
+      "about": "Booking date and time printed in the invoice summary",
+      "page": 62,
+      "other_pages": [],
+      "quote": "Booking Date: 02-09-2025 10:28:10\nThank you for using India Post.",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f142"
+    },
+    {
+      "kind": "law",
+      "value": "79/351(2) BNS",
+      "normalised": "BNS 793512",
+      "about": "Bharatiya Nyaya Sanhita provisions cited in FIR 238/2025",
+      "page": 63,
+      "other_pages": [
+        53,
+        56,
+        74,
+        77,
+        79,
+        81,
+        83
+      ],
+      "quote": "P.S. Navjeevan Nagar, Sections\n79/351(2) BNS, Ld. JMFC Sh. Vikrant Mohan Sethi",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f143"
+    },
+    {
+      "kind": "party",
+      "value": "Mahesh Bedi",
+      "normalised": "Mahesh Bedi",
+      "about": "Secretary of the Residents' Welfare Association and officer who conducted the meeting",
+      "page": 65,
+      "other_pages": [],
+      "quote": "The Secretary Mr. Mahesh Bedi called the meeting to order at 11:30 A.M.",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f144"
+    },
+    {
+      "kind": "statement",
+      "value": "The House ratified the decisions of the previous EGM.",
+      "normalised": "The General Body ratified the previous Extraordinary General Meeting decisions.",
+      "about": "Ratification of prior RWA resolutions concerning security, access gates, conduct of residents and subscription arrears",
+      "page": 66,
+      "other_pages": [],
+      "quote": "The House ratified the decisions of the previous EGM. Few non-cooperative members were\nnoticed",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f145"
+    },
+    {
+      "kind": "event",
+      "value": "30 October 2022",
+      "normalised": "2022-10-30",
+      "about": "Date of the previous Extraordinary General Meeting whose decisions were read and ratified",
+      "page": 65,
+      "other_pages": [],
+      "quote": "duly resolved by the\nhouse in their meeting dated 30 October 2022 and extract is given below",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f146"
+    },
+    {
+      "kind": "statement",
+      "value": "a member shall cease to be a member of the\nAssociation on non-payment of annual subscription",
+      "normalised": "The RWA rules state that non-payment of annual subscription ends membership.",
+      "about": "RWA Secretary's statement on the consequence of non-payment of annual subscription",
+      "page": 66,
+      "other_pages": [],
+      "quote": "a member shall cease to be a member of the\nAssociation on non-payment of annual subscription, or any other subscription",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f147"
+    },
+    {
+      "kind": "event",
+      "value": "27.12.2020",
+      "normalised": "2020-12-27",
+      "about": "AGM date on which the election eligibility criteria were allegedly ratified",
+      "page": 68,
+      "other_pages": [],
+      "quote": "The minutes were ratified in the AGM held\nnext year (27.12.2020). No objection was raised",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f148"
+    },
+    {
+      "kind": "event",
+      "value": "17.01.2022",
+      "normalised": "2022-01-17",
+      "about": "Date of the Returning Officer's letter informing plaintiffs about concluded elections and grievance procedure",
+      "page": 68,
+      "other_pages": [],
+      "quote": "In letter dated 17.01.2022,\nReturning Officer informed the plaintiffs that the elections were concluded",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f149"
+    },
+    {
+      "kind": "event",
+      "value": "10 January\n2025",
+      "normalised": "2025-01-10",
+      "about": "Date on which the civil matter was listed for orders before the plaintiff withdrew the plaint",
+      "page": 68,
+      "other_pages": [],
+      "quote": "closed evidences and arguments and later kept matter for order for 10 January\n2025",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f150"
+    },
+    {
+      "kind": "statement",
+      "value": "the plaintiff withdrew his plaint prior to pronouncement due to fear\nof imminent defeat",
+      "normalised": "The plaintiff withdrew the plaint before judgment was pronounced, allegedly fearing defeat.",
+      "about": "RWA's allegation regarding the plaintiff's withdrawal of the civil suit",
+      "page": 68,
+      "other_pages": [],
+      "quote": "On the date of order, the plaintiff withdrew his plaint prior to pronouncement due to fear\nof imminent defeat.",
+      "importance": "critical",
+      "sure": 97,
+      "doubt": null,
+      "id": "f151"
+    },
+    {
+      "kind": "statement",
+      "value": "payment of counsel\nfees was in accordance with clause 39 of the constitution",
+      "normalised": "Counsel fees were paid pursuant to Clause 39 of the RWA constitution.",
+      "about": "RWA's stated legal basis for payment of counsel fees from RWA funds",
+      "page": 68,
+      "other_pages": [],
+      "quote": "The house was informed that payment of counsel\nfees was in accordance with clause 39 of the constitution.",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f152"
+    },
+    {
+      "kind": "amount",
+      "value": "₹39.64 lacs",
+      "normalised": "3964000",
+      "about": "Approximate RWA subscription collections for 2021",
+      "page": 69,
+      "other_pages": [],
+      "quote": "The financials for 2021 represent that we collected approximately ₹39.64 lacs in\nsubscriptions",
+      "importance": "critical",
+      "sure": 96,
+      "doubt": null,
+      "id": "f153"
+    },
+    {
+      "kind": "amount",
+      "value": "₹30.31 lacs",
+      "normalised": "3031000",
+      "about": "Approximate fixed security and service-provider expenses for 2021",
+      "page": 69,
+      "other_pages": [],
+      "quote": "with fixed security and service provider expenses of around ₹30.31 lacs,\naccounting for about 72%",
+      "importance": "critical",
+      "sure": 96,
+      "doubt": null,
+      "id": "f154"
+    },
+    {
+      "kind": "amount",
+      "value": "₹39.85 lacs",
+      "normalised": "3985000",
+      "about": "Approximate RWA subscription collections for 2022",
+      "page": 69,
+      "other_pages": [],
+      "quote": "The financials for 2022 represent that we collected approximately ₹39.85 lacs in\nsubscriptions",
+      "importance": "critical",
+      "sure": 96,
+      "doubt": null,
+      "id": "f155"
+    },
+    {
+      "kind": "amount",
+      "value": "₹32.51 lacs",
+      "normalised": "3251000",
+      "about": "Approximate fixed security and service-provider expenses for 2022",
+      "page": 69,
+      "other_pages": [],
+      "quote": "with fixed security and service provider expenses of around ₹32.51 lacs,\naccounting for about 82%",
+      "importance": "critical",
+      "sure": 96,
+      "doubt": null,
+      "id": "f156"
+    },
+    {
+      "kind": "amount",
+      "value": "₹40.59 lacs",
+      "normalised": "4059000",
+      "about": "Approximate RWA subscription collections for 2023",
+      "page": 69,
+      "other_pages": [],
+      "quote": "The financials for 2023 represent that we collected approximately ₹40.59 lacs in\nsubscriptions",
+      "importance": "critical",
+      "sure": 96,
+      "doubt": null,
+      "id": "f157"
+    },
+    {
+      "kind": "amount",
+      "value": "₹38.20 lacs",
+      "normalised": "3820000",
+      "about": "Approximate fixed security and service-provider expenses for 2023",
+      "page": 69,
+      "other_pages": [],
+      "quote": "with fixed security and service provider expenses of around ₹38.20 lacs,\naccounting for about 94%",
+      "importance": "critical",
+      "sure": 96,
+      "doubt": null,
+      "id": "f158"
+    },
+    {
+      "kind": "number",
+      "value": "570",
+      "normalised": "570",
+      "about": "Total number of resident houses considered in the RWA dues statement",
+      "page": 69,
+      "other_pages": [],
+      "quote": "Out of 570 resident houses, 421 resident houses have paid dues till date",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f159"
+    },
+    {
+      "kind": "number",
+      "value": "421",
+      "normalised": "421",
+      "about": "Resident houses stated to have paid dues as of the meeting",
+      "page": 69,
+      "other_pages": [],
+      "quote": "Out of 570 resident houses, 421 resident houses have paid dues till date and 22 resident\nhouses",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f160"
+    },
+    {
+      "kind": "number",
+      "value": "22",
+      "normalised": "22",
+      "about": "Resident houses with old outstanding dues but current dues paid",
+      "page": 69,
+      "other_pages": [],
+      "quote": "and 22 resident\nhouses have old outstanding but are paying current dues.",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f161"
+    },
+    {
+      "kind": "amount",
+      "value": "₹ 750/- monthly",
+      "normalised": "750",
+      "about": "Monthly RWA subscription stated to be payable by members",
+      "page": 70,
+      "other_pages": [],
+      "quote": "In our case subscription is only ₹ 750/- monthly which is exempted under GST.",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f162"
+    },
+    {
+      "kind": "amount",
+      "value": "₹7,500/-\nmonthly",
+      "normalised": "7500",
+      "about": "Monthly membership-dues threshold stated for GST applicability to an RWA",
+      "page": 70,
+      "other_pages": [],
+      "quote": "GST is applicable only if membership dues exceeding ₹7,500/-\nmonthly.",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f163"
+    },
+    {
+      "kind": "amount",
+      "value": "Rs. 7,450",
+      "normalised": "7450",
+      "about": "Shaft-cleaning charges incurred in 2022",
+      "page": 70,
+      "other_pages": [],
+      "quote": "Shaft cleaning charges Rs. 7,450 incurred in 2022 was queried and proper reply was submitted.",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f164"
+    },
+    {
+      "kind": "event",
+      "value": "18th\nJuly 2023",
+      "normalised": "2023-07-18",
+      "about": "Date of the court order that allegedly removed the independent committee",
+      "page": 70,
+      "other_pages": [],
+      "quote": "the\ncourt subsequently removed the required independent committee as per order dated 18th\nJuly 2023.",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f165"
+    },
+    {
+      "kind": "amount",
+      "value": "Rs. 22500/- yearly",
+      "normalised": "22500",
+      "about": "Annual audit fee approved for Goel Narang & Associates for 2024 and 2025",
+      "page": 71,
+      "other_pages": [],
+      "quote": "M/s Goel Narang & Associates\" for the\nyear 2024 and 2025 at a fee of Rs. 22500/- yearly",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f166"
+    },
+    {
+      "kind": "party",
+      "value": "M/s Goel Narang & Associates",
+      "normalised": "Goel Narang & Associates",
+      "about": "Statutory auditor appointed for the RWA for 2024 and 2025",
+      "page": 71,
+      "other_pages": [],
+      "quote": "The house unanimously approved appointment of \"M/s Goel Narang & Associates\" for the\nyear 2024 and 2025",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f167"
+    },
+    {
+      "kind": "party",
+      "value": "Mr V. N Saxena ji",
+      "normalised": "V. N. Saxena",
+      "about": "Retired DCP appointed as Returning Officer for RWA elections",
+      "page": 71,
+      "other_pages": [],
+      "quote": "Retired DCP, Mr V. N Saxena ji\n(71-C) to be the Returning Officer and to carry out free and fair elections",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f168"
+    },
+    {
+      "kind": "statement",
+      "value": "no rebate be given to non-cooperative members on account of pending\nsubscription dues post 2016",
+      "normalised": "No rebate is permitted for non-cooperative members' subscription arrears arising after 2016.",
+      "about": "RWA resolution rejecting rebates for members with post-2016 subscription arrears",
+      "page": 72,
+      "other_pages": [],
+      "quote": "RESOLVED THAT, no rebate be given to non-cooperative members on account of pending\nsubscription dues post 2016.",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f169"
+    },
+    {
+      "kind": "statement",
+      "value": "a separate place for dog feeding be approved and finalized for the\ncolony",
+      "normalised": "The colony approved a separate place for dog feeding.",
+      "about": "RWA resolution concerning designation of a separate dog-feeding area",
+      "page": 72,
+      "other_pages": [],
+      "quote": "RESOLVED THAT, a separate place for dog feeding be approved and finalized for the\ncolony.",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f170"
+    },
+    {
+      "kind": "statement",
+      "value": "speed breakers be installed at\nsuitable locations near the exit point",
+      "normalised": "Speed breakers are to be installed near the exit point between Flats 74 and 75.",
+      "about": "RWA resolution to control vehicle speed and minimise accident risks in the lane between Flats 74 and 75",
+      "page": 72,
+      "other_pages": [],
+      "quote": "for speed breakers be installed at\nsuitable locations near the exit point in the lane between flat 74 and 75",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f171"
+    },
+    {
+      "kind": "property",
+      "value": "RESIDENT\nWELFARE ASSOCIATION 1 A.B.C TO 190 A.B.C",
+      "normalised": "Resident Welfare Association 1 A.B.C to 190 A.B.C",
+      "about": "Resident Welfare Association whose registered and official address was approved by resolution",
+      "page": 73,
+      "other_pages": [],
+      "quote": "approved as the registered/ official address of RESIDENT\nWELFARE ASSOCIATION 1 A.B.C TO 190 A.B.C.",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f172"
+    },
+    {
+      "kind": "event",
+      "value": "10.03.2025",
+      "normalised": "2025-03-10",
+      "about": "Date of a resident's written request to the Treasurer for accounts",
+      "page": 74,
+      "other_pages": [
+        51
+      ],
+      "quote": "Written request of 10.03.2025 by a resident to the\nTreasurer for accounts",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f173"
+    },
+    {
+      "kind": "statement",
+      "value": "The accounts for the years 2020-2021, 2021 and 2022 were duly calculated,\npresented, discussed, and adopted",
+      "normalised": "Accounts for 2020-2021, 2021 and 2022 were stated to have been adopted in the Annual General Meeting and treated as final.",
+      "about": "Treasurer's response concerning finalisation and adoption of association accounts",
+      "page": 75,
+      "other_pages": [],
+      "quote": "The accounts for the years 2020-2021, 2021 and 2022 were duly calculated,\npresented, discussed, and adopted in the Annual General Meeting.",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f174"
+    },
+    {
+      "kind": "statement",
+      "value": "the accounts for 2022, these have not yet been finalized",
+      "normalised": "The accounts for 2022 had not yet been finalised.",
+      "about": "Treasurer's explanation for refusing immediate approval of the 2022 accounts",
+      "page": 75,
+      "other_pages": [],
+      "quote": "As regards the accounts for 2022, these have not yet been finalized. It would\ntherefore be premature to seek approval",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f175"
+    },
+    {
+      "kind": "party",
+      "value": "Sunil Grover",
+      "normalised": "Sunil Grover",
+      "about": "Resident requesting provisional balance sheets, income and expenditure statements, and bank statements",
+      "page": 76,
+      "other_pages": [],
+      "quote": "Yours sincerely.\n\nSunil Grover\nSunil Grover",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f176"
+    },
+    {
+      "kind": "statement",
+      "value": "the proceedings were conducted rather quickly",
+      "normalised": "Sunil Grover alleged that the Annual General Meeting proceedings were conducted too quickly and that financial matters were not sufficiently explained.",
+      "about": "Resident's complaint regarding the conduct of the Annual General Meeting and inadequate explanation of accounts",
+      "page": 76,
+      "other_pages": [],
+      "quote": "some residents, including me, felt\nthat the proceedings were conducted rather quickly and that a few important\nmatters",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f177"
+    },
+    {
+      "kind": "statement",
+      "value": "access to the provisional balance sheets,\ndetailed income and expenditure statements, and relevant bank statements",
+      "normalised": "Request for access to provisional balance sheets, detailed income and expenditure statements, and relevant bank statements.",
+      "about": "Resident's requested financial records for transparency and clarification",
+      "page": 76,
+      "other_pages": [],
+      "quote": "we would kindly request access to the provisional balance sheets,\ndetailed income and expenditure statements, and relevant bank statements",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f178"
+    },
+    {
+      "kind": "number",
+      "value": "1137/SHO/NN",
+      "normalised": "DY 1137/SHO/NN",
+      "about": "Diary/reference number of the police notice concerning dossier and search-slip compliance",
+      "page": 78,
+      "other_pages": [],
+      "quote": "1137/SHO/NN\n08.07.25\n\nOFFICE OF THE STATION HOUSE OFFICER",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f179"
+    },
+    {
+      "kind": "event",
+      "value": "08.07.25",
+      "normalised": "2025-07-08",
+      "about": "Date of the Station House Officer's notice concerning appearance for search slip and dossier",
+      "page": 78,
+      "other_pages": [],
+      "quote": "1137/SHO/NN\n08.07.25\n\nOFFICE OF THE STATION HOUSE OFFICER",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f180"
+    },
+    {
+      "kind": "event",
+      "value": "05/05/2025",
+      "normalised": "2025-05-05",
+      "about": "Date on which the chargesheet was stated to have been filed before the Rohini Courts",
+      "page": 78,
+      "other_pages": [],
+      "quote": "has been filed\nbefore the Hon'ble Court of Sh. Vikrant Mohan Sethi, FCJM, Room No.\n214, Rohini Courts, New Delhi, on 05/05/2025",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f181"
+    },
+    {
+      "kind": "court_case",
+      "value": "chargesheet for the above-\nmentioned case",
+      "normalised": "FIR 238/2025 chargesheet filed before FCJM, Rohini Courts, on 2025-05-05",
+      "about": "Police notice states that investigation was completed and the chargesheet was filed before the court",
+      "page": 78,
+      "other_pages": [],
+      "quote": "the chargesheet for the above-\nmentioned case, FIR No. [238/25], has been completed and has been filed",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f182"
+    },
+    {
+      "kind": "statement",
+      "value": "you are unwilling to assist the on-going legal\nprocess",
+      "normalised": "Police warned that non-compliance would be treated as deliberate non-cooperation and unwillingness to assist the legal process.",
+      "about": "Consequence threatened in the notice for failure to appear for search-slip and dossier compliance",
+      "page": 78,
+      "other_pages": [],
+      "quote": "it will be presumed that you are unwilling to assist the on-going legal\nprocess, and appropriate legal action shall be initiated",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f183"
+    },
+    {
+      "kind": "number",
+      "value": "63519284007153",
+      "normalised": "COMPLAINT 63519284007153",
+      "about": "Complaint number in the preliminary enquiry against Vinod Bhardwaj",
+      "page": 80,
+      "other_pages": [],
+      "quote": "Complaint No-63519284007153, Dated 24/02/2025, PS-Navjeevan Nagar",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f184"
+    },
+    {
+      "kind": "event",
+      "value": "24/02/2025",
+      "normalised": "2025-02-24",
+      "about": "Date of the written complaint by Smt. R alleging threatening and abusive conduct",
+      "page": 80,
+      "other_pages": [],
+      "quote": "Complaint No-63519284007153, Dated 24/02/2025, PS-Navjeevan Nagar",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f185"
+    },
+    {
+      "kind": "party",
+      "value": "Smt. \"R\"",
+      "normalised": "R",
+      "about": "Complainant in the preliminary enquiry alleging threatening and abusive conduct by Vinod Bhardwaj",
+      "page": 80,
+      "other_pages": [],
+      "quote": "In The Matter of :-\n\nSmt. \"R\" Vs Vinod Bhardwaj",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f186"
+    },
+    {
+      "kind": "statement",
+      "value": "alleging offences of threatening and abusing against\nyou",
+      "normalised": "Smt. R alleged that Vinod Bhardwaj threatened and abused her.",
+      "about": "Allegation stated in the police notice initiating the preliminary enquiry",
+      "page": 80,
+      "other_pages": [],
+      "quote": "a written complaint has been\nreceived from Smt. \"R\", alleging offences of threatening and abusing against\nyou",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f187"
+    },
+    {
+      "kind": "party",
+      "value": "कमला भारद्वाज",
+      "normalised": "Kamla Bhardwaj",
+      "about": "Mother of Vinod Bhardwaj and complainant alleging threats by Rakesh Khanna",
+      "page": 82,
+      "other_pages": [],
+      "quote": "मैं कमला भारद्वाज, आयु 80 वर्ष (विधवा), रेलवे से सेवानिवृत्त (रिटायर्ड)।",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f188"
+    },
+    {
+      "kind": "event",
+      "value": "मार्च 2025",
+      "normalised": "2025-03",
+      "about": "Month and year stated on Kamla Bhardwaj's complaint to the Station House Officer",
+      "page": 82,
+      "other_pages": [],
+      "quote": "दिनांक- मार्च 2025\n\nविषय:- श्री राकेश खन्ना द्वारा धमकी।",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f189"
+    },
+    {
+      "kind": "statement",
+      "value": "आप अपने बेटे\nविनोद को समझा लो नहीं तो मैं उसके साथ कुछ भी कर सकता हूँ",
+      "normalised": "Rakesh Khanna allegedly told Kamla Bhardwaj to restrain Vinod or he could do anything to him.",
+      "about": "Alleged threatening statement made by Rakesh Khanna concerning Vinod Bhardwaj",
+      "page": 82,
+      "other_pages": [],
+      "quote": "आपको एक संदेश देना आया हूँ। कि आपका लड़का गलत लोगों का साथ दे रहा है। आप अपने बेटे\nविनोद को समझा लो नहीं तो मैं उसके साथ कुछ भी कर सकता हूँ।मेरे हाथ बहुत लंबे हैं मेरे साथ बड़े-",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f190"
+    },
+    {
+      "kind": "statement",
+      "value": "मेरे हाथ बहुत लंबे हैं मेरे साथ बड़े-\nबड़े नेताओं का भी आशीर्वाद है",
+      "normalised": "Rakesh Khanna allegedly claimed influence and political backing while warning Kamla Bhardwaj.",
+      "about": "Alleged intimidation statement attributed to Rakesh Khanna",
+      "page": 82,
+      "other_pages": [],
+      "quote": "मेरे हाथ बहुत लंबे हैं मेरे साथ बड़े-\nबड़े नेताओं का भी आशीर्वाद है।इसलिए मैं आपको बता रहा हूँ",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f191"
+    },
+    {
+      "kind": "statement",
+      "value": "मुझे और मेरे बच्चों को इस आदमी से हर तरह का खतरा है",
+      "normalised": "Kamla Bhardwaj alleged that she and her children faced every kind of danger from Rakesh Khanna and requested protection and action.",
+      "about": "Relief and protection request in Kamla Bhardwaj's complaint to the police",
+      "page": 82,
+      "other_pages": [],
+      "quote": "आपसे हाथ जोड़कर विनती है कि मुझे और मेरे बच्चों को इस आदमी से हर तरह का खतरा है\nइसलिए हमें इससे बचाया जाए",
+      "importance": "critical",
+      "sure": 99,
+      "doubt": null,
+      "id": "f192"
+    },
+    {
+      "kind": "property",
+      "value": "मकान नंबर\n49 ए नीला एमआईजी फ्लेट नवजीवन नगर",
+      "normalised": "House 49A, Blue MIG Flats, Navjeevan Nagar",
+      "about": "Residence of Kamla Bhardwaj, where she alleged that the threatening incident occurred",
+      "page": 82,
+      "other_pages": [],
+      "quote": "मकान नंबर\n49 ए नीला एमआईजी फ्लेट नवजीवन नगर में पिछले 47 वर्षों से रह रही हूँ।",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f193"
+    },
+    {
+      "kind": "property",
+      "value": "मकान नंबर 13 ए और\n13 बी",
+      "normalised": "Houses 13A and 13B",
+      "about": "Houses in the colony where Kamla Bhardwaj stated that Rakesh Khanna resided",
+      "page": 82,
+      "other_pages": [],
+      "quote": "श्री राकेश खन्ना जो कि हमारी ही कॉलोनी में मकान नंबर 13 ए और\n13 बी में रहता है।",
+      "importance": "important",
+      "sure": 99,
+      "doubt": null,
+      "id": "f194"
+    }
+  ],
+  "tables": [
+    {
+      "id": "t1",
+      "what": "List of dates and events in the synopsis",
+      "pages": [
+        4,
+        5
+      ],
+      "columns": [
+        "Date",
+        "Event"
+      ],
+      "rows": [
+        {
+          "page": 4,
+          "cells": [
+            "2025-02-16",
+            "General Body Meeting of the RWA: Applicant requests the 2024 audit reports and accounts"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 4,
+          "cells": [
+            "2025-02-22",
+            "Quarrel near the vegetable kiosk at the eye check-up camp"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 4,
+          "cells": [
+            "2025-02-24",
+            "Complaint LC-612 received at P.S. Navjeevan Nagar"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 4,
+          "cells": [
+            "2025-03-03",
+            "Notice of SI Naveen Kumar to join at Police Post Ashok Nagar"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 5,
+          "cells": [
+            "2025-03-04",
+            "Applicant attends and gives a written statement; not in the charge-sheet"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 5,
+          "cells": [
+            "2025-03-15",
+            "Date given in the Final Report and FIR text for Complaint LC-612"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 5,
+          "cells": [
+            "2025-04-21",
+            "FIR No. 238/2025 registered with DD No. 87A at 20:56 hrs"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 5,
+          "cells": [
+            "2025-04-29",
+            "Complainant's statement before the Magistrate under Section 183 BNSS"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 5,
+          "cells": [
+            "2025-05-05",
+            "Applicant joins investigation under Section 35(3) BNSS"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 5,
+          "cells": [
+            "2025-05-17",
+            "Charge-sheet signed"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 5,
+          "cells": [
+            "2025-07-09",
+            "Applicant attends Dossier Cell; biometric impressions, eye scan and photographs taken"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 5,
+          "cells": [
+            "2025-10-23",
+            "Documents supplied under Section 230 BNSS"
+          ],
+          "sure": 99
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "what": "Comparison of alleged words, threats and other points in prosecution papers",
+      "pages": [
+        8,
+        9,
+        10
+      ],
+      "columns": [
+        "Paper",
+        "Words said to be used",
+        "Threat said to be made",
+        "Other point"
+      ],
+      "rows": [
+        {
+          "page": 8,
+          "cells": [
+            "Written complaint",
+            "Masked abusive phrase",
+            "Threat to hit",
+            "Complaint allegedly undated below signature; receiving stamp dated 2025-02-24"
+          ],
+          "sure": 85
+        },
+        {
+          "page": 9,
+          "cells": [
+            "Section 183 BNSS statement, 2025-04-29",
+            "Different masked sentence",
+            "Threat to hit her on the cheek; no threat to kill",
+            "Adds allegation that Vinod Bhardwaj stares at her"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 9,
+          "cells": [
+            "Complainant, Section 180 BNSS, diary date 2025-05-05",
+            "No words; alleges abuse and misbehaviour",
+            "Threat to kill for the first time",
+            "Statement is unsigned according to the application"
+          ],
+          "sure": 95
+        },
+        {
+          "page": 9,
+          "cells": [
+            "Rakesh Khanna, 2025-05-16",
+            "Dirty abuses; no words",
+            "Kill threat to him and her",
+            "Gives the pen drive the same day"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 9,
+          "cells": [
+            "Mohinder Pal Arya, examination report, 2025-05-16",
+            "No words; complainant stopped the applicant from abusing",
+            "No threat of any kind; no force",
+            "Describes a mutual verbal exchange"
+          ],
+          "sure": 95
+        },
+        {
+          "page": 10,
+          "cells": [
+            "Seizure memo",
+            "None; accused seen aggressively in vocal fight with victim Rekha",
+            "None",
+            "No transcript, independent witness, seal, or Section 105 BNSS recording"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 10,
+          "cells": [
+            "Taken together",
+            "Five different versions of the words",
+            "Three versions: hit; hit on the cheek; kill",
+            "Record allegedly contradicts itself"
+          ],
+          "sure": 99
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "what": "Annexure index for the discharge application",
+      "pages": [
+        50,
+        51
+      ],
+      "columns": [
+        "No.",
+        "Description",
+        "Bundle page"
+      ],
+      "rows": [
+        {
+          "page": 50,
+          "cells": [
+            "A-1",
+            "Notice under Section 35(3) BNSS dated 05.05.2025",
+            "1–3"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 50,
+          "cells": [
+            "A-2",
+            "Legal notice of 02.09.2025 to Smt. Rekha Bajwa and Smt. Anjali Mathur",
+            "4–10"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 50,
+          "cells": [
+            "A-3",
+            "RWA letter of 14.03.2025 with minutes of the General Body Meeting of 16.02.2025",
+            "11–21"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 51,
+          "cells": [
+            "A-4",
+            "Written request of 10.03.2025 by a resident to the Treasurer for accounts",
+            "22–24"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 51,
+          "cells": [
+            "A-5",
+            "Notice of 08.07.2025, Dy. No. 1937/SHO/NN, signed by HC Devender",
+            "25–26"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 51,
+          "cells": [
+            "A-6",
+            "Notice of 03.03.2025 of SI Naveen Kumar, Dy. No. 533/SHO/NN",
+            "27–28"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 51,
+          "cells": [
+            "A-8",
+            "Court process in Ct. Cases No. 2217/2023 issued 25.04.2024, returnable 08.08.2024",
+            "31–32"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 51,
+          "cells": [
+            "A-9",
+            "Summons to witnesses in FIR No. 112/2017, P.S. Navjeevan Nagar",
+            "33–35"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 51,
+          "cells": [
+            "P-1",
+            "Final Report (charge-sheet pp. 1–8)",
+            "1–9"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 51,
+          "cells": [
+            "P-2",
+            "Complaint of Smt. Rekha, LC-612",
+            "10–12"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 51,
+          "cells": [
+            "P-3",
+            "FIR No. 238/2025 with certificate u/s 63(4)(c) BSA",
+            "13–17"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 51,
+          "cells": [
+            "P-4",
+            "Statement of the complainant u/s 183 BNSS, 29.04.2025",
+            "18–23"
+          ],
+          "sure": 99
+        },
+        {
+          "page": 51,
+          "cells": [
+            "P-5",
+            "Interrogation report and notice u/s 35(3) BNSS",
+            "24–28"
+          ],
+          "sure": 99
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "facts": [
+        "f12",
+        "f17"
+      ],
+      "about": "Complaint LC-612 is shown as received on 24 February 2025 by the receiving stamp, but the FIR and Final Report state 15 March 2025 as the complaint date."
+    },
+    {
+      "facts": [
+        "f18",
+        "f66"
+      ],
+      "about": "The case is identified as FIR 238/2025, but the electronic-record certificate bears FIR 237/2025."
+    },
+    {
+      "facts": [
+        "f20",
+        "f48",
+        "f100"
+      ],
+      "about": "The complainant's Magistrate statement is said to allege only a threat to hit, whereas the police diary statement dated 5 May 2025 introduces a threat to kill."
+    },
+    {
+      "facts": [
+        "f50",
+        "f100"
+      ],
+      "about": "The independent eyewitness account is characterised as only a mutual verbal exchange, while the complainant's version attributes a specific threat to the applicant."
+    },
+    {
+      "facts": [
+        "f25",
+        "f181",
+        "f182"
+      ],
+      "about": "The charge-sheet is stated to have been signed on 17 May 2025, but the police notice and related record state that it was filed before the court on 5 May 2025."
+    },
+    {
+      "facts": [
+        "f60",
+        "f128"
+      ],
+      "about": "The FIR is said to identify the accused as UNKNOWN1, while the legal notice describes FIR 238/2025 as registered on a complaint naming Vinod Bhardwaj."
+    },
+    {
+      "facts": [
+        "f174",
+        "f175"
+      ],
+      "about": "The Treasurer's response says the 2022 accounts were adopted and treated as final, but separately states that the 2022 accounts had not yet been finalised."
+    },
+    {
+      "facts": [
+        "f136",
+        "f142"
+      ],
+      "about": "The postal material carries a booking timestamp of 2 September 2019 in one document, but the invoice summary records booking on 2 September 2025."
+    }
+  ],
+  "unreadable_pages": [
+    85,
+    86,
+    87
+  ],
+  "could_not_read": null,
+  "checked": {
+    "model_calls": 8,
+    "pages_read": 84,
+    "errors": []
+  }
+}

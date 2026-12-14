@@ -1,0 +1,2515 @@
+{
+ "totals": {
+  "all": {
+   "files": 6,
+   "failed": 0,
+   "find_rate": 0.705,
+   "invented": 0,
+   "wrong": 0,
+   "junk": 1,
+   "unmatched": 285,
+   "noise": 0.413,
+   "conflicts": [
+    8,
+    25
+   ]
+  },
+  "long": {
+   "files": 6,
+   "failed": 0,
+   "find_rate": 0.705,
+   "invented": 0,
+   "wrong": 0,
+   "junk": 1,
+   "unmatched": 285,
+   "noise": 0.413,
+   "conflicts": [
+    8,
+    25
+   ]
+  },
+  "short": {
+   "files": 0,
+   "failed": 0,
+   "find_rate": null,
+   "invented": 0,
+   "wrong": 0,
+   "junk": 0,
+   "unmatched": 0,
+   "noise": 0.0,
+   "conflicts": [
+    0,
+    0
+   ]
+  },
+  "critical_find_rate_mean": 0.775,
+  "by_file_kind": {
+   "agreement/deed": {
+    "files": 1,
+    "failed": 0,
+    "find_rate": 0.647,
+    "invented": 0,
+    "wrong": 0,
+    "junk": 0,
+    "unmatched": 37,
+    "noise": 0.394,
+    "conflicts": [
+     1,
+     2
+    ]
+   },
+   "fir/chargesheet": {
+    "files": 1,
+    "failed": 0,
+    "find_rate": 0.659,
+    "invented": 0,
+    "wrong": 0,
+    "junk": 0,
+    "unmatched": 35,
+    "noise": 0.422,
+    "conflicts": [
+     1,
+     4
+    ]
+   },
+   "notice/reply": {
+    "files": 2,
+    "failed": 0,
+    "find_rate": 0.738,
+    "invented": 0,
+    "wrong": 0,
+    "junk": 1,
+    "unmatched": 21,
+    "noise": 0.168,
+    "conflicts": [
+     0,
+     4
+    ]
+   },
+   "pleading": {
+    "files": 2,
+    "failed": 0,
+    "find_rate": 0.72,
+    "invented": 0,
+    "wrong": 0,
+    "junk": 0,
+    "unmatched": 192,
+    "noise": 0.495,
+    "conflicts": [
+     6,
+     15
+    ]
+   }
+  },
+  "by_fact_kind": {
+   "party": 0.893,
+   "event": 0.791,
+   "number": 0.753,
+   "law": 0.615,
+   "court_case": 0.492,
+   "statement": 0.468,
+   "property": 0.75,
+   "amount": 0.912,
+   "deadline": 0.833
+  },
+  "sureness": {
+   "0-49": {
+    "judged": 0,
+    "right_share": null
+   },
+   "50-79": {
+    "judged": 2,
+    "right_share": 1.0
+   },
+   "80-89": {
+    "judged": 9,
+    "right_share": 1.0
+   },
+   "90-100": {
+    "judged": 394,
+    "right_share": 0.997
+   }
+  },
+  "sureness_honest": true
+ },
+ "rows": [
+  {
+   "file_id": "P06",
+   "file_kind": "fir/chargesheet",
+   "long": true,
+   "key_facts": 67,
+   "weight": 132,
+   "failed": false,
+   "find_rate": 0.659,
+   "critical_find_rate": 0.75,
+   "returned": 83,
+   "matched": 48,
+   "noise": 0.422,
+   "invented": 0,
+   "wrong": 0,
+   "junk": 0,
+   "unmatched": 35,
+   "importance_off": [
+    [
+     "k28",
+     "critical",
+     "important"
+    ],
+    [
+     "k48",
+     "critical",
+     "important"
+    ],
+    [
+     "k23",
+     "important",
+     "critical"
+    ],
+    [
+     "k35",
+     "important",
+     "critical"
+    ],
+    [
+     "k52",
+     "important",
+     "critical"
+    ],
+    [
+     "k63",
+     "important",
+     "critical"
+    ],
+    [
+     "k8",
+     "minor",
+     "important"
+    ],
+    [
+     "k9",
+     "minor",
+     "important"
+    ],
+    [
+     "k21",
+     "minor",
+     "important"
+    ],
+    [
+     "k25",
+     "minor",
+     "important"
+    ],
+    [
+     "k33",
+     "minor",
+     "important"
+    ],
+    [
+     "k36",
+     "minor",
+     "important"
+    ],
+    [
+     "k37",
+     "minor",
+     "important"
+    ],
+    [
+     "k38",
+     "minor",
+     "important"
+    ],
+    [
+     "k39",
+     "minor",
+     "critical"
+    ],
+    [
+     "k54",
+     "minor",
+     "important"
+    ],
+    [
+     "k66",
+     "minor",
+     "important"
+    ],
+    [
+     "k67",
+     "minor",
+     "critical"
+    ]
+   ],
+   "about_check": [
+    [
+     "k41",
+     "Charged",
+     "Bharatiya Nyaya Sanhita offences listed in the police laboratory request; each cited provision is recorded separately"
+    ],
+    [
+     "k42",
+     "Charged",
+     "Bharatiya Nyaya Sanhita offences listed in the police laboratory request; each cited provision is recorded separately"
+    ],
+    [
+     "k43",
+     "Charged (added on the IO's report)",
+     "Bharatiya Nyaya Sanhita offences listed in the police laboratory request; each cited provision is recorded separately"
+    ],
+    [
+     "k44",
+     "Charged (added on the IO's report)",
+     "Bharatiya Nyaya Sanhita offences listed in the police laboratory request; each cited provision is recorded separately"
+    ],
+    [
+     "k45",
+     "Common intention",
+     "Bharatiya Nyaya Sanhita offences listed in the police laboratory request; each cited provision is recorded separately"
+    ]
+   ],
+   "missed": [
+    {
+     "id": "k49",
+     "kind": "court_case",
+     "importance": "critical",
+     "about": "Nature of the report"
+    },
+    {
+     "id": "k10",
+     "kind": "party",
+     "importance": "important",
+     "about": "Doctor at Lifecare Hospital, Latur, who treated the injured; witness 7"
+    },
+    {
+     "id": "k20",
+     "kind": "event",
+     "importance": "important",
+     "about": "Complainant's first statement (printed with the year as 2014)"
+    },
+    {
+     "id": "k31",
+     "kind": "event",
+     "importance": "important",
+     "about": "Supplementary statement of Meena Jogdande"
+    },
+    {
+     "id": "k50",
+     "kind": "court_case",
+     "importance": "important",
+     "about": "Change of sections"
+    },
+    {
+     "id": "k51",
+     "kind": "court_case",
+     "importance": "important",
+     "about": "Pending chemical analysis"
+    },
+    {
+     "id": "k59",
+     "kind": "statement",
+     "importance": "important",
+     "about": "MLC findings"
+    },
+    {
+     "id": "k61",
+     "kind": "statement",
+     "importance": "important",
+     "about": "Ear-witness account"
+    },
+    {
+     "id": "k62",
+     "kind": "statement",
+     "importance": "important",
+     "about": "Circumstance"
+    },
+    {
+     "id": "k64",
+     "kind": "statement",
+     "importance": "important",
+     "about": "Course of treatment"
+    },
+    {
+     "id": "k11",
+     "kind": "party",
+     "importance": "minor",
+     "about": "Medical officer, Primary Health Centre Kingaon; witness 8"
+    },
+    {
+     "id": "k12",
+     "kind": "party",
+     "importance": "minor",
+     "about": "PSI who recorded the MLC statement; witness 9"
+    },
+    {
+     "id": "k13",
+     "kind": "party",
+     "importance": "minor",
+     "about": "ASI who registered the offence; witness 10"
+    },
+    {
+     "id": "k15",
+     "kind": "party",
+     "importance": "minor",
+     "about": "Assistant Police Inspector, in charge of PS Kingaon, who signed the chargesheet"
+    },
+    {
+     "id": "k16",
+     "kind": "party",
+     "importance": "minor",
+     "about": "Niece who went to the house and found the injured"
+    },
+    {
+     "id": "k24",
+     "kind": "event",
+     "importance": "minor",
+     "about": "Date under the IO's signature on the same report (inconsistent)"
+    },
+    {
+     "id": "k32",
+     "kind": "event",
+     "importance": "minor",
+     "about": "Date given for the Lifecare Hospital report in the MLC note (before the incident)"
+    },
+    {
+     "id": "k40",
+     "kind": "number",
+     "importance": "minor",
+     "about": "IO's buckle number"
+    },
+    {
+     "id": "k65",
+     "kind": "statement",
+     "importance": "minor",
+     "about": "Place of the first statement"
+    }
+   ],
+   "invented_list": [],
+   "wrong_list": [],
+   "conflicts": [
+    1,
+    4
+   ],
+   "unreadable_ok": true,
+   "table_rows": [
+    0,
+    0,
+    0
+   ],
+   "per_kind": {
+    "party": [
+     18.75,
+     28.0
+    ],
+    "event": [
+     25.0,
+     32.0
+    ],
+    "number": [
+     9.0,
+     10.0
+    ],
+    "law": [
+     9.5,
+     17.0
+    ],
+    "court_case": [
+     5.25,
+     13.0
+    ],
+    "statement": [
+     14.5,
+     27.0
+    ],
+    "property": [
+     5.0,
+     5.0
+    ]
+   },
+   "sureness": [
+    {
+     "sure": "0-49",
+     "judged": 0,
+     "right": 0,
+     "right_share": null
+    },
+    {
+     "sure": "50-79",
+     "judged": 2,
+     "right": 2,
+     "right_share": 1.0
+    },
+    {
+     "sure": "80-89",
+     "judged": 6,
+     "right": 6,
+     "right_share": 1.0
+    },
+    {
+     "sure": "90-100",
+     "judged": 40,
+     "right": 40,
+     "right_share": 1.0
+    }
+   ]
+  },
+  {
+   "file_id": "P07",
+   "file_kind": "agreement/deed",
+   "long": true,
+   "key_facts": 101,
+   "weight": 184,
+   "failed": false,
+   "find_rate": 0.647,
+   "critical_find_rate": 0.87,
+   "returned": 94,
+   "matched": 57,
+   "noise": 0.394,
+   "invented": 0,
+   "wrong": 0,
+   "junk": 0,
+   "unmatched": 37,
+   "importance_off": [
+    [
+     "k4",
+     "critical",
+     "important"
+    ],
+    [
+     "k5",
+     "critical",
+     "important"
+    ],
+    [
+     "k59",
+     "critical",
+     "important"
+    ],
+    [
+     "k60",
+     "critical",
+     "important"
+    ],
+    [
+     "k61",
+     "critical",
+     "important"
+    ],
+    [
+     "k90",
+     "important",
+     "critical"
+    ],
+    [
+     "k91",
+     "important",
+     "critical"
+    ],
+    [
+     "k99",
+     "important",
+     "critical"
+    ],
+    [
+     "k15",
+     "minor",
+     "important"
+    ],
+    [
+     "k19",
+     "minor",
+     "important"
+    ],
+    [
+     "k20",
+     "minor",
+     "important"
+    ],
+    [
+     "k30",
+     "minor",
+     "important"
+    ],
+    [
+     "k42",
+     "minor",
+     "important"
+    ],
+    [
+     "k64",
+     "minor",
+     "important"
+    ],
+    [
+     "k65",
+     "minor",
+     "important"
+    ],
+    [
+     "k68",
+     "minor",
+     "important"
+    ],
+    [
+     "k69",
+     "minor",
+     "important"
+    ],
+    [
+     "k72",
+     "minor",
+     "important"
+    ],
+    [
+     "k73",
+     "minor",
+     "important"
+    ],
+    [
+     "k74",
+     "minor",
+     "important"
+    ],
+    [
+     "k76",
+     "minor",
+     "important"
+    ]
+   ],
+   "about_check": [],
+   "missed": [
+    {
+     "id": "k58",
+     "kind": "number",
+     "importance": "critical",
+     "about": "Flat sold, Block I, 3rd floor"
+    },
+    {
+     "id": "k94",
+     "kind": "statement",
+     "importance": "critical",
+     "about": "Receipt clause"
+    },
+    {
+     "id": "k95",
+     "kind": "statement",
+     "importance": "critical",
+     "about": "Possession"
+    },
+    {
+     "id": "k36",
+     "kind": "event",
+     "importance": "important",
+     "about": "Sale deeds 732-737 (Mehtas to vendors 1, 2, 3, 4 and 6)"
+    },
+    {
+     "id": "k37",
+     "kind": "event",
+     "importance": "important",
+     "about": "Sale deeds 738-740 (to vendors 4, 5 and 1)"
+    },
+    {
+     "id": "k40",
+     "kind": "event",
+     "importance": "important",
+     "about": "Sale deed 188/96: vendor 1 sold his 1/5th share to Meridian Enterprises"
+    },
+    {
+     "id": "k41",
+     "kind": "event",
+     "importance": "important",
+     "about": "Agreement of sale 189/96 between vendor 4 and Meridian Enterprises"
+    },
+    {
+     "id": "k45",
+     "kind": "event",
+     "importance": "important",
+     "about": "Development agreement cum GPA 1847/98 by vendors 8 and 9 to vendor 10 for 88 sq yds"
+    },
+    {
+     "id": "k46",
+     "kind": "event",
+     "importance": "important",
+     "about": "Agreements of sale cum GPA 291-297/1999 by vendors 4, 5 and 6 in favour of vendors 1, 10 (and 11)"
+    },
+    {
+     "id": "k51",
+     "kind": "amount",
+     "importance": "important",
+     "about": "Sum received from K. Sridhar Reddy on the basis of Rs 26,00,000 (printed 1,40400)"
+    },
+    {
+     "id": "k62",
+     "kind": "number",
+     "importance": "important",
+     "about": "Probate proceeding"
+    },
+    {
+     "id": "k80",
+     "kind": "law",
+     "importance": "important",
+     "about": "Governs the purchaser's membership, declaration and by-laws"
+    },
+    {
+     "id": "k89",
+     "kind": "property",
+     "importance": "important",
+     "about": "Schedule A boundaries"
+    },
+    {
+     "id": "k93",
+     "kind": "property",
+     "importance": "important",
+     "about": "Extent each brother held and sold in 1/5th shares"
+    },
+    {
+     "id": "k96",
+     "kind": "statement",
+     "importance": "important",
+     "about": "Title covenants"
+    },
+    {
+     "id": "k97",
+     "kind": "statement",
+     "importance": "important",
+     "about": "Undivided share clause"
+    },
+    {
+     "id": "k98",
+     "kind": "statement",
+     "importance": "important",
+     "about": "Developer's reserved right"
+    },
+    {
+     "id": "k100",
+     "kind": "statement",
+     "importance": "important",
+     "about": "Why agreement holders joined"
+    },
+    {
+     "id": "k16",
+     "kind": "party",
+     "importance": "minor",
+     "about": "Father of the Mehtas, who bought the 4217 sq yds"
+    },
+    {
+     "id": "k21",
+     "kind": "party",
+     "importance": "minor",
+     "about": "East neighbour; father of vendors 8 and 9"
+    },
+    {
+     "id": "k22",
+     "kind": "party",
+     "importance": "minor",
+     "about": "West neighbour"
+    },
+    {
+     "id": "k23",
+     "kind": "party",
+     "importance": "minor",
+     "about": "Bought the stamp papers; identifying witness"
+    },
+    {
+     "id": "k24",
+     "kind": "party",
+     "importance": "minor",
+     "about": "Identifying witness"
+    },
+    {
+     "id": "k27",
+     "kind": "event",
+     "importance": "minor",
+     "about": "Four Rs 5,000 stamp papers purchased"
+    },
+    {
+     "id": "k35",
+     "kind": "event",
+     "importance": "minor",
+     "about": "Sale deed 731 from Dinesh Mehta to vendor 5"
+    },
+    {
+     "id": "k44",
+     "kind": "event",
+     "importance": "minor",
+     "about": "Those documents validated with the District Registrar, Hyderabad (4876/5/98)"
+    },
+    {
+     "id": "k48",
+     "kind": "event",
+     "importance": "minor",
+     "about": "Agreements 315/1999 and 316/1999 by Meridian and vendor 4 in favour of vendors 1 and 10"
+    },
+    {
+     "id": "k52",
+     "kind": "amount",
+     "importance": "minor",
+     "about": "Total of the documents written in the Telugu endorsement"
+    },
+    {
+     "id": "k53",
+     "kind": "amount",
+     "importance": "minor",
+     "about": "Denomination of each stamp paper"
+    },
+    {
+     "id": "k57",
+     "kind": "number",
+     "importance": "minor",
+     "about": "C.S. number on the first stamp paper"
+    },
+    {
+     "id": "k63",
+     "kind": "number",
+     "importance": "minor",
+     "about": "Vendor 1's 1994 deed from Dinesh Mehta (later sold to Meridian)"
+    },
+    {
+     "id": "k70",
+     "kind": "number",
+     "importance": "minor",
+     "about": "Vendor 8's purchase"
+    },
+    {
+     "id": "k71",
+     "kind": "number",
+     "importance": "minor",
+     "about": "Vendor 9's purchase"
+    },
+    {
+     "id": "k75",
+     "kind": "number",
+     "importance": "minor",
+     "about": "Government order granting ULC exemption"
+    },
+    {
+     "id": "k77",
+     "kind": "law",
+     "importance": "minor",
+     "about": "Stamp duty endorsement"
+    },
+    {
+     "id": "k78",
+     "kind": "law",
+     "importance": "minor",
+     "about": "Stamp duty endorsement"
+    },
+    {
+     "id": "k79",
+     "kind": "law",
+     "importance": "minor",
+     "about": "Stamp duty paid by the purchaser as applicable"
+    },
+    {
+     "id": "k81",
+     "kind": "law",
+     "importance": "minor",
+     "about": "Declaration to be registered"
+    },
+    {
+     "id": "k82",
+     "kind": "law",
+     "importance": "minor",
+     "about": "By-laws of the society"
+    },
+    {
+     "id": "k83",
+     "kind": "law",
+     "importance": "minor",
+     "about": "Registration of the declaration (read with s.17)"
+    },
+    {
+     "id": "k84",
+     "kind": "law",
+     "importance": "minor",
+     "about": "Read with s.14"
+    },
+    {
+     "id": "k86",
+     "kind": "law",
+     "importance": "minor",
+     "about": "Rules under the Apartments Act"
+    },
+    {
+     "id": "k92",
+     "kind": "property",
+     "importance": "minor",
+     "about": "Typo in the recital"
+    },
+    {
+     "id": "k101",
+     "kind": "statement",
+     "importance": "minor",
+     "about": "Purchaser's obligations"
+    }
+   ],
+   "invented_list": [],
+   "wrong_list": [],
+   "conflicts": [
+    1,
+    2
+   ],
+   "unreadable_ok": true,
+   "table_rows": [
+    10,
+    10,
+    0
+   ],
+   "per_kind": {
+    "party": [
+     48.0,
+     53.0
+    ],
+    "event": [
+     25.0,
+     41.0
+    ],
+    "amount": [
+     8.0,
+     12.0
+    ],
+    "number": [
+     23.0,
+     33.0
+    ],
+    "property": [
+     10.0,
+     15.0
+    ],
+    "statement": [
+     2.0,
+     17.0
+    ],
+    "law": [
+     3.0,
+     13.0
+    ]
+   },
+   "sureness": [
+    {
+     "sure": "0-49",
+     "judged": 0,
+     "right": 0,
+     "right_share": null
+    },
+    {
+     "sure": "50-79",
+     "judged": 0,
+     "right": 0,
+     "right_share": null
+    },
+    {
+     "sure": "80-89",
+     "judged": 1,
+     "right": 1,
+     "right_share": 1.0
+    },
+    {
+     "sure": "90-100",
+     "judged": 56,
+     "right": 56,
+     "right_share": 1.0
+    }
+   ]
+  },
+  {
+   "file_id": "P11",
+   "file_kind": "pleading",
+   "long": true,
+   "key_facts": 94,
+   "weight": 203,
+   "failed": false,
+   "find_rate": 0.791,
+   "critical_find_rate": 0.796,
+   "returned": 153,
+   "matched": 81,
+   "noise": 0.471,
+   "invented": 0,
+   "wrong": 0,
+   "junk": 0,
+   "unmatched": 72,
+   "importance_off": [
+    [
+     "k24",
+     "critical",
+     "important"
+    ],
+    [
+     "k56",
+     "critical",
+     "important"
+    ],
+    [
+     "k5",
+     "important",
+     "critical"
+    ],
+    [
+     "k6",
+     "important",
+     "critical"
+    ],
+    [
+     "k12",
+     "important",
+     "critical"
+    ],
+    [
+     "k13",
+     "important",
+     "critical"
+    ],
+    [
+     "k14",
+     "important",
+     "critical"
+    ],
+    [
+     "k18",
+     "important",
+     "critical"
+    ],
+    [
+     "k19",
+     "important",
+     "critical"
+    ],
+    [
+     "k22",
+     "important",
+     "critical"
+    ],
+    [
+     "k25",
+     "important",
+     "critical"
+    ],
+    [
+     "k33",
+     "important",
+     "critical"
+    ],
+    [
+     "k41",
+     "important",
+     "critical"
+    ],
+    [
+     "k42",
+     "important",
+     "critical"
+    ],
+    [
+     "k45",
+     "important",
+     "critical"
+    ],
+    [
+     "k47",
+     "important",
+     "critical"
+    ],
+    [
+     "k57",
+     "important",
+     "critical"
+    ],
+    [
+     "k58",
+     "important",
+     "critical"
+    ],
+    [
+     "k59",
+     "important",
+     "critical"
+    ],
+    [
+     "k60",
+     "important",
+     "critical"
+    ],
+    [
+     "k63",
+     "important",
+     "critical"
+    ],
+    [
+     "k81",
+     "important",
+     "critical"
+    ],
+    [
+     "k86",
+     "important",
+     "critical"
+    ],
+    [
+     "k91",
+     "important",
+     "critical"
+    ],
+    [
+     "k94",
+     "important",
+     "critical"
+    ],
+    [
+     "k7",
+     "minor",
+     "important"
+    ],
+    [
+     "k10",
+     "minor",
+     "important"
+    ],
+    [
+     "k26",
+     "minor",
+     "important"
+    ],
+    [
+     "k27",
+     "minor",
+     "important"
+    ],
+    [
+     "k48",
+     "minor",
+     "important"
+    ],
+    [
+     "k52",
+     "minor",
+     "important"
+    ],
+    [
+     "k65",
+     "minor",
+     "important"
+    ],
+    [
+     "k66",
+     "minor",
+     "important"
+    ],
+    [
+     "k93",
+     "minor",
+     "important"
+    ]
+   ],
+   "about_check": [
+    [
+     "k16",
+     "Loan documents executed by digital signature at 08:42:38, authenticated by her mobile number",
+     "Date borne by the Loan Term Sheet, Demand Promissory Note, Consumer Finance Application Form, Undertaking/Declaration and Acknowledgment"
+    ],
+    [
+     "k14",
+     "Petitioner's bank statement generated at 08:22 under her own Customer ID; closing balance Rs 124.57",
+     "Petitioner’s hospital admission; the chronology notes that the Application states 05.06.2021 while the hospital record states 04.06.2021"
+    ],
+    [
+     "k57",
+     "Decision on merits when conciliation fails",
+     "Provision cited in Bar Council of India v. Union of India concerning adjudication of public-utility disputes within a pecuniary limit"
+    ],
+    [
+     "k59",
+     "Electronic contracts enforceable",
+     "Provision cited for the proposition that a contract is not unenforceable merely because it is concluded electronically"
+    ]
+   ],
+   "missed": [
+    {
+     "id": "k76",
+     "kind": "court_case",
+     "importance": "critical",
+     "about": "Petitioner's prayers"
+    },
+    {
+     "id": "k77",
+     "kind": "court_case",
+     "importance": "critical",
+     "about": "Prayer of these arguments"
+    },
+    {
+     "id": "k85",
+     "kind": "statement",
+     "importance": "critical",
+     "about": "OP No. 2's case"
+    },
+    {
+     "id": "k90",
+     "kind": "statement",
+     "importance": "critical",
+     "about": "OP No. 2's case"
+    },
+    {
+     "id": "k40",
+     "kind": "amount",
+     "importance": "important",
+     "about": "Closing balance on the day of admission"
+    },
+    {
+     "id": "k49",
+     "kind": "number",
+     "importance": "important",
+     "about": "Petitioner's Aadhaar used for the loan and in her power of attorney"
+    },
+    {
+     "id": "k51",
+     "kind": "number",
+     "importance": "important",
+     "about": "Mobile number through which the digital signature was authenticated"
+    },
+    {
+     "id": "k53",
+     "kind": "number",
+     "importance": "important",
+     "about": "Authorization letter relied on by the petitioner"
+    },
+    {
+     "id": "k54",
+     "kind": "number",
+     "importance": "important",
+     "about": "IPD receipt"
+    },
+    {
+     "id": "k78",
+     "kind": "court_case",
+     "importance": "important",
+     "about": "Alternative prayer"
+    },
+    {
+     "id": "k83",
+     "kind": "statement",
+     "importance": "important",
+     "about": "OP No. 2's case"
+    },
+    {
+     "id": "k88",
+     "kind": "statement",
+     "importance": "important",
+     "about": "OP No. 2's case"
+    },
+    {
+     "id": "k92",
+     "kind": "statement",
+     "importance": "important",
+     "about": "OP No. 2's case"
+    }
+   ],
+   "invented_list": [],
+   "wrong_list": [],
+   "conflicts": [
+    2,
+    3
+   ],
+   "unreadable_ok": true,
+   "table_rows": [
+    0,
+    15,
+    13
+   ],
+   "per_kind": {
+    "party": [
+     23.0,
+     23.0
+    ],
+    "event": [
+     35.5,
+     39.0
+    ],
+    "amount": [
+     26.0,
+     28.0
+    ],
+    "number": [
+     18.0,
+     26.0
+    ],
+    "law": [
+     35.0,
+     37.0
+    ],
+    "court_case": [
+     3.0,
+     11.0
+    ],
+    "statement": [
+     20.0,
+     39.0
+    ]
+   },
+   "sureness": [
+    {
+     "sure": "0-49",
+     "judged": 0,
+     "right": 0,
+     "right_share": null
+    },
+    {
+     "sure": "50-79",
+     "judged": 0,
+     "right": 0,
+     "right_share": null
+    },
+    {
+     "sure": "80-89",
+     "judged": 0,
+     "right": 0,
+     "right_share": null
+    },
+    {
+     "sure": "90-100",
+     "judged": 81,
+     "right": 81,
+     "right_share": 1.0
+    }
+   ]
+  },
+  {
+   "file_id": "P14",
+   "file_kind": "notice/reply",
+   "long": true,
+   "key_facts": 54,
+   "weight": 115,
+   "failed": false,
+   "find_rate": 0.783,
+   "critical_find_rate": 0.676,
+   "returned": 53,
+   "matched": 44,
+   "noise": 0.151,
+   "invented": 0,
+   "wrong": 0,
+   "junk": 1,
+   "unmatched": 8,
+   "importance_off": [
+    [
+     "k21",
+     "critical",
+     "important"
+    ],
+    [
+     "k10",
+     "important",
+     "minor"
+    ],
+    [
+     "k15",
+     "important",
+     "critical"
+    ],
+    [
+     "k22",
+     "important",
+     "critical"
+    ],
+    [
+     "k43",
+     "important",
+     "critical"
+    ],
+    [
+     "k45",
+     "important",
+     "critical"
+    ],
+    [
+     "k46",
+     "important",
+     "critical"
+    ],
+    [
+     "k18",
+     "minor",
+     "important"
+    ],
+    [
+     "k19",
+     "minor",
+     "important"
+    ],
+    [
+     "k20",
+     "minor",
+     "important"
+    ],
+    [
+     "k30",
+     "minor",
+     "important"
+    ],
+    [
+     "k31",
+     "minor",
+     "important"
+    ],
+    [
+     "k34",
+     "minor",
+     "important"
+    ],
+    [
+     "k37",
+     "minor",
+     "important"
+    ]
+   ],
+   "about_check": [
+    [
+     "k21",
+     "Wife went to Pusad for Gangour Mataji Puja and did not return (desertion, per the reply)",
+     "Date appearing at the end of the quoted notice allegation about residence at the addressee's parental home; the clients deny the allegation"
+    ],
+    [
+     "k19",
+     "Wife came to Kolhapur; stayed about 30-34 days, up to Sankrant",
+     "Date the addressee allegedly returned to Kolhapur from Pusad after the marriage"
+    ],
+    [
+     "k20",
+     "Wife came back to Kolhapur and stayed about 20 days",
+     "Date the addressee allegedly returned to Kolhapur after staying in Pusad"
+    ]
+   ],
+   "missed": [
+    {
+     "id": "k40",
+     "kind": "statement",
+     "importance": "critical",
+     "about": "Reply's denial"
+    },
+    {
+     "id": "k41",
+     "kind": "statement",
+     "importance": "critical",
+     "about": "Reply's denial"
+    },
+    {
+     "id": "k44",
+     "kind": "statement",
+     "importance": "critical",
+     "about": "Husband's case"
+    },
+    {
+     "id": "k47",
+     "kind": "statement",
+     "importance": "critical",
+     "about": "Reply's case on the articles claimed"
+    },
+    {
+     "id": "k51",
+     "kind": "statement",
+     "importance": "critical",
+     "about": "Demand (b)"
+    },
+    {
+     "id": "k23",
+     "kind": "event",
+     "importance": "important",
+     "about": "Date from which the wife's notice says she has been residing at her parental home"
+    },
+    {
+     "id": "k52",
+     "kind": "statement",
+     "importance": "important",
+     "about": "Demand (d)"
+    },
+    {
+     "id": "k49",
+     "kind": "statement",
+     "importance": "minor",
+     "about": "Reply's explanation of the Rs 17,000"
+    },
+    {
+     "id": "k53",
+     "kind": "statement",
+     "importance": "minor",
+     "about": "Husband's allegation of her conduct"
+    },
+    {
+     "id": "k54",
+     "kind": "statement",
+     "importance": "minor",
+     "about": "Reply para 1"
+    }
+   ],
+   "invented_list": [],
+   "wrong_list": [],
+   "conflicts": [
+    0,
+    1
+   ],
+   "unreadable_ok": true,
+   "table_rows": [
+    10,
+    10,
+    0
+   ],
+   "per_kind": {
+    "party": [
+     22.0,
+     22.0
+    ],
+    "event": [
+     22.5,
+     27.0
+    ],
+    "amount": [
+     27.0,
+     27.0
+    ],
+    "deadline": [
+     3.0,
+     3.0
+    ],
+    "statement": [
+     13.5,
+     34.0
+    ],
+    "court_case": [
+     2.0,
+     2.0
+    ]
+   },
+   "sureness": [
+    {
+     "sure": "0-49",
+     "judged": 0,
+     "right": 0,
+     "right_share": null
+    },
+    {
+     "sure": "50-79",
+     "judged": 0,
+     "right": 0,
+     "right_share": null
+    },
+    {
+     "sure": "80-89",
+     "judged": 0,
+     "right": 0,
+     "right_share": null
+    },
+    {
+     "sure": "90-100",
+     "judged": 45,
+     "right": 44,
+     "right_share": 0.978
+    }
+   ]
+  },
+  {
+   "file_id": "P23",
+   "file_kind": "pleading",
+   "long": true,
+   "key_facts": 153,
+   "weight": 297,
+   "failed": false,
+   "find_rate": 0.672,
+   "critical_find_rate": 0.787,
+   "returned": 235,
+   "matched": 115,
+   "noise": 0.511,
+   "invented": 0,
+   "wrong": 0,
+   "junk": 0,
+   "unmatched": 120,
+   "importance_off": [
+    [
+     "k115",
+     "critical",
+     "important"
+    ],
+    [
+     "k9",
+     "important",
+     "critical"
+    ],
+    [
+     "k15",
+     "important",
+     "critical"
+    ],
+    [
+     "k20",
+     "important",
+     "critical"
+    ],
+    [
+     "k34",
+     "important",
+     "critical"
+    ],
+    [
+     "k36",
+     "important",
+     "critical"
+    ],
+    [
+     "k37",
+     "important",
+     "critical"
+    ],
+    [
+     "k39",
+     "important",
+     "critical"
+    ],
+    [
+     "k42",
+     "important",
+     "critical"
+    ],
+    [
+     "k43",
+     "important",
+     "critical"
+    ],
+    [
+     "k48",
+     "important",
+     "critical"
+    ],
+    [
+     "k57",
+     "important",
+     "critical"
+    ],
+    [
+     "k60",
+     "important",
+     "critical"
+    ],
+    [
+     "k93",
+     "important",
+     "critical"
+    ],
+    [
+     "k96",
+     "important",
+     "critical"
+    ],
+    [
+     "k99",
+     "important",
+     "critical"
+    ],
+    [
+     "k100",
+     "important",
+     "critical"
+    ],
+    [
+     "k102",
+     "important",
+     "critical"
+    ],
+    [
+     "k107",
+     "important",
+     "critical"
+    ],
+    [
+     "k109",
+     "important",
+     "critical"
+    ],
+    [
+     "k113",
+     "important",
+     "critical"
+    ],
+    [
+     "k132",
+     "important",
+     "critical"
+    ],
+    [
+     "k133",
+     "important",
+     "critical"
+    ],
+    [
+     "k136",
+     "important",
+     "critical"
+    ],
+    [
+     "k138",
+     "important",
+     "critical"
+    ],
+    [
+     "k140",
+     "important",
+     "critical"
+    ],
+    [
+     "k149",
+     "important",
+     "critical"
+    ],
+    [
+     "k10",
+     "minor",
+     "important"
+    ],
+    [
+     "k11",
+     "minor",
+     "important"
+    ],
+    [
+     "k12",
+     "minor",
+     "important"
+    ],
+    [
+     "k18",
+     "minor",
+     "important"
+    ],
+    [
+     "k21",
+     "minor",
+     "critical"
+    ],
+    [
+     "k25",
+     "minor",
+     "important"
+    ],
+    [
+     "k26",
+     "minor",
+     "important"
+    ],
+    [
+     "k27",
+     "minor",
+     "important"
+    ],
+    [
+     "k28",
+     "minor",
+     "important"
+    ],
+    [
+     "k33",
+     "minor",
+     "critical"
+    ],
+    [
+     "k40",
+     "minor",
+     "important"
+    ],
+    [
+     "k41",
+     "minor",
+     "important"
+    ],
+    [
+     "k47",
+     "minor",
+     "important"
+    ],
+    [
+     "k49",
+     "minor",
+     "important"
+    ],
+    [
+     "k50",
+     "minor",
+     "important"
+    ],
+    [
+     "k51",
+     "minor",
+     "critical"
+    ],
+    [
+     "k54",
+     "minor",
+     "important"
+    ],
+    [
+     "k55",
+     "minor",
+     "important"
+    ],
+    [
+     "k75",
+     "minor",
+     "important"
+    ],
+    [
+     "k76",
+     "minor",
+     "important"
+    ],
+    [
+     "k77",
+     "minor",
+     "important"
+    ],
+    [
+     "k81",
+     "minor",
+     "important"
+    ],
+    [
+     "k82",
+     "minor",
+     "important"
+    ],
+    [
+     "k114",
+     "minor",
+     "important"
+    ],
+    [
+     "k117",
+     "minor",
+     "critical"
+    ],
+    [
+     "k137",
+     "minor",
+     "critical"
+    ],
+    [
+     "k146",
+     "minor",
+     "critical"
+    ],
+    [
+     "k150",
+     "minor",
+     "important"
+    ]
+   ],
+   "about_check": [
+    [
+     "k14",
+     "FIR No. 238/2025, P.S. Navjeevan Nagar, under Sections 79 and 351(2) BNS",
+     "FIR number in the caption identifying the State v. Vinod Bharadwaj discharge application"
+    ],
+    [
+     "k22",
+     "Ct. Cases No. 2217/2023, Rakesh Khanna v. Vinod Bhardwaj, a defamation complaint case pending before the same court",
+     "Process number printed on the notice"
+    ],
+    [
+     "k34",
+     "Triviality exception relied on",
+     "BNS provision invoked for the contention that any harm was so slight that a person of ordinary sense and temper would not complain"
+    ],
+    [
+     "k36",
+     "Said not to save the investigation",
+     "Provision the application says cannot convert the case into a cognizable one merely by adding a cognizable section unsupported by facts"
+    ],
+    [
+     "k42",
+     "Supply of documents to the accused",
+     "Provision under which the prosecution's own charge-sheet pages in the P-series were supplied to the Applicant"
+    ],
+    [
+     "k60",
+     "Fair investigation, privacy, reputation",
+     "Constitutional provisions invoked on the ground that a trial on the record would be an unfair burden and offend equality and personal liberty"
+    ],
+    [
+     "k79",
+     "State of Haryana v. Bhajan Lal, para 102(4)",
+     "Supreme Court precedent cited for the asserted illegality of investigating a non-cognizable offence without a Magistrate’s order"
+    ],
+    [
+     "k116",
+     "End of the 14-day period for a preliminary enquiry counted from the complaint (17.03.2025 if counted from the notice); FIR came 42 days later",
+     "Date of the resident's written request to the Treasurer for accounts, identified as Annexure A-4"
+    ],
+    [
+     "k149",
+     "Measurements only from an arrested or convicted person or on a Magistrate order",
+     "Provisions cited for the categories of persons from whom measurements may be taken and the circumstances authorising their collection"
+    ],
+    [
+     "k75",
+     "Fiona Shrikhande v. State of Maharashtra",
+     "Supreme Court precedent whose criminal-intimidation principle is said to be applied in Vikram Johar"
+    ]
+   ],
+   "missed": [
+    {
+     "id": "k118",
+     "kind": "statement",
+     "importance": "critical",
+     "about": "Para 8 table"
+    },
+    {
+     "id": "k121",
+     "kind": "statement",
+     "importance": "critical",
+     "about": "Prosecution's own description"
+    },
+    {
+     "id": "k123",
+     "kind": "statement",
+     "importance": "critical",
+     "about": "Wrong charge"
+    },
+    {
+     "id": "k127",
+     "kind": "statement",
+     "importance": "critical",
+     "about": "Electronic evidence"
+    },
+    {
+     "id": "k53",
+     "kind": "law",
+     "importance": "important",
+     "about": "Adverse inference, illustration (g); presumption of regularity, illustration (e)"
+    },
+    {
+     "id": "k58",
+     "kind": "law",
+     "importance": "important",
+     "about": "Form of the case diary"
+    },
+    {
+     "id": "k62",
+     "kind": "law",
+     "importance": "important",
+     "about": "Union of India v. Prafulla Kumar Samal: grave suspicion test"
+    },
+    {
+     "id": "k63",
+     "kind": "law",
+     "importance": "important",
+     "about": "P. Vijayan v. State of Kerala: discharge principles"
+    },
+    {
+     "id": "k65",
+     "kind": "law",
+     "importance": "important",
+     "about": "State of Orissa v. Debendra Nath Padhi: no defence material at charge"
+    },
+    {
+     "id": "k66",
+     "kind": "law",
+     "importance": "important",
+     "about": "Dr. Anand Rai v. State of Madhya Pradesh: discharge a safeguard under the BNSS"
+    },
+    {
+     "id": "k69",
+     "kind": "law",
+     "importance": "important",
+     "about": "Ramkripal v. State of M.P.: intention to insult modesty"
+    },
+    {
+     "id": "k70",
+     "kind": "law",
+     "importance": "important",
+     "about": "Rupan Deol Bajaj v. Kanwar Pal Singh Gill: test of outraging modesty"
+    },
+    {
+     "id": "k72",
+     "kind": "law",
+     "importance": "important",
+     "about": "Varun Bhatia v. State: abusive words in an altercation not Section 509 IPC"
+    },
+    {
+     "id": "k85",
+     "kind": "law",
+     "importance": "important",
+     "about": "Arjun Panditrao Khotkar: certificate mandatory"
+    },
+    {
+     "id": "k86",
+     "kind": "law",
+     "importance": "important",
+     "about": "Anvar P.V. v. P.K. Basheer: certificate condition for admissibility"
+    },
+    {
+     "id": "k88",
+     "kind": "law",
+     "importance": "important",
+     "about": "Vinay Tyagi v. Irshad Ali: further investigation"
+    },
+    {
+     "id": "k128",
+     "kind": "statement",
+     "importance": "important",
+     "about": "Faulty charge-sheet"
+    },
+    {
+     "id": "k130",
+     "kind": "statement",
+     "importance": "important",
+     "about": "Mutual altercation"
+    },
+    {
+     "id": "k131",
+     "kind": "statement",
+     "importance": "important",
+     "about": "Two sources of the video"
+    },
+    {
+     "id": "k134",
+     "kind": "statement",
+     "importance": "important",
+     "about": "Wrong particulars"
+    },
+    {
+     "id": "k139",
+     "kind": "statement",
+     "importance": "important",
+     "about": "Threat to the mother"
+    },
+    {
+     "id": "k142",
+     "kind": "statement",
+     "importance": "important",
+     "about": "Investigation gaps"
+    },
+    {
+     "id": "k152",
+     "kind": "law",
+     "importance": "important",
+     "about": "Keeping of the case diary"
+    },
+    {
+     "id": "k153",
+     "kind": "statement",
+     "importance": "important",
+     "about": "Mother's account of the address"
+    },
+    {
+     "id": "k64",
+     "kind": "law",
+     "importance": "minor",
+     "about": "Sajjan Kumar v. CBI"
+    },
+    {
+     "id": "k67",
+     "kind": "law",
+     "importance": "minor",
+     "about": "Ex. Sqn. Ldr. R. Sood v. Union of India: discharged person on a better footing"
+    },
+    {
+     "id": "k68",
+     "kind": "law",
+     "importance": "minor",
+     "about": "Nitya Dharmananda v. Sri Gopal Sheelum Reddy: material held back can be looked at"
+    },
+    {
+     "id": "k83",
+     "kind": "law",
+     "importance": "minor",
+     "about": "Babubhai v. State of Gujarat: fair investigation"
+    },
+    {
+     "id": "k84",
+     "kind": "law",
+     "importance": "minor",
+     "about": "Sidhartha Vashisht @ Manu Sharma v. State: disclosure of material"
+    },
+    {
+     "id": "k87",
+     "kind": "law",
+     "importance": "minor",
+     "about": "Tomaso Bruno v. State of U.P.: best evidence withheld"
+    },
+    {
+     "id": "k89",
+     "kind": "law",
+     "importance": "minor",
+     "about": "Arnesh Kumar v. State of Bihar: Section 35 notice"
+    },
+    {
+     "id": "k90",
+     "kind": "law",
+     "importance": "minor",
+     "about": "K.S. Puttaswamy v. Union of India: privacy"
+    },
+    {
+     "id": "k91",
+     "kind": "law",
+     "importance": "minor",
+     "about": "E.P. Royappa v. State of Tamil Nadu: arbitrariness"
+    },
+    {
+     "id": "k92",
+     "kind": "law",
+     "importance": "minor",
+     "about": "Subramanian Swamy v. Union of India: reputation"
+    },
+    {
+     "id": "k110",
+     "kind": "event",
+     "importance": "minor",
+     "about": "Date printed on the two Speed Post receipts of the legal notice"
+    },
+    {
+     "id": "k112",
+     "kind": "event",
+     "importance": "minor",
+     "about": "FIR date shown for one witness in the witness list"
+    },
+    {
+     "id": "k147",
+     "kind": "statement",
+     "importance": "minor",
+     "about": "Service addresses"
+    },
+    {
+     "id": "k151",
+     "kind": "law",
+     "importance": "minor",
+     "about": "Refusing measurements is an offence"
+    }
+   ],
+   "invented_list": [],
+   "wrong_list": [],
+   "conflicts": [
+    4,
+    12
+   ],
+   "unreadable_ok": true,
+   "table_rows": [
+    2,
+    49,
+    35
+   ],
+   "per_kind": {
+    "party": [
+     20.5,
+     25.0
+    ],
+    "court_case": [
+     5.0,
+     5.0
+    ],
+    "number": [
+     19.75,
+     23.0
+    ],
+    "law": [
+     68.0,
+     115.0
+    ],
+    "event": [
+     45.75,
+     52.0
+    ],
+    "deadline": [
+     4.5,
+     6.0
+    ],
+    "statement": [
+     35.0,
+     70.0
+    ],
+    "amount": [
+     1.0,
+     1.0
+    ]
+   },
+   "sureness": [
+    {
+     "sure": "0-49",
+     "judged": 0,
+     "right": 0,
+     "right_share": null
+    },
+    {
+     "sure": "50-79",
+     "judged": 0,
+     "right": 0,
+     "right_share": null
+    },
+    {
+     "sure": "80-89",
+     "judged": 2,
+     "right": 2,
+     "right_share": 1.0
+    },
+    {
+     "sure": "90-100",
+     "judged": 113,
+     "right": 113,
+     "right_share": 1.0
+    }
+   ]
+  },
+  {
+   "file_id": "P32",
+   "file_kind": "notice/reply",
+   "long": true,
+   "key_facts": 66,
+   "weight": 150,
+   "failed": false,
+   "find_rate": 0.703,
+   "critical_find_rate": 0.769,
+   "returned": 72,
+   "matched": 59,
+   "noise": 0.181,
+   "invented": 0,
+   "wrong": 0,
+   "junk": 0,
+   "unmatched": 13,
+   "importance_off": [
+    [
+     "k20",
+     "critical",
+     "important"
+    ],
+    [
+     "k15",
+     "important",
+     "critical"
+    ],
+    [
+     "k25",
+     "important",
+     "critical"
+    ],
+    [
+     "k26",
+     "important",
+     "critical"
+    ],
+    [
+     "k39",
+     "important",
+     "critical"
+    ],
+    [
+     "k40",
+     "important",
+     "critical"
+    ],
+    [
+     "k45",
+     "important",
+     "critical"
+    ],
+    [
+     "k46",
+     "important",
+     "critical"
+    ],
+    [
+     "k52",
+     "important",
+     "critical"
+    ],
+    [
+     "k60",
+     "important",
+     "critical"
+    ],
+    [
+     "k61",
+     "important",
+     "critical"
+    ],
+    [
+     "k62",
+     "important",
+     "critical"
+    ],
+    [
+     "k63",
+     "important",
+     "critical"
+    ],
+    [
+     "k66",
+     "important",
+     "critical"
+    ],
+    [
+     "k8",
+     "minor",
+     "important"
+    ],
+    [
+     "k9",
+     "minor",
+     "important"
+    ],
+    [
+     "k18",
+     "minor",
+     "critical"
+    ],
+    [
+     "k36",
+     "minor",
+     "important"
+    ],
+    [
+     "k53",
+     "minor",
+     "important"
+    ],
+    [
+     "k54",
+     "minor",
+     "important"
+    ]
+   ],
+   "about_check": [
+    [
+     "k20",
+     "Position of 5 SAO vacancies for selection year 2023-24 published; Sunita Negi was 6th in seniority but included in the DPC",
+     "चयन वर्ष 2023–24 के लिए वरिष्ठ प्रशासनिक अधिकारी पद की रिक्तियों की स्थिति प्रकाशित होने की तारीख"
+    ],
+    [
+     "k23",
+     "Promotion order of Bhuvan Chandra as SAO for Uttarkashi",
+     "श्री भुवन चन्द्र के वरिष्ठ प्रशासनिक अधिकारी पद पर उत्तरकाशी हेतु पदोन्नति आदेश जारी होने की तारीख"
+    ],
+    [
+     "k24",
+     "Back-dated signature showing Bhuvan Chandra present in the Uttarkashi attendance register",
+     "उत्तरकाशी उपस्थिति रजिस्टर में भुवन चन्द्र की कथित बैक-डेटेड उपस्थिति दर्ज दिखाने की तारीख"
+    ],
+    [
+     "k44",
+     "Remote vacancy to the one with least accessible-area service",
+     "समान प्राथमिकता क्रम में दूरस्थ क्षेत्र की रिक्ति आवंटित करने के नियम का कानूनी आधार"
+    ],
+    [
+     "k50",
+     "Forgery: invoked for the back-dated attendance and the altered records (para 20) and in the prayer",
+     "उत्तरकाशी उपस्थिति रजिस्टर में कथित जाली हस्ताक्षर और बैक-डेटेड उपस्थिति दर्शाने के आरोपों के लिए बताए गए भारतीय न्याय संहिता के प्रावधान"
+    ],
+    [
+     "k51",
+     "Corruption",
+     "Act under which the complaint requests an independent investigation into alleged financial irregularities"
+    ],
+    [
+     "k56",
+     "Criminal conspiracy: invoked against the former ADG and the others (paras 11 and 20) and in the prayer",
+     "उत्तरकाशी उपस्थिति रजिस्टर में कथित जाली हस्ताक्षर और बैक-डेटेड उपस्थिति दर्शाने के आरोपों के लिए बताए गए भारतीय न्याय संहिता के प्रावधान"
+    ],
+    [
+     "k57",
+     "Forgery of a public record: invoked in para 20 and the prayer",
+     "उत्तरकाशी उपस्थिति रजिस्टर में कथित जाली हस्ताक्षर और बैक-डेटेड उपस्थिति दर्शाने के आरोपों के लिए बताए गए भारतीय न्याय संहिता के प्रावधान"
+    ],
+    [
+     "k58",
+     "Using a forged document as genuine: invoked in para 20 and the prayer",
+     "उत्तरकाशी उपस्थिति रजिस्टर में कथित जाली हस्ताक्षर और बैक-डेटेड उपस्थिति दर्शाने के आरोपों के लिए बताए गए भारतीय न्याय संहिता के प्रावधान"
+    ],
+    [
+     "k59",
+     "Counterfeit or misused seal: invoked in para 20 and the prayer",
+     "उत्तरकाशी उपस्थिति रजिस्टर में कथित जाली हस्ताक्षर और बैक-डेटेड उपस्थिति दर्शाने के आरोपों के लिए बताए गए भारतीय न्याय संहिता के प्रावधान"
+    ],
+    [
+     "k14",
+     "Transfer list published",
+     "सुनीता नेगी की सुगम क्षेत्र सेवा-अवधि के संबंध में प्रकाशित सूची की तारीख"
+    ],
+    [
+     "k15",
+     "Amendment to the list issued but kept from NCC offices and not published on the NIC website",
+     "15-04-2024 को प्रकाशित सूची के बाद जारी किए गए कथित गोपनीय संशोधन की तारीख"
+    ],
+    [
+     "k19",
+     "Third transfer, to Kotdwar",
+     "सुनीता नेगी के कोटद्वार में तीसरे स्थानांतरण की तारीख"
+    ],
+    [
+     "k21",
+     "Approval of an earlier promotion forgo, leaving the Uttarkashi (remote) vacancy open",
+     "पूर्व पदोन्नति परित्याग की स्वीकृति की तारीख, जिसके फलस्वरूप उत्तरकाशी की रिक्ति उपलब्ध होने का आरोप है"
+    ],
+    [
+     "k22",
+     "Recorded phone call in which K.C. Arya spoke of changing documents",
+     "सरकारी दस्तावेजों में कथित छेड़छाड़ का उल्लेख करने वाली टेलीफोनिक बातचीत की तारीख"
+    ],
+    [
+     "k25",
+     "Date to which Bhuvan Chandra was kept at the Directorate before being relieved",
+     "भुवन चन्द्र को देहरादून निदेशालय कार्यालय से कार्यमुक्त किए जाने की आरोपित तारीख"
+    ],
+    [
+     "k26",
+     "Complaint to the current ADG",
+     "प्रार्थी द्वारा अभिलेखीय अनियमितताओं और अधिकारियों की भूमिका के बारे में वर्तमान अपर महानिदेशक को शिकायत प्रस्तुत करने की तारीख"
+    ],
+    [
+     "k28",
+     "Subordinate office report recommending inquiry",
+     "अधीनस्थ कार्यालयों की रिपोर्ट या संस्तुति प्रस्तुत होने की तारीख, जिसमें प्रथमदृष्टया अनियमितताओं की जाँच आवश्यक बताई गई"
+    ],
+    [
+     "k45",
+     "Promotion against remote vacancies",
+     "वरिष्ठ कर्मचारियों की पदोन्नति में उत्तरकाशी की दुर्गम क्षेत्र रिक्ति के नियम के अनुप्रयोग और सुनीता नेगी के मामले में कथित दोहरे मापदंड का कानूनी आधार"
+    ],
+    [
+     "k46",
+     "Salary from the new station's treasury",
+     "चम्पावत कोषागार से वेतन आहरित कराने की कथित अनिवार्यता का कानूनी आधार"
+    ],
+    [
+     "k55",
+     "PIO's independent duty, relied on against the ADG's approval requirement",
+     "Statutory provision the complaint cites for the Public Information Officer's independent statutory responsibility"
+    ],
+    [
+     "k60",
+     "Public servant disobeying law: invoked against the former ADG (para 11) and in the prayer",
+     "Bharatiya Nyaya Sanhita provision listed for criminal proceedings if an offence or corruption is established prima facie"
+    ],
+    [
+     "k61",
+     "Invoked in the prayer",
+     "Bharatiya Nyaya Sanhita provision listed for criminal proceedings if an offence or corruption is established prima facie"
+    ],
+    [
+     "k62",
+     "Making a false document: invoked in the prayer",
+     "Bharatiya Nyaya Sanhita provision listed for criminal proceedings if an offence or corruption is established prima facie"
+    ],
+    [
+     "k63",
+     "Invoked in the prayer",
+     "Bharatiya Nyaya Sanhita provision listed for criminal proceedings if an offence or corruption is established prima facie"
+    ],
+    [
+     "k65",
+     "Penalty provision, relied on against the ADG's approval requirement",
+     "Statutory provision cited alongside Sections 5 and 7 for the Public Information Officer's responsibility and time limit"
+    ],
+    [
+     "k53",
+     "Electronic records",
+     "व्हाट्सएप चैट, कॉल डिटेल रिकॉर्ड और अन्य इलेक्ट्रॉनिक संवाद सुरक्षित करने तथा जाँच करने के अनुरोध का साक्ष्य-कानून आधार"
+    ]
+   ],
+   "missed": [
+    {
+     "id": "k43",
+     "kind": "statement",
+     "importance": "critical",
+     "about": "Prayer (a)-(h)"
+    },
+    {
+     "id": "k29",
+     "kind": "event",
+     "importance": "important",
+     "about": "Subordinate office report recommending inquiry"
+    },
+    {
+     "id": "k41",
+     "kind": "statement",
+     "importance": "important",
+     "about": "Interference with the PIO"
+    },
+    {
+     "id": "k42",
+     "kind": "statement",
+     "importance": "important",
+     "about": "Why the Vigilance Establishment should act"
+    },
+    {
+     "id": "k47",
+     "kind": "law",
+     "importance": "important",
+     "about": "Penalty for violation via the Discipline and Appeal Rules"
+    },
+    {
+     "id": "k35",
+     "kind": "number",
+     "importance": "minor",
+     "about": "Group HQ letter forwarding the altered option form"
+    },
+    {
+     "id": "k48",
+     "kind": "law",
+     "importance": "minor",
+     "about": "Disciplinary rules"
+    }
+   ],
+   "invented_list": [],
+   "wrong_list": [],
+   "conflicts": [
+    0,
+    3
+   ],
+   "unreadable_ok": true,
+   "table_rows": [
+    0,
+    0,
+    0
+   ],
+   "per_kind": {
+    "party": [
+     25.0,
+     25.0
+    ],
+    "event": [
+     42.5,
+     57.0
+    ],
+    "statement": [
+     11.0,
+     18.0
+    ],
+    "law": [
+     26.0,
+     48.0
+    ],
+    "number": [
+     1.0,
+     2.0
+    ]
+   },
+   "sureness": [
+    {
+     "sure": "0-49",
+     "judged": 0,
+     "right": 0,
+     "right_share": null
+    },
+    {
+     "sure": "50-79",
+     "judged": 0,
+     "right": 0,
+     "right_share": null
+    },
+    {
+     "sure": "80-89",
+     "judged": 0,
+     "right": 0,
+     "right_share": null
+    },
+    {
+     "sure": "90-100",
+     "judged": 59,
+     "right": 59,
+     "right_share": 1.0
+    }
+   ]
+  }
+ ]
+}

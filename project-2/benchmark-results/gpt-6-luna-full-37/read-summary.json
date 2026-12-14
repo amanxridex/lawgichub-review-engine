@@ -1,0 +1,754 @@
+{
+  "model": "openai/gpt-6-luna",
+  "endpoint": "amazon-bedrock/global",
+  "files": 37,
+  "fit": 37,
+  "new_files": 31,
+  "reused_files": 6,
+  "parallel_file_workers": 3,
+  "timeout_seconds": 300,
+  "within_60_seconds": 1,
+  "seconds_p90": 157.657,
+  "seconds_max": 275.835,
+  "usd_total": 0.62962363,
+  "usd_mean": 0.017016855,
+  "usd_max": 0.0639815,
+  "cost_source": "OpenRouter charges visible in returned responses. Charges for terminated or unanswered requests may be absent.",
+  "rows": [
+    {
+      "file_id": "P01",
+      "seconds": 95.309,
+      "usd": 0.016555775,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 22,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P02",
+      "seconds": 143.946,
+      "usd": 0.015542375,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 12,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P03",
+      "seconds": 88.858,
+      "usd": 0.0158679,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 19,
+      "unreadable_pages": [
+        7
+      ],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P04",
+      "seconds": 87.049,
+      "usd": 0.0157787,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 17,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P05",
+      "seconds": 127.789,
+      "usd": 0.0174287,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 21,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P06",
+      "seconds": 119.002,
+      "usd": 0.021146025,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": true,
+      "pages_read": 25,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P07",
+      "seconds": 148.823,
+      "usd": 0.0191082,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": true,
+      "pages_read": 22,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P08",
+      "seconds": 144.598,
+      "usd": 0.024729975,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 33,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P09",
+      "seconds": 218.527,
+      "usd": 0.014539725,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 1,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": [
+        "Synthesis: URLError: <urlopen error [Errno 11001] getaddrinfo failed>"
+      ]
+    },
+    {
+      "file_id": "P10",
+      "seconds": 168.885,
+      "usd": 0.024250525,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 32,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": [
+        "Synthesis: URLError: <urlopen error [Errno 11001] getaddrinfo failed>"
+      ]
+    },
+    {
+      "file_id": "P11",
+      "seconds": 157.657,
+      "usd": 0.034851625,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": true,
+      "pages_read": 46,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P12",
+      "seconds": 125.287,
+      "usd": 0.00612725,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 12,
+      "unreadable_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "failed_batches": [
+        {
+          "batch": "Pages 1-6",
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>"
+        },
+        {
+          "batch": "Pages 7-12",
+          "pages": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>"
+        },
+        {
+          "batch": "Pages 13-17",
+          "pages": [
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>"
+        },
+        {
+          "batch": "Pages 29-34",
+          "pages": [
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>"
+        },
+        {
+          "batch": "Pages 35-40",
+          "pages": [
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>"
+        }
+      ],
+      "reader_errors": [
+        "Pages 1-6: URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+        "Pages 7-12: URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+        "Pages 13-17: URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+        "Pages 29-34: URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+        "Pages 35-40: URLError: <urlopen error [Errno 11001] getaddrinfo failed>"
+      ]
+    },
+    {
+      "file_id": "P13",
+      "seconds": 111.873,
+      "usd": 0.017654525,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 27,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P14",
+      "seconds": 76.927,
+      "usd": 0.008786675,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": true,
+      "pages_read": 11,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P15",
+      "seconds": 251.103,
+      "usd": 0.02342068,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 20,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P16",
+      "seconds": 83.942,
+      "usd": 0.01135575,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 1,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P17",
+      "seconds": 68.098,
+      "usd": 0.010866375,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 16,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P18",
+      "seconds": 89.721,
+      "usd": 0.0180846,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 35,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P19",
+      "seconds": 66.699,
+      "usd": 0.01383415,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 25,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P20",
+      "seconds": 67.611,
+      "usd": 0.01017,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 18,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P21",
+      "seconds": 137.371,
+      "usd": 0.02727375,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 47,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P22",
+      "seconds": 101.301,
+      "usd": 0.011334675,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 1,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P23",
+      "seconds": 275.835,
+      "usd": 0.0639815,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": true,
+      "pages_read": 84,
+      "unreadable_pages": [
+        85,
+        86,
+        87
+      ],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P24",
+      "seconds": 122.857,
+      "usd": 0.021172975,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 32,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P25",
+      "seconds": 137.176,
+      "usd": 0.031344125,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 43,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P26",
+      "seconds": 89.996,
+      "usd": 0.015984075,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 24,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P27",
+      "seconds": 75.159,
+      "usd": 0.009335925,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 12,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P28",
+      "seconds": 68.482,
+      "usd": 0.007592675,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 1,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P29",
+      "seconds": 83.968,
+      "usd": 0.011364125,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 11,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P30",
+      "seconds": 142.065,
+      "usd": 0.0255551,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 1,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P31",
+      "seconds": 70.506,
+      "usd": 0.007118425,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 1,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P32",
+      "seconds": 124.09,
+      "usd": 0.015579625,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": true,
+      "pages_read": 1,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P33",
+      "seconds": 116.431,
+      "usd": 0.01781945,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 18,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P34",
+      "seconds": 45.012,
+      "usd": 0.005816425,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 11,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P35",
+      "seconds": 62.841,
+      "usd": 0.006884675,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 9,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P36",
+      "seconds": 68.576,
+      "usd": 0.00523635,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 4,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    },
+    {
+      "file_id": "P37",
+      "seconds": 82.715,
+      "usd": 0.006130225,
+      "cost_complete": true,
+      "fits": true,
+      "problems": [],
+      "status": "ok",
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "reused": false,
+      "pages_read": 1,
+      "unreadable_pages": [],
+      "failed_batches": [],
+      "reader_errors": []
+    }
+  ]
+}

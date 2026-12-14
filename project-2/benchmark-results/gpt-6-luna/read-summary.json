@@ -1,0 +1,85 @@
+{
+ "model": "openai/gpt-6-luna",
+ "endpoint": "amazon-bedrock/global",
+ "files": 6,
+ "fit": 6,
+ "seconds_p90": 157.657,
+ "seconds_max": 275.835,
+ "usd_total": 0.16345365,
+ "usd_mean": 0.027242275,
+ "usd_max": 0.0639815,
+ "scope": "Six-file practice comparison",
+ "cost_source": "OpenRouter per-response usage",
+ "rows": [
+  {
+   "file_id": "P06",
+   "seconds": 119.002,
+   "usd": 0.021146025,
+   "fits": true,
+   "problems": [],
+   "status": "ok",
+   "pages_read": 25,
+   "unreadable_pages": [],
+   "failed_batches": []
+  },
+  {
+   "file_id": "P07",
+   "seconds": 148.823,
+   "usd": 0.0191082,
+   "fits": true,
+   "problems": [],
+   "status": "ok",
+   "pages_read": 22,
+   "unreadable_pages": [],
+   "failed_batches": []
+  },
+  {
+   "file_id": "P11",
+   "seconds": 157.657,
+   "usd": 0.034851625,
+   "fits": true,
+   "problems": [],
+   "status": "ok",
+   "pages_read": 46,
+   "unreadable_pages": [],
+   "failed_batches": []
+  },
+  {
+   "file_id": "P14",
+   "seconds": 76.927,
+   "usd": 0.008786675,
+   "fits": true,
+   "problems": [],
+   "status": "ok",
+   "pages_read": 11,
+   "unreadable_pages": [],
+   "failed_batches": []
+  },
+  {
+   "file_id": "P23",
+   "seconds": 275.835,
+   "usd": 0.0639815,
+   "fits": true,
+   "problems": [],
+   "status": "ok",
+   "pages_read": 84,
+   "unreadable_pages": [
+    85,
+    86,
+    87
+   ],
+   "failed_batches": []
+  },
+  {
+   "file_id": "P32",
+   "seconds": 124.09,
+   "usd": 0.015579625,
+   "fits": true,
+   "problems": [],
+   "status": "ok",
+   "pages_read": 1,
+   "unreadable_pages": [],
+   "failed_batches": []
+  }
+ ]
+}

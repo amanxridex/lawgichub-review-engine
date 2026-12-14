@@ -1,0 +1,4453 @@
+{
+  "model": "openai/gpt-6-luna",
+  "endpoint": "amazon-bedrock/global",
+  "files": [
+    {
+      "file_id": "P06",
+      "pages": 25,
+      "elapsed_s": 119.002,
+      "validation_errors": [],
+      "unreadable_pages": [],
+      "checked": {
+        "model_calls": 7,
+        "pages_read": 25,
+        "errors": [],
+        "failed_batches": []
+      },
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "provider_verified": true,
+      "requests_without_reported_cost": 0,
+      "reported_cost_usd": 0.021146025,
+      "requests": [
+        {
+          "call": "Page 25",
+          "id": "gen-1796907006-XVRipoQpbhkOZLwfxPtM",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 3935,
+            "completion_tokens": 2780,
+            "total_tokens": 6715,
+            "cost": 0.001881825,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 3933,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.001881825,
+              "upstream_inference_prompt_cost": 0.000491825,
+              "upstream_inference_completions_cost": 0.00139
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 206,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 22.518,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 13-18",
+          "id": "gen-1796907006-nPsbMl7FVPG3W4dyGUG6",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 7377,
+            "completion_tokens": 3798,
+            "total_tokens": 11175,
+            "cost": 0.002821075,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 7375,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.002821075,
+              "upstream_inference_prompt_cost": 0.000922075,
+              "upstream_inference_completions_cost": 0.001899
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 31.312,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 7-12",
+          "id": "gen-1796907006-A6DhCw1GMs7V4sHnMbKK",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 6295,
+            "completion_tokens": 3989,
+            "total_tokens": 10284,
+            "cost": 0.002781325,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 6293,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.002781325,
+              "upstream_inference_prompt_cost": 0.000786825,
+              "upstream_inference_completions_cost": 0.0019945
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 31.429,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 19-24",
+          "id": "gen-1796907006-R5fMqUUbdh4sJ8BJ31F6",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 7039,
+            "completion_tokens": 6246,
+            "total_tokens": 13285,
+            "cost": 0.004002825,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 7037,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.004002825,
+              "upstream_inference_prompt_cost": 0.000879825,
+              "upstream_inference_completions_cost": 0.003123
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 120,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 49.218,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 1-6",
+          "id": "gen-1796907006-P3CTtNn983BY0hM8Dw7a",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 6493,
+            "completion_tokens": 7260,
+            "total_tokens": 13753,
+            "cost": 0.004441575,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 6491,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.004441575,
+              "upstream_inference_prompt_cost": 0.000811575,
+              "upstream_inference_completions_cost": 0.00363
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 142,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 56.123,
+          "valid_json": true
+        },
+        {
+          "call": "synthesis",
+          "id": "gen-1796907064-KbftBOUxaZeziOWo8Rpk",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 9987,
+            "completion_tokens": 5964,
+            "total_tokens": 15951,
+            "cost": 0.004230325,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 9985,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.004230325,
+              "upstream_inference_prompt_cost": 0.001248325,
+              "upstream_inference_completions_cost": 0.002982
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 3783,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 53.296,
+          "valid_json": true
+        },
+        {
+          "call": "conflict_audit",
+          "id": "gen-1796907116-joAm37k3YqT5zu234XzE",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 4917,
+            "completion_tokens": 745,
+            "total_tokens": 5662,
+            "cost": 0.000987075,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 4915,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.000987075,
+              "upstream_inference_prompt_cost": 0.000614575,
+              "upstream_inference_completions_cost": 0.0003725
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 675,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 9.434,
+          "valid_json": true
+        }
+      ],
+      "request_options": [
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907006-P3CTtNn983BY0hM8Dw7a"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907006-A6DhCw1GMs7V4sHnMbKK"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907006-nPsbMl7FVPG3W4dyGUG6"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907006-R5fMqUUbdh4sJ8BJ31F6"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907006-XVRipoQpbhkOZLwfxPtM"
+        },
+        {
+          "reasoning": {
+            "effort": "medium"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907064-KbftBOUxaZeziOWo8Rpk"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907116-joAm37k3YqT5zu234XzE"
+        }
+      ],
+      "score": {
+        "file_id": "P06",
+        "file_kind": "fir/chargesheet",
+        "long": true,
+        "key_facts": 67,
+        "weight": 132,
+        "failed": false,
+        "find_rate": 0.659,
+        "critical_find_rate": 0.75,
+        "returned": 83,
+        "matched": 48,
+        "noise": 0.422,
+        "invented": 0,
+        "wrong": 0,
+        "junk": 0,
+        "unmatched": 35,
+        "importance_off": [
+          [
+            "k28",
+            "critical",
+            "important"
+          ],
+          [
+            "k48",
+            "critical",
+            "important"
+          ],
+          [
+            "k23",
+            "important",
+            "critical"
+          ],
+          [
+            "k35",
+            "important",
+            "critical"
+          ],
+          [
+            "k52",
+            "important",
+            "critical"
+          ],
+          [
+            "k63",
+            "important",
+            "critical"
+          ],
+          [
+            "k8",
+            "minor",
+            "important"
+          ],
+          [
+            "k9",
+            "minor",
+            "important"
+          ],
+          [
+            "k21",
+            "minor",
+            "important"
+          ],
+          [
+            "k25",
+            "minor",
+            "important"
+          ],
+          [
+            "k33",
+            "minor",
+            "important"
+          ],
+          [
+            "k36",
+            "minor",
+            "important"
+          ],
+          [
+            "k37",
+            "minor",
+            "important"
+          ],
+          [
+            "k38",
+            "minor",
+            "important"
+          ],
+          [
+            "k39",
+            "minor",
+            "critical"
+          ],
+          [
+            "k54",
+            "minor",
+            "important"
+          ],
+          [
+            "k66",
+            "minor",
+            "important"
+          ],
+          [
+            "k67",
+            "minor",
+            "critical"
+          ]
+        ],
+        "about_check": [
+          [
+            "k41",
+            "Charged",
+            "Bharatiya Nyaya Sanhita offences listed in the police laboratory request; each cited provision is recorded separately"
+          ],
+          [
+            "k42",
+            "Charged",
+            "Bharatiya Nyaya Sanhita offences listed in the police laboratory request; each cited provision is recorded separately"
+          ],
+          [
+            "k43",
+            "Charged (added on the IO's report)",
+            "Bharatiya Nyaya Sanhita offences listed in the police laboratory request; each cited provision is recorded separately"
+          ],
+          [
+            "k44",
+            "Charged (added on the IO's report)",
+            "Bharatiya Nyaya Sanhita offences listed in the police laboratory request; each cited provision is recorded separately"
+          ],
+          [
+            "k45",
+            "Common intention",
+            "Bharatiya Nyaya Sanhita offences listed in the police laboratory request; each cited provision is recorded separately"
+          ]
+        ],
+        "missed": [
+          {
+            "id": "k49",
+            "kind": "court_case",
+            "importance": "critical",
+            "about": "Nature of the report"
+          },
+          {
+            "id": "k10",
+            "kind": "party",
+            "importance": "important",
+            "about": "Doctor at Lifecare Hospital, Latur, who treated the injured; witness 7"
+          },
+          {
+            "id": "k20",
+            "kind": "event",
+            "importance": "important",
+            "about": "Complainant's first statement (printed with the year as 2014)"
+          },
+          {
+            "id": "k31",
+            "kind": "event",
+            "importance": "important",
+            "about": "Supplementary statement of Meena Jogdande"
+          },
+          {
+            "id": "k50",
+            "kind": "court_case",
+            "importance": "important",
+            "about": "Change of sections"
+          },
+          {
+            "id": "k51",
+            "kind": "court_case",
+            "importance": "important",
+            "about": "Pending chemical analysis"
+          },
+          {
+            "id": "k59",
+            "kind": "statement",
+            "importance": "important",
+            "about": "MLC findings"
+          },
+          {
+            "id": "k61",
+            "kind": "statement",
+            "importance": "important",
+            "about": "Ear-witness account"
+          },
+          {
+            "id": "k62",
+            "kind": "statement",
+            "importance": "important",
+            "about": "Circumstance"
+          },
+          {
+            "id": "k64",
+            "kind": "statement",
+            "importance": "important",
+            "about": "Course of treatment"
+          },
+          {
+            "id": "k11",
+            "kind": "party",
+            "importance": "minor",
+            "about": "Medical officer, Primary Health Centre Kingaon; witness 8"
+          },
+          {
+            "id": "k12",
+            "kind": "party",
+            "importance": "minor",
+            "about": "PSI who recorded the MLC statement; witness 9"
+          },
+          {
+            "id": "k13",
+            "kind": "party",
+            "importance": "minor",
+            "about": "ASI who registered the offence; witness 10"
+          },
+          {
+            "id": "k15",
+            "kind": "party",
+            "importance": "minor",
+            "about": "Assistant Police Inspector, in charge of PS Kingaon, who signed the chargesheet"
+          },
+          {
+            "id": "k16",
+            "kind": "party",
+            "importance": "minor",
+            "about": "Niece who went to the house and found the injured"
+          },
+          {
+            "id": "k24",
+            "kind": "event",
+            "importance": "minor",
+            "about": "Date under the IO's signature on the same report (inconsistent)"
+          },
+          {
+            "id": "k32",
+            "kind": "event",
+            "importance": "minor",
+            "about": "Date given for the Lifecare Hospital report in the MLC note (before the incident)"
+          },
+          {
+            "id": "k40",
+            "kind": "number",
+            "importance": "minor",
+            "about": "IO's buckle number"
+          },
+          {
+            "id": "k65",
+            "kind": "statement",
+            "importance": "minor",
+            "about": "Place of the first statement"
+          }
+        ],
+        "invented_list": [],
+        "wrong_list": [],
+        "conflicts": [
+          1,
+          4
+        ],
+        "unreadable_ok": true,
+        "table_rows": [
+          0,
+          0,
+          0
+        ],
+        "per_kind": {
+          "party": [
+            18.75,
+            28.0
+          ],
+          "event": [
+            25.0,
+            32.0
+          ],
+          "number": [
+            9.0,
+            10.0
+          ],
+          "law": [
+            9.5,
+            17.0
+          ],
+          "court_case": [
+            5.25,
+            13.0
+          ],
+          "statement": [
+            14.5,
+            27.0
+          ],
+          "property": [
+            5.0,
+            5.0
+          ]
+        },
+        "sureness": [
+          {
+            "sure": "0-49",
+            "judged": 0,
+            "right": 0,
+            "right_share": null
+          },
+          {
+            "sure": "50-79",
+            "judged": 2,
+            "right": 2,
+            "right_share": 1.0
+          },
+          {
+            "sure": "80-89",
+            "judged": 6,
+            "right": 6,
+            "right_share": 1.0
+          },
+          {
+            "sure": "90-100",
+            "judged": 40,
+            "right": 40,
+            "right_share": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "file_id": "P07",
+      "pages": 22,
+      "elapsed_s": 148.823,
+      "validation_errors": [],
+      "unreadable_pages": [],
+      "checked": {
+        "model_calls": 6,
+        "pages_read": 22,
+        "errors": [],
+        "failed_batches": []
+      },
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "provider_verified": true,
+      "requests_without_reported_cost": 0,
+      "reported_cost_usd": 0.0191082,
+      "requests": [
+        {
+          "call": "Pages 1-6",
+          "id": "gen-1796907127-UubEfQW0iIYLSiXM9gHV",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 5644,
+            "completion_tokens": 2821,
+            "total_tokens": 8465,
+            "cost": 0.00211595,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 5642,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.00211595,
+              "upstream_inference_prompt_cost": 0.00070545,
+              "upstream_inference_completions_cost": 0.0014105
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 253,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 23.61,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 18-22",
+          "id": "gen-1796907127-vxs5hjApfkB6xdFMFLWC",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 4590,
+            "completion_tokens": 2915,
+            "total_tokens": 7505,
+            "cost": 0.0020312,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 4588,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.0020312,
+              "upstream_inference_prompt_cost": 0.0005737,
+              "upstream_inference_completions_cost": 0.0014575
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 245,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 23.603,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 12-17",
+          "id": "gen-1796907127-3lmfvY5f3BCST7P3md7g",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 5703,
+            "completion_tokens": 5625,
+            "total_tokens": 11328,
+            "cost": 0.003525325,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 5701,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.003525325,
+              "upstream_inference_prompt_cost": 0.000712825,
+              "upstream_inference_completions_cost": 0.0028125
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 122,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 43.889,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 7-11",
+          "id": "gen-1796907127-vIcIuRFC079TA80f39W5",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 6549,
+            "completion_tokens": 10186,
+            "total_tokens": 16735,
+            "cost": 0.005911575,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 6547,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.005911575,
+              "upstream_inference_prompt_cost": 0.000818575,
+              "upstream_inference_completions_cost": 0.005093
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 147,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 77.784,
+          "valid_json": true
+        },
+        {
+          "call": "synthesis",
+          "id": "gen-1796907206-FvTKrgCZOoVB6GYqRnZv",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 9423,
+            "completion_tokens": 7430,
+            "total_tokens": 16853,
+            "cost": 0.004892825,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 9421,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.004892825,
+              "upstream_inference_prompt_cost": 0.001177825,
+              "upstream_inference_completions_cost": 0.003715
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 5898,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 69.695,
+          "valid_json": true
+        },
+        {
+          "call": "conflict_audit",
+          "id": "gen-1796907275-P5bqDtbgfhFgyX2XoPfS",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 5007,
+            "completion_tokens": 11,
+            "total_tokens": 5018,
+            "cost": 0.000631325,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 5005,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.000631325,
+              "upstream_inference_prompt_cost": 0.000625825,
+              "upstream_inference_completions_cost": 5.5e-06
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 1.27,
+          "valid_json": true
+        }
+      ],
+      "request_options": [
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907127-UubEfQW0iIYLSiXM9gHV"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907127-vIcIuRFC079TA80f39W5"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907127-3lmfvY5f3BCST7P3md7g"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907127-vxs5hjApfkB6xdFMFLWC"
+        },
+        {
+          "reasoning": {
+            "effort": "medium"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907206-FvTKrgCZOoVB6GYqRnZv"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907275-P5bqDtbgfhFgyX2XoPfS"
+        }
+      ],
+      "score": {
+        "file_id": "P07",
+        "file_kind": "agreement/deed",
+        "long": true,
+        "key_facts": 101,
+        "weight": 184,
+        "failed": false,
+        "find_rate": 0.647,
+        "critical_find_rate": 0.87,
+        "returned": 94,
+        "matched": 57,
+        "noise": 0.394,
+        "invented": 0,
+        "wrong": 0,
+        "junk": 0,
+        "unmatched": 37,
+        "importance_off": [
+          [
+            "k4",
+            "critical",
+            "important"
+          ],
+          [
+            "k5",
+            "critical",
+            "important"
+          ],
+          [
+            "k59",
+            "critical",
+            "important"
+          ],
+          [
+            "k60",
+            "critical",
+            "important"
+          ],
+          [
+            "k61",
+            "critical",
+            "important"
+          ],
+          [
+            "k90",
+            "important",
+            "critical"
+          ],
+          [
+            "k91",
+            "important",
+            "critical"
+          ],
+          [
+            "k99",
+            "important",
+            "critical"
+          ],
+          [
+            "k15",
+            "minor",
+            "important"
+          ],
+          [
+            "k19",
+            "minor",
+            "important"
+          ],
+          [
+            "k20",
+            "minor",
+            "important"
+          ],
+          [
+            "k30",
+            "minor",
+            "important"
+          ],
+          [
+            "k42",
+            "minor",
+            "important"
+          ],
+          [
+            "k64",
+            "minor",
+            "important"
+          ],
+          [
+            "k65",
+            "minor",
+            "important"
+          ],
+          [
+            "k68",
+            "minor",
+            "important"
+          ],
+          [
+            "k69",
+            "minor",
+            "important"
+          ],
+          [
+            "k72",
+            "minor",
+            "important"
+          ],
+          [
+            "k73",
+            "minor",
+            "important"
+          ],
+          [
+            "k74",
+            "minor",
+            "important"
+          ],
+          [
+            "k76",
+            "minor",
+            "important"
+          ]
+        ],
+        "about_check": [],
+        "missed": [
+          {
+            "id": "k58",
+            "kind": "number",
+            "importance": "critical",
+            "about": "Flat sold, Block I, 3rd floor"
+          },
+          {
+            "id": "k94",
+            "kind": "statement",
+            "importance": "critical",
+            "about": "Receipt clause"
+          },
+          {
+            "id": "k95",
+            "kind": "statement",
+            "importance": "critical",
+            "about": "Possession"
+          },
+          {
+            "id": "k36",
+            "kind": "event",
+            "importance": "important",
+            "about": "Sale deeds 732-737 (Mehtas to vendors 1, 2, 3, 4 and 6)"
+          },
+          {
+            "id": "k37",
+            "kind": "event",
+            "importance": "important",
+            "about": "Sale deeds 738-740 (to vendors 4, 5 and 1)"
+          },
+          {
+            "id": "k40",
+            "kind": "event",
+            "importance": "important",
+            "about": "Sale deed 188/96: vendor 1 sold his 1/5th share to Meridian Enterprises"
+          },
+          {
+            "id": "k41",
+            "kind": "event",
+            "importance": "important",
+            "about": "Agreement of sale 189/96 between vendor 4 and Meridian Enterprises"
+          },
+          {
+            "id": "k45",
+            "kind": "event",
+            "importance": "important",
+            "about": "Development agreement cum GPA 1847/98 by vendors 8 and 9 to vendor 10 for 88 sq yds"
+          },
+          {
+            "id": "k46",
+            "kind": "event",
+            "importance": "important",
+            "about": "Agreements of sale cum GPA 291-297/1999 by vendors 4, 5 and 6 in favour of vendors 1, 10 (and 11)"
+          },
+          {
+            "id": "k51",
+            "kind": "amount",
+            "importance": "important",
+            "about": "Sum received from K. Sridhar Reddy on the basis of Rs 26,00,000 (printed 1,40400)"
+          },
+          {
+            "id": "k62",
+            "kind": "number",
+            "importance": "important",
+            "about": "Probate proceeding"
+          },
+          {
+            "id": "k80",
+            "kind": "law",
+            "importance": "important",
+            "about": "Governs the purchaser's membership, declaration and by-laws"
+          },
+          {
+            "id": "k89",
+            "kind": "property",
+            "importance": "important",
+            "about": "Schedule A boundaries"
+          },
+          {
+            "id": "k93",
+            "kind": "property",
+            "importance": "important",
+            "about": "Extent each brother held and sold in 1/5th shares"
+          },
+          {
+            "id": "k96",
+            "kind": "statement",
+            "importance": "important",
+            "about": "Title covenants"
+          },
+          {
+            "id": "k97",
+            "kind": "statement",
+            "importance": "important",
+            "about": "Undivided share clause"
+          },
+          {
+            "id": "k98",
+            "kind": "statement",
+            "importance": "important",
+            "about": "Developer's reserved right"
+          },
+          {
+            "id": "k100",
+            "kind": "statement",
+            "importance": "important",
+            "about": "Why agreement holders joined"
+          },
+          {
+            "id": "k16",
+            "kind": "party",
+            "importance": "minor",
+            "about": "Father of the Mehtas, who bought the 4217 sq yds"
+          },
+          {
+            "id": "k21",
+            "kind": "party",
+            "importance": "minor",
+            "about": "East neighbour; father of vendors 8 and 9"
+          },
+          {
+            "id": "k22",
+            "kind": "party",
+            "importance": "minor",
+            "about": "West neighbour"
+          },
+          {
+            "id": "k23",
+            "kind": "party",
+            "importance": "minor",
+            "about": "Bought the stamp papers; identifying witness"
+          },
+          {
+            "id": "k24",
+            "kind": "party",
+            "importance": "minor",
+            "about": "Identifying witness"
+          },
+          {
+            "id": "k27",
+            "kind": "event",
+            "importance": "minor",
+            "about": "Four Rs 5,000 stamp papers purchased"
+          },
+          {
+            "id": "k35",
+            "kind": "event",
+            "importance": "minor",
+            "about": "Sale deed 731 from Dinesh Mehta to vendor 5"
+          },
+          {
+            "id": "k44",
+            "kind": "event",
+            "importance": "minor",
+            "about": "Those documents validated with the District Registrar, Hyderabad (4876/5/98)"
+          },
+          {
+            "id": "k48",
+            "kind": "event",
+            "importance": "minor",
+            "about": "Agreements 315/1999 and 316/1999 by Meridian and vendor 4 in favour of vendors 1 and 10"
+          },
+          {
+            "id": "k52",
+            "kind": "amount",
+            "importance": "minor",
+            "about": "Total of the documents written in the Telugu endorsement"
+          },
+          {
+            "id": "k53",
+            "kind": "amount",
+            "importance": "minor",
+            "about": "Denomination of each stamp paper"
+          },
+          {
+            "id": "k57",
+            "kind": "number",
+            "importance": "minor",
+            "about": "C.S. number on the first stamp paper"
+          },
+          {
+            "id": "k63",
+            "kind": "number",
+            "importance": "minor",
+            "about": "Vendor 1's 1994 deed from Dinesh Mehta (later sold to Meridian)"
+          },
+          {
+            "id": "k70",
+            "kind": "number",
+            "importance": "minor",
+            "about": "Vendor 8's purchase"
+          },
+          {
+            "id": "k71",
+            "kind": "number",
+            "importance": "minor",
+            "about": "Vendor 9's purchase"
+          },
+          {
+            "id": "k75",
+            "kind": "number",
+            "importance": "minor",
+            "about": "Government order granting ULC exemption"
+          },
+          {
+            "id": "k77",
+            "kind": "law",
+            "importance": "minor",
+            "about": "Stamp duty endorsement"
+          },
+          {
+            "id": "k78",
+            "kind": "law",
+            "importance": "minor",
+            "about": "Stamp duty endorsement"
+          },
+          {
+            "id": "k79",
+            "kind": "law",
+            "importance": "minor",
+            "about": "Stamp duty paid by the purchaser as applicable"
+          },
+          {
+            "id": "k81",
+            "kind": "law",
+            "importance": "minor",
+            "about": "Declaration to be registered"
+          },
+          {
+            "id": "k82",
+            "kind": "law",
+            "importance": "minor",
+            "about": "By-laws of the society"
+          },
+          {
+            "id": "k83",
+            "kind": "law",
+            "importance": "minor",
+            "about": "Registration of the declaration (read with s.17)"
+          },
+          {
+            "id": "k84",
+            "kind": "law",
+            "importance": "minor",
+            "about": "Read with s.14"
+          },
+          {
+            "id": "k86",
+            "kind": "law",
+            "importance": "minor",
+            "about": "Rules under the Apartments Act"
+          },
+          {
+            "id": "k92",
+            "kind": "property",
+            "importance": "minor",
+            "about": "Typo in the recital"
+          },
+          {
+            "id": "k101",
+            "kind": "statement",
+            "importance": "minor",
+            "about": "Purchaser's obligations"
+          }
+        ],
+        "invented_list": [],
+        "wrong_list": [],
+        "conflicts": [
+          1,
+          2
+        ],
+        "unreadable_ok": true,
+        "table_rows": [
+          10,
+          10,
+          0
+        ],
+        "per_kind": {
+          "party": [
+            48.0,
+            53.0
+          ],
+          "event": [
+            25.0,
+            41.0
+          ],
+          "amount": [
+            8.0,
+            12.0
+          ],
+          "number": [
+            23.0,
+            33.0
+          ],
+          "property": [
+            10.0,
+            15.0
+          ],
+          "statement": [
+            2.0,
+            17.0
+          ],
+          "law": [
+            3.0,
+            13.0
+          ]
+        },
+        "sureness": [
+          {
+            "sure": "0-49",
+            "judged": 0,
+            "right": 0,
+            "right_share": null
+          },
+          {
+            "sure": "50-79",
+            "judged": 0,
+            "right": 0,
+            "right_share": null
+          },
+          {
+            "sure": "80-89",
+            "judged": 1,
+            "right": 1,
+            "right_share": 1.0
+          },
+          {
+            "sure": "90-100",
+            "judged": 56,
+            "right": 56,
+            "right_share": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "file_id": "P11",
+      "pages": 46,
+      "elapsed_s": 157.657,
+      "validation_errors": [],
+      "unreadable_pages": [],
+      "checked": {
+        "model_calls": 10,
+        "pages_read": 46,
+        "errors": [],
+        "failed_batches": []
+      },
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "provider_verified": true,
+      "requests_without_reported_cost": 0,
+      "reported_cost_usd": 0.034851625,
+      "requests": [
+        {
+          "call": "Pages 1-7",
+          "id": "gen-1796907277-QNUjJklrzOgM7bDFLSJA",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 5949,
+            "completion_tokens": 5023,
+            "total_tokens": 10972,
+            "cost": 0.003255075,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 5947,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.003255075,
+              "upstream_inference_prompt_cost": 0.000743575,
+              "upstream_inference_completions_cost": 0.0025115
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 131,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 38.709,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 10-14",
+          "id": "gen-1796907277-0IIEoltRqasHDkk9VbqG",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 5565,
+            "completion_tokens": 5073,
+            "total_tokens": 10638,
+            "cost": 0.003232075,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 5563,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.003232075,
+              "upstream_inference_prompt_cost": 0.000695575,
+              "upstream_inference_completions_cost": 0.0025365
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 287,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 39.546,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 8-9",
+          "id": "gen-1796907277-L76s50Jr8fQIk8PMxmq2",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 4092,
+            "completion_tokens": 6159,
+            "total_tokens": 10251,
+            "cost": 0.00359095,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 4090,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.00359095,
+              "upstream_inference_prompt_cost": 0.00051145,
+              "upstream_inference_completions_cost": 0.0030795
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 151,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 47.205,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 22-28",
+          "id": "gen-1796907277-grjDqbnEzU1sJAhpXHsl",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 6799,
+            "completion_tokens": 5994,
+            "total_tokens": 12793,
+            "cost": 0.003846825,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 6797,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.003846825,
+              "upstream_inference_prompt_cost": 0.000849825,
+              "upstream_inference_completions_cost": 0.002997
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 406,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 47.743,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 15-21",
+          "id": "gen-1796907277-sFP0v88tnpnB33DT57UZ",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 6866,
+            "completion_tokens": 6093,
+            "total_tokens": 12959,
+            "cost": 0.0039047,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 6864,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.0039047,
+              "upstream_inference_prompt_cost": 0.0008582,
+              "upstream_inference_completions_cost": 0.0030465
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 307,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 47.876,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 36-41",
+          "id": "gen-1796907317-RsvWpNOOaGznU0TZfr4J",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 6672,
+            "completion_tokens": 5265,
+            "total_tokens": 11937,
+            "cost": 0.00346645,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 6670,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.00346645,
+              "upstream_inference_prompt_cost": 0.00083395,
+              "upstream_inference_completions_cost": 0.0026325
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 261,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 40.519,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 42-46",
+          "id": "gen-1796907324-DNwU6R3eAWmB7S45xMeO",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 5182,
+            "completion_tokens": 4799,
+            "total_tokens": 9981,
+            "cost": 0.0030472,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 5180,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.0030472,
+              "upstream_inference_prompt_cost": 0.0006477,
+              "upstream_inference_completions_cost": 0.0023995
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 254,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 36.933,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 29-35",
+          "id": "gen-1796907316-x4gFjiqv18tVNgGMJn6i",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 5910,
+            "completion_tokens": 6097,
+            "total_tokens": 12007,
+            "cost": 0.0037872,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 5908,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.0037872,
+              "upstream_inference_prompt_cost": 0.0007387,
+              "upstream_inference_completions_cost": 0.0030485
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 231,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 46.714,
+          "valid_json": true
+        },
+        {
+          "call": "synthesis",
+          "id": "gen-1796907363-ynrEWfA9fRIUvdEroec4",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 15832,
+            "completion_tokens": 6693,
+            "total_tokens": 22525,
+            "cost": 0.00532545,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 15830,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.00532545,
+              "upstream_inference_prompt_cost": 0.00197895,
+              "upstream_inference_completions_cost": 0.0033465
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 4182,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 61.78,
+          "valid_json": true
+        },
+        {
+          "call": "conflict_audit",
+          "id": "gen-1796907425-tuFhZNOrWt3dOsIn4r2i",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 8130,
+            "completion_tokens": 759,
+            "total_tokens": 8889,
+            "cost": 0.0013957,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 8128,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.0013957,
+              "upstream_inference_prompt_cost": 0.0010162,
+              "upstream_inference_completions_cost": 0.0003795
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 636,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 10.231,
+          "valid_json": true
+        }
+      ],
+      "request_options": [
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907277-QNUjJklrzOgM7bDFLSJA"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907277-L76s50Jr8fQIk8PMxmq2"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907277-0IIEoltRqasHDkk9VbqG"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907277-sFP0v88tnpnB33DT57UZ"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907277-grjDqbnEzU1sJAhpXHsl"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907316-x4gFjiqv18tVNgGMJn6i"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907317-RsvWpNOOaGznU0TZfr4J"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907324-DNwU6R3eAWmB7S45xMeO"
+        },
+        {
+          "reasoning": {
+            "effort": "medium"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907363-ynrEWfA9fRIUvdEroec4"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907425-tuFhZNOrWt3dOsIn4r2i"
+        }
+      ],
+      "score": {
+        "file_id": "P11",
+        "file_kind": "pleading",
+        "long": true,
+        "key_facts": 94,
+        "weight": 203,
+        "failed": false,
+        "find_rate": 0.791,
+        "critical_find_rate": 0.796,
+        "returned": 153,
+        "matched": 81,
+        "noise": 0.471,
+        "invented": 0,
+        "wrong": 0,
+        "junk": 0,
+        "unmatched": 72,
+        "importance_off": [
+          [
+            "k24",
+            "critical",
+            "important"
+          ],
+          [
+            "k56",
+            "critical",
+            "important"
+          ],
+          [
+            "k5",
+            "important",
+            "critical"
+          ],
+          [
+            "k6",
+            "important",
+            "critical"
+          ],
+          [
+            "k12",
+            "important",
+            "critical"
+          ],
+          [
+            "k13",
+            "important",
+            "critical"
+          ],
+          [
+            "k14",
+            "important",
+            "critical"
+          ],
+          [
+            "k18",
+            "important",
+            "critical"
+          ],
+          [
+            "k19",
+            "important",
+            "critical"
+          ],
+          [
+            "k22",
+            "important",
+            "critical"
+          ],
+          [
+            "k25",
+            "important",
+            "critical"
+          ],
+          [
+            "k33",
+            "important",
+            "critical"
+          ],
+          [
+            "k41",
+            "important",
+            "critical"
+          ],
+          [
+            "k42",
+            "important",
+            "critical"
+          ],
+          [
+            "k45",
+            "important",
+            "critical"
+          ],
+          [
+            "k47",
+            "important",
+            "critical"
+          ],
+          [
+            "k57",
+            "important",
+            "critical"
+          ],
+          [
+            "k58",
+            "important",
+            "critical"
+          ],
+          [
+            "k59",
+            "important",
+            "critical"
+          ],
+          [
+            "k60",
+            "important",
+            "critical"
+          ],
+          [
+            "k63",
+            "important",
+            "critical"
+          ],
+          [
+            "k81",
+            "important",
+            "critical"
+          ],
+          [
+            "k86",
+            "important",
+            "critical"
+          ],
+          [
+            "k91",
+            "important",
+            "critical"
+          ],
+          [
+            "k94",
+            "important",
+            "critical"
+          ],
+          [
+            "k7",
+            "minor",
+            "important"
+          ],
+          [
+            "k10",
+            "minor",
+            "important"
+          ],
+          [
+            "k26",
+            "minor",
+            "important"
+          ],
+          [
+            "k27",
+            "minor",
+            "important"
+          ],
+          [
+            "k48",
+            "minor",
+            "important"
+          ],
+          [
+            "k52",
+            "minor",
+            "important"
+          ],
+          [
+            "k65",
+            "minor",
+            "important"
+          ],
+          [
+            "k66",
+            "minor",
+            "important"
+          ],
+          [
+            "k93",
+            "minor",
+            "important"
+          ]
+        ],
+        "about_check": [
+          [
+            "k16",
+            "Loan documents executed by digital signature at 08:42:38, authenticated by her mobile number",
+            "Date borne by the Loan Term Sheet, Demand Promissory Note, Consumer Finance Application Form, Undertaking/Declaration and Acknowledgment"
+          ],
+          [
+            "k14",
+            "Petitioner's bank statement generated at 08:22 under her own Customer ID; closing balance Rs 124.57",
+            "Petitioner’s hospital admission; the chronology notes that the Application states 05.06.2021 while the hospital record states 04.06.2021"
+          ],
+          [
+            "k57",
+            "Decision on merits when conciliation fails",
+            "Provision cited in Bar Council of India v. Union of India concerning adjudication of public-utility disputes within a pecuniary limit"
+          ],
+          [
+            "k59",
+            "Electronic contracts enforceable",
+            "Provision cited for the proposition that a contract is not unenforceable merely because it is concluded electronically"
+          ]
+        ],
+        "missed": [
+          {
+            "id": "k76",
+            "kind": "court_case",
+            "importance": "critical",
+            "about": "Petitioner's prayers"
+          },
+          {
+            "id": "k77",
+            "kind": "court_case",
+            "importance": "critical",
+            "about": "Prayer of these arguments"
+          },
+          {
+            "id": "k85",
+            "kind": "statement",
+            "importance": "critical",
+            "about": "OP No. 2's case"
+          },
+          {
+            "id": "k90",
+            "kind": "statement",
+            "importance": "critical",
+            "about": "OP No. 2's case"
+          },
+          {
+            "id": "k40",
+            "kind": "amount",
+            "importance": "important",
+            "about": "Closing balance on the day of admission"
+          },
+          {
+            "id": "k49",
+            "kind": "number",
+            "importance": "important",
+            "about": "Petitioner's Aadhaar used for the loan and in her power of attorney"
+          },
+          {
+            "id": "k51",
+            "kind": "number",
+            "importance": "important",
+            "about": "Mobile number through which the digital signature was authenticated"
+          },
+          {
+            "id": "k53",
+            "kind": "number",
+            "importance": "important",
+            "about": "Authorization letter relied on by the petitioner"
+          },
+          {
+            "id": "k54",
+            "kind": "number",
+            "importance": "important",
+            "about": "IPD receipt"
+          },
+          {
+            "id": "k78",
+            "kind": "court_case",
+            "importance": "important",
+            "about": "Alternative prayer"
+          },
+          {
+            "id": "k83",
+            "kind": "statement",
+            "importance": "important",
+            "about": "OP No. 2's case"
+          },
+          {
+            "id": "k88",
+            "kind": "statement",
+            "importance": "important",
+            "about": "OP No. 2's case"
+          },
+          {
+            "id": "k92",
+            "kind": "statement",
+            "importance": "important",
+            "about": "OP No. 2's case"
+          }
+        ],
+        "invented_list": [],
+        "wrong_list": [],
+        "conflicts": [
+          2,
+          3
+        ],
+        "unreadable_ok": true,
+        "table_rows": [
+          0,
+          15,
+          13
+        ],
+        "per_kind": {
+          "party": [
+            23.0,
+            23.0
+          ],
+          "event": [
+            35.5,
+            39.0
+          ],
+          "amount": [
+            26.0,
+            28.0
+          ],
+          "number": [
+            18.0,
+            26.0
+          ],
+          "law": [
+            35.0,
+            37.0
+          ],
+          "court_case": [
+            3.0,
+            11.0
+          ],
+          "statement": [
+            20.0,
+            39.0
+          ]
+        },
+        "sureness": [
+          {
+            "sure": "0-49",
+            "judged": 0,
+            "right": 0,
+            "right_share": null
+          },
+          {
+            "sure": "50-79",
+            "judged": 0,
+            "right": 0,
+            "right_share": null
+          },
+          {
+            "sure": "80-89",
+            "judged": 0,
+            "right": 0,
+            "right_share": null
+          },
+          {
+            "sure": "90-100",
+            "judged": 81,
+            "right": 81,
+            "right_share": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "file_id": "P14",
+      "pages": 11,
+      "elapsed_s": 76.927,
+      "validation_errors": [],
+      "unreadable_pages": [],
+      "checked": {
+        "model_calls": 4,
+        "pages_read": 11,
+        "errors": [],
+        "failed_batches": []
+      },
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "provider_verified": true,
+      "requests_without_reported_cost": 0,
+      "reported_cost_usd": 0.008786675,
+      "requests": [
+        {
+          "call": "Pages 7-11",
+          "id": "gen-1796907441-2tlsvd4mw0yud3IzqAi7",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 5151,
+            "completion_tokens": 4007,
+            "total_tokens": 9158,
+            "cost": 0.002647325,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 5149,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.002647325,
+              "upstream_inference_prompt_cost": 0.000643825,
+              "upstream_inference_completions_cost": 0.0020035
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 164,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 31.019,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 1-6",
+          "id": "gen-1796907441-3PtnyixLre6nYtRoFC2v",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 5292,
+            "completion_tokens": 5454,
+            "total_tokens": 10746,
+            "cost": 0.00338845,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 5290,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.00338845,
+              "upstream_inference_prompt_cost": 0.00066145,
+              "upstream_inference_completions_cost": 0.002727
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 182,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 41.996,
+          "valid_json": true
+        },
+        {
+          "call": "synthesis",
+          "id": "gen-1796907483-8SwMsJQZldiKaRX5QFBy",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 5180,
+            "completion_tokens": 2919,
+            "total_tokens": 8099,
+            "cost": 0.00210695,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 5178,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.00210695,
+              "upstream_inference_prompt_cost": 0.00064745,
+              "upstream_inference_completions_cost": 0.0014595
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 2438,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 27.551,
+          "valid_json": true
+        },
+        {
+          "call": "conflict_audit",
+          "id": "gen-1796907511-XSAJ3VbQUHh3xTLDNK9g",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 2540,
+            "completion_tokens": 653,
+            "total_tokens": 3193,
+            "cost": 0.00064395,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 2538,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.00064395,
+              "upstream_inference_prompt_cost": 0.00031745,
+              "upstream_inference_completions_cost": 0.0003265
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 639,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 7.352,
+          "valid_json": true
+        }
+      ],
+      "request_options": [
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907441-3PtnyixLre6nYtRoFC2v"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907441-2tlsvd4mw0yud3IzqAi7"
+        },
+        {
+          "reasoning": {
+            "effort": "medium"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907483-8SwMsJQZldiKaRX5QFBy"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907511-XSAJ3VbQUHh3xTLDNK9g"
+        }
+      ],
+      "score": {
+        "file_id": "P14",
+        "file_kind": "notice/reply",
+        "long": true,
+        "key_facts": 54,
+        "weight": 115,
+        "failed": false,
+        "find_rate": 0.783,
+        "critical_find_rate": 0.676,
+        "returned": 53,
+        "matched": 44,
+        "noise": 0.151,
+        "invented": 0,
+        "wrong": 0,
+        "junk": 1,
+        "unmatched": 8,
+        "importance_off": [
+          [
+            "k21",
+            "critical",
+            "important"
+          ],
+          [
+            "k10",
+            "important",
+            "minor"
+          ],
+          [
+            "k15",
+            "important",
+            "critical"
+          ],
+          [
+            "k22",
+            "important",
+            "critical"
+          ],
+          [
+            "k43",
+            "important",
+            "critical"
+          ],
+          [
+            "k45",
+            "important",
+            "critical"
+          ],
+          [
+            "k46",
+            "important",
+            "critical"
+          ],
+          [
+            "k18",
+            "minor",
+            "important"
+          ],
+          [
+            "k19",
+            "minor",
+            "important"
+          ],
+          [
+            "k20",
+            "minor",
+            "important"
+          ],
+          [
+            "k30",
+            "minor",
+            "important"
+          ],
+          [
+            "k31",
+            "minor",
+            "important"
+          ],
+          [
+            "k34",
+            "minor",
+            "important"
+          ],
+          [
+            "k37",
+            "minor",
+            "important"
+          ]
+        ],
+        "about_check": [
+          [
+            "k21",
+            "Wife went to Pusad for Gangour Mataji Puja and did not return (desertion, per the reply)",
+            "Date appearing at the end of the quoted notice allegation about residence at the addressee's parental home; the clients deny the allegation"
+          ],
+          [
+            "k19",
+            "Wife came to Kolhapur; stayed about 30-34 days, up to Sankrant",
+            "Date the addressee allegedly returned to Kolhapur from Pusad after the marriage"
+          ],
+          [
+            "k20",
+            "Wife came back to Kolhapur and stayed about 20 days",
+            "Date the addressee allegedly returned to Kolhapur after staying in Pusad"
+          ]
+        ],
+        "missed": [
+          {
+            "id": "k40",
+            "kind": "statement",
+            "importance": "critical",
+            "about": "Reply's denial"
+          },
+          {
+            "id": "k41",
+            "kind": "statement",
+            "importance": "critical",
+            "about": "Reply's denial"
+          },
+          {
+            "id": "k44",
+            "kind": "statement",
+            "importance": "critical",
+            "about": "Husband's case"
+          },
+          {
+            "id": "k47",
+            "kind": "statement",
+            "importance": "critical",
+            "about": "Reply's case on the articles claimed"
+          },
+          {
+            "id": "k51",
+            "kind": "statement",
+            "importance": "critical",
+            "about": "Demand (b)"
+          },
+          {
+            "id": "k23",
+            "kind": "event",
+            "importance": "important",
+            "about": "Date from which the wife's notice says she has been residing at her parental home"
+          },
+          {
+            "id": "k52",
+            "kind": "statement",
+            "importance": "important",
+            "about": "Demand (d)"
+          },
+          {
+            "id": "k49",
+            "kind": "statement",
+            "importance": "minor",
+            "about": "Reply's explanation of the Rs 17,000"
+          },
+          {
+            "id": "k53",
+            "kind": "statement",
+            "importance": "minor",
+            "about": "Husband's allegation of her conduct"
+          },
+          {
+            "id": "k54",
+            "kind": "statement",
+            "importance": "minor",
+            "about": "Reply para 1"
+          }
+        ],
+        "invented_list": [],
+        "wrong_list": [],
+        "conflicts": [
+          0,
+          1
+        ],
+        "unreadable_ok": true,
+        "table_rows": [
+          10,
+          10,
+          0
+        ],
+        "per_kind": {
+          "party": [
+            22.0,
+            22.0
+          ],
+          "event": [
+            22.5,
+            27.0
+          ],
+          "amount": [
+            27.0,
+            27.0
+          ],
+          "deadline": [
+            3.0,
+            3.0
+          ],
+          "statement": [
+            13.5,
+            34.0
+          ],
+          "court_case": [
+            2.0,
+            2.0
+          ]
+        },
+        "sureness": [
+          {
+            "sure": "0-49",
+            "judged": 0,
+            "right": 0,
+            "right_share": null
+          },
+          {
+            "sure": "50-79",
+            "judged": 0,
+            "right": 0,
+            "right_share": null
+          },
+          {
+            "sure": "80-89",
+            "judged": 0,
+            "right": 0,
+            "right_share": null
+          },
+          {
+            "sure": "90-100",
+            "judged": 45,
+            "right": 44,
+            "right_share": 0.978
+          }
+        ]
+      }
+    },
+    {
+      "file_id": "P23",
+      "pages": 87,
+      "elapsed_s": 275.835,
+      "validation_errors": [],
+      "unreadable_pages": [
+        85,
+        86,
+        87
+      ],
+      "checked": {
+        "model_calls": 15,
+        "pages_read": 84,
+        "errors": [],
+        "failed_batches": []
+      },
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "provider_verified": true,
+      "requests_without_reported_cost": 0,
+      "reported_cost_usd": 0.0639815,
+      "requests": [
+        {
+          "call": "Pages 26-29",
+          "id": "gen-1796907518-KYJY3Et8FzhYB1cyifTZ",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 5084,
+            "completion_tokens": 6336,
+            "total_tokens": 11420,
+            "cost": 0.00380345,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 5082,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.00380345,
+              "upstream_inference_prompt_cost": 0.00063545,
+              "upstream_inference_completions_cost": 0.003168
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 192,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 49.209,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 19-25",
+          "id": "gen-1796907519-CRGdGAHL84cDSgUuqRcl",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 6350,
+            "completion_tokens": 6895,
+            "total_tokens": 13245,
+            "cost": 0.0042412,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 6348,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.0042412,
+              "upstream_inference_prompt_cost": 0.0007937,
+              "upstream_inference_completions_cost": 0.0034475
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 177,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 53.987,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 1-4",
+          "id": "gen-1796907519-as0CFp5s39Pwd0EBuqEl",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 4921,
+            "completion_tokens": 8915,
+            "total_tokens": 13836,
+            "cost": 0.005072575,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 4919,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.005072575,
+              "upstream_inference_prompt_cost": 0.000615075,
+              "upstream_inference_completions_cost": 0.0044575
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 242,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 69.094,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 12-18",
+          "id": "gen-1796907518-8dDNYT44Gu2rPUj4z6Jr",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 6318,
+            "completion_tokens": 9073,
+            "total_tokens": 15391,
+            "cost": 0.0053262,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 6316,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.0053262,
+              "upstream_inference_prompt_cost": 0.0007897,
+              "upstream_inference_completions_cost": 0.0045365
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 324,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 69.511,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 5-11",
+          "id": "gen-1796907518-4s4OMFti0ELUO5FSPYGq",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 6602,
+            "completion_tokens": 11465,
+            "total_tokens": 18067,
+            "cost": 0.0065577,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 6600,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.0065577,
+              "upstream_inference_prompt_cost": 0.0008252,
+              "upstream_inference_completions_cost": 0.0057325
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 143,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 87.944,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 30-36",
+          "id": "gen-1796907568-I97HXglB7ciT23oCoeCn",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 6070,
+            "completion_tokens": 5582,
+            "total_tokens": 11652,
+            "cost": 0.0035497,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 6068,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.0035497,
+              "upstream_inference_prompt_cost": 0.0007587,
+              "upstream_inference_completions_cost": 0.002791
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 43.123,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 37-43",
+          "id": "gen-1796907572-D9PJ7uMd45IBVTkGqetR",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 6147,
+            "completion_tokens": 7110,
+            "total_tokens": 13257,
+            "cost": 0.004323325,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 6145,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.004323325,
+              "upstream_inference_prompt_cost": 0.000768325,
+              "upstream_inference_completions_cost": 0.003555
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 197,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 54.628,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 58-64",
+          "id": "gen-1796907606-J1ApaE4JI4ev6W3TdKht",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 5284,
+            "completion_tokens": 4203,
+            "total_tokens": 9487,
+            "cost": 0.00276195,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 5282,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.00276195,
+              "upstream_inference_prompt_cost": 0.00066045,
+              "upstream_inference_completions_cost": 0.0021015
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 361,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 34.166,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 65-69",
+          "id": "gen-1796907611-2htifFeVXeD1Nro63gyI",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 6567,
+            "completion_tokens": 4245,
+            "total_tokens": 10812,
+            "cost": 0.002943325,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 6565,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.002943325,
+              "upstream_inference_prompt_cost": 0.000820825,
+              "upstream_inference_completions_cost": 0.0021225
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 199,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 33.32,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 51-57",
+          "id": "gen-1796907588-sGeKkbOQMhIGrwTZbbOh",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 5399,
+            "completion_tokens": 7674,
+            "total_tokens": 13073,
+            "cost": 0.004511825,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 5397,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.004511825,
+              "upstream_inference_prompt_cost": 0.000674825,
+              "upstream_inference_completions_cost": 0.003837
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 176,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 58.548,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 44-50",
+          "id": "gen-1796907588-Wo6tJ4Gw5ckqc1qNbynD",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 5697,
+            "completion_tokens": 7718,
+            "total_tokens": 13415,
+            "cost": 0.004571075,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 5695,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.004571075,
+              "upstream_inference_prompt_cost": 0.000712075,
+              "upstream_inference_completions_cost": 0.003859
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 60.224,
+          "valid_json": true
+        },
+        {
+          "call": "Page 84",
+          "id": "gen-1796907644-KyoEoKi6NvK9kfEZtS3q",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 3490,
+            "completion_tokens": 1464,
+            "total_tokens": 4954,
+            "cost": 0.0011682,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 3488,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.0011682,
+              "upstream_inference_prompt_cost": 0.0004362,
+              "upstream_inference_completions_cost": 0.000732
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 256,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 12.427,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 70-76",
+          "id": "gen-1796907627-FFaiFhUZ0tIml9dvYpuR",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 5876,
+            "completion_tokens": 4449,
+            "total_tokens": 10325,
+            "cost": 0.00295895,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 5874,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.00295895,
+              "upstream_inference_prompt_cost": 0.00073445,
+              "upstream_inference_completions_cost": 0.0022245
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 284,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 34.558,
+          "valid_json": true
+        },
+        {
+          "call": "Pages 77-83",
+          "id": "gen-1796907640-zQlEzrqMq9doaZGcGNKU",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 4992,
+            "completion_tokens": 5558,
+            "total_tokens": 10550,
+            "cost": 0.00340295,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 4990,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.00340295,
+              "upstream_inference_prompt_cost": 0.00062395,
+              "upstream_inference_completions_cost": 0.002779
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 262,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 44.458,
+          "valid_json": true
+        },
+        {
+          "call": "synthesis",
+          "id": "gen-1796907686-sZciOWc408UzjEKNm04j",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 25685,
+            "completion_tokens": 11157,
+            "total_tokens": 36842,
+            "cost": 0.008789075,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 25683,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.008789075,
+              "upstream_inference_prompt_cost": 0.003210575,
+              "upstream_inference_completions_cost": 0.0055785
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 7556,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 108.664,
+          "valid_json": true
+        }
+      ],
+      "request_options": [
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907519-as0CFp5s39Pwd0EBuqEl"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907518-4s4OMFti0ELUO5FSPYGq"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907518-8dDNYT44Gu2rPUj4z6Jr"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907519-CRGdGAHL84cDSgUuqRcl"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907518-KYJY3Et8FzhYB1cyifTZ"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907568-I97HXglB7ciT23oCoeCn"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907572-D9PJ7uMd45IBVTkGqetR"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907588-Wo6tJ4Gw5ckqc1qNbynD"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907588-sGeKkbOQMhIGrwTZbbOh"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907606-J1ApaE4JI4ev6W3TdKht"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907611-2htifFeVXeD1Nro63gyI"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907627-FFaiFhUZ0tIml9dvYpuR"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907640-zQlEzrqMq9doaZGcGNKU"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907644-KyoEoKi6NvK9kfEZtS3q"
+        },
+        {
+          "reasoning": {
+            "effort": "medium"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907686-sZciOWc408UzjEKNm04j"
+        }
+      ],
+      "score": {
+        "file_id": "P23",
+        "file_kind": "pleading",
+        "long": true,
+        "key_facts": 153,
+        "weight": 297,
+        "failed": false,
+        "find_rate": 0.672,
+        "critical_find_rate": 0.787,
+        "returned": 235,
+        "matched": 115,
+        "noise": 0.511,
+        "invented": 0,
+        "wrong": 0,
+        "junk": 0,
+        "unmatched": 120,
+        "importance_off": [
+          [
+            "k115",
+            "critical",
+            "important"
+          ],
+          [
+            "k9",
+            "important",
+            "critical"
+          ],
+          [
+            "k15",
+            "important",
+            "critical"
+          ],
+          [
+            "k20",
+            "important",
+            "critical"
+          ],
+          [
+            "k34",
+            "important",
+            "critical"
+          ],
+          [
+            "k36",
+            "important",
+            "critical"
+          ],
+          [
+            "k37",
+            "important",
+            "critical"
+          ],
+          [
+            "k39",
+            "important",
+            "critical"
+          ],
+          [
+            "k42",
+            "important",
+            "critical"
+          ],
+          [
+            "k43",
+            "important",
+            "critical"
+          ],
+          [
+            "k48",
+            "important",
+            "critical"
+          ],
+          [
+            "k57",
+            "important",
+            "critical"
+          ],
+          [
+            "k60",
+            "important",
+            "critical"
+          ],
+          [
+            "k93",
+            "important",
+            "critical"
+          ],
+          [
+            "k96",
+            "important",
+            "critical"
+          ],
+          [
+            "k99",
+            "important",
+            "critical"
+          ],
+          [
+            "k100",
+            "important",
+            "critical"
+          ],
+          [
+            "k102",
+            "important",
+            "critical"
+          ],
+          [
+            "k107",
+            "important",
+            "critical"
+          ],
+          [
+            "k109",
+            "important",
+            "critical"
+          ],
+          [
+            "k113",
+            "important",
+            "critical"
+          ],
+          [
+            "k132",
+            "important",
+            "critical"
+          ],
+          [
+            "k133",
+            "important",
+            "critical"
+          ],
+          [
+            "k136",
+            "important",
+            "critical"
+          ],
+          [
+            "k138",
+            "important",
+            "critical"
+          ],
+          [
+            "k140",
+            "important",
+            "critical"
+          ],
+          [
+            "k149",
+            "important",
+            "critical"
+          ],
+          [
+            "k10",
+            "minor",
+            "important"
+          ],
+          [
+            "k11",
+            "minor",
+            "important"
+          ],
+          [
+            "k12",
+            "minor",
+            "important"
+          ],
+          [
+            "k18",
+            "minor",
+            "important"
+          ],
+          [
+            "k21",
+            "minor",
+            "critical"
+          ],
+          [
+            "k25",
+            "minor",
+            "important"
+          ],
+          [
+            "k26",
+            "minor",
+            "important"
+          ],
+          [
+            "k27",
+            "minor",
+            "important"
+          ],
+          [
+            "k28",
+            "minor",
+            "important"
+          ],
+          [
+            "k33",
+            "minor",
+            "critical"
+          ],
+          [
+            "k40",
+            "minor",
+            "important"
+          ],
+          [
+            "k41",
+            "minor",
+            "important"
+          ],
+          [
+            "k47",
+            "minor",
+            "important"
+          ],
+          [
+            "k49",
+            "minor",
+            "important"
+          ],
+          [
+            "k50",
+            "minor",
+            "important"
+          ],
+          [
+            "k51",
+            "minor",
+            "critical"
+          ],
+          [
+            "k54",
+            "minor",
+            "important"
+          ],
+          [
+            "k55",
+            "minor",
+            "important"
+          ],
+          [
+            "k75",
+            "minor",
+            "important"
+          ],
+          [
+            "k76",
+            "minor",
+            "important"
+          ],
+          [
+            "k77",
+            "minor",
+            "important"
+          ],
+          [
+            "k81",
+            "minor",
+            "important"
+          ],
+          [
+            "k82",
+            "minor",
+            "important"
+          ],
+          [
+            "k114",
+            "minor",
+            "important"
+          ],
+          [
+            "k117",
+            "minor",
+            "critical"
+          ],
+          [
+            "k137",
+            "minor",
+            "critical"
+          ],
+          [
+            "k146",
+            "minor",
+            "critical"
+          ],
+          [
+            "k150",
+            "minor",
+            "important"
+          ]
+        ],
+        "about_check": [
+          [
+            "k14",
+            "FIR No. 238/2025, P.S. Navjeevan Nagar, under Sections 79 and 351(2) BNS",
+            "FIR number in the caption identifying the State v. Vinod Bharadwaj discharge application"
+          ],
+          [
+            "k22",
+            "Ct. Cases No. 2217/2023, Rakesh Khanna v. Vinod Bhardwaj, a defamation complaint case pending before the same court",
+            "Process number printed on the notice"
+          ],
+          [
+            "k34",
+            "Triviality exception relied on",
+            "BNS provision invoked for the contention that any harm was so slight that a person of ordinary sense and temper would not complain"
+          ],
+          [
+            "k36",
+            "Said not to save the investigation",
+            "Provision the application says cannot convert the case into a cognizable one merely by adding a cognizable section unsupported by facts"
+          ],
+          [
+            "k42",
+            "Supply of documents to the accused",
+            "Provision under which the prosecution's own charge-sheet pages in the P-series were supplied to the Applicant"
+          ],
+          [
+            "k60",
+            "Fair investigation, privacy, reputation",
+            "Constitutional provisions invoked on the ground that a trial on the record would be an unfair burden and offend equality and personal liberty"
+          ],
+          [
+            "k79",
+            "State of Haryana v. Bhajan Lal, para 102(4)",
+            "Supreme Court precedent cited for the asserted illegality of investigating a non-cognizable offence without a Magistrate’s order"
+          ],
+          [
+            "k116",
+            "End of the 14-day period for a preliminary enquiry counted from the complaint (17.03.2025 if counted from the notice); FIR came 42 days later",
+            "Date of the resident's written request to the Treasurer for accounts, identified as Annexure A-4"
+          ],
+          [
+            "k149",
+            "Measurements only from an arrested or convicted person or on a Magistrate order",
+            "Provisions cited for the categories of persons from whom measurements may be taken and the circumstances authorising their collection"
+          ],
+          [
+            "k75",
+            "Fiona Shrikhande v. State of Maharashtra",
+            "Supreme Court precedent whose criminal-intimidation principle is said to be applied in Vikram Johar"
+          ]
+        ],
+        "missed": [
+          {
+            "id": "k118",
+            "kind": "statement",
+            "importance": "critical",
+            "about": "Para 8 table"
+          },
+          {
+            "id": "k121",
+            "kind": "statement",
+            "importance": "critical",
+            "about": "Prosecution's own description"
+          },
+          {
+            "id": "k123",
+            "kind": "statement",
+            "importance": "critical",
+            "about": "Wrong charge"
+          },
+          {
+            "id": "k127",
+            "kind": "statement",
+            "importance": "critical",
+            "about": "Electronic evidence"
+          },
+          {
+            "id": "k53",
+            "kind": "law",
+            "importance": "important",
+            "about": "Adverse inference, illustration (g); presumption of regularity, illustration (e)"
+          },
+          {
+            "id": "k58",
+            "kind": "law",
+            "importance": "important",
+            "about": "Form of the case diary"
+          },
+          {
+            "id": "k62",
+            "kind": "law",
+            "importance": "important",
+            "about": "Union of India v. Prafulla Kumar Samal: grave suspicion test"
+          },
+          {
+            "id": "k63",
+            "kind": "law",
+            "importance": "important",
+            "about": "P. Vijayan v. State of Kerala: discharge principles"
+          },
+          {
+            "id": "k65",
+            "kind": "law",
+            "importance": "important",
+            "about": "State of Orissa v. Debendra Nath Padhi: no defence material at charge"
+          },
+          {
+            "id": "k66",
+            "kind": "law",
+            "importance": "important",
+            "about": "Dr. Anand Rai v. State of Madhya Pradesh: discharge a safeguard under the BNSS"
+          },
+          {
+            "id": "k69",
+            "kind": "law",
+            "importance": "important",
+            "about": "Ramkripal v. State of M.P.: intention to insult modesty"
+          },
+          {
+            "id": "k70",
+            "kind": "law",
+            "importance": "important",
+            "about": "Rupan Deol Bajaj v. Kanwar Pal Singh Gill: test of outraging modesty"
+          },
+          {
+            "id": "k72",
+            "kind": "law",
+            "importance": "important",
+            "about": "Varun Bhatia v. State: abusive words in an altercation not Section 509 IPC"
+          },
+          {
+            "id": "k85",
+            "kind": "law",
+            "importance": "important",
+            "about": "Arjun Panditrao Khotkar: certificate mandatory"
+          },
+          {
+            "id": "k86",
+            "kind": "law",
+            "importance": "important",
+            "about": "Anvar P.V. v. P.K. Basheer: certificate condition for admissibility"
+          },
+          {
+            "id": "k88",
+            "kind": "law",
+            "importance": "important",
+            "about": "Vinay Tyagi v. Irshad Ali: further investigation"
+          },
+          {
+            "id": "k128",
+            "kind": "statement",
+            "importance": "important",
+            "about": "Faulty charge-sheet"
+          },
+          {
+            "id": "k130",
+            "kind": "statement",
+            "importance": "important",
+            "about": "Mutual altercation"
+          },
+          {
+            "id": "k131",
+            "kind": "statement",
+            "importance": "important",
+            "about": "Two sources of the video"
+          },
+          {
+            "id": "k134",
+            "kind": "statement",
+            "importance": "important",
+            "about": "Wrong particulars"
+          },
+          {
+            "id": "k139",
+            "kind": "statement",
+            "importance": "important",
+            "about": "Threat to the mother"
+          },
+          {
+            "id": "k142",
+            "kind": "statement",
+            "importance": "important",
+            "about": "Investigation gaps"
+          },
+          {
+            "id": "k152",
+            "kind": "law",
+            "importance": "important",
+            "about": "Keeping of the case diary"
+          },
+          {
+            "id": "k153",
+            "kind": "statement",
+            "importance": "important",
+            "about": "Mother's account of the address"
+          },
+          {
+            "id": "k64",
+            "kind": "law",
+            "importance": "minor",
+            "about": "Sajjan Kumar v. CBI"
+          },
+          {
+            "id": "k67",
+            "kind": "law",
+            "importance": "minor",
+            "about": "Ex. Sqn. Ldr. R. Sood v. Union of India: discharged person on a better footing"
+          },
+          {
+            "id": "k68",
+            "kind": "law",
+            "importance": "minor",
+            "about": "Nitya Dharmananda v. Sri Gopal Sheelum Reddy: material held back can be looked at"
+          },
+          {
+            "id": "k83",
+            "kind": "law",
+            "importance": "minor",
+            "about": "Babubhai v. State of Gujarat: fair investigation"
+          },
+          {
+            "id": "k84",
+            "kind": "law",
+            "importance": "minor",
+            "about": "Sidhartha Vashisht @ Manu Sharma v. State: disclosure of material"
+          },
+          {
+            "id": "k87",
+            "kind": "law",
+            "importance": "minor",
+            "about": "Tomaso Bruno v. State of U.P.: best evidence withheld"
+          },
+          {
+            "id": "k89",
+            "kind": "law",
+            "importance": "minor",
+            "about": "Arnesh Kumar v. State of Bihar: Section 35 notice"
+          },
+          {
+            "id": "k90",
+            "kind": "law",
+            "importance": "minor",
+            "about": "K.S. Puttaswamy v. Union of India: privacy"
+          },
+          {
+            "id": "k91",
+            "kind": "law",
+            "importance": "minor",
+            "about": "E.P. Royappa v. State of Tamil Nadu: arbitrariness"
+          },
+          {
+            "id": "k92",
+            "kind": "law",
+            "importance": "minor",
+            "about": "Subramanian Swamy v. Union of India: reputation"
+          },
+          {
+            "id": "k110",
+            "kind": "event",
+            "importance": "minor",
+            "about": "Date printed on the two Speed Post receipts of the legal notice"
+          },
+          {
+            "id": "k112",
+            "kind": "event",
+            "importance": "minor",
+            "about": "FIR date shown for one witness in the witness list"
+          },
+          {
+            "id": "k147",
+            "kind": "statement",
+            "importance": "minor",
+            "about": "Service addresses"
+          },
+          {
+            "id": "k151",
+            "kind": "law",
+            "importance": "minor",
+            "about": "Refusing measurements is an offence"
+          }
+        ],
+        "invented_list": [],
+        "wrong_list": [],
+        "conflicts": [
+          4,
+          12
+        ],
+        "unreadable_ok": true,
+        "table_rows": [
+          2,
+          49,
+          35
+        ],
+        "per_kind": {
+          "party": [
+            20.5,
+            25.0
+          ],
+          "court_case": [
+            5.0,
+            5.0
+          ],
+          "number": [
+            19.75,
+            23.0
+          ],
+          "law": [
+            68.0,
+            115.0
+          ],
+          "event": [
+            45.75,
+            52.0
+          ],
+          "deadline": [
+            4.5,
+            6.0
+          ],
+          "statement": [
+            35.0,
+            70.0
+          ],
+          "amount": [
+            1.0,
+            1.0
+          ]
+        },
+        "sureness": [
+          {
+            "sure": "0-49",
+            "judged": 0,
+            "right": 0,
+            "right_share": null
+          },
+          {
+            "sure": "50-79",
+            "judged": 0,
+            "right": 0,
+            "right_share": null
+          },
+          {
+            "sure": "80-89",
+            "judged": 2,
+            "right": 2,
+            "right_share": 1.0
+          },
+          {
+            "sure": "90-100",
+            "judged": 113,
+            "right": 113,
+            "right_share": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "file_id": "P32",
+      "pages": null,
+      "elapsed_s": 124.09,
+      "validation_errors": [],
+      "unreadable_pages": [],
+      "checked": {
+        "model_calls": 5,
+        "pages_read": 1,
+        "errors": [],
+        "failed_batches": []
+      },
+      "providers": [
+        "Amazon Bedrock"
+      ],
+      "provider_verified": true,
+      "requests_without_reported_cost": 0,
+      "reported_cost_usd": 0.015579625,
+      "requests": [
+        {
+          "call": "Section 3",
+          "id": "gen-1796907810-KJtbhNxrWVmeu7rrdSTK",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 4663,
+            "completion_tokens": 4302,
+            "total_tokens": 8965,
+            "cost": 0.002733825,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 4661,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.002733825,
+              "upstream_inference_prompt_cost": 0.000582825,
+              "upstream_inference_completions_cost": 0.002151
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 160,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 34.787,
+          "valid_json": true
+        },
+        {
+          "call": "Section 1",
+          "id": "gen-1796907810-rdBAsji1riopPmQLFdTa",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 6473,
+            "completion_tokens": 5144,
+            "total_tokens": 11617,
+            "cost": 0.003381075,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 6471,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.003381075,
+              "upstream_inference_prompt_cost": 0.000809075,
+              "upstream_inference_completions_cost": 0.002572
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 115,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 40.702,
+          "valid_json": true
+        },
+        {
+          "call": "Section 2",
+          "id": "gen-1796907810-LUGerl7Zqe6wCF8Yl91t",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 6404,
+            "completion_tokens": 9885,
+            "total_tokens": 16289,
+            "cost": 0.00574295,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 6402,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.00574295,
+              "upstream_inference_prompt_cost": 0.00080045,
+              "upstream_inference_completions_cost": 0.0049425
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 176,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 76.927,
+          "valid_json": true
+        },
+        {
+          "call": "synthesis",
+          "id": "gen-1796907887-ItBvFoGXCtTi8fb6H8v3",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 8836,
+            "completion_tokens": 3697,
+            "total_tokens": 12533,
+            "cost": 0.00295295,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 8834,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.00295295,
+              "upstream_inference_prompt_cost": 0.00110445,
+              "upstream_inference_completions_cost": 0.0018485
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 2707,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 40.807,
+          "valid_json": true
+        },
+        {
+          "call": "conflict_audit",
+          "id": "gen-1796907927-ag5LicCwh8TSOEmAdUQi",
+          "provider": "Amazon Bedrock",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 4251,
+            "completion_tokens": 475,
+            "total_tokens": 4726,
+            "cost": 0.000768825,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 4249,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0.000768825,
+              "upstream_inference_prompt_cost": 0.000531325,
+              "upstream_inference_completions_cost": 0.0002375
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 331,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost_reported": true,
+          "seconds": 6.268,
+          "valid_json": true
+        }
+      ],
+      "request_options": [
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907810-rdBAsji1riopPmQLFdTa"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907810-LUGerl7Zqe6wCF8Yl91t"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907810-KJtbhNxrWVmeu7rrdSTK"
+        },
+        {
+          "reasoning": {
+            "effort": "medium"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907887-ItBvFoGXCtTi8fb6H8v3"
+        },
+        {
+          "reasoning": {
+            "effort": "low"
+          },
+          "json_mode": {
+            "type": "json_object"
+          },
+          "id": "gen-1796907927-ag5LicCwh8TSOEmAdUQi"
+        }
+      ],
+      "score": {
+        "file_id": "P32",
+        "file_kind": "notice/reply",
+        "long": true,
+        "key_facts": 66,
+        "weight": 150,
+        "failed": false,
+        "find_rate": 0.703,
+        "critical_find_rate": 0.769,
+        "returned": 72,
+        "matched": 59,
+        "noise": 0.181,
+        "invented": 0,
+        "wrong": 0,
+        "junk": 0,
+        "unmatched": 13,
+        "importance_off": [
+          [
+            "k20",
+            "critical",
+            "important"
+          ],
+          [
+            "k15",
+            "important",
+            "critical"
+          ],
+          [
+            "k25",
+            "important",
+            "critical"
+          ],
+          [
+            "k26",
+            "important",
+            "critical"
+          ],
+          [
+            "k39",
+            "important",
+            "critical"
+          ],
+          [
+            "k40",
+            "important",
+            "critical"
+          ],
+          [
+            "k45",
+            "important",
+            "critical"
+          ],
+          [
+            "k46",
+            "important",
+            "critical"
+          ],
+          [
+            "k52",
+            "important",
+            "critical"
+          ],
+          [
+            "k60",
+            "important",
+            "critical"
+          ],
+          [
+            "k61",
+            "important",
+            "critical"
+          ],
+          [
+            "k62",
+            "important",
+            "critical"
+          ],
+          [
+            "k63",
+            "important",
+            "critical"
+          ],
+          [
+            "k66",
+            "important",
+            "critical"
+          ],
+          [
+            "k8",
+            "minor",
+            "important"
+          ],
+          [
+            "k9",
+            "minor",
+            "important"
+          ],
+          [
+            "k18",
+            "minor",
+            "critical"
+          ],
+          [
+            "k36",
+            "minor",
+            "important"
+          ],
+          [
+            "k53",
+            "minor",
+            "important"
+          ],
+          [
+            "k54",
+            "minor",
+            "important"
+          ]
+        ],
+        "about_check": [
+          [
+            "k20",
+            "Position of 5 SAO vacancies for selection year 2023-24 published; Sunita Negi was 6th in seniority but included in the DPC",
+            "चयन वर्ष 2023–24 के लिए वरिष्ठ प्रशासनिक अधिकारी पद की रिक्तियों की स्थिति प्रकाशित होने की तारीख"
+          ],
+          [
+            "k23",
+            "Promotion order of Bhuvan Chandra as SAO for Uttarkashi",
+            "श्री भुवन चन्द्र के वरिष्ठ प्रशासनिक अधिकारी पद पर उत्तरकाशी हेतु पदोन्नति आदेश जारी होने की तारीख"
+          ],
+          [
+            "k24",
+            "Back-dated signature showing Bhuvan Chandra present in the Uttarkashi attendance register",
+            "उत्तरकाशी उपस्थिति रजिस्टर में भुवन चन्द्र की कथित बैक-डेटेड उपस्थिति दर्ज दिखाने की तारीख"
+          ],
+          [
+            "k44",
+            "Remote vacancy to the one with least accessible-area service",
+            "समान प्राथमिकता क्रम में दूरस्थ क्षेत्र की रिक्ति आवंटित करने के नियम का कानूनी आधार"
+          ],
+          [
+            "k50",
+            "Forgery: invoked for the back-dated attendance and the altered records (para 20) and in the prayer",
+            "उत्तरकाशी उपस्थिति रजिस्टर में कथित जाली हस्ताक्षर और बैक-डेटेड उपस्थिति दर्शाने के आरोपों के लिए बताए गए भारतीय न्याय संहिता के प्रावधान"
+          ],
+          [
+            "k51",
+            "Corruption",
+            "Act under which the complaint requests an independent investigation into alleged financial irregularities"
+          ],
+          [
+            "k56",
+            "Criminal conspiracy: invoked against the former ADG and the others (paras 11 and 20) and in the prayer",
+            "उत्तरकाशी उपस्थिति रजिस्टर में कथित जाली हस्ताक्षर और बैक-डेटेड उपस्थिति दर्शाने के आरोपों के लिए बताए गए भारतीय न्याय संहिता के प्रावधान"
+          ],
+          [
+            "k57",
+            "Forgery of a public record: invoked in para 20 and the prayer",
+            "उत्तरकाशी उपस्थिति रजिस्टर में कथित जाली हस्ताक्षर और बैक-डेटेड उपस्थिति दर्शाने के आरोपों के लिए बताए गए भारतीय न्याय संहिता के प्रावधान"
+          ],
+          [
+            "k58",
+            "Using a forged document as genuine: invoked in para 20 and the prayer",
+            "उत्तरकाशी उपस्थिति रजिस्टर में कथित जाली हस्ताक्षर और बैक-डेटेड उपस्थिति दर्शाने के आरोपों के लिए बताए गए भारतीय न्याय संहिता के प्रावधान"
+          ],
+          [
+            "k59",
+            "Counterfeit or misused seal: invoked in para 20 and the prayer",
+            "उत्तरकाशी उपस्थिति रजिस्टर में कथित जाली हस्ताक्षर और बैक-डेटेड उपस्थिति दर्शाने के आरोपों के लिए बताए गए भारतीय न्याय संहिता के प्रावधान"
+          ],
+          [
+            "k14",
+            "Transfer list published",
+            "सुनीता नेगी की सुगम क्षेत्र सेवा-अवधि के संबंध में प्रकाशित सूची की तारीख"
+          ],
+          [
+            "k15",
+            "Amendment to the list issued but kept from NCC offices and not published on the NIC website",
+            "15-04-2024 को प्रकाशित सूची के बाद जारी किए गए कथित गोपनीय संशोधन की तारीख"
+          ],
+          [
+            "k19",
+            "Third transfer, to Kotdwar",
+            "सुनीता नेगी के कोटद्वार में तीसरे स्थानांतरण की तारीख"
+          ],
+          [
+            "k21",
+            "Approval of an earlier promotion forgo, leaving the Uttarkashi (remote) vacancy open",
+            "पूर्व पदोन्नति परित्याग की स्वीकृति की तारीख, जिसके फलस्वरूप उत्तरकाशी की रिक्ति उपलब्ध होने का आरोप है"
+          ],
+          [
+            "k22",
+            "Recorded phone call in which K.C. Arya spoke of changing documents",
+            "सरकारी दस्तावेजों में कथित छेड़छाड़ का उल्लेख करने वाली टेलीफोनिक बातचीत की तारीख"
+          ],
+          [
+            "k25",
+            "Date to which Bhuvan Chandra was kept at the Directorate before being relieved",
+            "भुवन चन्द्र को देहरादून निदेशालय कार्यालय से कार्यमुक्त किए जाने की आरोपित तारीख"
+          ],
+          [
+            "k26",
+            "Complaint to the current ADG",
+            "प्रार्थी द्वारा अभिलेखीय अनियमितताओं और अधिकारियों की भूमिका के बारे में वर्तमान अपर महानिदेशक को शिकायत प्रस्तुत करने की तारीख"
+          ],
+          [
+            "k28",
+            "Subordinate office report recommending inquiry",
+            "अधीनस्थ कार्यालयों की रिपोर्ट या संस्तुति प्रस्तुत होने की तारीख, जिसमें प्रथमदृष्टया अनियमितताओं की जाँच आवश्यक बताई गई"
+          ],
+          [
+            "k45",
+            "Promotion against remote vacancies",
+            "वरिष्ठ कर्मचारियों की पदोन्नति में उत्तरकाशी की दुर्गम क्षेत्र रिक्ति के नियम के अनुप्रयोग और सुनीता नेगी के मामले में कथित दोहरे मापदंड का कानूनी आधार"
+          ],
+          [
+            "k46",
+            "Salary from the new station's treasury",
+            "चम्पावत कोषागार से वेतन आहरित कराने की कथित अनिवार्यता का कानूनी आधार"
+          ],
+          [
+            "k55",
+            "PIO's independent duty, relied on against the ADG's approval requirement",
+            "Statutory provision the complaint cites for the Public Information Officer's independent statutory responsibility"
+          ],
+          [
+            "k60",
+            "Public servant disobeying law: invoked against the former ADG (para 11) and in the prayer",
+            "Bharatiya Nyaya Sanhita provision listed for criminal proceedings if an offence or corruption is established prima facie"
+          ],
+          [
+            "k61",
+            "Invoked in the prayer",
+            "Bharatiya Nyaya Sanhita provision listed for criminal proceedings if an offence or corruption is established prima facie"
+          ],
+          [
+            "k62",
+            "Making a false document: invoked in the prayer",
+            "Bharatiya Nyaya Sanhita provision listed for criminal proceedings if an offence or corruption is established prima facie"
+          ],
+          [
+            "k63",
+            "Invoked in the prayer",
+            "Bharatiya Nyaya Sanhita provision listed for criminal proceedings if an offence or corruption is established prima facie"
+          ],
+          [
+            "k65",
+            "Penalty provision, relied on against the ADG's approval requirement",
+            "Statutory provision cited alongside Sections 5 and 7 for the Public Information Officer's responsibility and time limit"
+          ],
+          [
+            "k53",
+            "Electronic records",
+            "व्हाट्सएप चैट, कॉल डिटेल रिकॉर्ड और अन्य इलेक्ट्रॉनिक संवाद सुरक्षित करने तथा जाँच करने के अनुरोध का साक्ष्य-कानून आधार"
+          ]
+        ],
+        "missed": [
+          {
+            "id": "k43",
+            "kind": "statement",
+            "importance": "critical",
+            "about": "Prayer (a)-(h)"
+          },
+          {
+            "id": "k29",
+            "kind": "event",
+            "importance": "important",
+            "about": "Subordinate office report recommending inquiry"
+          },
+          {
+            "id": "k41",
+            "kind": "statement",
+            "importance": "important",
+            "about": "Interference with the PIO"
+          },
+          {
+            "id": "k42",
+            "kind": "statement",
+            "importance": "important",
+            "about": "Why the Vigilance Establishment should act"
+          },
+          {
+            "id": "k47",
+            "kind": "law",
+            "importance": "important",
+            "about": "Penalty for violation via the Discipline and Appeal Rules"
+          },
+          {
+            "id": "k35",
+            "kind": "number",
+            "importance": "minor",
+            "about": "Group HQ letter forwarding the altered option form"
+          },
+          {
+            "id": "k48",
+            "kind": "law",
+            "importance": "minor",
+            "about": "Disciplinary rules"
+          }
+        ],
+        "invented_list": [],
+        "wrong_list": [],
+        "conflicts": [
+          0,
+          3
+        ],
+        "unreadable_ok": true,
+        "table_rows": [
+          0,
+          0,
+          0
+        ],
+        "per_kind": {
+          "party": [
+            25.0,
+            25.0
+          ],
+          "event": [
+            42.5,
+            57.0
+          ],
+          "statement": [
+            11.0,
+            18.0
+          ],
+          "law": [
+            26.0,
+            48.0
+          ],
+          "number": [
+            1.0,
+            2.0
+          ]
+        },
+        "sureness": [
+          {
+            "sure": "0-49",
+            "judged": 0,
+            "right": 0,
+            "right_share": null
+          },
+          {
+            "sure": "50-79",
+            "judged": 0,
+            "right": 0,
+            "right_share": null
+          },
+          {
+            "sure": "80-89",
+            "judged": 0,
+            "right": 0,
+            "right_share": null
+          },
+          {
+            "sure": "90-100",
+            "judged": 59,
+            "right": 59,
+            "right_share": 1.0
+          }
+        ]
+      }
+    }
+  ]
+}

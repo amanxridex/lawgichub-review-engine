@@ -1,0 +1,745 @@
+{
+  "file_id": "P23",
+  "file_kind": "pleading",
+  "long": true,
+  "key_facts": 153,
+  "weight": 297,
+  "failed": false,
+  "find_rate": 0.519,
+  "critical_find_rate": 0.846,
+  "returned": 194,
+  "matched": 78,
+  "noise": 0.598,
+  "invented": 0,
+  "wrong": 0,
+  "junk": 0,
+  "unmatched": 116,
+  "importance_off": [
+    [
+      "k8",
+      "important",
+      "critical"
+    ],
+    [
+      "k15",
+      "important",
+      "critical"
+    ],
+    [
+      "k22",
+      "important",
+      "critical"
+    ],
+    [
+      "k23",
+      "important",
+      "critical"
+    ],
+    [
+      "k32",
+      "important",
+      "critical"
+    ],
+    [
+      "k34",
+      "important",
+      "critical"
+    ],
+    [
+      "k37",
+      "important",
+      "critical"
+    ],
+    [
+      "k38",
+      "important",
+      "critical"
+    ],
+    [
+      "k48",
+      "important",
+      "critical"
+    ],
+    [
+      "k57",
+      "important",
+      "critical"
+    ],
+    [
+      "k59",
+      "important",
+      "critical"
+    ],
+    [
+      "k60",
+      "important",
+      "critical"
+    ],
+    [
+      "k96",
+      "important",
+      "critical"
+    ],
+    [
+      "k100",
+      "important",
+      "critical"
+    ],
+    [
+      "k109",
+      "important",
+      "critical"
+    ],
+    [
+      "k113",
+      "important",
+      "critical"
+    ],
+    [
+      "k130",
+      "important",
+      "critical"
+    ],
+    [
+      "k131",
+      "important",
+      "critical"
+    ],
+    [
+      "k132",
+      "important",
+      "critical"
+    ],
+    [
+      "k133",
+      "important",
+      "critical"
+    ],
+    [
+      "k136",
+      "important",
+      "critical"
+    ],
+    [
+      "k139",
+      "important",
+      "critical"
+    ],
+    [
+      "k141",
+      "important",
+      "critical"
+    ],
+    [
+      "k18",
+      "minor",
+      "important"
+    ],
+    [
+      "k41",
+      "minor",
+      "important"
+    ],
+    [
+      "k51",
+      "minor",
+      "critical"
+    ],
+    [
+      "k89",
+      "minor",
+      "important"
+    ],
+    [
+      "k90",
+      "minor",
+      "important"
+    ],
+    [
+      "k110",
+      "minor",
+      "important"
+    ],
+    [
+      "k114",
+      "minor",
+      "critical"
+    ],
+    [
+      "k117",
+      "minor",
+      "critical"
+    ],
+    [
+      "k146",
+      "minor",
+      "critical"
+    ],
+    [
+      "k151",
+      "minor",
+      "critical"
+    ]
+  ],
+  "about_check": [
+    [
+      "k14",
+      "FIR No. 238/2025, P.S. Navjeevan Nagar, under Sections 79 and 351(2) BNS",
+      "FIR proceeding in which the Applicant seeks discharge"
+    ],
+    [
+      "k22",
+      "Ct. Cases No. 2217/2023, Rakesh Khanna v. Vinod Bhardwaj, a defamation complaint case pending before the same court",
+      "Court case identifier appearing on the process document."
+    ],
+    [
+      "k34",
+      "Triviality exception relied on",
+      "Provision invoked on the basis that any harm from the sudden quarrel was too slight to justify a complaint"
+    ],
+    [
+      "k37",
+      "Preliminary enquiry only within 14 days with DSP permission; none on file",
+      "Provision under which the applicant alleges no permission was obtained for the investigation"
+    ],
+    [
+      "k38",
+      "Notice of appearance under which the accused joined; no measurement condition",
+      "Provision invoked in the police notice requiring Vinod Bhardwaj to appear during investigation"
+    ],
+    [
+      "k59",
+      "Unequal treatment",
+      "Constitutional guarantees invoked against an unfair trial and arbitrary State action"
+    ],
+    [
+      "k117",
+      "Time given in the legal notice to apologise, disclose and delete",
+      "Deadline for apology, circulation disclosure, deletion and cessation of further publication"
+    ]
+  ],
+  "missed": [
+    {
+      "id": "k4",
+      "kind": "party",
+      "importance": "critical",
+      "about": "Only independent eyewitness (examination report, charge-sheet p 24; diary statement, p 29); records a mutual exchange and no threat"
+    },
+    {
+      "id": "k122",
+      "kind": "statement",
+      "importance": "critical",
+      "about": "First police description"
+    },
+    {
+      "id": "k123",
+      "kind": "statement",
+      "importance": "critical",
+      "about": "Wrong charge"
+    },
+    {
+      "id": "k127",
+      "kind": "statement",
+      "importance": "critical",
+      "about": "Electronic evidence"
+    },
+    {
+      "id": "k5",
+      "kind": "party",
+      "importance": "important",
+      "about": "First officer: preliminary enquiry and notice to join enquiry from Police Post Ashok Nagar; not cited as a witness"
+    },
+    {
+      "id": "k6",
+      "kind": "party",
+      "importance": "important",
+      "about": "Later investigating officer; no transfer date or list of papers handed over on file"
+    },
+    {
+      "id": "k7",
+      "kind": "party",
+      "importance": "important",
+      "about": "Head Constable No. 2271/W; signed the Dossier Cell notice; not cited as a witness"
+    },
+    {
+      "id": "k9",
+      "kind": "party",
+      "importance": "important",
+      "about": "Accused's widowed mother, 80; complained to the SHO about a threat by Rakesh Khanna"
+    },
+    {
+      "id": "k16",
+      "kind": "number",
+      "importance": "important",
+      "about": "DD number of the FIR"
+    },
+    {
+      "id": "k17",
+      "kind": "number",
+      "importance": "important",
+      "about": "Complaint number of the written complaint"
+    },
+    {
+      "id": "k24",
+      "kind": "number",
+      "importance": "important",
+      "about": "Earlier FIR, P.S. Navjeevan Nagar, State v. Rakesh Khanna; summons to witnesses in it listed as annexure A-9"
+    },
+    {
+      "id": "k36",
+      "kind": "law",
+      "importance": "important",
+      "about": "Said not to save the investigation"
+    },
+    {
+      "id": "k39",
+      "kind": "law",
+      "importance": "important",
+      "about": "Complainant's statement before the Magistrate"
+    },
+    {
+      "id": "k43",
+      "kind": "law",
+      "importance": "important",
+      "about": "Objection to a supplementary report or further investigation"
+    },
+    {
+      "id": "k53",
+      "kind": "law",
+      "importance": "important",
+      "about": "Adverse inference, illustration (g); presumption of regularity, illustration (e)"
+    },
+    {
+      "id": "k56",
+      "kind": "law",
+      "importance": "important",
+      "about": "The certificate produced is headed under this repealed section"
+    },
+    {
+      "id": "k61",
+      "kind": "law",
+      "importance": "important",
+      "about": "Old equivalent of BNS 79"
+    },
+    {
+      "id": "k62",
+      "kind": "law",
+      "importance": "important",
+      "about": "Union of India v. Prafulla Kumar Samal: grave suspicion test"
+    },
+    {
+      "id": "k63",
+      "kind": "law",
+      "importance": "important",
+      "about": "P. Vijayan v. State of Kerala: discharge principles"
+    },
+    {
+      "id": "k66",
+      "kind": "law",
+      "importance": "important",
+      "about": "Dr. Anand Rai v. State of Madhya Pradesh: discharge a safeguard under the BNSS"
+    },
+    {
+      "id": "k69",
+      "kind": "law",
+      "importance": "important",
+      "about": "Ramkripal v. State of M.P.: intention to insult modesty"
+    },
+    {
+      "id": "k70",
+      "kind": "law",
+      "importance": "important",
+      "about": "Rupan Deol Bajaj v. Kanwar Pal Singh Gill: test of outraging modesty"
+    },
+    {
+      "id": "k71",
+      "kind": "law",
+      "importance": "important",
+      "about": "Madhushree Datta v. State of Karnataka: Section 509 IPC added without facts"
+    },
+    {
+      "id": "k72",
+      "kind": "law",
+      "importance": "important",
+      "about": "Varun Bhatia v. State: abusive words in an altercation not Section 509 IPC"
+    },
+    {
+      "id": "k73",
+      "kind": "law",
+      "importance": "important",
+      "about": "Manik Taneja v. State of Karnataka: intent to cause alarm"
+    },
+    {
+      "id": "k74",
+      "kind": "law",
+      "importance": "important",
+      "about": "Vikram Johar v. State of U.P.: mere abuse not intimidation"
+    },
+    {
+      "id": "k78",
+      "kind": "law",
+      "importance": "important",
+      "about": "Lalita Kumari v. Govt. of U.P.: preliminary enquiry"
+    },
+    {
+      "id": "k79",
+      "kind": "law",
+      "importance": "important",
+      "about": "State of Haryana v. Bhajan Lal, para 102(4)"
+    },
+    {
+      "id": "k80",
+      "kind": "law",
+      "importance": "important",
+      "about": "Keshav Lal Thakur v. State of Bihar: non-cognizable investigation without order"
+    },
+    {
+      "id": "k85",
+      "kind": "law",
+      "importance": "important",
+      "about": "Arjun Panditrao Khotkar: certificate mandatory"
+    },
+    {
+      "id": "k86",
+      "kind": "law",
+      "importance": "important",
+      "about": "Anvar P.V. v. P.K. Basheer: certificate condition for admissibility"
+    },
+    {
+      "id": "k99",
+      "kind": "event",
+      "importance": "important",
+      "about": "Rakesh Khanna at the mother's back door: tells her to make her son understand or he could do anything to him"
+    },
+    {
+      "id": "k102",
+      "kind": "event",
+      "importance": "important",
+      "about": "Date in the FIR endorsement (SI Naveen for n/a 27/2/24), a year before the incident"
+    },
+    {
+      "id": "k116",
+      "kind": "deadline",
+      "importance": "important",
+      "about": "End of the 14-day period for a preliminary enquiry counted from the complaint (17.03.2025 if counted from the notice); FIR came 42 days later"
+    },
+    {
+      "id": "k128",
+      "kind": "statement",
+      "importance": "important",
+      "about": "Faulty charge-sheet"
+    },
+    {
+      "id": "k140",
+      "kind": "statement",
+      "importance": "important",
+      "about": "Motive"
+    },
+    {
+      "id": "k142",
+      "kind": "statement",
+      "importance": "important",
+      "about": "Investigation gaps"
+    },
+    {
+      "id": "k144",
+      "kind": "statement",
+      "importance": "important",
+      "about": "Other applications"
+    },
+    {
+      "id": "k145",
+      "kind": "statement",
+      "importance": "important",
+      "about": "Circulation of the FIR"
+    },
+    {
+      "id": "k149",
+      "kind": "law",
+      "importance": "important",
+      "about": "Measurements only from an arrested or convicted person or on a Magistrate order"
+    },
+    {
+      "id": "k152",
+      "kind": "law",
+      "importance": "important",
+      "about": "Keeping of the case diary"
+    },
+    {
+      "id": "k153",
+      "kind": "statement",
+      "importance": "important",
+      "about": "Mother's account of the address"
+    },
+    {
+      "id": "k10",
+      "kind": "party",
+      "importance": "minor",
+      "about": "Advocate for the accused (Enrol. No. D/2384/2020)"
+    },
+    {
+      "id": "k11",
+      "kind": "party",
+      "importance": "minor",
+      "about": "RWA Secretary; signed the covering letter and minutes of the General Body Meeting"
+    },
+    {
+      "id": "k12",
+      "kind": "party",
+      "importance": "minor",
+      "about": "Resident who wrote to the RWA Treasurer asking for accounts"
+    },
+    {
+      "id": "k21",
+      "kind": "number",
+      "importance": "minor",
+      "about": "Number printed at the top of the Dossier Cell notice itself"
+    },
+    {
+      "id": "k25",
+      "kind": "number",
+      "importance": "minor",
+      "about": "Book number of the inner case diary (charge-sheet pp 27 to 29)"
+    },
+    {
+      "id": "k26",
+      "kind": "number",
+      "importance": "minor",
+      "about": "Registration number of the Resident's Welfare Association"
+    },
+    {
+      "id": "k27",
+      "kind": "number",
+      "importance": "minor",
+      "about": "Speed Post article of the legal notice to Rekha Bajwa"
+    },
+    {
+      "id": "k28",
+      "kind": "number",
+      "importance": "minor",
+      "about": "Speed Post article of the legal notice to Anjali Mathur"
+    },
+    {
+      "id": "k33",
+      "kind": "law",
+      "importance": "minor",
+      "about": "Ingredients of criminal intimidation said to be missing"
+    },
+    {
+      "id": "k40",
+      "kind": "law",
+      "importance": "minor",
+      "about": "Police statements in the case diary, unsigned by the witness"
+    },
+    {
+      "id": "k47",
+      "kind": "law",
+      "importance": "minor",
+      "about": "No seizure of the recorder"
+    },
+    {
+      "id": "k49",
+      "kind": "law",
+      "importance": "minor",
+      "about": "Hearing of the accused before cognizance on a complaint"
+    },
+    {
+      "id": "k50",
+      "kind": "law",
+      "importance": "minor",
+      "about": "Police report not to be treated as a complaint (Explanation)"
+    },
+    {
+      "id": "k54",
+      "kind": "law",
+      "importance": "minor",
+      "about": "Read with Section 94 BNSS in the separate application"
+    },
+    {
+      "id": "k55",
+      "kind": "law",
+      "importance": "minor",
+      "about": "Court may compare the differing signatures"
+    },
+    {
+      "id": "k64",
+      "kind": "law",
+      "importance": "minor",
+      "about": "Sajjan Kumar v. CBI"
+    },
+    {
+      "id": "k67",
+      "kind": "law",
+      "importance": "minor",
+      "about": "Ex. Sqn. Ldr. R. Sood v. Union of India: discharged person on a better footing"
+    },
+    {
+      "id": "k68",
+      "kind": "law",
+      "importance": "minor",
+      "about": "Nitya Dharmananda v. Sri Gopal Sheelum Reddy: material held back can be looked at"
+    },
+    {
+      "id": "k75",
+      "kind": "law",
+      "importance": "minor",
+      "about": "Fiona Shrikhande v. State of Maharashtra"
+    },
+    {
+      "id": "k76",
+      "kind": "law",
+      "importance": "minor",
+      "about": "Sharif Ahmed v. State of U.P.: vague allegations"
+    },
+    {
+      "id": "k77",
+      "kind": "law",
+      "importance": "minor",
+      "about": "Ram Kishan Singh v. Harmit Kaur: Section 164/183 statement not substantive"
+    },
+    {
+      "id": "k81",
+      "kind": "law",
+      "importance": "minor",
+      "about": "Dilawar Singh v. State of Delhi: delay in FIR"
+    },
+    {
+      "id": "k82",
+      "kind": "law",
+      "importance": "minor",
+      "about": "Thulia Kali v. State of Tamil Nadu: delay in FIR"
+    },
+    {
+      "id": "k83",
+      "kind": "law",
+      "importance": "minor",
+      "about": "Babubhai v. State of Gujarat: fair investigation"
+    },
+    {
+      "id": "k84",
+      "kind": "law",
+      "importance": "minor",
+      "about": "Sidhartha Vashisht @ Manu Sharma v. State: disclosure of material"
+    },
+    {
+      "id": "k87",
+      "kind": "law",
+      "importance": "minor",
+      "about": "Tomaso Bruno v. State of U.P.: best evidence withheld"
+    },
+    {
+      "id": "k91",
+      "kind": "law",
+      "importance": "minor",
+      "about": "E.P. Royappa v. State of Tamil Nadu: arbitrariness"
+    },
+    {
+      "id": "k92",
+      "kind": "law",
+      "importance": "minor",
+      "about": "Subramanian Swamy v. Union of India: reputation"
+    },
+    {
+      "id": "k112",
+      "kind": "event",
+      "importance": "minor",
+      "about": "FIR date shown for one witness in the witness list"
+    },
+    {
+      "id": "k137",
+      "kind": "statement",
+      "importance": "minor",
+      "about": "Complainant particulars"
+    },
+    {
+      "id": "k147",
+      "kind": "statement",
+      "importance": "minor",
+      "about": "Service addresses"
+    },
+    {
+      "id": "k148",
+      "kind": "amount",
+      "importance": "minor",
+      "about": "RWA subscription per month (RWA minutes)"
+    },
+    {
+      "id": "k150",
+      "kind": "law",
+      "importance": "minor",
+      "about": "Records destroyed on discharge (proviso)"
+    }
+  ],
+  "invented_list": [],
+  "wrong_list": [],
+  "conflicts": [
+    2,
+    12
+  ],
+  "unreadable_ok": true,
+  "table_rows": [
+    2,
+    49,
+    22
+  ],
+  "per_kind": {
+    "party": [
+      11.0,
+      25.0
+    ],
+    "court_case": [
+      5.0,
+      5.0
+    ],
+    "number": [
+      8.5,
+      23.0
+    ],
+    "law": [
+      44.0,
+      115.0
+    ],
+    "event": [
+      44.25,
+      52.0
+    ],
+    "deadline": [
+      3.5,
+      6.0
+    ],
+    "statement": [
+      37.75,
+      70.0
+    ],
+    "amount": [
+      0.0,
+      1.0
+    ]
+  },
+  "sureness": [
+    {
+      "sure": "0-49",
+      "judged": 0,
+      "right": 0,
+      "right_share": null
+    },
+    {
+      "sure": "50-79",
+      "judged": 0,
+      "right": 0,
+      "right_share": null
+    },
+    {
+      "sure": "80-89",
+      "judged": 0,
+      "right": 0,
+      "right_share": null
+    },
+    {
+      "sure": "90-100",
+      "judged": 78,
+      "right": 78,
+      "right_share": 1.0
+    }
+  ]
+}

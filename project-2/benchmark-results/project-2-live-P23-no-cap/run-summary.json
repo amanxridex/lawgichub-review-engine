@@ -1,0 +1,309 @@
+{
+  "file_id": "P23",
+  "name": "discharge application with annexures.pdf",
+  "pages": 87,
+  "elapsed_s": 36.33,
+  "validation_errors": [],
+  "reported_cost_usd": 0.05435953,
+  "responses_without_cost": 0,
+  "batches_and_synthesis": [
+    {
+      "label": "pages 25–36",
+      "error": "",
+      "seconds": 16.351,
+      "ok": true
+    },
+    {
+      "label": "pages 37–48",
+      "error": "",
+      "seconds": 17.275,
+      "ok": true
+    },
+    {
+      "label": "pages 13–24",
+      "error": "",
+      "seconds": 17.904,
+      "ok": true
+    },
+    {
+      "label": "pages 73–84",
+      "error": "",
+      "seconds": 20.958,
+      "ok": true
+    },
+    {
+      "label": "pages 61–72",
+      "error": "",
+      "seconds": 21.132,
+      "ok": true
+    },
+    {
+      "label": "pages 49–60",
+      "error": "",
+      "seconds": 24.452,
+      "ok": true
+    },
+    {
+      "label": "pages 1–12",
+      "error": "",
+      "seconds": 28.035,
+      "ok": true
+    },
+    {
+      "label": "synthesis",
+      "error": "",
+      "seconds": 8.124,
+      "ok": true
+    }
+  ],
+  "requests": [
+    {
+      "seconds": 16.35,
+      "provider": "Amazon Bedrock",
+      "id": "gen-1796889912-g2zLC259aHJEHBYa4Ydw",
+      "usage": {
+        "prompt_tokens": 7336,
+        "completion_tokens": 4977,
+        "total_tokens": 12313,
+        "cost": 0.00611948,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 7334,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00611948,
+          "upstream_inference_prompt_cost": 0.00014708,
+          "upstream_inference_completions_cost": 0.0059724
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 138,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "valid_json": true,
+      "call": "pages 25–36"
+    },
+    {
+      "seconds": 17.275,
+      "provider": "Amazon Bedrock",
+      "id": "gen-1796889912-190yyRIxfu5bopo0tniZ",
+      "usage": {
+        "prompt_tokens": 6716,
+        "completion_tokens": 4568,
+        "total_tokens": 11284,
+        "cost": 0.00561628,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 6714,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00561628,
+          "upstream_inference_prompt_cost": 0.00013468,
+          "upstream_inference_completions_cost": 0.0054816
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 54,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "valid_json": true,
+      "call": "pages 37–48"
+    },
+    {
+      "seconds": 17.903,
+      "provider": "Amazon Bedrock",
+      "id": "gen-1796889912-d7UxdyA9XnrmwB2StNBc",
+      "usage": {
+        "prompt_tokens": 7424,
+        "completion_tokens": 4685,
+        "total_tokens": 12109,
+        "cost": 0.00577084,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 7422,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00577084,
+          "upstream_inference_prompt_cost": 0.00014884,
+          "upstream_inference_completions_cost": 0.005622
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 36,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "valid_json": true,
+      "call": "pages 13–24"
+    },
+    {
+      "seconds": 20.957,
+      "provider": "Amazon Bedrock",
+      "id": "gen-1796889912-8bK31RlINeEeebPS6UWd",
+      "usage": {
+        "prompt_tokens": 4940,
+        "completion_tokens": 5956,
+        "total_tokens": 10896,
+        "cost": 0.00724636,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 4938,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00724636,
+          "upstream_inference_prompt_cost": 9.916e-05,
+          "upstream_inference_completions_cost": 0.0071472
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 97,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "valid_json": true,
+      "call": "pages 73–84"
+    },
+    {
+      "seconds": 21.132,
+      "provider": "Amazon Bedrock",
+      "id": "gen-1796889912-BY7LgBdEXLWnldY5KSry",
+      "usage": {
+        "prompt_tokens": 8318,
+        "completion_tokens": 6109,
+        "total_tokens": 14427,
+        "cost": 0.00749752,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 8316,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00749752,
+          "upstream_inference_prompt_cost": 0.00016672,
+          "upstream_inference_completions_cost": 0.0073308
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 98,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "valid_json": true,
+      "call": "pages 61–72"
+    },
+    {
+      "seconds": 24.451,
+      "provider": "Amazon Bedrock",
+      "id": "gen-1796889912-yEfEHYxyldizsZR6mT9W",
+      "usage": {
+        "prompt_tokens": 6400,
+        "completion_tokens": 6894,
+        "total_tokens": 13294,
+        "cost": 0.00840116,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 6398,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00840116,
+          "upstream_inference_prompt_cost": 0.00012836,
+          "upstream_inference_completions_cost": 0.0082728
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 99,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "valid_json": true,
+      "call": "pages 49–60"
+    },
+    {
+      "seconds": 28.034,
+      "provider": "Amazon Bedrock",
+      "id": "gen-1796889912-BpyLx50iB02yw9dTmvKe",
+      "usage": {
+        "prompt_tokens": 7709,
+        "completion_tokens": 7749,
+        "total_tokens": 15458,
+        "cost": 0.00945334,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 7707,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00945334,
+          "upstream_inference_prompt_cost": 0.00015454,
+          "upstream_inference_completions_cost": 0.0092988
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 44,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "valid_json": true,
+      "call": "pages 1–12"
+    },
+    {
+      "seconds": 8.124,
+      "provider": "Amazon Bedrock",
+      "id": "gen-1796889940-8OQgempib5RYidPw6yJC",
+      "usage": {
+        "prompt_tokens": 9377,
+        "completion_tokens": 1592,
+        "total_tokens": 10969,
+        "cost": 0.00425455,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 9375,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00425455,
+          "upstream_inference_prompt_cost": 0.00234415,
+          "upstream_inference_completions_cost": 0.0019104
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 516,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "valid_json": true,
+      "call": "synthesis"
+    }
+  ]
+}
