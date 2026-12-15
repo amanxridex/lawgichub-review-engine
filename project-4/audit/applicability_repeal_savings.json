@@ -1,0 +1,371 @@
+{
+  "generated_at": "2026-12-14T22:23:25Z",
+  "commencement_and_concept_transition": {
+    "new_act_commencement": {
+      "statutory_basis": "Income-tax Act, 2025 s. 1(3)",
+      "effective_date": "2026-04-01",
+      "excerpt": "(3) Save as otherwise provided in this Act, it shall come into force on the 1st April, 2026."
+    },
+    "old_act_repeal": {
+      "statutory_basis": "Income-tax Act, 2025 s. 536(1)",
+      "repealed_act": "Income-tax Act, 1961 (43 of 1961)",
+      "excerpt": "(1) The Income-tax Act, 1961 (43 of 1961) is hereby repealed."
+    },
+    "previous_year_assessment_year_transition": {
+      "statutory_basis": "Income-tax Act, 2025 s. 3(1)-(2) & s. 536(3)",
+      "summary": "Replaces dual 'previous year' / 'assessment year' terminology with unified 'tax year' (12-month financial year starting 1st April). Pre-2026-04-01 references construed as corresponding 1961 'previous year' under s. 536(3).",
+      "s3_excerpt": "(1) For the purposes of this Act, “tax year” means the twelve months period of the financial year commencing on the 1st April.",
+      "s536_3_excerpt": "(3) Where any reference is made in this Act to any tax year commencing on the 1st April, 2025 or to any earlier tax year, the same shall be construed as a refer- ence to the corresponding previous year under the repealed Income-tax Act."
+    },
+    "finance_act_2026_post_assent_changes": {
+      "footnotes_33_to_36": "Finance Act, 2026 (4 of 2026) w.e.f. 2026-04-01 substituted s. 536(2) opening words (fn 33), s. 536(2)(g) refund/default interest rate harmonization (fn 34), s. 536(2)(h) condition-breach clawback timing (fn 35), and s. 536(2)(l)(i)-(ii) MAT/AMT credit continuity referencing s. 206(3)-(4) (fn 36)."
+    },
+    "where_1961_act_remains_applicable_post_2026_04_01": [
+      "All assessments, reassessments (ss. 147/148/148A), rectifications, revisions for PY/tax years beginning before 2026-04-01 [s. 536(2)(c)]",
+      "Penalty proceedings for pre-2026-04-01 tax years [s. 536(2)(d)]",
+      "Proceedings pending before any authority, ITAT, or court on 2026-04-01 [s. 536(2)(e)]",
+      "Appeals/applications within unexpired 1961 limitation (without reviving expired limitation) [s. 536(2)(b),(c),(e),(k)]",
+      "Refund/default interest rules for pre-2026-04-01 proceedings (at modified 2025 Act rate post-modification) [s. 536(2)(g)]",
+      "Collection & recovery of 1961 Act demands alongside 2025 recovery machinery [s. 536(2)(i)]",
+      "Searches u/s 132 or requisitions u/s 132A initiated prior to 2026-04-01 [s. 536(2)(v)]",
+      "Schedule II Sl. No. 17, Schedule III Sl. No. 39, Schedule IV Sl. No. 14 legacy incorporating cross-references to 1961 s. 10 clauses",
+      "Pre-1962 transitional legacy parallel: 1961 s. 297 (Indian Income-tax Act, 1922 repeal & savings)"
+    ]
+  },
+  "s536_clause_by_clause_verification": [
+    {
+      "expected_id": "ITA2025/S536/SS1",
+      "inventory_id": "ITA2025/S536/SS1",
+      "present_in_inventory": true,
+      "topic": "Repeal of Act 43 of 1961",
+      "legal_effect": "1961 Act wholly repealed w.e.f. 2026-04-01 subject to savings in s. 536(2)-(4) and GCA s. 6.",
+      "statutory_excerpt": "(1) The Income-tax Act, 1961 (43 of 1961) is hereby repealed."
+    },
+    {
+      "expected_id": "ITA2025/S536/SS2",
+      "inventory_id": "ITA2025/S536/SS2",
+      "present_in_inventory": true,
+      "topic": "Savings chapeau",
+      "legal_effect": "Non-obstante opening ('Irrespective of the repeal...') preserving prior-year rights, liabilities, assessments, reassessments, appeals, penalties, credits, losses, and schemes.",
+      "statutory_excerpt": "(2) Irrespective of the repeal of the Income-tax Act, 1961 (43 of 1961) (herein referred to as the repealed Income-tax Act), and subject to 33[sub-section (4)]—"
+    },
+    {
+      "expected_id": "ITA2025/S536/SS2/CLAUSE_A",
+      "inventory_id": "ITA2025/S536/SS2/CLAUSE_A",
+      "present_in_inventory": true,
+      "topic": "Previous operation & things done",
+      "legal_effect": "Nothing affects previous operation of repealed 1961 Act or orders/notices issued thereunder.",
+      "statutory_excerpt": "(a) nothing shall affect the previous operation of the repealed Income-tax Act and orders or anything duly done or suffered thereunder; or"
+    },
+    {
+      "expected_id": "ITA2025/S536/SS2/CLAUSE_B",
+      "inventory_id": "ITA2025/S536/SS2/CLAUSE_B",
+      "present_in_inventory": true,
+      "topic": "Acquired rights, obligations & liabilities",
+      "legal_effect": "Preserves accrued tax liabilities, obligations, rights, and privileges under 1961 Act.",
+      "statutory_excerpt": "(b) nothing shall affect any right, privilege, obligation or liability acquired, accrued or incurred under the repealed Income-tax Act or orders under such repealed Act;"
+    },
+    {
+      "expected_id": "ITA2025/S536/SS2/CLAUSE_C",
+      "inventory_id": "ITA2025/S536/SS2/CLAUSE_C",
+      "present_in_inventory": true,
+      "topic": "Proceedings for pre-2026-04-01 tax years",
+      "legal_effect": "1961 Act continues to apply to any proceeding (assessment, reassessment, rectification, revision, reference) for any tax year beginning before 2026-04-01.",
+      "statutory_excerpt": "(c) the provisions of the repealed Income-tax Act shall continue to apply to any proceeding pending on the date of commencement of this Act and to any proceedings initiated on or after the 1st April, 2026 (including notices, assessment, reassessment, recomputation, rectification, penal- ty, reference, revision and appeals) in respect of any tax year beginning before the 1st April, 2026 and such proceedings shall be c"
+    },
+    {
+      "expected_id": "ITA2025/S536/SS2/CLAUSE_D",
+      "inventory_id": "ITA2025/S536/SS2/CLAUSE_D",
+      "present_in_inventory": true,
+      "topic": "Penalty proceedings for pre-2026-04-01 tax years",
+      "legal_effect": "Imposition of penalty in respect of pre-2026-04-01 tax years continues under repealed 1961 Act.",
+      "statutory_excerpt": "(d) any proceeding for the imposition of a penalty in respect of any tax year beginning before the 1st April, 2026, may be initiated and any such penalty may be imposed under the repealed Income-tax Act, as if this Act had not been enacted;"
+    },
+    {
+      "expected_id": "ITA2025/S536/SS2/CLAUSE_E",
+      "inventory_id": "ITA2025/S536/SS2/CLAUSE_E",
+      "present_in_inventory": true,
+      "topic": "Pending proceedings on 2026-04-01",
+      "legal_effect": "Proceedings pending before tax authorities, ITAT, or any court on commencement continue and are disposed of as if 2025 Act had not been enacted.",
+      "statutory_excerpt": "(e) any proceeding pending on the commencement of this Act before any income-tax authority or any other authority constituted under the repealed Income-tax Act, Appellate Tribunal, or any court, by way of application, appeal, reference or revision or by any other means, shall be continued and disposed of as if this Act had not been enacted;"
+    },
+    {
+      "expected_id": "ITA2025/S536/SS2/CLAUSE_F",
+      "inventory_id": "ITA2025/S536/SS2/CLAUSE_F",
+      "present_in_inventory": true,
+      "topic": "Elections, declarations & options",
+      "legal_effect": "Existing elections/declarations/options in force immediately before 2026-04-01 deemed made under corresponding 2025 Act provisions.",
+      "statutory_excerpt": "(f) any election or declaration made, or option exercised, by an assessee under any provision of the repealed Income-tax Act and in force imme- diately before the commencement of this Act shall be deemed to have been an election or declaration made, or option exercised, under the corresponding provision of this Act;"
+    },
+    {
+      "expected_id": "ITA2025/S536/SS2/CLAUSE_G",
+      "inventory_id": "ITA2025/S536/SS2/CLAUSE_G",
+      "present_in_inventory": true,
+      "topic": "Refund & default interest (FA 2026 substituted)",
+      "legal_effect": "Where refund falls due or default occurs on/after 2026-04-01 on pre-2026-04-01 proceedings, 1961 Act interest provisions apply WITH substituted rate from 2025 Act per sub-clauses (A)-(B).",
+      "statutory_excerpt": "34[(g) where in respect of any proceeding relating to any tax year beginning before the 1st April, 2026,—"
+    },
+    {
+      "expected_id": "ITA2025/S536/SS2/CLAUSE_H",
+      "inventory_id": "ITA2025/S536/SS2/CLAUSE_H",
+      "present_in_inventory": true,
+      "topic": "Clawback of past deductions/exemptions (FA 2026 substituted)",
+      "legal_effect": "Breach on/after 2026-04-01 of condition attached to pre-2026-04-01 deduction/exclusion taxable under 2025 Act in subsequent tax year under same head.",
+      "statutory_excerpt": "35[(h) where any sum has been allowed as a deduction or has not been included in the total income of any person, either on account of fulfilment of certain conditions or for any other reason, for any tax year beginning before the 1st April, 2026, and such sum was required to be included in the total income of any subsequent tax year including beginning on or after the 1st April, 2026 under the repealed Income-tax Act"
+    },
+    {
+      "expected_id": "ITA2025/S536/SS2/CLAUSE_I",
+      "inventory_id": "ITA2025/S536/SS2/CLAUSE_I",
+      "present_in_inventory": true,
+      "topic": "Recovery of sums payable under 1961 Act",
+      "legal_effect": "Tax, interest, penalty, fine, or other sum payable under 1961 Act recoverable under 2025 Act without prejudice to ongoing 1961 recovery.",
+      "statutory_excerpt": "(i) any sum payable under the repealed Income-tax Act may be recovered under this Act without prejudice to any action already taken for the recovery of such sum under repealed Income-tax Act;"
+    },
+    {
+      "expected_id": "ITA2025/S536/SS2/CLAUSE_J",
+      "inventory_id": "ITA2025/S536/SS2/CLAUSE_J",
+      "present_in_inventory": true,
+      "topic": "Rules, notifications, circulars, approvals & schemes continuity",
+      "legal_effect": "Existing agreements, appointments, approvals, circulars, notifications, rules continue unless inconsistent with 2025 Act.",
+      "statutory_excerpt": "(j) any agreement entered into, appointment made, approval given, rec - ognition granted, circular, direction, instruction, notification, order or rule or any scheme framed therein issued under any provision of the repealed Income-tax Act shall, so far as it is not inconsistent with the corresponding provisions of this Act, be deemed to have been entered into, made, granted, given or issued under the corresponding pr"
+    },
+    {
+      "expected_id": "ITA2025/S536/SS2/CLAUSE_K",
+      "inventory_id": "ITA2025/S536/SS2/CLAUSE_K",
+      "present_in_inventory": true,
+      "topic": "No revival of time-barred limitation",
+      "legal_effect": "Expired limitation for application, appeal, reference, or revision as of 2026-04-01 is NOT revived by longer 2025 Act timelines.",
+      "statutory_excerpt": "(k) where the period provided for any application, appeal, reference or revision under the repealed Income-tax Act had expired on or before the commencement of this Act, nothing in this Act shall be construed as enabling any such application, appeal, reference or revision to be made under this Act by reason only of the fact that a longer period therefor is prescribed or provision is made for extension of time in suit"
+    },
+    {
+      "expected_id": "ITA2025/S536/SS2/CLAUSE_L",
+      "inventory_id": "ITA2025/S536/SS2/CLAUSE_L",
+      "present_in_inventory": true,
+      "topic": "Carried-forward MAT/AMT tax credit (s. 115JAA / 115JD -> s. 206; FA 2026 amended)",
+      "legal_effect": "MAT/AMT credit balance carried forward under 1961 ss. 115JAA/115JD eligible under 2025 Act / s. 206(3)-(4) for remaining statutory period.",
+      "statutory_excerpt": "(l) any amount of credit, in respect of tax paid, allowable to be carried for- ward in the case of an assessee, under the provisions of section 115JAA or 115JD of the repealed Income-tax Act for the tax year beginning before the 1st April, 2026, had the Income-tax Act, 1961 (43 of 1961) not been repealed,—"
+    },
+    {
+      "expected_id": "ITA2025/S536/SS2/CLAUSE_M",
+      "inventory_id": "ITA2025/S536/SS2/CLAUSE_M",
+      "present_in_inventory": true,
+      "topic": "Brought-forward losses Table (ss. 71B, 72, 73, 73A, 74A)",
+      "legal_effect": "5-row Table saving carry-forward and set-off of house property (71B), business (72), speculation (73), specified business (73A), and race-horse (74A) losses.",
+      "statutory_excerpt": "(m) any amount of loss under the source or head of income specified in column B of the Table given below and referred to in the section of the repealed Income-tax Act specified in column C of the said Table, brought forward for the tax year beginning before the 1st April, 2026 had the Income-tax Act, 1961 (43 of 1961) not been repealed, shall be set off and carried forward against the income computed under this Act, "
+    },
+    {
+      "expected_id": "ITA2025/S536/SS2/CLAUSE_N",
+      "inventory_id": "ITA2025/S536/SS2/CLAUSE_N",
+      "present_in_inventory": true,
+      "topic": "Capital gains losses carry-forward",
+      "legal_effect": "Preserves capital losses brought forward from pre-2026-04-01 years under 2025 Act.",
+      "statutory_excerpt": "(n) any amount of loss under the head capital gains, whether related to a long-term capital asset or a short term capital asset, referred to in sec - tion 74 of the repealed Income-tax Act, brought forward from the tax year beginning before the 1st April, 2026 had the Income-tax Act, 1961 (43 of 1961) not been repealed, shall be carried forward and set off, in accordance with the manner provided in the repealed Incom"
+    },
+    {
+      "expected_id": "ITA2025/S536/SS2/CLAUSE_O",
+      "inventory_id": "ITA2025/S536/SS2/CLAUSE_O",
+      "present_in_inventory": true,
+      "topic": "Priority set-off of losses/depreciation",
+      "legal_effect": "Preserves set-off order/restrictions of earlier losses and unabsorbed depreciation.",
+      "statutory_excerpt": "(o) any set off of loss or allowance for depreciation made in any tax year beginning before the 1st April, 2026 in the hands of the amalgamated company, successor company or the successor limited liability partner- ship, in accordance with the provisions of section 72A of the repealed Income-tax Act, shall be deemed to be the income of the amalgamated company, successor company or the successor limited liability part"
+    },
+    {
+      "expected_id": "ITA2025/S536/SS2/CLAUSE_P",
+      "inventory_id": "ITA2025/S536/SS2/CLAUSE_P",
+      "present_in_inventory": true,
+      "topic": "Amalgamation / demerger / successor bank loss clawback",
+      "legal_effect": "Preserves ss. 72A/72AA/72AB loss/depreciation conditions and clawback in successor hands.",
+      "statutory_excerpt": "(p) any set off of accumulated loss or unabsorbed depreciation allowed in any tax year beginning before the 1st April, 2026 to the successor co-operative bank, in accordance with the provisions of section 72AB of the repealed Income-tax Act, shall be deemed to be the income of the successor co-operative bank chargeable to tax under this Act for the year in which any of the conditions specified in that section are not"
+    },
+    {
+      "expected_id": "ITA2025/S536/SS2/CLAUSE_Q",
+      "inventory_id": "ITA2025/S536/SS2/CLAUSE_Q",
+      "present_in_inventory": true,
+      "topic": "Exempt capital-gain transfer condition breach (s. 47/47A)",
+      "legal_effect": "Breach of s. 47(iv)/(v)/(xiii)/(xiiib)/(xiv) or s. 47A(1) conditions triggers capital gains charge under 2025 Act.",
+      "statutory_excerpt": "(q) any amount of profits or gains arising out of transfer of capital asset not charged under the head “capital gains” by virtue of the provisions contained in section 47(iv), (v), (xiii), (xiiib) or (xiv) of the repealed Income-tax Act in any tax year beginning before the 1st April, 2026 shall be deemed to be the income chargeable under the head “Capital gains” under this Act, for the tax year––"
+    },
+    {
+      "expected_id": "ITA2025/S536/SS2/CLAUSE_R",
+      "inventory_id": "ITA2025/S536/SS2/CLAUSE_R",
+      "present_in_inventory": true,
+      "topic": "Unabsorbed depreciation & scientific research allowance (s. 32(2) / 35(4))",
+      "legal_effect": "Carried-forward unabsorbed depreciation & capital expenditure allowances merge into 2025 capital allowances.",
+      "statutory_excerpt": "(r) where any allowance or part thereof, under section 32(2) or 35(4) of the repealed Income-tax Act, is to be carried forward to tax year beginning on the 1st April, 2026, had the Income-tax Act, 1961 (43 of 1961) not been repealed, then, the allowance or part thereof shall be added to the amount of capital allowances referred to corresponding provisions of this Act for the tax year beginning on the 1st April, 2026 "
+    },
+    {
+      "expected_id": "ITA2025/S536/SS2/CLAUSE_S",
+      "inventory_id": "ITA2025/S536/SS2/CLAUSE_S",
+      "present_in_inventory": true,
+      "topic": "Amortized deductions (ss. 35ABA, 35ABB, 35D, 35DD, 35DDA, 35E, 36(1)(ix) 1st Proviso)",
+      "legal_effect": "Remaining instalments continue to be allowed under 2025 Act upon condition compliance.",
+      "statutory_excerpt": "(s) the deduction referred to in sections 35ABA, 35ABB, 35D, 35DD, 35DDA, 35E or the first proviso to section 36(1)(ix) of the repealed Income-tax Act, shall, on fulfilment of the conditions mentioned in the said provi - sions, continue to be allowed under this Act for tax year beginning on or after the 1st April, 2026 had the Income-tax Act, 1961 not been repealed and such deduction shall be added to the amount of d"
+    },
+    {
+      "expected_id": "ITA2025/S536/SS2/CLAUSE_T",
+      "inventory_id": "ITA2025/S536/SS2/CLAUSE_T",
+      "present_in_inventory": true,
+      "topic": "Bad & doubtful debts reserve credit balance (s. 36(1)(viia))",
+      "legal_effect": "Closing reserve balance carried forward into 2025 provision account.",
+      "statutory_excerpt": "(t) credit balance in the provision for bad and doubtful debts account made under section 36(1)(viia) of the repealed Income-tax Act standing on the last day of the tax year beginning on 1st April, 2025 shall be added to the amount credited to the provision for bad and doubtful debts accounts referred to in the corresponding provisions of this Act for the tax year beginning on the 1st April, 2026 and deemed to be par"
+    },
+    {
+      "expected_id": "ITA2025/S536/SS2/CLAUSE_U",
+      "inventory_id": "ITA2025/S536/SS2/CLAUSE_U",
+      "present_in_inventory": true,
+      "topic": "Faceless / interface-eliminating schemes continuity",
+      "legal_effect": "Existing faceless assessment/appeal/penalty schemes deemed made under corresponding 2025 provisions or s. 532.",
+      "statutory_excerpt": "(u) any scheme which has been notified under the provisions of the repealed Income-tax Act with a view to eliminating the interface with the asses - see or any other person, the said scheme shall be deemed to have been made—"
+    },
+    {
+      "expected_id": "ITA2025/S536/SS2/CLAUSE_V",
+      "inventory_id": "ITA2025/S536/SS2/CLAUSE_V",
+      "present_in_inventory": true,
+      "topic": "Pre-2026-04-01 searches & requisitions (ss. 132 / 132A)",
+      "legal_effect": "Where s. 132 search or s. 132A requisition initiated before 2026-04-01, 1961 Act continues to govern all connected block/search proceedings.",
+      "statutory_excerpt": "(v) where a search has been initiated under section 132 or requisition is made under section 132A prior to the commencement of this Act, the provisions of repealed Income-tax Act, shall continue to apply to any proceedings connected in respect of such search or requisition, as the case may be, as if this Act has not been enacted."
+    },
+    {
+      "expected_id": "ITA2025/S536/SS3",
+      "inventory_id": "ITA2025/S536/SS3",
+      "present_in_inventory": true,
+      "topic": "Tax year vs previous year bridge",
+      "legal_effect": "Reference in 2025 Act to 'tax year commencing on 1st April, 2025' or earlier means corresponding 'previous year' under 1961 Act.",
+      "statutory_excerpt": "(3) Where any reference is made in this Act to any tax year commencing on the 1st April, 2025 or to any earlier tax year, the same shall be construed as a refer- ence to the corresponding previous year under the repealed Income-tax Act."
+    },
+    {
+      "expected_id": "ITA2025/S536/SS4",
+      "inventory_id": "ITA2025/S536/SS4",
+      "present_in_inventory": true,
+      "topic": "General Clauses Act s. 6 preservation",
+      "legal_effect": "Preserves application of Section 6 of the General Clauses Act, 1897 without prejudice to s. 536(2).",
+      "statutory_excerpt": "(4) Without prejudice to the provisions of sub-section (2), the provisions of section 6 of the General Clauses Act, 1897 (10 of 1897) shall apply with regard to the effect of repeal."
+    }
+  ],
+  "s536_2_m_loss_table_rows": [
+    {
+      "id": "ITA2025/S536/SS2/CLAUSE_M/TABLE1/ROW_1",
+      "present_in_inventory": true,
+      "excerpt": "1. Income from house property. 71B."
+    },
+    {
+      "id": "ITA2025/S536/SS2/CLAUSE_M/TABLE1/ROW_2",
+      "present_in_inventory": true,
+      "excerpt": "2. Profits and gains of business or profession. 72."
+    },
+    {
+      "id": "ITA2025/S536/SS2/CLAUSE_M/TABLE1/ROW_3",
+      "present_in_inventory": true,
+      "excerpt": "3. Speculation business. 73. Sl. No. Source or head of income under the repealed Income-tax Act Section of the repealed Income-tax Act A B C"
+    },
+    {
+      "id": "ITA2025/S536/SS2/CLAUSE_M/TABLE1/ROW_4",
+      "present_in_inventory": true,
+      "excerpt": "4. Specified Business. 73A."
+    },
+    {
+      "id": "ITA2025/S536/SS2/CLAUSE_M/TABLE1/ROW_5",
+      "present_in_inventory": true,
+      "excerpt": "5. Activity of owning and maintaining race horses. 74A."
+    }
+  ],
+  "cbdt_transition_faqs": {
+    "source_file": "sources/faqs_transition_536.txt",
+    "reference": "CBDT TPL OM F. No. 370149/107/2026-TPL",
+    "question_count": 23,
+    "questions": [
+      {
+        "qid": "Q1",
+        "question": "Whether summons is considered as notices for the purpose of section 536(2)( c) of"
+      },
+      {
+        "qid": "Q2",
+        "question": "Whether summons, in respect of proceedings like STR, TEP etc. or Assessment,"
+      },
+      {
+        "qid": "Q3",
+        "question": "Whether summons, in respect of proceedings like STR, TEP that does not"
+      },
+      {
+        "qid": "Q4",
+        "question": "Whether summons, in respect of assessment proceedings relating to period on or"
+      },
+      {
+        "qid": "Q5",
+        "question": "Whether issuing summons under section 131(1A) of Income-tax Act, 1961 or 246(2)"
+      },
+      {
+        "qid": "Q6",
+        "question": "Whether summons, in case of post-search inquiries in respect of searches conducted"
+      },
+      {
+        "qid": "Q7",
+        "question": "Whether summons, in case of post-search inquiries in respect of searches conducted"
+      },
+      {
+        "qid": "Q5",
+        "question": "How the power to call for information under section 133(6) of the Income-tax Act,"
+      },
+      {
+        "qid": "Q9",
+        "question": "Whether PAN Migration or transfer of jurisdiction in case of Search/Survey case or"
+      },
+      {
+        "qid": "Q10",
+        "question": "Whether, provisional attachment, is to be made under Income-tax Act, 1961 or"
+      },
+      {
+        "qid": "Q11",
+        "question": "Whether recovery by Tax Recovery Officer (TRO) is to be made under Income-tax"
+      },
+      {
+        "qid": "Q12",
+        "question": "Whether proceedings under section 179 oflncome-tax Act, 1961 in respect of"
+      },
+      {
+        "qid": "Q13",
+        "question": "Whether, penalty for default of tax demand, is to be levied under Income-tax Act,"
+      },
+      {
+        "qid": "Q14",
+        "question": "Whether, Tax Clearance Certificate (TCC), is to be issued under Income-tax Act,"
+      },
+      {
+        "qid": "Q15",
+        "question": "Whether, prosecution should be launched, under Income-tax Act, 1961 or Income-"
+      },
+      {
+        "qid": "Q16",
+        "question": "Whether, retention of books of accounts, is to be done under Income-tax Act, 1961"
+      },
+      {
+        "qid": "Q17",
+        "question": "How will applications seeking benefits under sections 10(46), 10(46A), SOE, 80C(2),"
+      },
+      {
+        "qid": "Q18",
+        "question": "How will registration/approval application under Section 12AB or Section 80G of"
+      },
+      {
+        "qid": "Q19",
+        "question": "Will registration/approval granted for period under Section 12AB or Section 80G"
+      },
+      {
+        "qid": "Q20",
+        "question": "How will pending applications under section 12AB/80G of the Income-tax Act, 1961"
+      },
+      {
+        "qid": "Q21",
+        "question": "What happens to Lower deduction Certificate (LDC)/No deduction Certificate"
+      },
+      {
+        "qid": "Q22",
+        "question": "How will applications for LDC/NDC filed on or before 31 March 2026 btit pending"
+      },
+      {
+        "qid": "Q23",
+        "question": "How will applications for LDC/NDC filed on or after 1 April 2026 be handled?"
+      }
+    ]
+  }
+}

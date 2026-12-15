@@ -1,0 +1,29 @@
+{
+  "count": 4,
+  "exceptions": [
+    {
+      "id": "LOADER_REPAIR",
+      "act": "shared",
+      "section": "loader",
+      "reason": "Repaired extract.sqlite split between 2025 sections 2 and 3 (restored 52960 chars of s. 2(16)-(112))."
+    },
+    {
+      "id": "LOADER_REPAIR",
+      "act": "shared",
+      "section": "loader",
+      "reason": "Recovered Finance Act 2026 omitted stub section 443 for Income-tax Act, 2025."
+    },
+    {
+      "id": "LOADER_REPAIR",
+      "act": "shared",
+      "section": "loader",
+      "reason": "Recovered Finance Act 2026 omitted stub section 447 for Income-tax Act, 2025."
+    },
+    {
+      "id": "LOADER_REPAIR",
+      "act": "shared",
+      "section": "loader",
+      "reason": "Merged extract.sqlite 'unnumbered' table fragment cleanly back into 1961 section 211."
+    }
+  ]
+}

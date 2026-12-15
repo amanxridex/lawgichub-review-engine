@@ -1,0 +1,3066 @@
+{
+  "generated_at": "2026-12-14T17:15:19Z",
+  "map_path": "C:\\Users\\91836\\PERSONAL\\lawgichub-review-project\\lawgichub-review-project\\project-4\\maps\\income_tax_2025.json",
+  "top_level_vs_granular_audit": {
+    "new_act_sections_in_pairs": 549,
+    "new_act_sections_with_fine_mappings": 43,
+    "new_act_sections_top_level_only": 506,
+    "old_act_sections_in_pairs": 634,
+    "old_act_sections_with_fine_mappings": 12,
+    "old_act_sections_top_level_only": 622
+  },
+  "total_map_pairs": 1296,
+  "total_new_only": 6,
+  "total_old_only": 264,
+  "total_unconfirmed": 43,
+  "total_conflicts": 151,
+  "parser_exceptions_total": 4,
+  "act_2025": {
+    "act": "Income-tax Act, 2025",
+    "total_inventory_with_chapters": 9144,
+    "total_statutory_provisions_excl_chapters": 9121,
+    "top_level_units": 553,
+    "top_level_accounted": 553,
+    "leaf_operative_provisions": 6845,
+    "leaf_operative_confirmed": 264,
+    "classification_counts_all": {
+      "confirmed_mapped": 288,
+      "partially_mapped": 629,
+      "missing": 7999,
+      "unconfirmed": 13,
+      "duplicate": 207,
+      "new_only": 8
+    },
+    "classification_counts_excl_chapters": {
+      "partially_mapped": 629,
+      "missing": 7999,
+      "confirmed_mapped": 265,
+      "unconfirmed": 13,
+      "duplicate": 207,
+      "new_only": 8
+    },
+    "by_provision_type": {
+      "chapter": {
+        "confirmed_mapped": 23
+      },
+      "clause": {
+        "missing": 2937,
+        "duplicate": 39,
+        "confirmed_mapped": 19,
+        "partially_mapped": 10
+      },
+      "definition": {
+        "missing": 20,
+        "confirmed_mapped": 61,
+        "partially_mapped": 29,
+        "unconfirmed": 1,
+        "new_only": 1
+      },
+      "item": {
+        "missing": 399,
+        "duplicate": 59
+      },
+      "omitted_provision": {
+        "new_only": 2
+      },
+      "proviso": {
+        "missing": 1
+      },
+      "repealed_provision": {
+        "missing": 1
+      },
+      "savings_provision": {
+        "partially_mapped": 1,
+        "missing": 37,
+        "duplicate": 2
+      },
+      "schedule": {
+        "partially_mapped": 12,
+        "unconfirmed": 4
+      },
+      "schedule_clause": {
+        "missing": 629,
+        "duplicate": 69,
+        "confirmed_mapped": 2
+      },
+      "schedule_note": {
+        "missing": 52,
+        "new_only": 1
+      },
+      "schedule_paragraph": {
+        "missing": 120,
+        "partially_mapped": 1
+      },
+      "schedule_part": {
+        "partially_mapped": 5,
+        "missing": 3
+      },
+      "section": {
+        "partially_mapped": 456,
+        "confirmed_mapped": 76,
+        "new_only": 2
+      },
+      "sub_clause": {
+        "missing": 1276,
+        "duplicate": 27
+      },
+      "sub_item": {
+        "missing": 72,
+        "duplicate": 2
+      },
+      "subsection": {
+        "missing": 2095,
+        "partially_mapped": 33,
+        "confirmed_mapped": 21,
+        "duplicate": 9,
+        "unconfirmed": 4
+      },
+      "table": {
+        "missing": 43,
+        "partially_mapped": 16
+      },
+      "table_row": {
+        "missing": 314,
+        "partially_mapped": 66,
+        "confirmed_mapped": 86,
+        "unconfirmed": 4,
+        "new_only": 2
+      }
+    },
+    "missing_by_type": {
+      "clause": 2937,
+      "definition": 20,
+      "item": 399,
+      "proviso": 1,
+      "repealed_provision": 1,
+      "savings_provision": 37,
+      "schedule_clause": 629,
+      "schedule_note": 52,
+      "schedule_paragraph": 120,
+      "schedule_part": 3,
+      "sub_clause": 1276,
+      "sub_item": 72,
+      "subsection": 2095,
+      "table": 43,
+      "table_row": 314
+    },
+    "missing_samples": {
+      "subsection": [
+        {
+          "id": "ITA2025/S1/SS1",
+          "section": "1",
+          "sub": "(1)",
+          "part": null,
+          "snippet": "(1) This Act may be called the Income-tax Act, 2025."
+        },
+        {
+          "id": "ITA2025/S1/SS2",
+          "section": "1",
+          "sub": "(2)",
+          "part": null,
+          "snippet": "(2) It extends to the whole of India."
+        },
+        {
+          "id": "ITA2025/S1/SS3",
+          "section": "1",
+          "sub": "(3)",
+          "part": null,
+          "snippet": "(3) Save as otherwise provided in this Act, it shall come into force on the 1st April, 2026."
+        },
+        {
+          "id": "ITA2025/S3/SS1",
+          "section": "3",
+          "sub": "(1)",
+          "part": null,
+          "snippet": "(1) For the purposes of this Act, “tax year” means the twelve months period of the financial year commencing o"
+        },
+        {
+          "id": "ITA2025/S3/SS2",
+          "section": "3",
+          "sub": "(2)",
+          "part": null,
+          "snippet": "(2) In the case of a business or profession newly set up, or a source of income newly coming into existence in"
+        },
+        {
+          "id": "ITA2025/S4/SS1",
+          "section": "4",
+          "sub": "(1)",
+          "part": null,
+          "snippet": "(1) Where any Central Act enacts that income-tax shall be charged for any tax year at any rate or rates, incom"
+        },
+        {
+          "id": "ITA2025/S4/SS2",
+          "section": "4",
+          "sub": "(2)",
+          "part": null,
+          "snippet": "(2) The charge of income-tax under sub-section (1) shall be on the total income of the tax year of every perso"
+        },
+        {
+          "id": "ITA2025/S4/SS3",
+          "section": "4",
+          "sub": "(3)",
+          "part": null,
+          "snippet": "(3) Income-tax shall also include any additional income-tax, by whatever name called, levied under this Act."
+        },
+        {
+          "id": "ITA2025/S4/SS4",
+          "section": "4",
+          "sub": "(4)",
+          "part": null,
+          "snippet": "(4) If this Act provides that income-tax is to be charged in respect of income of a period other than the tax "
+        },
+        {
+          "id": "ITA2025/S4/SS5",
+          "section": "4",
+          "sub": "(5)",
+          "part": null,
+          "snippet": "(5) For the income chargeable under this section, income-tax shall be deducted or collected at source or paid "
+        },
+        {
+          "id": "ITA2025/S5/SS1",
+          "section": "5",
+          "sub": "(1)",
+          "part": null,
+          "snippet": "(1) Subject to the provisions of this Act, the total income of any tax year of a person, who is a resident, in"
+        },
+        {
+          "id": "ITA2025/S5/SS2",
+          "section": "5",
+          "sub": "(2)",
+          "part": null,
+          "snippet": "(2) Subject to the provisions of this Act, the total income of a tax year of a person, who is a non-resident, "
+        },
+        {
+          "id": "ITA2025/S5/SS3",
+          "section": "5",
+          "sub": "(3)",
+          "part": null,
+          "snippet": "(3) Income accruing or arising outside India shall not be deemed to be received in India under this section by"
+        },
+        {
+          "id": "ITA2025/S5/SS4",
+          "section": "5",
+          "sub": "(4)",
+          "part": null,
+          "snippet": "(4) If an income has been included in a person’s total income on the basis that it—"
+        },
+        {
+          "id": "ITA2025/S6/SS1",
+          "section": "6",
+          "sub": "(1)",
+          "part": null,
+          "snippet": "(1) For the purposes of this Act, residential status in India in a tax year of a person shall be determined as"
+        }
+      ],
+      "definition": [
+        {
+          "id": "ITA2025/S2/SS1",
+          "section": "2",
+          "sub": "(1)",
+          "part": null,
+          "snippet": "(1) “accountant” shall have the meaning assigned to it in section 515(3)(b);"
+        },
+        {
+          "id": "ITA2025/S2/SS30",
+          "section": "2",
+          "sub": "(30)",
+          "part": null,
+          "snippet": "(30) “convertible foreign exchange” means foreign exchange which is treated by the Reserve Bank of India as co"
+        },
+        {
+          "id": "ITA2025/S2/SS31",
+          "section": "2",
+          "sub": "(31)",
+          "part": null,
+          "snippet": "(31) “co-operative bank” shall have the same meaning as specified in Part V of the Banking Regulation Act, 194"
+        },
+        {
+          "id": "ITA2025/S2/SS47",
+          "section": "2",
+          "sub": "(47)",
+          "part": null,
+          "snippet": "(47) “foreign currency” shall have the same meaning as assigned to it in section 2(m) of the Foreign Exchange "
+        },
+        {
+          "id": "ITA2025/S2/SS50",
+          "section": "2",
+          "sub": "(50)",
+          "part": null,
+          "snippet": "(50) “Income Computation and Disclosure Standards” means such standards as may be notified under section 276(2"
+        },
+        {
+          "id": "ITA2025/S2/SS54",
+          "section": "2",
+          "sub": "(54)",
+          "part": null,
+          "snippet": "(54) “Indian currency” shall have the same meaning as assigned to it in section 2(q) of the Foreign Exchange M"
+        },
+        {
+          "id": "ITA2025/S2/SS61",
+          "section": "2",
+          "sub": "(61)",
+          "part": null,
+          "snippet": "(61) “International Financial Services Centre” shall have the same meaning as assigned to it in section 2(q) o"
+        },
+        {
+          "id": "ITA2025/S2/SS71",
+          "section": "2",
+          "sub": "(71)",
+          "part": null,
+          "snippet": "(71) “non-banking financial company” shall have the same meaning as assigned to it in section 45-I(f) of the R"
+        },
+        {
+          "id": "ITA2025/S2/SS73",
+          "section": "2",
+          "sub": "(73)",
+          "part": null,
+          "snippet": "(73) “notification” means a notification published in the Official Gazette and the expression “notify” with it"
+        },
+        {
+          "id": "ITA2025/S2/SS76",
+          "section": "2",
+          "sub": "(76)",
+          "part": null,
+          "snippet": "(76) “Permanent Account Number (PAN)” means a unique number consisting of ten alphanumeric characters, allotte"
+        },
+        {
+          "id": "ITA2025/S2/SS78",
+          "section": "2",
+          "sub": "(78)",
+          "part": null,
+          "snippet": "(78) “person of Indian origin” means an individual who or either of his parents or any of his grand-parents, w"
+        },
+        {
+          "id": "ITA2025/S2/SS87",
+          "section": "2",
+          "sub": "(87)",
+          "part": null,
+          "snippet": "(87) “public sector bank” means the State Bank of India constituted under the State Bank of India Act, 1955 (2"
+        },
+        {
+          "id": "ITA2025/S2/SS92",
+          "section": "2",
+          "sub": "(92)",
+          "part": null,
+          "snippet": "(92) “recognised stock exchange” means a recognised stock exchange as referred to in section 2(f) of the Secur"
+        },
+        {
+          "id": "ITA2025/S2/SS95",
+          "section": "2",
+          "sub": "(95)",
+          "part": null,
+          "snippet": "(95) “Reserve Bank of India” means the Bank constituted under section 3(1) of the Reserve Bank of India Act, 1"
+        },
+        {
+          "id": "ITA2025/S2/SS98",
+          "section": "2",
+          "sub": "(98)",
+          "part": null,
+          "snippet": "(98) “scheduled bank” shall have the same meaning as assigned to it in section 2(e) of the Reserve Bank of Ind"
+        }
+      ],
+      "clause": [
+        {
+          "id": "ITA2025/S2/SS5/CLAUSE_A",
+          "section": "2",
+          "sub": "(5)(a)",
+          "part": null,
+          "snippet": "(a) any rent or revenue derived from a land which is situated in India and is used for agricultural purposes;"
+        },
+        {
+          "id": "ITA2025/S2/SS5/CLAUSE_B",
+          "section": "2",
+          "sub": "(5)(b)",
+          "part": null,
+          "snippet": "(b) any income derived from such land by—"
+        },
+        {
+          "id": "ITA2025/S2/SS5/CLAUSE_C",
+          "section": "2",
+          "sub": "(5)(c)",
+          "part": null,
+          "snippet": "(c) any income derived from any building owned and occupied by the receiver of the rent or revenue of any such"
+        },
+        {
+          "id": "ITA2025/S2/SS5/CLAUSE_D",
+          "section": "2",
+          "sub": "(5)(d)",
+          "part": null,
+          "snippet": "(d) any income derived from saplings or seedlings grown in a nursery, but shall not include—"
+        },
+        {
+          "id": "ITA2025/S2/SS6/CLAUSE_A",
+          "section": "2",
+          "sub": "(6)(a)",
+          "part": null,
+          "snippet": "(a) all the property of the amalgamating company or companies immediately before the amalgamation become the p"
+        },
+        {
+          "id": "ITA2025/S2/SS6/CLAUSE_B",
+          "section": "2",
+          "sub": "(6)(b)",
+          "part": null,
+          "snippet": "(b) all the liabilities of the amalgamating company or companies immediately before the amalgamation become th"
+        },
+        {
+          "id": "ITA2025/S2/SS6/CLAUSE_C",
+          "section": "2",
+          "sub": "(6)(c)",
+          "part": null,
+          "snippet": "(c) the shareholders holding not less than three-fourths in value of the shares in the amalgamating company or"
+        },
+        {
+          "id": "ITA2025/S2/SS11/CLAUSE_A",
+          "section": "2",
+          "sub": "(11)(a)",
+          "part": null,
+          "snippet": "(a) every person in respect of whom any proceeding under this Act has been taken—"
+        },
+        {
+          "id": "ITA2025/S2/SS11/CLAUSE_B",
+          "section": "2",
+          "sub": "(11)(b)",
+          "part": null,
+          "snippet": "(b) every person who is deemed to be an assessee under this Act;"
+        },
+        {
+          "id": "ITA2025/S2/SS11/CLAUSE_C",
+          "section": "2",
+          "sub": "(11)(c)",
+          "part": null,
+          "snippet": "(c) every person who is deemed to be an assessee in default under this Act;"
+        },
+        {
+          "id": "ITA2025/S2/SS12/CLAUSE_A",
+          "section": "2",
+          "sub": "(12)(a)",
+          "part": null,
+          "snippet": "(a) the Assistant Commissioner or Deputy Commissioner or Assistant Director or Deputy Director or the Income-t"
+        },
+        {
+          "id": "ITA2025/S2/SS12/CLAUSE_B",
+          "section": "2",
+          "sub": "(12)(b)",
+          "part": null,
+          "snippet": "(b) the Additional Commissioner or Additional Director or Joint Commissioner or Joint Director, who is directe"
+        },
+        {
+          "id": "ITA2025/S2/SS17/CLAUSE_A",
+          "section": "2",
+          "sub": "(17)(a)",
+          "part": null,
+          "snippet": "(a) tangible assets, being buildings, machinery, plant or furniture;"
+        },
+        {
+          "id": "ITA2025/S2/SS17/CLAUSE_B",
+          "section": "2",
+          "sub": "(17)(b)",
+          "part": null,
+          "snippet": "(b) intangible assets, being know-how, patents, copyrights, trade- marks, licences, franchises or any other bu"
+        },
+        {
+          "id": "ITA2025/S2/SS19/CLAUSE_A",
+          "section": "2",
+          "sub": "(19)(a)",
+          "part": null,
+          "snippet": "(a) in written form; or"
+        }
+      ],
+      "sub_clause": [
+        {
+          "id": "ITA2025/S2/SS5/CLAUSE_B/SUBCLAUSE_I",
+          "section": "2",
+          "sub": "(5)(b)(i)",
+          "part": null,
+          "snippet": "(i) agriculture; or"
+        },
+        {
+          "id": "ITA2025/S2/SS5/CLAUSE_B/SUBCLAUSE_II",
+          "section": "2",
+          "sub": "(5)(b)(ii)",
+          "part": null,
+          "snippet": "(ii) the performance by a cultivator or receiver of rent-in-kind of any process ordinarily employed by a culti"
+        },
+        {
+          "id": "ITA2025/S2/SS5/CLAUSE_B/SUBCLAUSE_III",
+          "section": "2",
+          "sub": "(5)(b)(iii)",
+          "part": null,
+          "snippet": "(iii) the sale by a cultivator or receiver of rent-in-kind of the produce raised or received by him, in respec"
+        },
+        {
+          "id": "ITA2025/S2/SS5/CLAUSE_C/SUBCLAUSE_I",
+          "section": "2",
+          "sub": "(5)(c)(i)",
+          "part": null,
+          "snippet": "(i) is on or in the immediate vicinity of such land and that land is assessed to land revenue in India, or is "
+        },
+        {
+          "id": "ITA2025/S2/SS5/CLAUSE_C/SUBCLAUSE_II",
+          "section": "2",
+          "sub": "(5)(c)(ii)",
+          "part": null,
+          "snippet": "(ii) is required as a dwelling house, or as a store-house, or other out-building, by the receiver of the rent "
+        },
+        {
+          "id": "ITA2025/S2/SS5/CLAUSE_D/SUBCLAUSE_I",
+          "section": "2",
+          "sub": "(5)(d)(i)",
+          "part": null,
+          "snippet": "(i) the income derived from any building or land referred to in sub- clause (c) arising from the use of such b"
+        },
+        {
+          "id": "ITA2025/S2/SS5/CLAUSE_D/SUBCLAUSE_II",
+          "section": "2",
+          "sub": "(5)(d)(ii)",
+          "part": null,
+          "snippet": "(ii) any income arising from the transfer of any land referred to in clause (22)(iii)(A) or (B);"
+        },
+        {
+          "id": "ITA2025/S2/SS11/CLAUSE_A/SUBCLAUSE_I",
+          "section": "2",
+          "sub": "(11)(a)(i)",
+          "part": null,
+          "snippet": "(i) for the assessment of his income or of the loss sustained by him or refund due to him; or"
+        },
+        {
+          "id": "ITA2025/S2/SS11/CLAUSE_A/SUBCLAUSE_II",
+          "section": "2",
+          "sub": "(11)(a)(ii)",
+          "part": null,
+          "snippet": "(ii) for the assessment of the income of any other person in respect of which he is assessable, or of the loss"
+        },
+        {
+          "id": "ITA2025/S2/SS22/CLAUSE_B/SUBCLAUSE_I",
+          "section": "2",
+          "sub": "(22)(b)(i)",
+          "part": null,
+          "snippet": "(i) a Foreign Institutional Investor which has invested in such securities in accordance with the regulations "
+        },
+        {
+          "id": "ITA2025/S2/SS22/CLAUSE_B/SUBCLAUSE_II",
+          "section": "2",
+          "sub": "(22)(b)(ii)",
+          "part": null,
+          "snippet": "(ii) an investment fund specified in section 224(10)(a) which has invested such securities in accordance with "
+        },
+        {
+          "id": "ITA2025/S2/SS22/CLAUSE_C/SUBCLAUSE_I",
+          "section": "2",
+          "sub": "(22)(c)(i)",
+          "part": null,
+          "snippet": "(i) any stock-in-trade, other than the securities referred to in sub- clause (b), consumable stores or raw mat"
+        },
+        {
+          "id": "ITA2025/S2/SS22/CLAUSE_C/SUBCLAUSE_II",
+          "section": "2",
+          "sub": "(22)(c)(ii)",
+          "part": null,
+          "snippet": "(ii) personal effects;"
+        },
+        {
+          "id": "ITA2025/S2/SS22/CLAUSE_C/SUBCLAUSE_III",
+          "section": "2",
+          "sub": "(22)(c)(iii)",
+          "part": null,
+          "snippet": "(iii) agricultural land in India, not being a land situated—"
+        },
+        {
+          "id": "ITA2025/S2/SS29/CLAUSE_F/SUBCLAUSE_I",
+          "section": "2",
+          "sub": "(29)(f)(i)",
+          "part": null,
+          "snippet": "(i) shares in the company (not being shares entitled to a fixed rate of dividend, with or without a further ri"
+        }
+      ],
+      "item": [
+        {
+          "id": "ITA2025/S2/SS22/CLAUSE_C/SUBCLAUSE_III/ITEM_A",
+          "section": "2",
+          "sub": "(22)(c)(iii)(A)",
+          "part": null,
+          "snippet": "(A) in any area comprised within the jurisdiction of a municipality (whether known as a municipality, municipa"
+        },
+        {
+          "id": "ITA2025/S2/SS22/CLAUSE_C/SUBCLAUSE_III/ITEM_B",
+          "section": "2",
+          "sub": "(22)(c)(iii)(B)",
+          "part": null,
+          "snippet": "(B) in any area within the distance as specified in column C of the following Table, measured aerially from th"
+        },
+        {
+          "id": "ITA2025/S2/SS22/CLAUSE_C/SUBCLAUSE_III/ITEM_B/TABLE1/ROW_3/ITEM_IV",
+          "section": "2",
+          "sub": "(22)(c)(iii)(B)(iv)",
+          "part": "Table: Sl. No. 3",
+          "snippet": "(iv) Gold Deposit Bonds issued under the Gold Deposit Scheme, 1999 or deposit certificates issued under the Go"
+        },
+        {
+          "id": "ITA2025/S2/SS22/CLAUSE_C/SUBCLAUSE_III/ITEM_B/TABLE1/ROW_3/ITEM_I",
+          "section": "2",
+          "sub": "(22)(c)(iii)(B)(i)",
+          "part": "Table: Sl. No. 3",
+          "snippet": "(I) jewellery, which includes— (a) ornaments made of gold, silver, platinum, or any other precious metal or an"
+        },
+        {
+          "id": "ITA2025/S2/SS22/CLAUSE_C/SUBCLAUSE_III/ITEM_B/TABLE1/ROW_3/ITEM_II",
+          "section": "2",
+          "sub": "(22)(c)(iii)(B)(ii)",
+          "part": "Table: Sl. No. 3",
+          "snippet": "(II) archaeological collections; or"
+        },
+        {
+          "id": "ITA2025/S2/SS22/CLAUSE_C/SUBCLAUSE_III/ITEM_B/TABLE1/ROW_3/ITEM_III",
+          "section": "2",
+          "sub": "(22)(c)(iii)(B)(iii)",
+          "part": "Table: Sl. No. 3",
+          "snippet": "(III) drawings; or"
+        },
+        {
+          "id": "ITA2025/S2/SS22/CLAUSE_C/SUBCLAUSE_III/ITEM_B/TABLE1/ROW_3/ITEM_V",
+          "section": "2",
+          "sub": "(22)(c)(iii)(B)(v)",
+          "part": "Table: Sl. No. 3",
+          "snippet": "(V) sculptures; or"
+        },
+        {
+          "id": "ITA2025/S2/SS22/CLAUSE_C/SUBCLAUSE_III/ITEM_B/TABLE1/ROW_3/ITEM_VI",
+          "section": "2",
+          "sub": "(22)(c)(iii)(B)(vi)",
+          "part": "Table: Sl. No. 3",
+          "snippet": "(VI) any work of art; (C) “population” shall mean the population according to the last preced- ing census of w"
+        },
+        {
+          "id": "ITA2025/S2/SS29/CLAUSE_F/SUBCLAUSE_II/ITEM_A",
+          "section": "2",
+          "sub": "(29)(f)(ii)(A)",
+          "part": null,
+          "snippet": "(A) the Government; or"
+        },
+        {
+          "id": "ITA2025/S2/SS29/CLAUSE_F/SUBCLAUSE_II/ITEM_B",
+          "section": "2",
+          "sub": "(29)(f)(ii)(B)",
+          "part": null,
+          "snippet": "(B) a corporation established by a Central Act or State Act or Provincial Act; or"
+        },
+        {
+          "id": "ITA2025/S2/SS29/CLAUSE_F/SUBCLAUSE_II/ITEM_C",
+          "section": "2",
+          "sub": "(29)(f)(ii)(C)",
+          "part": null,
+          "snippet": "(C) any company to which this clause applies or any sub - sidiary company of such company, if the entire share"
+        },
+        {
+          "id": "ITA2025/S2/SS35/CLAUSE_G/SUBCLAUSE_II/ITEM_A",
+          "section": "2",
+          "sub": "(35)(g)(ii)(A)",
+          "part": null,
+          "snippet": "(A) the liabilities which arise out of the activities or operations of the undertaking;"
+        },
+        {
+          "id": "ITA2025/S2/SS35/CLAUSE_G/SUBCLAUSE_II/ITEM_B",
+          "section": "2",
+          "sub": "(35)(g)(ii)(B)",
+          "part": null,
+          "snippet": "(B) the specific loans or borrowings (including debentures) raised, incurred and utilised solely for the activ"
+        },
+        {
+          "id": "ITA2025/S2/SS35/CLAUSE_G/SUBCLAUSE_II/ITEM_C",
+          "section": "2",
+          "sub": "(35)(g)(ii)(C)",
+          "part": null,
+          "snippet": "(C) the amount “N”, being the amount of general or multipurpose borrowings of the undertaking, as computed bel"
+        },
+        {
+          "id": "ITA2025/S2/SS35/CLAUSE_G/SUBCLAUSE_VI/ITEM_A",
+          "section": "2",
+          "sub": "(35)(g)(vi)(A)",
+          "part": null,
+          "snippet": "(A) is a public sector company on the appointed day indicated in such scheme approved by the Central Governmen"
+        }
+      ],
+      "table": [
+        {
+          "id": "ITA2025/S2/SS22/CLAUSE_C/SUBCLAUSE_III/ITEM_B/TABLE1",
+          "section": "2",
+          "sub": "(22)(c)(iii)(B)",
+          "part": null,
+          "snippet": "TABLE Sl. No. Population of municipality or cantonment board Within distance, measured aerially, from local li"
+        },
+        {
+          "id": "ITA2025/S19/SS1/TABLE1",
+          "section": "19",
+          "sub": "(1)",
+          "part": null,
+          "snippet": "TABLE Sl. No. Nature of sum Amount of deduction A B C"
+        },
+        {
+          "id": "ITA2025/S31/SS1/TABLE1",
+          "section": "31",
+          "sub": "(1)",
+          "part": null,
+          "snippet": "TABLE Sl. No. Specified assessee Amount of deduction A B C"
+        },
+        {
+          "id": "ITA2025/S36/SS3/CLAUSE_A/SUBCLAUSE_I/TABLE1",
+          "section": "36",
+          "sub": "(3)(a)(i)",
+          "part": null,
+          "snippet": "TABLE Sl. No. Assessee Specified person A B C"
+        },
+        {
+          "id": "ITA2025/S39/SS4/TABLE1",
+          "section": "39",
+          "sub": "(4)",
+          "part": null,
+          "snippet": "TABLE Sl. No. Specified circumstances Determination of actual cost A B C"
+        },
+        {
+          "id": "ITA2025/S46/SS6/TABLE1",
+          "section": "46",
+          "sub": "(6)",
+          "part": null,
+          "snippet": "TABLE Sl. No. Nature of specified business Date of commencement of operations being on or after A B C"
+        },
+        {
+          "id": "ITA2025/S52/SS1/TABLE1",
+          "section": "52",
+          "sub": "(1)",
+          "part": null,
+          "snippet": "TABLE Sl. No. Nature of expenditure Initial tax year Number of tax years over which deduction of expenditure i"
+        },
+        {
+          "id": "ITA2025/S58/SS2/TABLE1",
+          "section": "58",
+          "sub": "(2)",
+          "part": null,
+          "snippet": "TABLE Sl. No. Specified business or profession Assessee Total turnover or, as the case may be, gross receipts "
+        },
+        {
+          "id": "ITA2025/S61/SS2/TABLE1",
+          "section": "61",
+          "sub": "(2)",
+          "part": null,
+          "snippet": "TABLE Sl No. Specified business Specified assessee Profits and gains of business or profession A B C D"
+        },
+        {
+          "id": "ITA2025/S63/SS1/TABLE1",
+          "section": "63",
+          "sub": "(1)",
+          "part": null,
+          "snippet": "TABLE Sl. No. Conditions for getting books of account audited A B"
+        },
+        {
+          "id": "ITA2025/S69/SS2/CLAUSE_B/TABLE1",
+          "section": "69",
+          "sub": "(2)(b)",
+          "part": null,
+          "snippet": "TABLE Sl. No. Income Rate, where the promoter is a domestic company Rate, where the pro- moter is other than a"
+        },
+        {
+          "id": "ITA2025/S70/SS2/TABLE1",
+          "section": "70",
+          "sub": "(2)",
+          "part": null,
+          "snippet": "TABLE Sl. No. Clause Definitions A B C"
+        },
+        {
+          "id": "ITA2025/S73/SS1/TABLE1",
+          "section": "73",
+          "sub": "(1)",
+          "part": null,
+          "snippet": "TABLE Sl. No. Description of the capital asset Cost of acquisition A B C"
+        },
+        {
+          "id": "ITA2025/S193/SS1/TABLE1",
+          "section": "193",
+          "sub": "(1)",
+          "part": null,
+          "snippet": "TABLE Sl. No. Income Rate of Income- tax payable A B C"
+        },
+        {
+          "id": "ITA2025/S194/SS1/CLAUSE_B/TABLE1",
+          "section": "194",
+          "sub": "(1)(b)",
+          "part": null,
+          "snippet": "TABLE Sl. No. Assessee Income Rate of tax Conditions A B C D E"
+        }
+      ],
+      "table_row": [
+        {
+          "id": "ITA2025/S2/SS22/CLAUSE_C/SUBCLAUSE_III/ITEM_B/TABLE1/ROW_1",
+          "section": "2",
+          "sub": "(22)(c)(iii)(B)",
+          "part": "Table: Sl. No. 1",
+          "snippet": "1. More than 10000 and upto 100000. Two kilometres."
+        },
+        {
+          "id": "ITA2025/S2/SS22/CLAUSE_C/SUBCLAUSE_III/ITEM_B/TABLE1/ROW_2",
+          "section": "2",
+          "sub": "(22)(c)(iii)(B)",
+          "part": "Table: Sl. No. 2",
+          "snippet": "2. More than 100000 and upto 1000000. Six kilometres."
+        },
+        {
+          "id": "ITA2025/S2/SS22/CLAUSE_C/SUBCLAUSE_III/ITEM_B/TABLE1/ROW_3",
+          "section": "2",
+          "sub": "(22)(c)(iii)(B)",
+          "part": "Table: Sl. No. 3",
+          "snippet": "3. More than 1000000. Eight kilometres;"
+        },
+        {
+          "id": "ITA2025/S19/SS1/TABLE1/ROW_1",
+          "section": "19",
+          "sub": "(1)",
+          "part": "Table: Sl. No. 1",
+          "snippet": "1. Sum paid by the assessee as a tax on employment as per article 276(2) of the Constitution, leviable by or u"
+        },
+        {
+          "id": "ITA2025/S19/SS1/TABLE1/ROW_2",
+          "section": "19",
+          "sub": "(1)",
+          "part": "Table: Sl. No. 2",
+          "snippet": "2. Standard deduction. (a) ` 75000 or the salary, whichever is less, where income-tax is computed under sectio"
+        },
+        {
+          "id": "ITA2025/S19/SS1/TABLE1/ROW_3",
+          "section": "19",
+          "sub": "(1)",
+          "part": "Table: Sl. No. 3",
+          "snippet": "3. Death-cum-retirement gratuity received as referred to in sub- section (2)(g). Entire amount."
+        },
+        {
+          "id": "ITA2025/S19/SS1/TABLE1/ROW_4",
+          "section": "19",
+          "sub": "(1)",
+          "part": "Table: Sl. No. 4",
+          "snippet": "4. Payment of retiring gratuity received under the Pension Code or Regulations applicable to the members of th"
+        },
+        {
+          "id": "ITA2025/S19/SS1/TABLE1/ROW_5",
+          "section": "19",
+          "sub": "(1)",
+          "part": "Table: Sl. No. 5",
+          "snippet": "5. Gratuity received under the Payment of Gratuity Act, 1972 (39 of 1972). Amount received, as restricted to t"
+        },
+        {
+          "id": "ITA2025/S19/SS1/TABLE1/ROW_6",
+          "section": "19",
+          "sub": "(1)",
+          "part": "Table: Sl. No. 6",
+          "snippet": "6. Any other gratuity received by an employee—"
+        },
+        {
+          "id": "ITA2025/S19/SS1/TABLE1/ROW_7",
+          "section": "19",
+          "sub": "(1)",
+          "part": "Table: Sl. No. 7",
+          "snippet": "7. Payment in commutation of pension received— (a) under the Civil Pensions (Commutation) Rules of the Central"
+        },
+        {
+          "id": "ITA2025/S19/SS1/TABLE1/ROW_8",
+          "section": "19",
+          "sub": "(1)",
+          "part": "Table: Sl. No. 8",
+          "snippet": "8. Payment in commutation of pension is received under any scheme from any other employer. The commuted value "
+        },
+        {
+          "id": "ITA2025/S19/SS1/TABLE1/ROW_9",
+          "section": "19",
+          "sub": "(1)",
+          "part": "Table: Sl. No. 9",
+          "snippet": "9. Payment in commutation of pension received from a fund as specified in Schedule VII (Table: Sl. No. 3). Ent"
+        },
+        {
+          "id": "ITA2025/S19/SS1/TABLE1/ROW_10",
+          "section": "19",
+          "sub": "(1)",
+          "part": "Table: Sl. No. 10",
+          "snippet": "10. Compensation received by a workman at the time of his retrenchment— (a) under the Industrial Dis - putes A"
+        },
+        {
+          "id": "ITA2025/S19/SS1/TABLE1/ROW_11",
+          "section": "19",
+          "sub": "(1)",
+          "part": "Table: Sl. No. 11",
+          "snippet": "11. In case of compensation referred to in Sl. No. 10, where such compensation received is in accordance with "
+        },
+        {
+          "id": "ITA2025/S19/SS1/TABLE1/ROW_12",
+          "section": "19",
+          "sub": "(1)",
+          "part": "Table: Sl. No. 12",
+          "snippet": "12. Amount received or receivable on voluntary retirement or termination of service under a scheme or schemes "
+        }
+      ],
+      "sub_item": [
+        {
+          "id": "ITA2025/S2/SS40/CLAUSE_F/SUBCLAUSE_IV/ITEM_A/SUBITEM_I",
+          "section": "2",
+          "sub": "(40)(f)(iv)(A)(I)",
+          "part": null,
+          "snippet": "(I) sub-clauses (a), (b), (d) and (e), shall include all profits of the company up to the date of distribution"
+        },
+        {
+          "id": "ITA2025/S2/SS40/CLAUSE_F/SUBCLAUSE_IV/ITEM_A/SUBITEM_II",
+          "section": "2",
+          "sub": "(40)(f)(iv)(A)(II)",
+          "part": null,
+          "snippet": "(II) sub-clause (c), shall include all profits of the company up to the date of liquidation, but shall not, wh"
+        },
+        {
+          "id": "ITA2025/S2/SS40/CLAUSE_F/SUBCLAUSE_IV/ITEM_E/SUBITEM_I",
+          "section": "2",
+          "sub": "(40)(f)(iv)(E)(I)",
+          "part": null,
+          "snippet": "(I) “Finance Company” and “Finance Unit” shall have the same meaning as respectively assigned to them in regul"
+        },
+        {
+          "id": "ITA2025/S2/SS40/CLAUSE_F/SUBCLAUSE_IV/ITEM_E/SUBITEM_II",
+          "section": "2",
+          "sub": "(40)(f)(iv)(E)(II)",
+          "part": null,
+          "snippet": "3a[(II) “group entity” shall have the same meaning as assigned to the expression “group entities” in clause (m"
+        },
+        {
+          "id": "ITA2025/S2/SS40/CLAUSE_F/SUBCLAUSE_IV/ITEM_E/SUBITEM_III",
+          "section": "2",
+          "sub": "(40)(f)(iv)(E)(III)",
+          "part": null,
+          "snippet": "(III) “parent entity” or “principal entity” in relation to one or more other group entities, shall be an entit"
+        },
+        {
+          "id": "ITA2025/S2/SS101/CLAUSE_C/ITEM_B/SUBITEM_I",
+          "section": "2",
+          "sub": "(101)(c)(B)(I)",
+          "part": null,
+          "snippet": "(I) the asset was held by the previous owner referred to in section 73(1)(Table: Sl. No. 1), for a capital ass"
+        },
+        {
+          "id": "ITA2025/S2/SS101/CLAUSE_C/ITEM_B/SUBITEM_II",
+          "section": "2",
+          "sub": "(101)(c)(B)(II)",
+          "part": null,
+          "snippet": "(II) the share or shares in the amalgamating company were held by the assessee, for a capital asset being a sh"
+        },
+        {
+          "id": "ITA2025/S2/SS101/CLAUSE_C/ITEM_B/SUBITEM_III",
+          "section": "2",
+          "sub": "(101)(c)(B)(III)",
+          "part": null,
+          "snippet": "(III) the share or shares held in the demerged company were held by the assessee, for a capital asset being a "
+        },
+        {
+          "id": "ITA2025/S2/SS101/CLAUSE_C/ITEM_B/SUBITEM_IV",
+          "section": "2",
+          "sub": "(101)(c)(B)(IV)",
+          "part": null,
+          "snippet": "(IV) the person was a member of a recognised stock exchange in India immediately before its demutualisation or"
+        },
+        {
+          "id": "ITA2025/S2/SS101/CLAUSE_C/ITEM_B/SUBITEM_V",
+          "section": "2",
+          "sub": "(101)(c)(B)(V)",
+          "part": null,
+          "snippet": "(V) the person was a member of a recognised stock exchange in India immediately before its demutualisation or "
+        },
+        {
+          "id": "ITA2025/S2/SS101/CLAUSE_C/ITEM_B/SUBITEM_VI",
+          "section": "2",
+          "sub": "(101)(c)(B)(VI)",
+          "part": null,
+          "snippet": "(VI) the share or shares were held by the assessee, for a capital asset being a unit of a business trust, allo"
+        },
+        {
+          "id": "ITA2025/S2/SS101/CLAUSE_C/ITEM_B/SUBITEM_VII",
+          "section": "2",
+          "sub": "(101)(c)(B)(VII)",
+          "part": null,
+          "snippet": "(VII) the unit or units in the consolidating scheme of a mutual fund were held by the assessee, for a capital "
+        },
+        {
+          "id": "ITA2025/S2/SS101/CLAUSE_C/ITEM_B/SUBITEM_IX",
+          "section": "2",
+          "sub": "(101)(c)(B)(IX)",
+          "part": null,
+          "snippet": "(IX) the unit or units in the consolidating plan of a mutual fund scheme were held by the assessee, for a capi"
+        },
+        {
+          "id": "ITA2025/S2/SS101/CLAUSE_C/ITEM_B/SUBITEM_X",
+          "section": "2",
+          "sub": "(101)(c)(B)(X)",
+          "part": null,
+          "snippet": "(X) the original unit or units in the main portfolio were held by the assessee, for a capital asset being a un"
+        },
+        {
+          "id": "ITA2025/S2/SS101/CLAUSE_C/ITEM_C/SUBITEM_I",
+          "section": "2",
+          "sub": "(101)(c)(C)(I)",
+          "part": null,
+          "snippet": "(I) the date of its conversion or treatment, for a capital asset referred to in section 26(2)(j);"
+        }
+      ],
+      "proviso": [
+        {
+          "id": "ITA2025/S35/PROVISO1",
+          "section": "35",
+          "sub": null,
+          "part": "Proviso",
+          "snippet": "provided that—"
+        }
+      ],
+      "schedule_note": [
+        {
+          "id": "ITA2025/S393/SS1/CLAUSE_D/TABLE1/ROW_2/NOTE1",
+          "section": "393",
+          "sub": "(1)(d)",
+          "part": "Table: Sl. No. 2; Note 1",
+          "snippet": "Note 1.—In serial number 2(i), the tax shall be deducted on such income at the time of— (a) credit of rent to "
+        },
+        {
+          "id": "ITA2025/S393/SS1/CLAUSE_D/TABLE1/ROW_3/NOTE1",
+          "section": "393",
+          "sub": "(1)(d)",
+          "part": "Table: Sl. No. 3; Note 1",
+          "snippet": "Note 1.—Consideration for transfer of any immovable property under serial number 3(i) shall be the aggregate o"
+        },
+        {
+          "id": "ITA2025/S393/SS1/CLAUSE_D/TABLE1/ROW_3/NOTE2",
+          "section": "393",
+          "sub": "(1)(d)",
+          "part": "Table: Sl. No. 3; Note 2",
+          "snippet": "Note 2.—In case of consideration on which provisions of both serial numbers 3(i) and 3(ii) are applicable, tax"
+        },
+        {
+          "id": "ITA2025/S393/SS1/CLAUSE_D/TABLE1/ROW_3/NOTE3",
+          "section": "393",
+          "sub": "(1)(d)",
+          "part": "Table: Sl. No. 3; Note 3",
+          "snippet": "Note 3.—For the purposes of 81[serial number 3(i)], the income-tax shall be deducted where consideration for t"
+        },
+        {
+          "id": "ITA2025/S393/SS1/CLAUSE_D/TABLE1/ROW_5/NOTE1",
+          "section": "393",
+          "sub": "(1)(d)",
+          "part": "Table: Sl. No. 5; Note 1",
+          "snippet": "Note 1.—In serial numbers 5(ii) and (iii), where the interest income credited or paid is in respect of— (a) ti"
+        },
+        {
+          "id": "ITA2025/S393/SS1/CLAUSE_D/TABLE1/ROW_5/NOTE2",
+          "section": "393",
+          "sub": "(1)(d)",
+          "part": "Table: Sl. No. 5; Note 2",
+          "snippet": "Note 2.—The person responsible for making the payment referred to in serial number 5(ii) and (iii) of this Tab"
+        },
+        {
+          "id": "ITA2025/S393/SS1/CLAUSE_D/TABLE1/ROW_6/NOTEU1",
+          "section": "393",
+          "sub": "(1)(d)",
+          "part": "Table: Sl. No. 6; Note U1",
+          "snippet": "Note.—In serial number 6(i), if any sum is paid or credited for carrying out any work specified in section 402"
+        },
+        {
+          "id": "ITA2025/S393/SS1/CLAUSE_D/TABLE1/ROW_7/NOTEU1",
+          "section": "393",
+          "sub": "(1)(d)",
+          "part": "Table: Sl. No. 7; Note U1",
+          "snippet": "Note.—The tax shall be deducted at source before making any distribution or payment of dividend."
+        },
+        {
+          "id": "ITA2025/S393/SS1/NOTE1",
+          "section": "393",
+          "sub": "(1)",
+          "part": "Note 1",
+          "snippet": "Note 1.—(a) The deduction of tax under serial number 8(ii) shall not apply to a transaction on which tax is de"
+        },
+        {
+          "id": "ITA2025/S393/SS2/NOTE1",
+          "section": "393",
+          "sub": "(2)",
+          "part": "Note 1",
+          "snippet": "Note 1.—For serial numbers 2, 3 and 4, the interest payable shall be income to the extent to which such intere"
+        },
+        {
+          "id": "ITA2025/S393/SS3/NOTE1",
+          "section": "393",
+          "sub": "(3)",
+          "part": "Note 1",
+          "snippet": "Note 1.—For serial number 2, tax shall be deducted—"
+        },
+        {
+          "id": "ITA2025/S393/SS6/NOTEU1",
+          "section": "393",
+          "sub": "(6)",
+          "part": "Note U1",
+          "snippet": "Note.—The provisions of this sub-section shall not apply in case of a person referred to in column B of the Ta"
+        },
+        {
+          "id": "ITA2025/SCHEDULE2/TABLE1/ROW_2/NOTEU1",
+          "section": "Schedule II",
+          "sub": null,
+          "part": "Table: Sl. No. 2; Note U1",
+          "snippet": "Note.—For removal of difficulties, the Board may issue guidelines with the previous approval of the Central Go"
+        },
+        {
+          "id": "ITA2025/SCHEDULE2/NOTE1",
+          "section": "Schedule II",
+          "sub": null,
+          "part": "Note 1",
+          "snippet": "Note 1: For the purposes of Sl. No. 2,––"
+        },
+        {
+          "id": "ITA2025/SCHEDULE2/NOTE2",
+          "section": "Schedule II",
+          "sub": null,
+          "part": "Note 2",
+          "snippet": "Note 2: For the purposes of Sl. No. 7, the expression “ Agniveer Corpus Fund” and “Agnipath Scheme” shall have"
+        }
+      ],
+      "repealed_provision": [
+        {
+          "id": "ITA2025/S536/SS1",
+          "section": "536",
+          "sub": "(1)",
+          "part": null,
+          "snippet": "(1) The Income-tax Act, 1961 (43 of 1961) is hereby repealed."
+        }
+      ],
+      "savings_provision": [
+        {
+          "id": "ITA2025/S536/SS2",
+          "section": "536",
+          "sub": "(2)",
+          "part": null,
+          "snippet": "(2) Irrespective of the repeal of the Income-tax Act, 1961 (43 of 1961) (herein referred to as the repealed In"
+        },
+        {
+          "id": "ITA2025/S536/SS2/CLAUSE_A",
+          "section": "536",
+          "sub": "(2)(a)",
+          "part": null,
+          "snippet": "(a) nothing shall affect the previous operation of the repealed Income-tax Act and orders or anything duly don"
+        },
+        {
+          "id": "ITA2025/S536/SS2/CLAUSE_B",
+          "section": "536",
+          "sub": "(2)(b)",
+          "part": null,
+          "snippet": "(b) nothing shall affect any right, privilege, obligation or liability acquired, accrued or incurred under the"
+        },
+        {
+          "id": "ITA2025/S536/SS2/CLAUSE_C",
+          "section": "536",
+          "sub": "(2)(c)",
+          "part": null,
+          "snippet": "(c) the provisions of the repealed Income-tax Act shall continue to apply to any proceeding pending on the dat"
+        },
+        {
+          "id": "ITA2025/S536/SS2/CLAUSE_D",
+          "section": "536",
+          "sub": "(2)(d)",
+          "part": null,
+          "snippet": "(d) any proceeding for the imposition of a penalty in respect of any tax year beginning before the 1st April, "
+        },
+        {
+          "id": "ITA2025/S536/SS2/CLAUSE_E",
+          "section": "536",
+          "sub": "(2)(e)",
+          "part": null,
+          "snippet": "(e) any proceeding pending on the commencement of this Act before any income-tax authority or any other author"
+        },
+        {
+          "id": "ITA2025/S536/SS2/CLAUSE_F",
+          "section": "536",
+          "sub": "(2)(f)",
+          "part": null,
+          "snippet": "(f) any election or declaration made, or option exercised, by an assessee under any provision of the repealed "
+        },
+        {
+          "id": "ITA2025/S536/SS2/CLAUSE_G",
+          "section": "536",
+          "sub": "(2)(g)",
+          "part": null,
+          "snippet": "34[(g) where in respect of any proceeding relating to any tax year beginning before the 1st April, 2026,—"
+        },
+        {
+          "id": "ITA2025/S536/SS2/CLAUSE_G/SUBCLAUSE_I",
+          "section": "536",
+          "sub": "(2)(g)(i)",
+          "part": null,
+          "snippet": "(i) a refund falls due on or after such date; or"
+        },
+        {
+          "id": "ITA2025/S536/SS2/CLAUSE_G/SUBCLAUSE_II",
+          "section": "536",
+          "sub": "(2)(g)(ii)",
+          "part": null,
+          "snippet": "(ii) default is made on or after such date, in the payment of any sum due under such proceeding, the provision"
+        },
+        {
+          "id": "ITA2025/S536/SS2/CLAUSE_G/SUBCLAUSE_II/ITEM_A",
+          "section": "536",
+          "sub": "(2)(g)(ii)(A)",
+          "part": null,
+          "snippet": "(A) the rate of interest on refund or on the default, as the case may be, as provided in the repealed Income-t"
+        },
+        {
+          "id": "ITA2025/S536/SS2/CLAUSE_G/SUBCLAUSE_II/ITEM_B",
+          "section": "536",
+          "sub": "(2)(g)(ii)(B)",
+          "part": null,
+          "snippet": "(B) such substitution shall apply from the date on which such rate has been modified under this Act;]"
+        },
+        {
+          "id": "ITA2025/S536/SS2/CLAUSE_H",
+          "section": "536",
+          "sub": "(2)(h)",
+          "part": null,
+          "snippet": "35[(h) where any sum has been allowed as a deduction or has not been included in the total income of any perso"
+        },
+        {
+          "id": "ITA2025/S536/SS2/CLAUSE_I",
+          "section": "536",
+          "sub": "(2)(i)",
+          "part": null,
+          "snippet": "(i) deemed to be the income of such subsequent tax year; and"
+        },
+        {
+          "id": "ITA2025/S536/SS2/CLAUSE_I/SUBCLAUSE_II",
+          "section": "536",
+          "sub": "(2)(i)(ii)",
+          "part": null,
+          "snippet": "(ii) included in the total income of the said person under the same head of income as it would have been inclu"
+        }
+      ],
+      "schedule_paragraph": [
+        {
+          "id": "ITA2025/SCHEDULE1/PARA1",
+          "section": "Schedule I",
+          "sub": "(1)",
+          "part": null,
+          "snippet": "1. (1) The eligible investment fund referred to in section 9(12), means a fund es - tablished or incorporated "
+        },
+        {
+          "id": "ITA2025/SCHEDULE1/PARA2",
+          "section": "Schedule I",
+          "sub": "(2)",
+          "part": null,
+          "snippet": "2. In this Schedule,—"
+        },
+        {
+          "id": "ITA2025/SCHEDULE9/PARA1",
+          "section": "Schedule IX",
+          "sub": "(1)",
+          "part": null,
+          "snippet": "1. (1) An assessee shall be allowed deduction of,––"
+        },
+        {
+          "id": "ITA2025/SCHEDULE9/PARA2",
+          "section": "Schedule IX",
+          "sub": "(2)",
+          "part": null,
+          "snippet": "2. (1) The deduction under paragraph 1 shall be allowed if the assessee––"
+        },
+        {
+          "id": "ITA2025/SCHEDULE9/PARA3",
+          "section": "Schedule IX",
+          "sub": "(3)",
+          "part": null,
+          "snippet": "3. (1) Any amount standing to the credit of the assessee in the specified account shall not be allowed to be w"
+        },
+        {
+          "id": "ITA2025/SCHEDULE9/PARA4",
+          "section": "Schedule IX",
+          "sub": "(4)",
+          "part": null,
+          "snippet": "4. If the amount standing to the credit of the assessee in specified account is uti - lised to incur any expen"
+        },
+        {
+          "id": "ITA2025/SCHEDULE9/PARA5",
+          "section": "Schedule IX",
+          "sub": "(5)",
+          "part": null,
+          "snippet": "5. (1) Where any asset,––"
+        },
+        {
+          "id": "ITA2025/SCHEDULE9/PARA6",
+          "section": "Schedule IX",
+          "sub": "(6)",
+          "part": null,
+          "snippet": "6. For the purposes of this Schedule,—"
+        },
+        {
+          "id": "ITA2025/SCHEDULE10/PARA1",
+          "section": "Schedule X",
+          "sub": "(1)",
+          "part": null,
+          "snippet": "1. (1) An assessee shall be allowed deduction of,––"
+        },
+        {
+          "id": "ITA2025/SCHEDULE10/PARA2",
+          "section": "Schedule X",
+          "sub": "(2)",
+          "part": null,
+          "snippet": "2. (1) Deduction under paragraph 1 shall be allowed if the assessee––"
+        },
+        {
+          "id": "ITA2025/SCHEDULE10/PARA3",
+          "section": "Schedule X",
+          "sub": "(3)",
+          "part": null,
+          "snippet": "3. (1) Any amount standing to the credit of the assessee in the specified account shall not be allowed to be w"
+        },
+        {
+          "id": "ITA2025/SCHEDULE10/PARA4",
+          "section": "Schedule X",
+          "sub": "(4)",
+          "part": null,
+          "snippet": "4. (1) If the amount standing to the credit of the assessee in the specified account is utilised to incur any "
+        },
+        {
+          "id": "ITA2025/SCHEDULE10/PARA5",
+          "section": "Schedule X",
+          "sub": "(5)",
+          "part": null,
+          "snippet": "5. (1) Where any asset,––"
+        },
+        {
+          "id": "ITA2025/SCHEDULE10/PARA6",
+          "section": "Schedule X",
+          "sub": "(6)",
+          "part": null,
+          "snippet": "6. For the purposes of this Schedule,—"
+        },
+        {
+          "id": "ITA2025/SCHEDULE11/PART_A/PARA1",
+          "section": "Schedule XI",
+          "sub": "(1)",
+          "part": "Part A",
+          "snippet": "1. This Part shall not apply to any provident fund to which the Provident Funds Act, 1925 (19 of 1925), applie"
+        }
+      ],
+      "schedule_clause": [
+        {
+          "id": "ITA2025/SCHEDULE1/PARA1/CLAUSE_A",
+          "section": "Schedule I",
+          "sub": "(1)(a)",
+          "part": null,
+          "snippet": "(a) the fund is not a person resident in India;"
+        },
+        {
+          "id": "ITA2025/SCHEDULE1/PARA1/CLAUSE_B",
+          "section": "Schedule I",
+          "sub": "(1)(b)",
+          "part": null,
+          "snippet": "(b) the fund is––"
+        },
+        {
+          "id": "ITA2025/SCHEDULE1/PARA1/CLAUSE_I",
+          "section": "Schedule I",
+          "sub": "(1)(i)",
+          "part": null,
+          "snippet": "(i) a resident of a country or a specified territory with which an agree- ment referred to in section 159(1) o"
+        },
+        {
+          "id": "ITA2025/SCHEDULE1/PARA1/CLAUSE_II",
+          "section": "Schedule I",
+          "sub": "(1)(ii)",
+          "part": null,
+          "snippet": "(ii) established or incorporated or registered in a country or a specified territory as notified in this behal"
+        },
+        {
+          "id": "ITA2025/SCHEDULE1/PARA1/CLAUSE_C",
+          "section": "Schedule I",
+          "sub": "(1)(c)",
+          "part": null,
+          "snippet": "(c) the aggregate participation or investment in the fund, directly, by persons resident in India does not exc"
+        },
+        {
+          "id": "ITA2025/SCHEDULE1/PARA1/CLAUSE_D",
+          "section": "Schedule I",
+          "sub": "(1)(d)",
+          "part": null,
+          "snippet": "(d) the fund and its activities are subject to applicable investor protection regulations in the country or sp"
+        },
+        {
+          "id": "ITA2025/SCHEDULE1/PARA1/CLAUSE_E",
+          "section": "Schedule I",
+          "sub": "(1)(e)",
+          "part": null,
+          "snippet": "(e) the fund has a minimum of twenty-five members who are, directly or indirectly, not connected persons;"
+        },
+        {
+          "id": "ITA2025/SCHEDULE1/PARA1/CLAUSE_F",
+          "section": "Schedule I",
+          "sub": "(1)(f)",
+          "part": null,
+          "snippet": "(f) any member of the fund along with connected persons shall not have any participation interest, directly or"
+        },
+        {
+          "id": "ITA2025/SCHEDULE1/PARA1/CLAUSE_G",
+          "section": "Schedule I",
+          "sub": "(1)(g)",
+          "part": null,
+          "snippet": "(g) the aggregate participation interest, directly or indirectly, of ten or less members along with their conn"
+        },
+        {
+          "id": "ITA2025/SCHEDULE1/PARA1/CLAUSE_H",
+          "section": "Schedule I",
+          "sub": "(1)(h)",
+          "part": null,
+          "snippet": "(h) the fund shall not invest more than 25% of its corpus in any entity;"
+        },
+        {
+          "id": "ITA2025/SCHEDULE1/PARA1/CLAUSE_J",
+          "section": "Schedule I",
+          "sub": "(1)(j)",
+          "part": null,
+          "snippet": "(j) the monthly average of the corpus of the fund shall not be less than one hundred crore rupees subject to t"
+        },
+        {
+          "id": "ITA2025/SCHEDULE1/PARA1/CLAUSE_K",
+          "section": "Schedule I",
+          "sub": "(1)(k)",
+          "part": null,
+          "snippet": "(k) the fund shall not carry on or control and manage, directly or indirectly, any business in India;"
+        },
+        {
+          "id": "ITA2025/SCHEDULE1/PARA1/CLAUSE_L",
+          "section": "Schedule I",
+          "sub": "(1)(l)",
+          "part": null,
+          "snippet": "(l) the fund is neither engaged in any activity which constitutes a business connection in India nor has any p"
+        },
+        {
+          "id": "ITA2025/SCHEDULE1/PARA1/CLAUSE_M",
+          "section": "Schedule I",
+          "sub": "(1)(m)",
+          "part": null,
+          "snippet": "(m) the remuneration paid by the fund to an eligible fund manager in respect of fund management activity under"
+        },
+        {
+          "id": "ITA2025/SCHEDULE1/PARA1/CLAUSE_2",
+          "section": "Schedule I",
+          "sub": "(1)(2)",
+          "part": null,
+          "snippet": "(2) The conditions specified in paragraph (1)(e), (f) and (g) shall not apply, in case of—"
+        }
+      ],
+      "schedule_part": [
+        {
+          "id": "ITA2025/SCHEDULE14/PART_A",
+          "section": "Schedule XIV",
+          "sub": null,
+          "part": "Part A",
+          "snippet": "A.—Life insurance business Profits of life insurance business to be computed separately."
+        },
+        {
+          "id": "ITA2025/SCHEDULE14/PART_B",
+          "section": "Schedule XIV",
+          "sub": null,
+          "part": "Part B",
+          "snippet": "B.—Other insurance business Computation of profits and gains of other insurance business."
+        },
+        {
+          "id": "ITA2025/SCHEDULE14/PART_C",
+          "section": "Schedule XIV",
+          "sub": null,
+          "part": "Part C",
+          "snippet": "C.—Other provisions Profits and gains of non-resident person."
+        }
+      ]
+    },
+    "metrics": {
+      "structural_inventory_completeness": {
+        "top_level_units": 553,
+        "top_level_accounted": 553,
+        "top_level_pct": 100.0
+      },
+      "provision_level_accounting_coverage": {
+        "accounted": 915,
+        "total_excl_chapters": 9121,
+        "pct": 10.03
+      },
+      "confirmed_mapping_coverage": {
+        "confirmed_mapped_provisions": 265,
+        "partially_mapped_parents": 629,
+        "total_excl_chapters": 9121,
+        "pct_strict_confirmed": 2.91,
+        "operative_leaf_confirmed": 264,
+        "operative_leaf_total": 6845,
+        "pct_operative_leaf_confirmed": 3.86
+      },
+      "unconfirmed_provision_count": 13,
+      "completely_missing_provisions": 7999,
+      "duplicate_flagged_provisions": 207,
+      "parser_exceptions_in_act": 0,
+      "source_verified_items_count": 905
+    }
+  },
+  "act_1961": {
+    "act": "Income-tax Act, 1961",
+    "total_inventory_with_chapters": 12519,
+    "total_statutory_provisions_excl_chapters": 12474,
+    "top_level_units": 894,
+    "top_level_accounted": 840,
+    "leaf_operative_provisions": 8181,
+    "leaf_operative_confirmed": 231,
+    "classification_counts_all": {
+      "confirmed_mapped": 262,
+      "partially_mapped": 671,
+      "missing": 11120,
+      "old_only": 252,
+      "duplicate": 209,
+      "unconfirmed": 5
+    },
+    "classification_counts_excl_chapters": {
+      "partially_mapped": 658,
+      "missing": 11117,
+      "confirmed_mapped": 233,
+      "old_only": 252,
+      "duplicate": 209,
+      "unconfirmed": 5
+    },
+    "by_provision_type": {
+      "chapter": {
+        "confirmed_mapped": 29,
+        "partially_mapped": 13,
+        "missing": 3
+      },
+      "clause": {
+        "missing": 3017,
+        "duplicate": 74,
+        "confirmed_mapped": 39,
+        "partially_mapped": 77,
+        "old_only": 15
+      },
+      "definition": {
+        "confirmed_mapped": 62,
+        "partially_mapped": 24,
+        "old_only": 6
+      },
+      "explanation": {
+        "missing": 838,
+        "duplicate": 38
+      },
+      "item": {
+        "missing": 542,
+        "duplicate": 3,
+        "confirmed_mapped": 1
+      },
+      "omitted_provision": {
+        "old_only": 33,
+        "missing": 228
+      },
+      "proviso": {
+        "missing": 1208,
+        "partially_mapped": 1,
+        "duplicate": 2,
+        "confirmed_mapped": 1,
+        "unconfirmed": 1
+      },
+      "repealed_provision": {
+        "missing": 1
+      },
+      "savings_provision": {
+        "partially_mapped": 1
+      },
+      "schedule": {
+        "partially_mapped": 4,
+        "old_only": 7
+      },
+      "schedule_clause": {
+        "missing": 287,
+        "duplicate": 26
+      },
+      "schedule_paragraph": {
+        "missing": 196,
+        "duplicate": 7
+      },
+      "schedule_part": {
+        "missing": 19
+      },
+      "section": {
+        "partially_mapped": 524,
+        "old_only": 186,
+        "confirmed_mapped": 105,
+        "unconfirmed": 1
+      },
+      "sub_clause": {
+        "missing": 2270,
+        "duplicate": 32,
+        "confirmed_mapped": 20,
+        "old_only": 1,
+        "unconfirmed": 1
+      },
+      "sub_item": {
+        "missing": 28
+      },
+      "subsection": {
+        "missing": 2419,
+        "duplicate": 27,
+        "partially_mapped": 26,
+        "confirmed_mapped": 5,
+        "unconfirmed": 2
+      },
+      "table": {
+        "missing": 12,
+        "partially_mapped": 1
+      },
+      "table_row": {
+        "missing": 52
+      },
+      "transitional_provision": {
+        "old_only": 4
+      }
+    },
+    "missing_by_type": {
+      "chapter": 3,
+      "clause": 3017,
+      "explanation": 838,
+      "item": 542,
+      "omitted_provision": 228,
+      "proviso": 1208,
+      "repealed_provision": 1,
+      "schedule_clause": 287,
+      "schedule_paragraph": 196,
+      "schedule_part": 19,
+      "sub_clause": 2270,
+      "sub_item": 28,
+      "subsection": 2419,
+      "table": 12,
+      "table_row": 52
+    },
+    "missing_samples": {
+      "chapter": [
+        {
+          "id": "ITA1961/CH_XVII_D",
+          "section": "CHAPTER XVII-D",
+          "sub": null,
+          "part": null,
+          "snippet": "Chapter XVII-D shall, so far as may be, apply accordingly : Provided that where any such asset is held jointly"
+        },
+        {
+          "id": "ITA1961/CH_VI_B",
+          "section": "CHAPTER VI-B",
+          "sub": null,
+          "part": null,
+          "snippet": "CHAPTER VI-B RESTRICTION ON CERTAIN DEDUCTIONS IN THE CASE OF COMPANIES [Chapter VI-B, consisting of section 8"
+        },
+        {
+          "id": "ITA1961/CH_XII_C",
+          "section": "CHAPTER XII-C",
+          "sub": null,
+          "part": null,
+          "snippet": "CHAPTER XII-C SPECIAL PROVISIONS RELATING TO RETAIL TRADE, ETC. [Chapter XII-C, consisting of sections 115K to"
+        }
+      ],
+      "subsection": [
+        {
+          "id": "ITA1961/S1/SS1",
+          "section": "1",
+          "sub": "(1)",
+          "part": null,
+          "snippet": "(1) This Act may be called the Income-tax Act, 1961."
+        },
+        {
+          "id": "ITA1961/S1/SS2",
+          "section": "1",
+          "sub": "(2)",
+          "part": null,
+          "snippet": "(2) It extends to the whole of India."
+        },
+        {
+          "id": "ITA1961/S1/SS3",
+          "section": "1",
+          "sub": "(3)",
+          "part": null,
+          "snippet": "(3) Save as otherwise provided in this Act, it shall come into force on the 1st day of April, 1962."
+        },
+        {
+          "id": "ITA1961/S4/SS1",
+          "section": "4",
+          "sub": "(1)",
+          "part": null,
+          "snippet": "(1) Where any Central Act enacts that income-tax shall be charged for any assessment year at any rate or rates"
+        },
+        {
+          "id": "ITA1961/S4/SS2",
+          "section": "4",
+          "sub": "(2)",
+          "part": null,
+          "snippet": "(2) In respect of income chargeable under sub-section (1), income-tax shall be deducted at the source or paid "
+        },
+        {
+          "id": "ITA1961/S5/SS1",
+          "section": "5",
+          "sub": "(1)",
+          "part": null,
+          "snippet": "(1) Subject to the provisions of this Act, the total income of any previous year of a person who is a resident"
+        },
+        {
+          "id": "ITA1961/S5/SS2",
+          "section": "5",
+          "sub": "(2)",
+          "part": null,
+          "snippet": "(2) Subject to the provisions of this Act, the total income of any previous year of a person who is a non-resi"
+        },
+        {
+          "id": "ITA1961/S5A/SS1",
+          "section": "5A",
+          "sub": "(1)",
+          "part": null,
+          "snippet": "(1) Where the husband and wife are governed by the system of community of property (known under the Portuguese"
+        },
+        {
+          "id": "ITA1961/S5A/SS2",
+          "section": "5A",
+          "sub": "(2)",
+          "part": null,
+          "snippet": "(2) Where the husband or, as the case may be, the wife governed by the aforesaid system of community of proper"
+        },
+        {
+          "id": "ITA1961/S6/SS1",
+          "section": "6",
+          "sub": "(1)",
+          "part": null,
+          "snippet": "(1) An individual is said to be resident in India in any previous year, if he—"
+        },
+        {
+          "id": "ITA1961/S6/SS1A",
+          "section": "6",
+          "sub": "(1A)",
+          "part": null,
+          "snippet": "(1A) Notwithstanding anything contained in clause (1), an individual, being a citizen of India, having total i"
+        },
+        {
+          "id": "ITA1961/S6/SS2",
+          "section": "6",
+          "sub": "(2)",
+          "part": null,
+          "snippet": "(2) A Hindu undivided family, firm or other association of persons is said to be resident in India in any prev"
+        },
+        {
+          "id": "ITA1961/S6/SS3",
+          "section": "6",
+          "sub": "(3)",
+          "part": null,
+          "snippet": "(3) A company is said to be a resident in India in any previous year, if—"
+        },
+        {
+          "id": "ITA1961/S6/SS4",
+          "section": "6",
+          "sub": "(4)",
+          "part": null,
+          "snippet": "(4) Every other person is said to be resident in India in any previous year in every case, except where during"
+        },
+        {
+          "id": "ITA1961/S6/SS5",
+          "section": "6",
+          "sub": "(5)",
+          "part": null,
+          "snippet": "(5) If a person is resident in India in a previous year relevant to an assessment year in respect of any sourc"
+        }
+      ],
+      "clause": [
+        {
+          "id": "ITA1961/S2/SS1A/CLAUSE_A",
+          "section": "2",
+          "sub": "(1A)(a)",
+          "part": null,
+          "snippet": "(a) any rent or revenue derived from land which is situated in India and is used for agricultural purposes;"
+        },
+        {
+          "id": "ITA1961/S2/SS1A/CLAUSE_B",
+          "section": "2",
+          "sub": "(1A)(b)",
+          "part": null,
+          "snippet": "(b) any income derived from such land by—"
+        },
+        {
+          "id": "ITA1961/S2/SS1A/CLAUSE_C",
+          "section": "2",
+          "sub": "(1A)(c)",
+          "part": null,
+          "snippet": "(c) any income derived from any building owned and occupied by the receiver of the rent or revenue of any such"
+        },
+        {
+          "id": "ITA1961/S2/SS1B/CLAUSE_I",
+          "section": "2",
+          "sub": "(1B)(i)",
+          "part": null,
+          "snippet": "(i) all the property of the amalgamating company or companies immediately before the amalgamation becomes the "
+        },
+        {
+          "id": "ITA1961/S2/SS7/CLAUSE_A",
+          "section": "2",
+          "sub": "(7)(a)",
+          "part": null,
+          "snippet": "(a) every person in respect of whom any proceeding under this Act has been taken for the assessment of his inc"
+        },
+        {
+          "id": "ITA1961/S2/SS7/CLAUSE_B",
+          "section": "2",
+          "sub": "(7)(b)",
+          "part": null,
+          "snippet": "(b) every person who is deemed to be an assessee under any provision of this Act ;"
+        },
+        {
+          "id": "ITA1961/S2/SS7/CLAUSE_C",
+          "section": "2",
+          "sub": "(7)(c)",
+          "part": null,
+          "snippet": "(c) every person who is deemed to be an assessee in default under any provision of this Act ;"
+        },
+        {
+          "id": "ITA1961/S2/SS11/CLAUSE_A",
+          "section": "2",
+          "sub": "(11)(a)",
+          "part": null,
+          "snippet": "(a) tangible assets, being buildings, machinery, plant or furniture ;"
+        },
+        {
+          "id": "ITA1961/S2/SS11/CLAUSE_B",
+          "section": "2",
+          "sub": "(11)(b)",
+          "part": null,
+          "snippet": "(b) intangible assets, being know-how, patents, copyrights, trade-marks, licences, franchises or any other bus"
+        },
+        {
+          "id": "ITA1961/S2/SS13A/CLAUSE_I",
+          "section": "2",
+          "sub": "(13A)(i)",
+          "part": null,
+          "snippet": "(i) an Infrastructure Investment Trust under the Securities and Exchange Board of India (Infrastructure Invest"
+        },
+        {
+          "id": "ITA1961/S2/SS13A/CLAUSE_C",
+          "section": "2",
+          "sub": "(13A)(c)",
+          "part": null,
+          "snippet": "(c) any unit linked insurance policy to which exemption under clause (10D) of section 10 does not apply [***],"
+        },
+        {
+          "id": "ITA1961/S2/SS13A/CLAUSE_B",
+          "section": "2",
+          "sub": "(13A)(b)",
+          "part": null,
+          "snippet": "(b) archaeological collections;"
+        },
+        {
+          "id": "ITA1961/S2/SS13A/CLAUSE_D",
+          "section": "2",
+          "sub": "(13A)(d)",
+          "part": null,
+          "snippet": "(d) paintings;"
+        },
+        {
+          "id": "ITA1961/S2/SS13A/CLAUSE_E",
+          "section": "2",
+          "sub": "(13A)(e)",
+          "part": null,
+          "snippet": "(e) sculptures; or"
+        },
+        {
+          "id": "ITA1961/S2/SS13A/CLAUSE_F",
+          "section": "2",
+          "sub": "(13A)(f)",
+          "part": null,
+          "snippet": "(f) any work of art."
+        }
+      ],
+      "sub_clause": [
+        {
+          "id": "ITA1961/S2/SS1A/CLAUSE_B/SUBCLAUSE_I",
+          "section": "2",
+          "sub": "(1A)(b)(i)",
+          "part": null,
+          "snippet": "(i) agriculture; or"
+        },
+        {
+          "id": "ITA1961/S2/SS1A/CLAUSE_B/SUBCLAUSE_II",
+          "section": "2",
+          "sub": "(1A)(b)(ii)",
+          "part": null,
+          "snippet": "(ii) the performance by a cultivator or receiver of rent-in-kind of any process ordinarily employed by a culti"
+        },
+        {
+          "id": "ITA1961/S2/SS1A/CLAUSE_B/SUBCLAUSE_III",
+          "section": "2",
+          "sub": "(1A)(b)(iii)",
+          "part": null,
+          "snippet": "(iii) the sale by a cultivator or receiver of rent-in-kind of the produce raised or received by him, in respec"
+        },
+        {
+          "id": "ITA1961/S2/SS1A/CLAUSE_C/PROVISO1/SUBCLAUSE_I",
+          "section": "2",
+          "sub": "(1A)(c)(i)",
+          "part": "Proviso",
+          "snippet": "(i) the building is on or in the immediate vicinity of the land, and is a building which the receiver of the r"
+        },
+        {
+          "id": "ITA1961/S2/SS1B/CLAUSE_I/SUBCLAUSE_II",
+          "section": "2",
+          "sub": "(1B)(i)(ii)",
+          "part": null,
+          "snippet": "(ii) all the liabilities of the amalgamating company or companies immediately before the amalgamation become t"
+        },
+        {
+          "id": "ITA1961/S2/SS1B/CLAUSE_I/SUBCLAUSE_III",
+          "section": "2",
+          "sub": "(1B)(i)(iii)",
+          "part": null,
+          "snippet": "(iii) shareholders holding not less than three-fourths in value of the shares in the amalgamating company or c"
+        },
+        {
+          "id": "ITA1961/S2/SS13A/CLAUSE_I/SUBCLAUSE_II",
+          "section": "2",
+          "sub": "(13A)(i)(ii)",
+          "part": null,
+          "snippet": "(ii) a Real Estate Investment Trust under the Securities and Exchange Board of India (Real Estate Investment T"
+        },
+        {
+          "id": "ITA1961/S2/SS13A/CLAUSE_I/SUBCLAUSE_I",
+          "section": "2",
+          "sub": "(13A)(i)(i)",
+          "part": null,
+          "snippet": "(i) a Foreign Institutional Investor which has invested in such securities in accordance with the regulations "
+        },
+        {
+          "id": "ITA1961/S2/SS13A/CLAUSE_C/SUBCLAUSE_I",
+          "section": "2",
+          "sub": "(13A)(c)(i)",
+          "part": null,
+          "snippet": "(i) any stock-in-trade [other than the securities referred to in sub-clause (b)], consumable stores or raw mat"
+        },
+        {
+          "id": "ITA1961/S2/SS13A/CLAUSE_C/SUBCLAUSE_II",
+          "section": "2",
+          "sub": "(13A)(c)(ii)",
+          "part": null,
+          "snippet": "(ii) personal effects, that is to say, movable property (including wearing apparel and furniture) held for per"
+        },
+        {
+          "id": "ITA1961/S2/SS13A/CLAUSE_F/EXPLANATION/CLAUSE_B/SUBCLAUSE_III",
+          "section": "2",
+          "sub": "(13A)(f)(b)(iii)",
+          "part": "Explanation",
+          "snippet": "(iii) agricultural land in India, not being land situate—"
+        },
+        {
+          "id": "ITA1961/S2/SS13A/CLAUSE_F/EXPLANATION2/SUBCLAUSE_IV",
+          "section": "2",
+          "sub": "(13A)(f)(iv)",
+          "part": "Explanation (2)",
+          "snippet": "(iv) 6½ per cent Gold Bonds, 1977, or 7 per cent Gold Bonds, 1980, or National Defence Gold Bonds, 1980, issue"
+        },
+        {
+          "id": "ITA1961/S2/SS13A/CLAUSE_F/EXPLANATION2/SUBCLAUSE_V",
+          "section": "2",
+          "sub": "(13A)(f)(v)",
+          "part": "Explanation (2)",
+          "snippet": "(v) Special Bearer Bonds, 1991, issued by the Central Government ;"
+        },
+        {
+          "id": "ITA1961/S2/SS13A/CLAUSE_F/EXPLANATION2/SUBCLAUSE_VI",
+          "section": "2",
+          "sub": "(13A)(f)(vi)",
+          "part": "Explanation (2)",
+          "snippet": "(vi) Gold Deposit Bonds issued under the Gold Deposit Scheme, 1999 or deposit certificates issued under the Go"
+        },
+        {
+          "id": "ITA1961/S2/SS15/PROVISO1/CLAUSE_I/SUBCLAUSE_II",
+          "section": "2",
+          "sub": "(15)(i)(ii)",
+          "part": "Proviso",
+          "snippet": "(ii) the aggregate receipts from such activity or activities during the previous year, do not exceed twenty pe"
+        }
+      ],
+      "proviso": [
+        {
+          "id": "ITA1961/S2/SS1A/CLAUSE_C/PROVISO1",
+          "section": "2",
+          "sub": "(1A)(c)",
+          "part": "Proviso",
+          "snippet": "Provided that—"
+        },
+        {
+          "id": "ITA1961/S2/SS17/CLAUSE_I/PROVISO1",
+          "section": "2",
+          "sub": "(17)(i)",
+          "part": "Proviso",
+          "snippet": "Provided that such institution, association or body shall be deemed to be a company only for such assessment y"
+        },
+        {
+          "id": "ITA1961/S2/SS18/CLAUSE_AB/PROVISO1",
+          "section": "2",
+          "sub": "(18)(ab)",
+          "part": "Proviso",
+          "snippet": "Provided that such company shall be deemed to be a company in which the public are substantially interested on"
+        },
+        {
+          "id": "ITA1961/S2/SS19AA/CLAUSE_I/PROVISO1",
+          "section": "2",
+          "sub": "(19AA)(i)",
+          "part": "Proviso",
+          "snippet": "Provided that the provisions of this sub-clause shall not apply where the resulting company records the value "
+        },
+        {
+          "id": "ITA1961/S2/SS22/CLAUSE_E/EXPLANATION3/CLAUSE_B/PROVISO1",
+          "section": "2",
+          "sub": "(22)(e)(b)",
+          "part": "Explanation 3; Proviso",
+          "snippet": "Provided that such Finance Company or Finance Unit, is set up as a global or regional corporate treasury centr"
+        },
+        {
+          "id": "ITA1961/S2/SS26/CLAUSE_I/PROVISO1",
+          "section": "2",
+          "sub": "(26)(i)",
+          "part": "Proviso",
+          "snippet": "Provided that the registered or, as the case may be, principal office of the company, corporation, institution"
+        },
+        {
+          "id": "ITA1961/S2/SS42A/PROVISO1",
+          "section": "2",
+          "sub": "(42A)",
+          "part": "First Proviso",
+          "snippet": "Provided that in the case of a security [***] listed in a recognized stock exchange in India or a unit of the "
+        },
+        {
+          "id": "ITA1961/S2/SS42A/PROVISO2",
+          "section": "2",
+          "sub": "(42A)",
+          "part": "Second Proviso",
+          "snippet": "Provided further that in case of a share of a company (not being a share listed in a recognised stock exchange"
+        },
+        {
+          "id": "ITA1961/S2/SS47A/PROVISO1",
+          "section": "2",
+          "sub": "(47A)",
+          "part": "Proviso",
+          "snippet": "Provided that the Central Government may, by notification in the Official Gazette, exclude any digital asset f"
+        },
+        {
+          "id": "ITA1961/S3/PROVISO1",
+          "section": "3",
+          "sub": null,
+          "part": "Proviso",
+          "snippet": "Provided that, in the case of a business or profession newly set up, or a source of income newly coming into e"
+        },
+        {
+          "id": "ITA1961/S4/SS1/PROVISO1",
+          "section": "4",
+          "sub": "(1)",
+          "part": "Proviso",
+          "snippet": "Provided that where by virtue of any provision of this Act income-tax is to be charged in respect of the incom"
+        },
+        {
+          "id": "ITA1961/S5/SS1/CLAUSE_C/PROVISO1",
+          "section": "5",
+          "sub": "(1)(c)",
+          "part": "Proviso",
+          "snippet": "Provided that, in the case of a person not ordinarily resident in India within the meaning of sub-section (6) "
+        },
+        {
+          "id": "ITA1961/S9/SS3/CLAUSE_E/EXPLANATION2/CLAUSE_C/PROVISO1",
+          "section": "9",
+          "sub": "(3)(e)(c)",
+          "part": "Explanation 2; First Proviso",
+          "snippet": "Provided that such business connection shall not include any business activity carried out through a broker, g"
+        },
+        {
+          "id": "ITA1961/S9/SS3/CLAUSE_E/EXPLANATION2/CLAUSE_C/PROVISO2",
+          "section": "9",
+          "sub": "(3)(e)(c)",
+          "part": "Explanation 2; Second Proviso",
+          "snippet": "Provided further that where such broker, general commission agent or any other agent works mainly or wholly on"
+        },
+        {
+          "id": "ITA1961/S9/SS3/CLAUSE_E/EXPLANATION2A/CLAUSE_B/PROVISO1",
+          "section": "9",
+          "sub": "(3)(e)(b)",
+          "part": "Explanation 2A; First Proviso",
+          "snippet": "Provided that the transactions or activities shall constitute significant economic presence in India, whether "
+        }
+      ],
+      "item": [
+        {
+          "id": "ITA1961/S2/SS1A/CLAUSE_C/PROVISO1/SUBCLAUSE_I/ITEM_A",
+          "section": "2",
+          "sub": "(1A)(c)(i)(A)",
+          "part": "Proviso",
+          "snippet": "(A) in any area which is comprised within the jurisdiction of a municipality (whether known as a municipality,"
+        },
+        {
+          "id": "ITA1961/S2/SS1A/CLAUSE_C/PROVISO1/SUBCLAUSE_I/ITEM_B",
+          "section": "2",
+          "sub": "(1A)(c)(i)(B)",
+          "part": "Proviso",
+          "snippet": "(B) in any area within the distance, measured aerially,—"
+        },
+        {
+          "id": "ITA1961/S2/SS13A/CLAUSE_I/SUBCLAUSE_II/ITEM_A",
+          "section": "2",
+          "sub": "(13A)(i)(ii)(a)",
+          "part": null,
+          "snippet": "(a) property of any kind held by an assessee, whether or not connected with his business or profession; [(b) a"
+        },
+        {
+          "id": "ITA1961/S2/SS13A/CLAUSE_C/SUBCLAUSE_II/ITEM_A",
+          "section": "2",
+          "sub": "(13A)(c)(ii)(a)",
+          "part": null,
+          "snippet": "(a) jewellery;"
+        },
+        {
+          "id": "ITA1961/S2/SS13A/CLAUSE_F/EXPLANATION/ITEM_A",
+          "section": "2",
+          "sub": "(13A)(f)(a)",
+          "part": "Explanation",
+          "snippet": "(a) ornaments made of gold, silver, platinum or any other precious metal or any alloy containing one or more o"
+        },
+        {
+          "id": "ITA1961/S2/SS13A/CLAUSE_F/EXPLANATION/CLAUSE_B/SUBCLAUSE_III/ITEM_A",
+          "section": "2",
+          "sub": "(13A)(f)(b)(iii)(a)",
+          "part": "Explanation",
+          "snippet": "(a) in any area which is comprised within the jurisdiction of a municipality (whether known as a municipality,"
+        },
+        {
+          "id": "ITA1961/S2/SS13A/CLAUSE_F/EXPLANATION/CLAUSE_B/ITEM_I",
+          "section": "2",
+          "sub": "(13A)(f)(b)(I)",
+          "part": "Explanation",
+          "snippet": "(I) not being more than two kilometres, from the local limits of any municipality or cantonment board referred"
+        },
+        {
+          "id": "ITA1961/S2/SS13A/CLAUSE_F/EXPLANATION2/ITEM_A",
+          "section": "2",
+          "sub": "(13A)(f)(a)",
+          "part": "Explanation 2",
+          "snippet": "(a) the expression \"Foreign Institutional Investor\" shall have the meaning assigned to it in clause (a) of the"
+        },
+        {
+          "id": "ITA1961/S2/SS18/CLAUSE_AB/PROVISO1/CLAUSE_B/ITEM_A",
+          "section": "2",
+          "sub": "(18)(ab)(b)(A)",
+          "part": "Proviso",
+          "snippet": "(A) shares in the company (not being shares entitled to a fixed rate of dividend whether with or without a fur"
+        },
+        {
+          "id": "ITA1961/S2/SS18/CLAUSE_AB/PROVISO1/CLAUSE_B/ITEM_B",
+          "section": "2",
+          "sub": "(18)(ab)(b)(B)",
+          "part": "Proviso",
+          "snippet": "(B) shares in the company (not being shares entitled to a fixed rate of dividend whether with or without a fur"
+        },
+        {
+          "id": "ITA1961/S2/SS18/CLAUSE_AB/PROVISO1/CLAUSE_B/ITEM_B/ITEM_A",
+          "section": "2",
+          "sub": "(18)(ab)(b)(B)(a)",
+          "part": "Proviso",
+          "snippet": "(a) the Government, or (b) a corporation established by a Central, State or Provincial Act, or (c) any company"
+        },
+        {
+          "id": "ITA1961/S2/SS19AA/CLAUSE_I/EXPLANATION2/ITEM_A",
+          "section": "2",
+          "sub": "(19AA)(i)(a)",
+          "part": "Explanation 2",
+          "snippet": "(a) the liabilities which arise out of the activities or operations of the undertaking;"
+        },
+        {
+          "id": "ITA1961/S2/SS22/CLAUSE_E/SUBCLAUSE_II/ITEM_A",
+          "section": "2",
+          "sub": "(22)(e)(ii)(A)",
+          "part": null,
+          "snippet": "(A) one of the group entity is a \"Finance company\" or a \"Finance unit\"; and"
+        },
+        {
+          "id": "ITA1961/S2/SS22/CLAUSE_E/SUBCLAUSE_II/ITEM_B",
+          "section": "2",
+          "sub": "(22)(e)(ii)(B)",
+          "part": null,
+          "snippet": "(B) the parent entity or principal entity of such group is listed on stock exchange in a country or territory "
+        },
+        {
+          "id": "ITA1961/S2/SS22/CLAUSE_E/EXPLANATION3/ITEM_A",
+          "section": "2",
+          "sub": "(22)(e)(a)",
+          "part": "Explanation 3",
+          "snippet": "(a) \"concern\" means a Hindu undivided family, or a firm or an association of persons or a body of individuals "
+        }
+      ],
+      "sub_item": [
+        {
+          "id": "ITA1961/S2/SS1A/CLAUSE_C/PROVISO1/SUBCLAUSE_I/ITEM_B/SUBITEM_I",
+          "section": "2",
+          "sub": "(1A)(c)(i)(B)(I)",
+          "part": "Proviso",
+          "snippet": "(I) not being more than two kilometres, from the local limits of any municipality or cantonment board referred"
+        },
+        {
+          "id": "ITA1961/S2/SS1A/CLAUSE_C/PROVISO1/SUBCLAUSE_I/ITEM_B/SUBITEM_II",
+          "section": "2",
+          "sub": "(1A)(c)(i)(B)(II)",
+          "part": "Proviso",
+          "snippet": "(II) not being more than six kilometres, from the local limits of any municipality or cantonment board referre"
+        },
+        {
+          "id": "ITA1961/S2/SS1A/CLAUSE_C/PROVISO1/SUBCLAUSE_I/ITEM_B/SUBITEM_III",
+          "section": "2",
+          "sub": "(1A)(c)(i)(B)(III)",
+          "part": "Proviso",
+          "snippet": "(III) not being more than eight kilometres, from the local limits of any municipality or cantonment board refe"
+        },
+        {
+          "id": "ITA1961/S2/SS13A/CLAUSE_F/EXPLANATION/CLAUSE_B/ITEM_I/SUBITEM_II",
+          "section": "2",
+          "sub": "(13A)(f)(b)(I)(II)",
+          "part": "Explanation",
+          "snippet": "(II) not being more than six kilometres, from the local limits of any municipality or cantonment board referre"
+        },
+        {
+          "id": "ITA1961/S2/SS13A/CLAUSE_F/EXPLANATION/CLAUSE_B/ITEM_I/SUBITEM_III",
+          "section": "2",
+          "sub": "(13A)(f)(b)(I)(III)",
+          "part": "Explanation",
+          "snippet": "(III) not being more than eight kilometres, from the local limits of any municipality or cantonment board refe"
+        },
+        {
+          "id": "ITA1961/S10/CLAUSE_4D/EXPLANATION/CLAUSE_C/SUBCLAUSE_I/ITEM_II/SUBITEM_III",
+          "section": "10",
+          "sub": "(4D)(c)(i)(II)(III)",
+          "part": "Explanation",
+          "snippet": "(III) of which all the units other than unit held by a sponsor or manager are held by non-residents :"
+        },
+        {
+          "id": "ITA1961/S10/CLAUSE_4D/EXPLANATION/CLAUSE_C/PROVISO1/SUBCLAUSE_II/ITEM_I/SUBITEM_II",
+          "section": "10",
+          "sub": "(4D)(c)(ii)(I)(II)",
+          "part": "Explanation; Proviso",
+          "snippet": "(II) fulfils such conditions including maintenance of separate accounts for its investment division, as may be"
+        },
+        {
+          "id": "ITA1961/S10/CLAUSE_23C/CLAUSE_IIIAC/PROVISO2/CLAUSE_B/ITEM_B/SUBITEM_I",
+          "section": "10",
+          "sub": "(23C)(iiiac)(b)(B)(I)",
+          "part": "Second Proviso",
+          "snippet": "(I) in a case referred to in clause (ii) or clause (iii) of the first proviso, rejecting such application and "
+        },
+        {
+          "id": "ITA1961/S10/CLAUSE_23C/CLAUSE_IIIAC/PROVISO2/CLAUSE_B/ITEM_B/SUBITEM_II",
+          "section": "10",
+          "sub": "(23C)(iiiac)(b)(B)(II)",
+          "part": "Second Proviso",
+          "snippet": "(II) in a case referred to in sub-clause (B) of clause (iv) of the first proviso, rejecting such application, "
+        },
+        {
+          "id": "ITA1961/S10/CLAUSE_23FB/EXPLANATION/CLAUSE_B/ITEM_A/SUBITEM_I",
+          "section": "10",
+          "sub": "(23FB)(b)(A)(I)",
+          "part": "Explanation",
+          "snippet": "(I) has been granted a certificate of registration, before the 21st day of May, 2012, as a Venture Capital Fun"
+        },
+        {
+          "id": "ITA1961/S10/CLAUSE_23FB/EXPLANATION/CLAUSE_B/ITEM_A/SUBITEM_II",
+          "section": "10",
+          "sub": "(23FB)(b)(A)(II)",
+          "part": "Explanation",
+          "snippet": "(II) has been granted a certificate of registration as Venture Capital Fund as a sub-category of Category I Al"
+        },
+        {
+          "id": "ITA1961/S12AB/SS1/CLAUSE_B/SUBCLAUSE_II/ITEM_B/SUBITEM_I",
+          "section": "12AB",
+          "sub": "(1)(b)(ii)(B)(I)",
+          "part": null,
+          "snippet": "(I) in a case referred to in sub-clause (ii) or sub-clause (iii) or sub-clause (v) of clause (ac) of sub-secti"
+        },
+        {
+          "id": "ITA1961/S12AB/SS1/CLAUSE_B/SUBCLAUSE_II/ITEM_B/SUBITEM_II",
+          "section": "12AB",
+          "sub": "(1)(b)(ii)(B)(II)",
+          "part": null,
+          "snippet": "(II) in a case referred to in sub-clause (iv) or in item (B) of sub-clause (vi) of sub-section (1) of section "
+        },
+        {
+          "id": "ITA1961/S56/SS2/CLAUSE_I/EXPLANATION5/CLAUSE_B/PROVISO4/CLAUSE_C/PROVISO1/ITEM_I/SUBITEM_II",
+          "section": "56",
+          "sub": "(2)(i)(b)(c)(I)(II)",
+          "part": "Explanation (5); Fourth Proviso; Proviso",
+          "snippet": "(II) on the occasion of the marriage of the individual; or"
+        },
+        {
+          "id": "ITA1961/S56/SS2/CLAUSE_I/EXPLANATION5/CLAUSE_B/PROVISO4/CLAUSE_C/PROVISO1/ITEM_I/SUBITEM_III",
+          "section": "56",
+          "sub": "(2)(i)(b)(c)(I)(III)",
+          "part": "Explanation (5); Fourth Proviso; Proviso",
+          "snippet": "(III) under a will or by way of inheritance; or"
+        }
+      ],
+      "explanation": [
+        {
+          "id": "ITA1961/S2/SS1A/CLAUSE_C/EXPLANATION1",
+          "section": "2",
+          "sub": "(1A)(c)",
+          "part": "Explanation 1",
+          "snippet": "Explanation 1.—For the removal of doubts, it is hereby declared that revenue derived from land shall not inclu"
+        },
+        {
+          "id": "ITA1961/S2/SS1A/CLAUSE_C/EXPLANATION2",
+          "section": "2",
+          "sub": "(1A)(c)",
+          "part": "Explanation 2",
+          "snippet": "Explanation 2.—For the removal of doubts, it is hereby declared that income derived from any building or land "
+        },
+        {
+          "id": "ITA1961/S2/SS1A/CLAUSE_C/EXPLANATION3",
+          "section": "2",
+          "sub": "(1A)(c)",
+          "part": "Explanation 3",
+          "snippet": "Explanation 3.—For the purposes of this clause, any income derived from saplings or seedlings grown in a nurse"
+        },
+        {
+          "id": "ITA1961/S2/SS1A/CLAUSE_C/EXPLANATION4",
+          "section": "2",
+          "sub": "(1A)(c)",
+          "part": "Explanation 4",
+          "snippet": "Explanation 4.—For the purposes of clause (ii) of the proviso to sub-clause (c), \"population\" means the popula"
+        },
+        {
+          "id": "ITA1961/S2/SS13A/CLAUSE_F/EXPLANATION",
+          "section": "2",
+          "sub": "(13A)(f)",
+          "part": "Explanation",
+          "snippet": "Explanation.—For the purposes of this sub-clause, \"jewellery\" includes—"
+        },
+        {
+          "id": "ITA1961/S2/SS13A/CLAUSE_F/EXPLANATION2",
+          "section": "2",
+          "sub": "(13A)(f)",
+          "part": "Explanation (2)",
+          "snippet": "Explanation.— For the purposes of this sub-clause, \"population\" means the population according to the last pre"
+        },
+        {
+          "id": "ITA1961/S2/SS13A/CLAUSE_F/EXPLANATION1",
+          "section": "2",
+          "sub": "(13A)(f)",
+          "part": "Explanation 1",
+          "snippet": "Explanation 1.— For the removal of doubts, it is hereby clarified that \"property\" includes and shall be deemed"
+        },
+        {
+          "id": "ITA1961/S2/SS18/CLAUSE_AB/EXPLANATION",
+          "section": "2",
+          "sub": "(18)(ab)",
+          "part": "Explanation",
+          "snippet": "Explanation.—In its application to an Indian company whose business consists mainly in the construction of shi"
+        },
+        {
+          "id": "ITA1961/S2/SS19AA/CLAUSE_I/EXPLANATION1",
+          "section": "2",
+          "sub": "(19AA)(i)",
+          "part": "Explanation 1",
+          "snippet": "Explanation 1.—For the purposes of this clause, \"undertaking\" shall include any part of an undertaking, or a u"
+        },
+        {
+          "id": "ITA1961/S2/SS19AA/CLAUSE_I/EXPLANATION2",
+          "section": "2",
+          "sub": "(19AA)(i)",
+          "part": "Explanation 2",
+          "snippet": "Explanation 2.—For the purposes of this clause, the liabilities referred to in sub-clause (ii), shall include—"
+        },
+        {
+          "id": "ITA1961/S2/SS19AA/CLAUSE_I/EXPLANATION3",
+          "section": "2",
+          "sub": "(19AA)(i)",
+          "part": "Explanation 3",
+          "snippet": "Explanation 3.—For determining the value of the property referred to in sub-clause (iii), any change in the va"
+        },
+        {
+          "id": "ITA1961/S2/SS19AA/CLAUSE_I/EXPLANATION4",
+          "section": "2",
+          "sub": "(19AA)(i)",
+          "part": "Explanation 4",
+          "snippet": "Explanation 4.—For the purposes of this clause, the splitting up or the reconstruction of any authority or a b"
+        },
+        {
+          "id": "ITA1961/S2/SS19AA/CLAUSE_I/EXPLANATION5",
+          "section": "2",
+          "sub": "(19AA)(i)",
+          "part": "Explanation 5",
+          "snippet": "Explanation 5.—For the purposes of this clause, the reconstruction or splitting up of a company, which ceased "
+        },
+        {
+          "id": "ITA1961/S2/SS19AA/CLAUSE_I/EXPLANATION6",
+          "section": "2",
+          "sub": "(19AA)(i)",
+          "part": "Explanation 6",
+          "snippet": "Explanation 6.—For the purposes of this clause, the reconstruction or splitting up of a public sector company "
+        },
+        {
+          "id": "ITA1961/S2/SS22/CLAUSE_E/EXPLANATION1",
+          "section": "2",
+          "sub": "(22)(e)",
+          "part": "Explanation 1",
+          "snippet": "Explanation 1.—The expression \"accumulated profits\", wherever it occurs in this clause, shall not include capi"
+        }
+      ],
+      "omitted_provision": [
+        {
+          "id": "ITA1961/S2/SS22/CLAUSE_E/SUBCLAUSE_IV",
+          "section": "2",
+          "sub": "(22)(e)(iv)",
+          "part": null,
+          "snippet": "(iv) [***]"
+        },
+        {
+          "id": "ITA1961/S6/SS1/CLAUSE_B",
+          "section": "6",
+          "sub": "(1)(b)",
+          "part": null,
+          "snippet": "(b) [***]"
+        },
+        {
+          "id": "ITA1961/S10/CLAUSE_6/PROVISO2/CLAUSE_C/SUBCLAUSE_VIA",
+          "section": "10",
+          "sub": "(6)(c)(via)",
+          "part": "Second Proviso",
+          "snippet": "(via) [Omitted by the Finance (No. 2) Act, 1998, w.e.f. 1-4-1999;]"
+        },
+        {
+          "id": "ITA1961/S10/CLAUSE_6/PROVISO2/CLAUSE_C/SUBCLAUSE_VII",
+          "section": "10",
+          "sub": "(6)(c)(vii)",
+          "part": "Second Proviso",
+          "snippet": "(vii) [Omitted by the Finance Act, 1993, w.e.f. 1-4-1993;]"
+        },
+        {
+          "id": "ITA1961/S10/CLAUSE_6/PROVISO2/CLAUSE_C/SUBCLAUSE_VIIA",
+          "section": "10",
+          "sub": "(6)(c)(viia)",
+          "part": "Second Proviso",
+          "snippet": "(viia) [Omitted by the Finance (No. 2) Act, 1998, w.e.f. 1-4-1999;]"
+        },
+        {
+          "id": "ITA1961/S10/CLAUSE_6/PROVISO2/CLAUSE_C/SUBCLAUSE_IX",
+          "section": "10",
+          "sub": "(6)(c)(ix)",
+          "part": "Second Proviso",
+          "snippet": "(ix) [Omitted by the Finance (No. 2) Act, 1998, w.e.f. 1-4-1999;]"
+        },
+        {
+          "id": "ITA1961/S10/CLAUSE_6/PROVISO2/CLAUSE_C/SUBCLAUSE_X",
+          "section": "10",
+          "sub": "(6)(c)(x)",
+          "part": "Second Proviso",
+          "snippet": "(x) [Omitted by the Finance (No. 2) Act, 1998, w.e.f. 1-4-1999;]"
+        },
+        {
+          "id": "ITA1961/S10A/SS9",
+          "section": "10A",
+          "sub": "(9)",
+          "part": null,
+          "snippet": "(9) [Omitted by the Finance Act, 2003, w.e.f.1-4-2004.]"
+        },
+        {
+          "id": "ITA1961/S10A/SS9A",
+          "section": "10A",
+          "sub": "(9A)",
+          "part": null,
+          "snippet": "(9A) [Omitted by the Finance Act, 2003, w.e.f. 1-4-2004.]"
+        },
+        {
+          "id": "ITA1961/S10B/SS9",
+          "section": "10B",
+          "sub": "(9)",
+          "part": null,
+          "snippet": "(9) [Omitted by the Finance Act, 2003, w.e.f. 1-4-2004.]"
+        },
+        {
+          "id": "ITA1961/S10B/SS9A",
+          "section": "10B",
+          "sub": "(9A)",
+          "part": null,
+          "snippet": "(9A) [Omitted by the Finance Act, 2003, w.e.f.1-4-2004.]"
+        },
+        {
+          "id": "ITA1961/S12A/SS1/CLAUSE_A/PROVISO2/CLAUSE_AC/PROVISO1/CLAUSE_C",
+          "section": "12A",
+          "sub": "(1)(a)(ac)(c)",
+          "part": "Second Proviso; Proviso",
+          "snippet": "(c) [***]"
+        },
+        {
+          "id": "ITA1961/S13/SS1/CLAUSE_BB",
+          "section": "13",
+          "sub": "(1)(bb)",
+          "part": null,
+          "snippet": "(bb) [***]"
+        },
+        {
+          "id": "ITA1961/S16/CLAUSE_I",
+          "section": "16",
+          "sub": "(i)",
+          "part": null,
+          "snippet": "(i) [***]"
+        },
+        {
+          "id": "ITA1961/S16/CLAUSE_I/PROVISO1/SUBCLAUSE_IV",
+          "section": "16",
+          "sub": "(i)(iv)",
+          "part": "Proviso",
+          "snippet": "(iv) [***]"
+        }
+      ],
+      "table": [
+        {
+          "id": "ITA1961/S80ID/SS6/CLAUSE_E/TABLE1",
+          "section": "80ID",
+          "sub": "(6)(e)",
+          "part": null,
+          "snippet": "TABLE S.No. Name of district Name of State (1) (2) (3)"
+        },
+        {
+          "id": "ITA1961/S115BAC/SS1/TABLE1",
+          "section": "115BAC",
+          "sub": "(1)",
+          "part": null,
+          "snippet": "TABLE Sl. No. Total income Rate of tax"
+        },
+        {
+          "id": "ITA1961/S115BAC/TABLE2/ROW_7/ITEM_I/TABLE3",
+          "section": "115BAC",
+          "sub": "(i)",
+          "part": "Table: Sl. No. 7",
+          "snippet": "TABLE Sl. No. Total income Rate of tax (1) (2) (3)"
+        },
+        {
+          "id": "ITA1961/S115BAC/TABLE2/ROW_7/ITEM_I/TABLE3/ROW_6/ITEM_II/TABLE4",
+          "section": "115BAC",
+          "sub": "(i)(ii)",
+          "part": "Table: Sl. No. 7; Table: Sl. No. 6",
+          "snippet": "TABLE Sl. No. Total income Rate of tax (1) (2) (3)"
+        },
+        {
+          "id": "ITA1961/S115BAC/TABLE2/ROW_7/ITEM_I/TABLE3/ROW_6/ITEM_II/TABLE4/ROW_6/TABLE5",
+          "section": "115BAC",
+          "sub": "(i)(ii)",
+          "part": "Table: Sl. No. 7; Table: Sl. No. 6; Table: Sl. No. 6",
+          "snippet": "TABLE S. No. Total income Rate of tax (1) (2) (3)"
+        },
+        {
+          "id": "ITA1961/S115VG/SS3/TABLE1",
+          "section": "115VG",
+          "sub": "(3)",
+          "part": null,
+          "snippet": "TABLE Qualifying ship having net tonnage Amount of daily tonnage income (1) (2) up to 1,000 Rs. 70 for each 10"
+        },
+        {
+          "id": "ITA1961/S115WJ/SS2/CLAUSE_A/TABLE1",
+          "section": "115WJ",
+          "sub": "(2)(a)",
+          "part": null,
+          "snippet": "TABLE I Due date of instalment Amount payable On or before the 15th June Not less than fifteen per cent of suc"
+        },
+        {
+          "id": "ITA1961/S115WJ/SS2/CLAUSE_B/TABLE2",
+          "section": "115WJ",
+          "sub": "(2)(b)",
+          "part": null,
+          "snippet": "TABLE II Due date of instalment Amount payable On or before the 15th September Not less than thirty per cent o"
+        },
+        {
+          "id": "ITA1961/S139/SS1/CLAUSE_B/EXPLANATION1/TABLE1",
+          "section": "139",
+          "sub": "(1)(b)",
+          "part": "Explanation 1",
+          "snippet": "TABLE Sl. No. Person Conditions Due date A B C D"
+        },
+        {
+          "id": "ITA1961/S206C/SS1/TABLE1",
+          "section": "206C",
+          "sub": "(1)",
+          "part": null,
+          "snippet": "TABLE Sl. No. Nature of goods Percentage"
+        },
+        {
+          "id": "ITA1961/S206C/SS2/TABLE2",
+          "section": "206C",
+          "sub": "(2)",
+          "part": null,
+          "snippet": "TABLE Sl. No. Nature of contract or licence or lease, etc. Percentage (1) (2) (3)"
+        },
+        {
+          "id": "ITA1961/S211/SS1/CLAUSE_A/TABLE1",
+          "section": "211",
+          "sub": "(1)(a)",
+          "part": null,
+          "snippet": "TABLE Due date of instalment Amount payable On or before the 15th June Not less than fifteen per cent of such "
+        }
+      ],
+      "table_row": [
+        {
+          "id": "ITA1961/S80ID/SS6/CLAUSE_E/TABLE1/ROW_1",
+          "section": "80ID",
+          "sub": "(6)(e)",
+          "part": "Table: Sl. No. 1",
+          "snippet": "1. Agra Uttar Pradesh"
+        },
+        {
+          "id": "ITA1961/S80ID/SS6/CLAUSE_E/TABLE1/ROW_2",
+          "section": "80ID",
+          "sub": "(6)(e)",
+          "part": "Table: Sl. No. 2",
+          "snippet": "2. Jalgaon Maharashtra"
+        },
+        {
+          "id": "ITA1961/S80ID/SS6/CLAUSE_E/TABLE1/ROW_3",
+          "section": "80ID",
+          "sub": "(6)(e)",
+          "part": "Table: Sl. No. 3",
+          "snippet": "3. Aurangabad Maharashtra"
+        },
+        {
+          "id": "ITA1961/S80ID/SS6/CLAUSE_E/TABLE1/ROW_4",
+          "section": "80ID",
+          "sub": "(6)(e)",
+          "part": "Table: Sl. No. 4",
+          "snippet": "4. Kancheepuram Tamil Nadu"
+        },
+        {
+          "id": "ITA1961/S80ID/SS6/CLAUSE_E/TABLE1/ROW_5",
+          "section": "80ID",
+          "sub": "(6)(e)",
+          "part": "Table: Sl. No. 5",
+          "snippet": "5. Puri Orissa"
+        },
+        {
+          "id": "ITA1961/S80ID/SS6/CLAUSE_E/TABLE1/ROW_6",
+          "section": "80ID",
+          "sub": "(6)(e)",
+          "part": "Table: Sl. No. 6",
+          "snippet": "6. Bharatpur Rajasthan"
+        },
+        {
+          "id": "ITA1961/S80ID/SS6/CLAUSE_E/TABLE1/ROW_7",
+          "section": "80ID",
+          "sub": "(6)(e)",
+          "part": "Table: Sl. No. 7",
+          "snippet": "7. Chhatarpur Madhya Pradesh"
+        },
+        {
+          "id": "ITA1961/S80ID/SS6/CLAUSE_E/TABLE1/ROW_8",
+          "section": "80ID",
+          "sub": "(6)(e)",
+          "part": "Table: Sl. No. 8",
+          "snippet": "8. Thanjavur Tamil Nadu"
+        },
+        {
+          "id": "ITA1961/S80ID/SS6/CLAUSE_E/TABLE1/ROW_9",
+          "section": "80ID",
+          "sub": "(6)(e)",
+          "part": "Table: Sl. No. 9",
+          "snippet": "9. Bellary Karnataka"
+        },
+        {
+          "id": "ITA1961/S80ID/SS6/CLAUSE_E/TABLE1/ROW_10",
+          "section": "80ID",
+          "sub": "(6)(e)",
+          "part": "Table: Sl. No. 10",
+          "snippet": "10. South 24 Parganas (excluding areas falling within the Kolkata urban agglomeration on the basis of the 2001"
+        },
+        {
+          "id": "ITA1961/S80ID/SS6/CLAUSE_E/TABLE1/ROW_11",
+          "section": "80ID",
+          "sub": "(6)(e)",
+          "part": "Table: Sl. No. 11",
+          "snippet": "11. Chamoli Uttarakhand"
+        },
+        {
+          "id": "ITA1961/S80ID/SS6/CLAUSE_E/TABLE1/ROW_12",
+          "section": "80ID",
+          "sub": "(6)(e)",
+          "part": "Table: Sl. No. 12",
+          "snippet": "12. Raisen Madhya Pradesh"
+        },
+        {
+          "id": "ITA1961/S80ID/SS6/CLAUSE_E/TABLE1/ROW_13",
+          "section": "80ID",
+          "sub": "(6)(e)",
+          "part": "Table: Sl. No. 13",
+          "snippet": "13. Gaya Bihar"
+        },
+        {
+          "id": "ITA1961/S80ID/SS6/CLAUSE_E/TABLE1/ROW_14",
+          "section": "80ID",
+          "sub": "(6)(e)",
+          "part": "Table: Sl. No. 14",
+          "snippet": "14. Bhopal Madhya Pradesh"
+        },
+        {
+          "id": "ITA1961/S80ID/SS6/CLAUSE_E/TABLE1/ROW_15",
+          "section": "80ID",
+          "sub": "(6)(e)",
+          "part": "Table: Sl. No. 15",
+          "snippet": "15. Panchmahal Gujarat"
+        }
+      ],
+      "schedule_part": [
+        {
+          "id": "ITA1961/SCHEDULE1/PART_A",
+          "section": "First Schedule",
+          "sub": null,
+          "part": "Part A",
+          "snippet": "A.—Life insurance business Profits of life insurance business to be computed separately."
+        },
+        {
+          "id": "ITA1961/SCHEDULE1/PART_B",
+          "section": "First Schedule",
+          "sub": null,
+          "part": "Part B",
+          "snippet": "B.—Other insurance business Computation of profits and gains of other insurance business."
+        },
+        {
+          "id": "ITA1961/SCHEDULE1/PART_C",
+          "section": "First Schedule",
+          "sub": null,
+          "part": "Part C",
+          "snippet": "C.—Other provisions Profits and gains of non-resident person."
+        },
+        {
+          "id": "ITA1961/SCHEDULE2/PART_I",
+          "section": "Second Schedule",
+          "sub": null,
+          "part": "Part I",
+          "snippet": "PART I GENERAL PROVISIONS Definitions."
+        },
+        {
+          "id": "ITA1961/SCHEDULE2/PART_II",
+          "section": "Second Schedule",
+          "sub": null,
+          "part": "Part II",
+          "snippet": "PART II ATTACHMENT AND SALE OF MOVABLE PROPERTY Attachment Warrant. 20. Except as otherwise provided in this S"
+        },
+        {
+          "id": "ITA1961/SCHEDULE2/PART_III",
+          "section": "Second Schedule",
+          "sub": null,
+          "part": "Part III",
+          "snippet": "PART III ATTACHMENT AND SALE OF IMMOVABLE PROPERTY Attachment Attachment. 48. Attachment of the immovable prop"
+        },
+        {
+          "id": "ITA1961/SCHEDULE2/PART_IV",
+          "section": "Second Schedule",
+          "sub": null,
+          "part": "Part IV",
+          "snippet": "PART IV APPOINTMENT OF RECEIVER Appointment of receiver for business. 69."
+        },
+        {
+          "id": "ITA1961/SCHEDULE2/PART_V",
+          "section": "Second Schedule",
+          "sub": null,
+          "part": "Part V",
+          "snippet": "PART V ARREST AND DETENTION OF THE DEFAULTER [***]"
+        },
+        {
+          "id": "ITA1961/SCHEDULE2/PART_VI",
+          "section": "Second Schedule",
+          "sub": null,
+          "part": "Part VI",
+          "snippet": "PART VI MISCELLANEOUS Officers deemed to be acting judicially. 82. Every Principal Chief Commissioner or Chief"
+        },
+        {
+          "id": "ITA1961/SCHEDULE4/PART_B",
+          "section": "Fourth Schedule",
+          "sub": null,
+          "part": "Part B",
+          "snippet": "PART B APPROVED SUPERANNUATION FUNDS [See sections 2(6), 10 (13), 10 (25)(iii), 36 (1)(iv), 87 (1)(e), 192 (5)"
+        },
+        {
+          "id": "ITA1961/SCHEDULE4/PART_C",
+          "section": "Fourth Schedule",
+          "sub": null,
+          "part": "Part C",
+          "snippet": "PART C APPROVED GRATUITY FUNDS [See sections 2(5)10(25)(iv), 17(1)(iii), 36(1)(v)] Definitions."
+        },
+        {
+          "id": "ITA1961/SCHEDULE7/PART_A",
+          "section": "Seventh Schedule",
+          "sub": null,
+          "part": "Part A",
+          "snippet": "PART A MINERALS"
+        },
+        {
+          "id": "ITA1961/SCHEDULE7/PART_B",
+          "section": "Seventh Schedule",
+          "sub": null,
+          "part": "Part B",
+          "snippet": "PART B GROUPS OF ASSOCIATED MINERALS"
+        },
+        {
+          "id": "ITA1961/SCHEDULE13/PART_A",
+          "section": "Thirteenth Schedule",
+          "sub": null,
+          "part": "Part A",
+          "snippet": "PART A FOR THE STATE OF SIKKIM S. No. Article or thing"
+        },
+        {
+          "id": "ITA1961/SCHEDULE13/PART_B",
+          "section": "Thirteenth Schedule",
+          "sub": null,
+          "part": "Part B",
+          "snippet": "PART B FOR THE STATE OF HIMACHAL PRADESH AND THE STATE OF UTTARANCHAL S. No. Activity or article or thing Exci"
+        }
+      ],
+      "schedule_paragraph": [
+        {
+          "id": "ITA1961/SCHEDULE1/PART_A/PARA1",
+          "section": "First Schedule",
+          "sub": "(1)",
+          "part": "Part A",
+          "snippet": "1. In the case of a person who carries on or at any time in the previous year carried on life insurance busine"
+        },
+        {
+          "id": "ITA1961/SCHEDULE1/PART_A/PARA2",
+          "section": "First Schedule",
+          "sub": "(2)",
+          "part": "Part A",
+          "snippet": "2. The profits and gains of life insurance business shall be taken to be the annual average of the surplus arr"
+        },
+        {
+          "id": "ITA1961/SCHEDULE1/PART_A/PARA3",
+          "section": "First Schedule",
+          "sub": "(3)",
+          "part": "Part A",
+          "snippet": "3. [Omitted by the Finance Act, 1976, w.e.f. 1-4-1977. Earlier, the rule was first amended by the Finance Act,"
+        },
+        {
+          "id": "ITA1961/SCHEDULE1/PART_A/PARA4",
+          "section": "First Schedule",
+          "sub": "(4)",
+          "part": "Part A",
+          "snippet": "4. Where for any year an assessment of the profits of life insurance business is made in accordance with the a"
+        },
+        {
+          "id": "ITA1961/SCHEDULE1/PART_B/PARA5",
+          "section": "First Schedule",
+          "sub": "(5)",
+          "part": "Part B",
+          "snippet": "5. The profits and gains of any business of insurance other than life insurance shall be taken to be the profi"
+        },
+        {
+          "id": "ITA1961/SCHEDULE1/PART_C/PARA6",
+          "section": "First Schedule",
+          "sub": "(6)",
+          "part": "Part C",
+          "snippet": "6. (1) The profits and gains of the branches in India of a person not resident in India and carrying on any bu"
+        },
+        {
+          "id": "ITA1961/SCHEDULE1/PART_C/PARA7",
+          "section": "First Schedule",
+          "sub": "(7)",
+          "part": "Part C",
+          "snippet": "7. (1) For the purposes of these rules—"
+        },
+        {
+          "id": "ITA1961/SCHEDULE2/PART_I/PARA1",
+          "section": "Second Schedule",
+          "sub": "(1)",
+          "part": "Part I",
+          "snippet": "1. In this Schedule, unless the context otherwise requires,—"
+        },
+        {
+          "id": "ITA1961/SCHEDULE2/PART_I/PARA2",
+          "section": "Second Schedule",
+          "sub": "(2)",
+          "part": "Part I",
+          "snippet": "2. When a certificate has been drawn up by the Tax Recovery Officer for the recovery of arrears under this Sch"
+        },
+        {
+          "id": "ITA1961/SCHEDULE2/PART_I/PARA3",
+          "section": "Second Schedule",
+          "sub": "(3)",
+          "part": "Part I",
+          "snippet": "3. No step in execution of a certificate shall be taken until the period of fifteen days has elapsed since the"
+        },
+        {
+          "id": "ITA1961/SCHEDULE2/PART_I/PARA4",
+          "section": "Second Schedule",
+          "sub": "(4)",
+          "part": "Part I",
+          "snippet": "4. If the amount mentioned in the notice is not paid within the time specified therein or within such further "
+        },
+        {
+          "id": "ITA1961/SCHEDULE2/PART_I/PARA5",
+          "section": "Second Schedule",
+          "sub": "(5)",
+          "part": "Part I",
+          "snippet": "5. There shall be recoverable, in the proceedings in execution of every certificate,—"
+        },
+        {
+          "id": "ITA1961/SCHEDULE2/PART_I/PARA6",
+          "section": "Second Schedule",
+          "sub": "(6)",
+          "part": "Part I",
+          "snippet": "6. (1) Where property is sold in execution of a certificate, there shall vest in the purchaser merely the righ"
+        },
+        {
+          "id": "ITA1961/SCHEDULE2/PART_I/PARA7",
+          "section": "Second Schedule",
+          "sub": "(7)",
+          "part": "Part I",
+          "snippet": "7."
+        },
+        {
+          "id": "ITA1961/SCHEDULE2/PART_I/PARA8",
+          "section": "Second Schedule",
+          "sub": "(8)",
+          "part": "Part I",
+          "snippet": "8. (1) Whenever assets are realised by sale or otherwise in execution of a certificate, the proceeds shall be "
+        }
+      ],
+      "schedule_clause": [
+        {
+          "id": "ITA1961/SCHEDULE1/PART_B/PARA5/CLAUSE_A",
+          "section": "First Schedule",
+          "sub": "(5)(a)",
+          "part": "Part B",
+          "snippet": "(a) subject to the other provisions of this rule, any expenditure or allowance including any amount debited to"
+        },
+        {
+          "id": "ITA1961/SCHEDULE1/PART_B/PARA5/CLAUSE_B",
+          "section": "First Schedule",
+          "sub": "(5)(b)",
+          "part": "Part B",
+          "snippet": "(b) (i) any gain or loss on realisation of investments shall be added or deducted, as the case may be, if such"
+        },
+        {
+          "id": "ITA1961/SCHEDULE1/PART_B/PARA5/CLAUSE_II",
+          "section": "First Schedule",
+          "sub": "(5)(ii)",
+          "part": "Part B",
+          "snippet": "(ii) any provision for diminution in the value of investment debited to the profit and loss account, shall be "
+        },
+        {
+          "id": "ITA1961/SCHEDULE1/PART_B/PARA5/CLAUSE_C",
+          "section": "First Schedule",
+          "sub": "(5)(c)",
+          "part": "Part B",
+          "snippet": "(c) such amount carried over to a reserve for unexpired risks as may be prescribed in this behalf shall be all"
+        },
+        {
+          "id": "ITA1961/SCHEDULE1/PART_C/PARA6/CLAUSE_2",
+          "section": "First Schedule",
+          "sub": "(6)(2)",
+          "part": "Part C",
+          "snippet": "(2) For the purposes of this rule, the world income in relation to life insurance business of a person not res"
+        },
+        {
+          "id": "ITA1961/SCHEDULE1/PART_C/PARA7/CLAUSE_II",
+          "section": "First Schedule",
+          "sub": "(7)(ii)",
+          "part": "Part C",
+          "snippet": "(ii) \"investments\" includes securities, stocks and shares;"
+        },
+        {
+          "id": "ITA1961/SCHEDULE1/PART_C/PARA7/CLAUSE_IV",
+          "section": "First Schedule",
+          "sub": "(7)(iv)",
+          "part": "Part C",
+          "snippet": "(iv) \"life insurance business\" means life insurance business as defined in clause (11) of section 2 of the Ins"
+        },
+        {
+          "id": "ITA1961/SCHEDULE1/PART_C/PARA7/CLAUSE_V",
+          "section": "First Schedule",
+          "sub": "(7)(v)",
+          "part": "Part C",
+          "snippet": "(v) \"rule\" means a rule contained in this Schedule."
+        },
+        {
+          "id": "ITA1961/SCHEDULE1/PART_C/PARA7/CLAUSE_2",
+          "section": "First Schedule",
+          "sub": "(7)(2)",
+          "part": "Part C",
+          "snippet": "(2) References in these rules to the Insurance Act, 1938 (4 of 1938), or any provision thereof, shall, in rela"
+        },
+        {
+          "id": "ITA1961/SCHEDULE2/PART_I/PARA1/CLAUSE_A",
+          "section": "Second Schedule",
+          "sub": "(1)(a)",
+          "part": "Part I",
+          "snippet": "(a) \"certificate\", except in rules 7, 44, 65 and sub-rule (2) of rule 66, means the certificate drawn up by th"
+        },
+        {
+          "id": "ITA1961/SCHEDULE2/PART_I/PARA1/CLAUSE_B",
+          "section": "Second Schedule",
+          "sub": "(1)(b)",
+          "part": "Part I",
+          "snippet": "(b) \"defaulter\" means the assessee mentioned in the certificate;"
+        },
+        {
+          "id": "ITA1961/SCHEDULE2/PART_I/PARA1/CLAUSE_C",
+          "section": "Second Schedule",
+          "sub": "(1)(c)",
+          "part": "Part I",
+          "snippet": "(c) \"execution\", in relation to a certificate, means recovery of arrears in pursuance of the certificate;"
+        },
+        {
+          "id": "ITA1961/SCHEDULE2/PART_I/PARA1/CLAUSE_D",
+          "section": "Second Schedule",
+          "sub": "(1)(d)",
+          "part": "Part I",
+          "snippet": "(d) \"movable property\" includes growing crops;"
+        },
+        {
+          "id": "ITA1961/SCHEDULE2/PART_I/PARA1/CLAUSE_E",
+          "section": "Second Schedule",
+          "sub": "(1)(e)",
+          "part": "Part I",
+          "snippet": "(e) \"officer\" means a person authorised to make an attachment or sale under this Schedule;"
+        },
+        {
+          "id": "ITA1961/SCHEDULE2/PART_I/PARA1/CLAUSE_F",
+          "section": "Second Schedule",
+          "sub": "(1)(f)",
+          "part": "Part I",
+          "snippet": "(f) \"rule\" means a rule contained in this Schedule; and"
+        }
+      ],
+      "repealed_provision": [
+        {
+          "id": "ITA1961/S281A",
+          "section": "281A",
+          "sub": null,
+          "part": null,
+          "snippet": "Effect of failure to furnish information in respect of properties held benami. 281A. [Repealed by the Benami T"
+        }
+      ]
+    },
+    "metrics": {
+      "structural_inventory_completeness": {
+        "top_level_units": 894,
+        "top_level_accounted": 840,
+        "top_level_pct": 93.96
+      },
+      "provision_level_accounting_coverage": {
+        "accounted": 1148,
+        "total_excl_chapters": 12474,
+        "pct": 9.2
+      },
+      "confirmed_mapping_coverage": {
+        "confirmed_mapped_provisions": 233,
+        "partially_mapped_parents": 658,
+        "total_excl_chapters": 12474,
+        "pct_strict_confirmed": 1.87,
+        "operative_leaf_confirmed": 231,
+        "operative_leaf_total": 8181,
+        "pct_operative_leaf_confirmed": 2.82
+      },
+      "unconfirmed_provision_count": 5,
+      "completely_missing_provisions": 11117,
+      "duplicate_flagged_provisions": 209,
+      "parser_exceptions_in_act": 0,
+      "source_verified_items_count": 907
+    }
+  }
+}

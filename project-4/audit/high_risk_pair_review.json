@@ -1,0 +1,327 @@
+{
+  "generated_at": "2026-12-14T19:57:32Z",
+  "total_high_risk_pairs_reviewed": 14,
+  "verdict_counts": {
+    "CONFIRMED_MIGRATED": 1,
+    "CONFIRMED_RETAINED": 6,
+    "CONFIRMED_WITH_NOTE": 1,
+    "CONFIRMED_NORMALIZED_LOCATOR": 1,
+    "DOWNGRADED_TO_PARTLY": 1,
+    "REJECTED_AND_CORRECTED": 1,
+    "CONFIRMED_INCORPORATION": 2,
+    "REJECTED_AND_DOWNGRADED": 1
+  },
+  "map_edits_applied": [
+    "Removed false pair 207(2) <-> 115A(2)"
+  ],
+  "entries": [
+    {
+      "index": 1,
+      "prior_pair": {
+        "new": {
+          "section": "Schedule XI",
+          "sub": "(11)",
+          "part": "Part A"
+        },
+        "old": {
+          "section": "Fourth Schedule",
+          "sub": "(11)",
+          "part": null
+        }
+      },
+      "new_repaired_id": "ITA2025/SCHEDULE11/PART_A/PARA11",
+      "old_repaired_id": null,
+      "new_excerpt": "11.",
+      "old_excerpt": null,
+      "phase6_verdict": "CONFIRMED_MIGRATED",
+      "final_relation": "partly",
+      "reasoning": "Both repaired nodes Schedule XI(11) (Part A) and Fourth Schedule(11) (Part A) hold identical provident fund transfer rules; pre-repair audit sliced top of Part A and old map lacked 'Part A' on Fourth Schedule."
+    },
+    {
+      "index": 2,
+      "prior_pair": {
+        "new": {
+          "section": "194",
+          "sub": "(1)(b)",
+          "part": null
+        },
+        "old": {
+          "section": "115BB",
+          "sub": "(ii)",
+          "part": null
+        }
+      },
+      "new_repaired_id": "ITA2025/S194/SS1/CLAUSE_B",
+      "old_repaired_id": "ITA1961/S115BB/CLAUSE_II",
+      "new_excerpt": "(b) income-tax with which the assessee would have been chargeable had his total income been reduced by income mentioned in column C thereof.",
+      "old_excerpt": "(ii) the amount of income-tax with which the assessee would have been chargeable had his total income been reduced by the amount of income referred to in clause (i):",
+      "phase6_verdict": "CONFIRMED_RETAINED",
+      "final_relation": "merged",
+      "reasoning": "Verified verbatim: 2025 s. 194(1)(b) sets the balance-income tax subtraction formula identical to 1961 s. 115BB(ii)."
+    },
+    {
+      "index": 3,
+      "prior_pair": {
+        "new": {
+          "section": "354",
+          "sub": "(2)",
+          "part": "Table: Sl. No. 2"
+        },
+        "old": {
+          "section": "12AB",
+          "sub": "(3)(ii)",
+          "part": null
+        }
+      },
+      "new_repaired_id": "ITA2025/S354/SS2/TABLE1/ROW_2",
+      "old_repaired_id": "ITA1961/S12AB/SS3/CLAUSE_II",
+      "new_excerpt": "2. Where the activi - ties of the applicant have commenced. At any time during the tax year from which approval is sought. Six months from the end of the quarter in which appli- cation is made. Five tax years commencing ",
+      "old_excerpt": "(ii) six months calculated from the end of the quarter in which the application was received in case of sub-clause (ii) of clause (b); and",
+      "phase6_verdict": "CONFIRMED_WITH_NOTE",
+      "final_relation": "split",
+      "reasoning": "Both enforce the six-month quarter-end timeline after application receipt; 354(2) consolidates timeline rules into Table format."
+    },
+    {
+      "index": 4,
+      "prior_pair": {
+        "new": {
+          "section": "Schedule II",
+          "sub": null,
+          "part": "Table: Sl. No. 11"
+        },
+        "old": {
+          "section": "10",
+          "sub": "(15)(i)",
+          "part": null
+        }
+      },
+      "new_repaired_id": "ITA2025/SCHEDULE2/TABLE1/ROW_11",
+      "old_repaired_id": "ITA1961/S10/CLAUSE_15/SUBCLAUSE_I",
+      "new_excerpt": "11. Income by way of in - terest, premium on redemption or other payment on such secu- rities, bonds, annuity certificates, savings certificates, other cer - tificates issued by the Central Government and deposits. Such ",
+      "old_excerpt": "(i) income by way of interest, premium on redemption or other payment on such securities, bonds, annuity certificates, savings certificates, other certificates issued by the Central Government and deposits as the Central",
+      "phase6_verdict": "CONFIRMED_RETAINED",
+      "final_relation": "moved",
+      "reasoning": "Verified near-verbatim match for Central Government notified securities/certificates interest & premium."
+    },
+    {
+      "index": 5,
+      "prior_pair": {
+        "new": {
+          "section": "393",
+          "sub": "(1)",
+          "part": "Table: Sl. No. 1(ii)"
+        },
+        "old": {
+          "section": "194H",
+          "sub": null,
+          "part": null
+        }
+      },
+      "new_repaired_id": null,
+      "old_repaired_id": "ITA1961/S194H",
+      "new_excerpt": null,
+      "old_excerpt": "Commission or brokerage. 194H. Any person, not being an individual or a Hindu undivided family, who is responsible for paying, on or after the 1st day of June, 2001, to a resident, any income by way of commission (not be",
+      "phase6_verdict": "CONFIRMED_NORMALIZED_LOCATOR",
+      "final_relation": "moved",
+      "reasoning": "2025 s. 393(1) Table Sl. No. 1 covers Commission/brokerage (normalizing Bill sub-label '1(ii)' onto enacted Row 1)."
+    },
+    {
+      "index": 6,
+      "prior_pair": {
+        "new": {
+          "section": "Schedule III",
+          "sub": null,
+          "part": "Table: Sl. No. 38"
+        },
+        "old": {
+          "section": "10",
+          "sub": "(10)",
+          "part": null
+        }
+      },
+      "new_repaired_id": "ITA2025/SCHEDULE3/TABLE1/ROW_38",
+      "old_repaired_id": "ITA1961/S10/CLAUSE_10",
+      "new_excerpt": "38. Any gratuity com - puted as per the provisions of section 19(1)(Table: Sl. No. 3.C) to (Table: Sl. No. 6.C). Any widow, children or dependants on death of an employee. Nil.",
+      "old_excerpt": "(10)",
+      "phase6_verdict": "DOWNGRADED_TO_PARTLY",
+      "final_relation": "partly",
+      "reasoning": "Genuine substantive narrowing: Schedule III Sl. No. 38 covers ONLY widow/children/dependents gratuity on employee death, whereas 1961 s. 10(10) also covers living-employee retirement gratuity (moved to 2025 s. 19(1) Table Sl. Nos. 3-6). Changed relation from 'moved' to 'partly'."
+    },
+    {
+      "index": 7,
+      "prior_pair": {
+        "new": {
+          "section": "19",
+          "sub": "(1)",
+          "part": "Table: Sl. No. 2"
+        },
+        "old": {
+          "section": "16",
+          "sub": "(ia)",
+          "part": null
+        }
+      },
+      "new_repaired_id": "ITA2025/S19/SS1/TABLE1/ROW_2",
+      "old_repaired_id": "ITA1961/S16/CLAUSE_IA",
+      "new_excerpt": "2. Standard deduction. (a) ` 75000 or the salary, whichever is less, where income-tax is computed under section 202(1);",
+      "old_excerpt": "(ia) a deduction of fifty thousand rupees or the amount of the salary, whichever is less:",
+      "phase6_verdict": "CONFIRMED_RETAINED",
+      "final_relation": "partly",
+      "reasoning": "Standard salary deduction (₹75,000 new regime / ₹50,000 other vs 16(ia)); verified directly in repaired inventory node 19(1) Table Sl. No. 2."
+    },
+    {
+      "index": 8,
+      "prior_pair": {
+        "new": {
+          "section": "207",
+          "sub": "(2)",
+          "part": null
+        },
+        "old": {
+          "section": "115A",
+          "sub": "(2)",
+          "part": null
+        }
+      },
+      "new_repaired_id": "ITA2025/S207/SS2",
+      "old_repaired_id": "ITA1961/S115A/SS2",
+      "new_excerpt": "(2) Where the total income of a non-resident (not being a company) or of a foreign company, includes any income by way of royalty or fees for technical services received from Government or an Indian concern in pursuance ",
+      "old_excerpt": "(2) Nothing contained in sub-section (1) shall apply in relation to any income by way of royalty received by a foreign company from an Indian concern in pursuance of an agreement made by it with the Indian concern after ",
+      "phase6_verdict": "REJECTED_AND_CORRECTED",
+      "final_relation": "downgraded_removed",
+      "reasoning": "GENUINE MISPAIRING DETECTED & FIXED: 2025 s. 207(2) governs 20% tax on non-resident royalty/FTS (= 1961 s. 115A(1)(b)), NOT 1961 s. 115A(2) (which was the pre-1st April, 1976 royalty agreement exception omitted from 2025 s. 207). Removed false 207(2)<->115A(2) pair, verified 207(2)<->115A(1)(b), and placed 115A(2) in unconfirmed for legacy pre-1976 savings check u/s 536."
+    },
+    {
+      "index": 9,
+      "prior_pair": {
+        "new": {
+          "section": "354",
+          "sub": "(3)(b)(ii)",
+          "part": null
+        },
+        "old": {
+          "section": "80G",
+          "sub": "(5)(ix)(b)(B)",
+          "part": "Second Proviso"
+        }
+      },
+      "new_repaired_id": "ITA2025/S354/SS3/CLAUSE_B/SUBCLAUSE_II",
+      "old_repaired_id": null,
+      "new_excerpt": "(ii) in any other case, shall pass an order in writing rejecting the application and also cancelling the approval, and send a copy of the order to the applicant and the Assessing Officer.",
+      "old_excerpt": null,
+      "phase6_verdict": "CONFIRMED_RETAINED",
+      "final_relation": "split",
+      "reasoning": "Verified: both prescribe passing a written rejection/cancellation order for NPO approval applications."
+    },
+    {
+      "index": 10,
+      "prior_pair": {
+        "new": {
+          "section": "123",
+          "sub": null,
+          "part": null
+        },
+        "old": {
+          "section": "80CCE",
+          "sub": null,
+          "part": null
+        }
+      },
+      "new_repaired_id": "ITA2025/S123",
+      "old_repaired_id": "ITA1961/S80CCE",
+      "new_excerpt": "Deduction for life insurance premia, deferred annuity, contributions to pro- vident fund, etc. 123. An individual or a Hindu undivided family, shall be allowed a deduction of the whole of the amount paid or deposited in ",
+      "old_excerpt": "Limit on deductions under sections 80C, 80CCC and 80CCD. 80CCE. The aggregate amount of deductions under section 80C, section 80CCC and sub-section (1) of section 80CCD shall not, in any case, exceed one hundred and fift",
+      "phase6_verdict": "CONFIRMED_RETAINED",
+      "final_relation": "merged",
+      "reasoning": "2025 s. 123 carries the aggregate ₹1,50,000 deduction ceiling from 1961 s. 80CCE alongside s. 80C Schedule XV linkage."
+    },
+    {
+      "index": 11,
+      "prior_pair": {
+        "new": {
+          "section": "470",
+          "sub": null,
+          "part": null
+        },
+        "old": {
+          "section": "271DA",
+          "sub": "(1)",
+          "part": "Proviso"
+        }
+      },
+      "new_repaired_id": "ITA2025/S470",
+      "old_repaired_id": "ITA1961/S271DA/SS1/PROVISO1",
+      "new_excerpt": "Penalty not to be imposed in certain cases. 470. Irrespective of anything contained in the provisions of section 441 or 442 or 446 15[***] or 448 or 449 or 450 or 451 or 452 or 453 or 454 or 455 or 456 or 457 or 458 or 4",
+      "old_excerpt": "Provided that no penalty shall be imposable if such person proves that there were good and sufficient reasons for the contravention.",
+      "phase6_verdict": "CONFIRMED_RETAINED",
+      "final_relation": "split",
+      "reasoning": "2025 s. 470 consolidates reasonable-cause penalty immunity covering 2025 s. 452 (1961 s. 271DA)."
+    },
+    {
+      "index": 12,
+      "prior_pair": {
+        "new": {
+          "section": "Schedule II",
+          "sub": null,
+          "part": "Table: Sl. No. 17"
+        },
+        "old": {
+          "section": "10",
+          "sub": "(15)(iii)",
+          "part": null
+        }
+      },
+      "new_repaired_id": "ITA2025/SCHEDULE2/TABLE1/ROW_17",
+      "old_repaired_id": "ITA1961/S10/CLAUSE_15/SUBCLAUSE_III",
+      "new_excerpt": "17. Any income covered under section 10(15) (iii) or (15)(iv)(c), (15) (iv)(d), (15)(iv)(e), (15) (iv)(f), (15)(iv)(g) or (15)(iv)(h) or (36) of the Income-tax Act, 1961 (43 of 1961), sub- ject to the conditions as provi",
+      "old_excerpt": "(iii) interest on securities held by the Issue Department of the Central Bank of Ceylon constituted under the Ceylon Monetary Law Act, 1949;",
+      "phase6_verdict": "CONFIRMED_INCORPORATION",
+      "final_relation": "moved",
+      "reasoning": "Schedule II Sl. No. 17 expressly incorporates 1961 s. 10(15)(iii) by reference."
+    },
+    {
+      "index": 13,
+      "prior_pair": {
+        "new": {
+          "section": "Schedule IV",
+          "sub": null,
+          "part": "Table: Sl. No. 14"
+        },
+        "old": {
+          "section": "10",
+          "sub": "(15)(iiia)",
+          "part": null
+        }
+      },
+      "new_repaired_id": "ITA2025/SCHEDULE4/TABLE1/ROW_14",
+      "old_repaired_id": "ITA1961/S10/CLAUSE_15/SUBCLAUSE_IIIA",
+      "new_excerpt": "14. Any income falling under section 10(6A), (6B), (6BB), (15A), (15)(iiia), (15)(iiib), (15)(iiic) or (15)(iv)",
+      "old_excerpt": "(iiia) interest payable to any bank incorporated in a country outside India and authorised to perform central banking functions in that country on any deposits made by it, with the approval of the Reserve Bank of India, ",
+      "phase6_verdict": "CONFIRMED_INCORPORATION",
+      "final_relation": "moved",
+      "reasoning": "Schedule IV Sl. No. 14 expressly incorporates 1961 s. 10(15)(iiia) by reference."
+    },
+    {
+      "index": 14,
+      "prior_pair": {
+        "new": {
+          "section": "Schedule II",
+          "sub": null,
+          "part": null
+        },
+        "old": {
+          "section": "10",
+          "sub": "(15)(iii)",
+          "part": "Explanation"
+        }
+      },
+      "new_repaired_id": "ITA2025/SCHEDULE2/TABLE1",
+      "old_repaired_id": null,
+      "new_excerpt": "TABLE Sl. No. Income not to be included in total income Conditions A B C",
+      "old_excerpt": null,
+      "phase6_verdict": "REJECTED_AND_DOWNGRADED",
+      "final_relation": "downgraded_removed",
+      "reasoning": "GENUINE PARSER/ALIGNMENT ERROR FIXED: The 'scheduled bank' Explanation in 1961 s. 10 belongs to s. 10(15)(iiia) (incorporated via Schedule IV Sl. No. 14, and defined at s. 2(99)), NOT Schedule II or s. 10(15)(iii). Removed false Schedule II<->10(15)(iii)(Explanation) pair."
+    }
+  ]
+}

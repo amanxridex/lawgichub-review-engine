@@ -1,0 +1,740 @@
+{
+  "generated_at": "2026-12-14T20:23:00Z",
+  "false_pairs_removed_count": 36,
+  "verified_replacements_added_count": 9,
+  "new_only_pruned": 0,
+  "old_only_pruned": 0,
+  "unconfirmed_pruned": 0,
+  "unconfirmed_added_for_reopened": 0,
+  "final_counts": {
+    "pairs": 10900,
+    "new_only": 48,
+    "old_only": 3024,
+    "unconfirmed": 1891,
+    "conflicts": 153
+  },
+  "removed_pairs": [
+    {
+      "new": {
+        "section": "2",
+        "sub": "(101)(b)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "2",
+        "sub": "(42A)(hi)",
+        "part": "Second Proviso; Explanation 1"
+      },
+      "relation": "same",
+      "reason": "False 'same' claim: 2(101)(b) is listed security 12-month holding period (2(42A) First Proviso), not Electronic Gold Receipt (2(42A)(hi))."
+    },
+    {
+      "new": {
+        "section": "29",
+        "sub": "(2)(b)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "36",
+        "sub": "(1)(viia)(d)(xi)",
+        "part": "Explanation; First Proviso"
+      },
+      "relation": "moved",
+      "reason": "False match: 29(2)(b) bars double deduction on gratuity payment (40A(7)(b) Explanation), unrelated to s. 36(1)(viia)."
+    },
+    {
+      "new": {
+        "section": "66",
+        "sub": "(27)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "35",
+        "sub": "(1)",
+        "part": null
+      },
+      "relation": "merged",
+      "reason": "False match: 66(27) defines 'scientific research' (43(4)), not operative deductions under s. 35(1)."
+    },
+    {
+      "new": {
+        "section": "207",
+        "sub": "(4)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "115A",
+        "sub": "(4)",
+        "part": null
+      },
+      "relation": "moved",
+      "reason": "Wrong sibling: 207(4) contains section definitions ('computer software', 'FTS', 'royalty' = 115A Explanation), not 115A(4) disallowance."
+    },
+    {
+      "new": {
+        "section": "236",
+        "sub": "(b)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "116",
+        "sub": "(a)",
+        "part": null
+      },
+      "relation": "split",
+      "reason": "Spurious duplicate split: 236(b) (Principal DGIT/CCIT) already matches 116(aa); 116(a) is CBDT (236(a))."
+    },
+    {
+      "new": {
+        "section": "251",
+        "sub": "(3)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "132",
+        "sub": "(2)",
+        "part": null
+      },
+      "relation": "split",
+      "reason": "Wrong sibling: 251(3) governs retaining/impounding assets and books (132(8)/(9A)), not s. 132(2) police requisition."
+    },
+    {
+      "new": {
+        "section": "253",
+        "sub": "(1)(c)(ii)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "133A",
+        "sub": "(1)(a)(i)",
+        "part": null
+      },
+      "relation": "split",
+      "reason": "Wrong sibling: 253(1)(c)(ii) is facility to verify cash/stock (133A(1)(a)(ii)), not inspecting books (133A(1)(a)(i))."
+    },
+    {
+      "new": {
+        "section": "253",
+        "sub": "(1)(c)(iii)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "133A",
+        "sub": "(1)(a)(i)",
+        "part": null
+      },
+      "relation": "split",
+      "reason": "Wrong sibling: 253(1)(c)(iii) is furnishing survey information, not inspecting books under 133A(1)(a)(i)."
+    },
+    {
+      "new": {
+        "section": "268",
+        "sub": "(1)(b)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "142",
+        "sub": "(1)(i)",
+        "part": "Second Proviso"
+      },
+      "relation": "split",
+      "reason": "Wrong sibling: 268(1)(b) is production of accounts/documents (142(1)(ii)), not manner of notice service under 142(1)(i) Second Proviso."
+    },
+    {
+      "new": {
+        "section": "268",
+        "sub": "(1)(c)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "142",
+        "sub": "(1)(i)",
+        "part": "Second Proviso"
+      },
+      "relation": "split",
+      "reason": "Spurious duplicate split: 268(1)(c) already matches 142(1)(ii); unrelated to 142(1)(i) Second Proviso."
+    },
+    {
+      "new": {
+        "section": "353",
+        "sub": "(1)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "12AA",
+        "sub": "(1)",
+        "part": null
+      },
+      "relation": "partly",
+      "reason": "False match: s. 353(1) governs failure to maintain/audit accounts or file return, not 12AA(1) registration procedure."
+    },
+    {
+      "new": {
+        "section": "353",
+        "sub": "(3)(b)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "12AC",
+        "sub": "(a)",
+        "part": null
+      },
+      "relation": "split",
+      "reason": "False match: s. 353(3)(b) governs commercial-activity expenditure for RPO objects, not s. 12AC(a) trust merger."
+    },
+    {
+      "new": {
+        "section": "393",
+        "sub": "(4)(iv)",
+        "part": "Table: Sl. No. 8"
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "194C",
+        "sub": "(4)",
+        "part": null
+      },
+      "relation": "merged",
+      "reason": "Wrong sibling: contractor furnishing PAN declaration is s. 194C(6), not s. 194C(4) (individual/HUF exemption)."
+    },
+    {
+      "new": {
+        "section": "394",
+        "sub": "(1)",
+        "part": "Table: Sl. No. 9"
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "206C",
+        "sub": "(1A)",
+        "part": null
+      },
+      "relation": "partly",
+      "reason": "Wrong sibling: Sl. No. 9 (parking lot/toll plaza/mine/quarry TCS) corresponds to s. 206C(1C), not s. 206C(1A) Form 27C declaration."
+    },
+    {
+      "new": {
+        "section": "469",
+        "sub": "(1)(b)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "273A",
+        "sub": "(1)(iii)(b)",
+        "part": null
+      },
+      "relation": "split",
+      "reason": "Wrong sibling: 469(1)(b) is cooperation in enquiry (273A(1)(iii)(c)), not prior-to-detection condition (273A(1)(iii)(b))."
+    },
+    {
+      "new": {
+        "section": "19",
+        "sub": "(1)(a)",
+        "part": "Table: Sl. No. 7"
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(10A)(ii)",
+        "part": null
+      },
+      "relation": "merged",
+      "reason": "Wrong sibling: 19(1)(a) Table Sl. 7 covers Civil Pensions Commutation Rules (10(10A)(i)), not non-govt employees (10(10A)(ii))."
+    },
+    {
+      "new": {
+        "section": "353",
+        "sub": "(1)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "12A",
+        "sub": "(2)(a)",
+        "part": "Proviso"
+      },
+      "relation": "merged",
+      "reason": "False match: s. 353(1) governs non-compliance violations, not 12A(2) registration applicability."
+    },
+    {
+      "new": {
+        "section": "353",
+        "sub": "(1)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "12AC",
+        "sub": "(b)",
+        "part": null
+      },
+      "relation": "merged",
+      "reason": "False match: s. 353(1) governs non-compliance violations, not s. 12AC merger of trusts."
+    },
+    {
+      "new": {
+        "section": "66",
+        "sub": "(27)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "35",
+        "sub": "(1)(iia)",
+        "part": null
+      },
+      "relation": "merged",
+      "reason": "False match: 66(27) defines 'scientific research' (43(4)), not sum paid to research company under 35(1)(iia)."
+    },
+    {
+      "new": {
+        "section": "2",
+        "sub": "(22)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "43",
+        "sub": "(1)(b)",
+        "part": "Fourth Proviso; Explanation 13"
+      },
+      "relation": "merged",
+      "reason": "False match: 2(22) defines 'capital asset' (2(14)), not actual cost of gifted capital asset under 43(1) Expl. 13."
+    },
+    {
+      "new": {
+        "section": "60",
+        "sub": "(3)(b)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "44C",
+        "sub": "(c)",
+        "part": "Proviso"
+      },
+      "relation": "merged",
+      "reason": "False match: 60(3)(b) defines 'average adjusted total income' (44C Explanation (ii)), not 44C(c) Proviso."
+    },
+    {
+      "new": {
+        "section": "2",
+        "sub": "(21)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "56",
+        "sub": "(2)(v)(g)",
+        "part": "Proviso"
+      },
+      "relation": "merged",
+      "reason": "False incidental match: 2(21) defines 'business trust' (REIT/InvIT = 2(13A)), not RPO gift exemption 56(2)(v)(g)."
+    },
+    {
+      "new": {
+        "section": "2",
+        "sub": "(29)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "56",
+        "sub": "(2)(viia)",
+        "part": null
+      },
+      "relation": "merged",
+      "reason": "False incidental citation match: 2(29) defines 'company in which public are substantially interested' (2(18)), not s. 56(2)(viia)."
+    },
+    {
+      "new": {
+        "section": "128",
+        "sub": "(1)(b)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "80DDB",
+        "sub": "(i)(a)",
+        "part": "Explanation"
+      },
+      "relation": "merged",
+      "reason": "False sibling match: 128(1)(b) is operative HUF medical deduction limit (80DDB(1)(b)), not Explanation 'dependant' definition."
+    },
+    {
+      "new": {
+        "section": "29",
+        "sub": "(2)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "40A",
+        "sub": "(2)",
+        "part": null
+      },
+      "relation": "moved",
+      "reason": "False secondary edge: 29(2) corresponds to s. 40A(7) (gratuity), not s. 40A(2) (related-party payments)."
+    },
+    {
+      "new": {
+        "section": "33",
+        "sub": "(9)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "32",
+        "sub": "(1)(ii)(ii)",
+        "part": null
+      },
+      "relation": "partly",
+      "reason": "False Pass A consensus: 33(9) governs additional depreciation rates (32(1)(iia)), not normal block depreciation 32(1)(ii)(ii)."
+    },
+    {
+      "new": {
+        "section": "202",
+        "sub": "(4)(a)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "115BAC",
+        "sub": "(5)(ii)",
+        "part": null
+      },
+      "relation": "partly",
+      "reason": "False sibling match: 202(4)(a) covers business/profession assessees (115BAC(5)(i)), not non-business assessees (115BAC(5)(ii))."
+    },
+    {
+      "new": {
+        "section": "232",
+        "sub": "(3)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "115VW",
+        "sub": null,
+        "part": null
+      },
+      "relation": "partly",
+      "reason": "False Pass A consensus: 232(3) sets off tonnage tax book loss vs profit (115VT/115VR), not s. 115VW audit of accounts."
+    },
+    {
+      "new": {
+        "section": "402",
+        "sub": "(37)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "194C",
+        "sub": "(1)",
+        "part": null
+      },
+      "relation": "partly",
+      "reason": "False Pass A consensus: 402(37) defines 'specified person' (194C Explanation (i)), not main TDS charging sub-section 194C(1)."
+    },
+    {
+      "new": {
+        "section": "45",
+        "sub": "(11)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "35",
+        "sub": "(2)(ia)",
+        "part": "Proviso; Explanation 2"
+      },
+      "relation": "partly",
+      "reason": "False Pass A consensus: 45(11) defines 'National Laboratory' (35(2AA)), unrelated to 'land' in 35(2)(ia)."
+    },
+    {
+      "new": {
+        "section": "29",
+        "sub": "(2)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "36",
+        "sub": "(1)(viia)(d)(xi)",
+        "part": "Explanation"
+      },
+      "relation": "partly",
+      "reason": "False Pass A consensus: 29(2) governs employee gratuity (40A(7)), unrelated to s. 36(1)(viia) bank bad debts Explanation."
+    },
+    {
+      "new": {
+        "section": "92",
+        "sub": "(2)(m)(iii)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "56",
+        "sub": "(2)(viib)",
+        "part": "Explanation"
+      },
+      "relation": "partly",
+      "reason": "False match: 92(2)(m)(iii) governs movable property receipts (56(2)(x)(c)), not angel-tax share valuation 56(2)(viib)."
+    },
+    {
+      "new": {
+        "section": "92",
+        "sub": "(5)(f)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "56",
+        "sub": "(2)(x)(c)",
+        "part": "Explanation"
+      },
+      "relation": "partly",
+      "reason": "False Pass A consensus: 92(5)(f) defines 'property', unrelated to 56(2)(x) Explanation definition of 'family'."
+    },
+    {
+      "new": {
+        "section": "353",
+        "sub": null,
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "115TD",
+        "sub": "(iia)",
+        "part": "Explanation"
+      },
+      "relation": "partly",
+      "reason": "False Pass A consensus: s. 353 governs RPO other violations, not 115TD Explanation definition of 'specified person'."
+    },
+    {
+      "new": {
+        "section": "2",
+        "sub": "(103)(b)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "132B",
+        "sub": "(4)(b)",
+        "part": "Explanation 1"
+      },
+      "relation": "partly",
+      "reason": "False Pass A consensus: 2(103)(b) defines 'undertaking' for slump sale, unrelated to 132B Explanation 'block period'."
+    },
+    {
+      "new": {
+        "section": "2",
+        "sub": "(29)(f)(ii)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "269ST",
+        "sub": "(c)(i)",
+        "part": "Proviso"
+      },
+      "relation": "partly",
+      "reason": "False Pass A consensus: 2(29)(f)(ii) defines widely held company shares (2(18)), unrelated to 269ST bank cash receipts."
+    }
+  ],
+  "added_pairs": [
+    {
+      "new": {
+        "section": "202",
+        "sub": "(4)(a)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "115BAC",
+        "sub": "(5)(i)",
+        "part": null
+      },
+      "relation": "partly",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Phase 9 manual verification against statutory text"
+      ],
+      "note": "Business/profession new-regime option timeline (on/before return due date) moved from 115BAC(5)(i) to 202(4)(a) alongside sub-clauses."
+    },
+    {
+      "new": {
+        "section": "29",
+        "sub": "(2)(b)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "40A",
+        "sub": "(7)(b)",
+        "part": "Explanation"
+      },
+      "relation": "moved",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Phase 9 manual verification against statutory text"
+      ],
+      "note": "Bar on double deduction upon actual payment where gratuity provision was allowed moved from 40A(7)(b) Explanation to 29(2)(b)."
+    },
+    {
+      "new": {
+        "section": "33",
+        "sub": "(9)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "32",
+        "sub": "(1)(iia)",
+        "part": null
+      },
+      "relation": "partly",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Phase 9 manual verification against statutory text"
+      ],
+      "note": "20%/10% additional depreciation rate structure in 33(9) derives from s. 32(1)(iia) and its second proviso (<180 days rule)."
+    },
+    {
+      "new": {
+        "section": "469",
+        "sub": "(1)(b)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "273A",
+        "sub": "(1)(iii)(c)",
+        "part": null
+      },
+      "relation": "partly",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Phase 9 manual verification against statutory text"
+      ],
+      "note": "Requirement of cooperation in enquiry for penalty waiver moved from 273A(1)(iii)(c) to 469(1)(b)."
+    },
+    {
+      "new": {
+        "section": "2",
+        "sub": "(101)(b)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "2",
+        "sub": "(42A)",
+        "part": "First Proviso"
+      },
+      "relation": "split",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Phase 9 manual verification against statutory text"
+      ],
+      "note": "Short-term capital asset 12-month rule for listed securities/units moved from 2(42A) First Proviso to 2(101)(b)."
+    },
+    {
+      "new": {
+        "section": "394",
+        "sub": "(1)",
+        "part": "Table: Sl. No. 9"
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "206C",
+        "sub": "(1C)",
+        "part": null
+      },
+      "relation": "moved",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Phase 9 manual verification against statutory text"
+      ],
+      "note": "TCS on grant of lease/licence for parking lot, toll plaza, mine or quarry moved from 206C(1C) to 394(1) Table Sl. No. 9."
+    },
+    {
+      "new": {
+        "section": "393",
+        "sub": "(4)(iv)",
+        "part": "Table: Sl. No. 8"
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "194C",
+        "sub": "(6)",
+        "part": null
+      },
+      "relation": "moved",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Phase 9 manual verification against statutory text"
+      ],
+      "note": "No TDS for goods-carriage contractor furnishing PAN moved from 194C(6) to 393(4)(iv) Table Sl. No. 8."
+    },
+    {
+      "new": {
+        "section": "253",
+        "sub": "(1)(c)(ii)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "133A",
+        "sub": "(1)(a)(ii)",
+        "part": null
+      },
+      "relation": "moved",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Phase 9 manual verification against statutory text"
+      ],
+      "note": "Survey authority facility to check/verify cash, stock or valuable articles moved from 133A(1)(a)(ii) to 253(1)(c)(ii)."
+    },
+    {
+      "new": {
+        "section": "268",
+        "sub": "(1)(b)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "142",
+        "sub": "(1)(ii)",
+        "part": null
+      },
+      "relation": "split",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Phase 9 manual verification against statutory text"
+      ],
+      "note": "Power of Assessing Officer to require production of accounts/documents moved from first limb of 142(1)(ii) to 268(1)(b)."
+    }
+  ]
+}

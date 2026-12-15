@@ -1,0 +1,515 @@
+[
+  {
+    "audit_id": 29,
+    "original": {
+      "new": {
+        "section": "194",
+        "sub": "(2)(n)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "115BBH",
+        "sub": "(1)(a)",
+        "part": null
+      },
+      "relation": "merged",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Granular child-level statutory alignment (TF-IDF + token + metric check)"
+      ],
+      "note": "Substantive delta: rate_or_pct_change(['30'] -> []); Granular alignment conf=0.45"
+    },
+    "decision": "reopen",
+    "reason": "A purpose clause does not identify the specific calculation base for digital asset gains.",
+    "new_excerpt": "(n) for the purposes of sub-section (1) (Table: Sl. No. 4), the term “transfer” as defined in section 2(109), shall apply to any virtual digital asset, whether ",
+    "old_excerpt": "(a) the amount of income-tax calculated on the income from transfer of such virtual digital asset at the rate of thirty per cent; and"
+  },
+  {
+    "audit_id": 153,
+    "original": {
+      "new": {
+        "section": "52",
+        "sub": "(1)",
+        "part": "Table: Sl. No. 3"
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "35ABA",
+        "sub": "(i)(B)",
+        "part": "Explanation"
+      },
+      "relation": "merged",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Granular child-level statutory alignment (TF-IDF + token + metric check)"
+      ],
+      "note": "Granular alignment conf=0.55"
+    },
+    "decision": "reopen",
+    "reason": "Check the commencement year separately from the underlying capital expenditure.",
+    "new_excerpt": "3. Capital expenditure incurred and actually paid for acquiring any right to use spectrum for telecommunication services (spectrum fee). Tax year in which,— (a)",
+    "old_excerpt": "(B) in any other case, the previous years beginning with the previous year in which the spectrum fee is actually paid, and the subsequent previous year or years"
+  },
+  {
+    "audit_id": 159,
+    "original": {
+      "new": {
+        "section": "261",
+        "sub": "(f)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "132",
+        "sub": "(14)(ii)",
+        "part": "Explanation 1"
+      },
+      "relation": "moved",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Granular child-level statutory alignment (TF-IDF + token + metric check)"
+      ],
+      "note": "Granular alignment conf=0.70"
+    },
+    "decision": "reopen",
+    "reason": "Reconcile the time of execution and the precise explanation under section 132.",
+    "new_excerpt": "(f) “date on which the last of the authorisations for search was executed” means— (i) in the case of search, the date of conclusion of search as recorded in the",
+    "old_excerpt": "Explanation 1.—For the purposes of sub-sections (9A), (9B) and (9D), the last of [authorisations] for search shall be deemed to have been executed,—"
+  },
+  {
+    "audit_id": 166,
+    "original": {
+      "new": {
+        "section": "286",
+        "sub": "(3)(j)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "153",
+        "sub": "(xiii)",
+        "part": "Explanation 1"
+      },
+      "relation": "same",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Granular child-level statutory alignment (TF-IDF + token + metric check)"
+      ],
+      "note": "Granular alignment conf=0.60"
+    },
+    "decision": "limit_to_part",
+    "reason": "Only the reference-to-receipt interval is linked. The citations and scope of orders differ. Do not carry over appended time extensions as identical.",
+    "new_excerpt": "(j) the period commencing from the date on which the Assessing Officer makes a reference to the jurisdictional Principal Commissioner or Commissioner under sect",
+    "old_excerpt": "(xiii) the period commencing from the date on which the Assessing Officer makes a reference to the Principal Commissioner or Commissioner under the second provi"
+  },
+  {
+    "audit_id": 167,
+    "original": {
+      "new": {
+        "section": "206",
+        "sub": "(1)(c)(x)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "115JB",
+        "sub": "(k)",
+        "part": "Explanation 1"
+      },
+      "relation": "split",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Granular child-level statutory alignment (TF-IDF + token + metric check)"
+      ],
+      "note": "Granular alignment conf=0.67"
+    },
+    "decision": "reopen",
+    "reason": "Revaluation reserve and unit transfer gain describe different adjustments.",
+    "new_excerpt": "(x) the amount standing in revaluation reserve relating to revalued asset on the retirement or disposal of such asset, if any such amount is not credited to the",
+    "old_excerpt": "(k) the amount of gain on transfer of units referred to in clause (xvii) of section 47 computed by taking into account the cost of the shares exchanged with uni"
+  },
+  {
+    "audit_id": 203,
+    "original": {
+      "new": {
+        "section": "270",
+        "sub": "(10)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "143",
+        "sub": "(3)(b)",
+        "part": "Proviso"
+      },
+      "relation": "partly",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Phase 3 Passes C-E (Translated section cross-reference + statutory threshold alignment within linked section)"
+      ],
+      "note": "Phase 3 resolution: Translated section cross-reference + statutory threshold alignment within linked section. Substantive delta: proviso_restructured(old=1,new=0)."
+    },
+    "decision": "reopen",
+    "reason": "The notice hearing provision does not identify the news agency exception.",
+    "new_excerpt": "(10) On the day specified in the notice issued under sub-section (8), or as soon afterwards as may be, after hearing such evidence as the assessee may produce a",
+    "old_excerpt": "(b) news agency referred to in clause (22B) of section 10;"
+  },
+  {
+    "audit_id": 223,
+    "original": {
+      "new": {
+        "section": "197",
+        "sub": "(3)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "112",
+        "sub": "(1)(a)(ii)(A)",
+        "part": null
+      },
+      "relation": "split",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Phase 3 Passes C-E (Exact statutory phrase extracted cleanly inside linked counterpart container provision)"
+      ],
+      "note": "Phase 3 resolution: Exact statutory phrase extracted cleanly inside linked counterpart container provision. Substantive delta: formula_mismatch([]->['E=A'])."
+    },
+    "decision": "reopen",
+    "reason": "The threshold adjustment for individual taxpayers needs a different rate locator.",
+    "new_excerpt": "(3) In the case of an individual or a Hindu undivided family, being a resident, in the case of transfer of a long-term capital asset, being land or building, or",
+    "old_excerpt": "(A) at the rate of twenty per cent for any transfer which takes place before the 23rd day of July, 2024; and"
+  },
+  {
+    "audit_id": 237,
+    "original": {
+      "new": {
+        "section": "206",
+        "sub": "(1)(d)(ix)(ii)(I)",
+        "part": "Table: Sl. No. COL_B_5; Col. 11"
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "115JF",
+        "sub": "(b)(i)",
+        "part": null
+      },
+      "relation": "moved",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Phase 3 Passes C-E (Translated section cross-reference + statutory threshold alignment within linked section)"
+      ],
+      "note": "Phase 3 resolution: Translated section cross-reference + statutory threshold alignment within linked section."
+    },
+    "decision": "reopen",
+    "reason": "The IFSC limb refers to a separate provision. Verify the exact unit conditions.",
+    "new_excerpt": "(I) in case of an assessee being a unit located in an International Financial Services Centre and deriving its income solely in convert- ible foreign exchange, ",
+    "old_excerpt": "(i) in case of an assessee being a unit referred to in clause (i) of sub-section (4) of section 115JC, at the rate of nine per cent;"
+  },
+  {
+    "audit_id": 330,
+    "original": {
+      "new": {
+        "section": "393",
+        "sub": "(4)(f)(II)",
+        "part": "Table: Sl. No. 10"
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "194N",
+        "sub": "(iii)(ii)(a)",
+        "part": "Proviso"
+      },
+      "relation": "merged",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Granular child-level statutory alignment (TF-IDF + token + metric check)"
+      ],
+      "note": "Substantive delta: rate_or_pct_change(['2'] -> []); monetary_threshold_change(['1 crore', '20 lakh'] -> []); Granular alignment conf=0.45"
+    },
+    "decision": "reopen",
+    "reason": "Dividend distribution and cash withdrawals are distinct withholding events.",
+    "new_excerpt": "(II) amount or aggregate of amounts of such dividend distributed or paid or likely to be distributed or paid during the tax year does not exceed ` 10,000.",
+    "old_excerpt": "(a) an amount equal to two per cent of the sum where the amount or aggregate of amounts, as the case may be, being paid in cash exceeds twenty lakh rupees durin"
+  },
+  {
+    "audit_id": 361,
+    "original": {
+      "new": {
+        "section": "471",
+        "sub": "(1)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "272BB",
+        "sub": "(2)",
+        "part": null
+      },
+      "relation": "merged",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Granular child-level statutory alignment (TF-IDF + token + metric check)"
+      ],
+      "note": "Granular alignment conf=0.46"
+    },
+    "decision": "limit_to_part",
+    "reason": "Limited to the hearing opportunity before imposition of penalty.",
+    "new_excerpt": "(1) No order imposing a penalty under this Chapter shall be made unless the assessee has been heard, or has been given a reasonable opportunity of being heard 1",
+    "old_excerpt": "(2) No order under sub-section (1) or sub-section (1A) shall be passed unless the person on whom the penalty is proposed to be imposed is given an opportunity o"
+  },
+  {
+    "audit_id": 408,
+    "original": {
+      "new": {
+        "section": "52",
+        "sub": "(1)(b)",
+        "part": "Table: Sl. No. 4"
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "35ABB",
+        "sub": "(i)(B)",
+        "part": "Explanation"
+      },
+      "relation": "moved",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Granular child-level statutory alignment (TF-IDF + token + metric check)"
+      ],
+      "note": "Granular alignment conf=0.60"
+    },
+    "decision": "limit_to_part",
+    "reason": "This link covers timing of actual licence payment within the amortisation rule.",
+    "new_excerpt": "(b) licence fee is actu- ally paid, whichever is later. Number of years com - mencing from the initial tax year and ending in the tax year up to which the licen",
+    "old_excerpt": "(B) in any other case, the previous years beginning with the previous year in which the licence fee is actually paid, and the subsequent previous year or years "
+  },
+  {
+    "audit_id": 483,
+    "original": {
+      "new": {
+        "section": "393",
+        "sub": "(1)(ii)",
+        "part": "Table: Sl. No. 2"
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "194I",
+        "sub": "(b)",
+        "part": null
+      },
+      "relation": "partly",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Granular child-level statutory alignment (TF-IDF + token + metric check)"
+      ],
+      "note": "Substantive delta: rate_or_pct_change(['10'] -> ['10', '2']); Granular alignment conf=0.71"
+    },
+    "decision": "limit_to_part",
+    "reason": "Link limited to the land and building rent component of the new multi-rate entry.",
+    "new_excerpt": "(ii) Any income by way of rent. Specified person. Rate: (a) 2%, for the use of any machinery or plant or equipment; and",
+    "old_excerpt": "(b) ten per cent for the use of any land or building (including factory building) or land appurtenant to a building (including factory building) or furniture or"
+  },
+  {
+    "audit_id": 640,
+    "original": {
+      "new": {
+        "section": "2",
+        "sub": "(29)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "56",
+        "sub": "(2)(viib)",
+        "part": null
+      },
+      "relation": "merged",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Granular child-level statutory alignment (TF-IDF + token + metric check)"
+      ],
+      "note": "Granular alignment conf=0.49"
+    },
+    "decision": "reopen",
+    "reason": "A definition of company status is not a counterpart to the premium inclusion rule.",
+    "new_excerpt": "(29) “company in which the public are substantially interested” means— (a) a company owned by the Government or the Reserve Bank of India or in which at least 4",
+    "old_excerpt": "(viib) where a company, not being a company in which the public are substantially interested, receives, in any previous year, from any person , any consideratio"
+  },
+  {
+    "audit_id": 700,
+    "original": {
+      "new": {
+        "section": "393",
+        "sub": "(2)",
+        "part": "Table: Sl. No. 11"
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "194K",
+        "sub": "(a)",
+        "part": null
+      },
+      "relation": "split",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Granular child-level statutory alignment (TF-IDF + token + metric check)"
+      ],
+      "note": "Substantive delta: rate_or_pct_change([] -> ['10']); Granular alignment conf=0.45"
+    },
+    "decision": "reopen",
+    "reason": "Verify fund classification and its cross-references before linking the units.",
+    "new_excerpt": "11. Any income in re - spect of units re - ferred to in section 208. Any offshore fund. Any person. 10% Sl. No. Nature of income or sum Payee Payer Rate A B C D",
+    "old_excerpt": "(a) units of a Mutual Fund specified under clause (23D) of section 10; or"
+  },
+  {
+    "audit_id": 829,
+    "original": {
+      "new": {
+        "section": "2",
+        "sub": "(68)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "115ACA",
+        "sub": "(1)(b)(ii)",
+        "part": null
+      },
+      "relation": "merged",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Granular child-level statutory alignment (TF-IDF + token + metric check)"
+      ],
+      "note": "Granular alignment conf=0.45"
+    },
+    "decision": "reopen",
+    "reason": "The definition does not itself calculate the tax on long-term gains.",
+    "new_excerpt": "(68) “long-term capital gain” means capital gains arising from the transfer of a long-term capital asset;",
+    "old_excerpt": "[(ii) the amount of income-tax calculated on the income by way of long-term capital gains referred to in clause (b), if any, included in the total income,––"
+  },
+  {
+    "audit_id": 844,
+    "original": {
+      "new": {
+        "section": "353",
+        "sub": null,
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "115BBI",
+        "sub": null,
+        "part": null
+      },
+      "relation": "partly",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "CBDT incometaxactcompares API (id=17691046)"
+      ],
+      "note": null
+    },
+    "decision": "reopen",
+    "reason": "The violation and the tax on income arising from it require separate locators.",
+    "new_excerpt": "Other violations. 353. (1) Where any registered non-profit organisation— (a) fails to maintain books of account under section 347; or (b) fails to get books of ",
+    "old_excerpt": "Specified income of certain institutions. 115BBI. (1) Where the total income of an assessee, being a person in receipt of income on behalf of any fund or instit"
+  },
+  {
+    "audit_id": 853,
+    "original": {
+      "new": {
+        "section": "29",
+        "sub": "(2)(b)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "40A",
+        "sub": "(7)(b)",
+        "part": "Explanation"
+      },
+      "relation": "moved",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Phase 9 manual verification against statutory text"
+      ],
+      "note": "Bar on double deduction upon actual payment where gratuity provision was allowed moved from 40A(7)(b) Explanation to 29(2)(b)."
+    },
+    "decision": "limit_to_part",
+    "reason": "Link limited to the restriction on a second deduction for the same provision.",
+    "new_excerpt": "(b) in case deduction has been allowed for any provision made under sub- section (1)(d), then no deduction shall be allowed on actual payment made from such pro",
+    "old_excerpt": "Explanation.—For the removal of doubts, it is hereby declared that where any provision made by the assessee for the payment of gratuity to his employees on thei"
+  },
+  {
+    "audit_id": 964,
+    "original": {
+      "new": {
+        "section": "112",
+        "sub": "(1)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "72",
+        "sub": "(1)(ii)",
+        "part": "Proviso"
+      },
+      "relation": "partly",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Phase 4 Pass A container child-consensus"
+      ],
+      "note": "Structural container consensus: 2/2 child provisions map cleanly into 112(1)."
+    },
+    "decision": "reopen",
+    "reason": "The carry-forward rule and its exception must be traced separately.",
+    "new_excerpt": "(1) Where for any tax year, loss computed under the head “Profits and gains of business or profession” (not being a loss sustained in a speculation business) ca",
+    "old_excerpt": "Provided that where the whole or any part of such loss is sustained in any such business as is referred to in section 33B which is discontinued in the circumsta"
+  },
+  {
+    "audit_id": 993,
+    "original": {
+      "new": {
+        "section": "262",
+        "sub": "(11)(b)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "139A",
+        "sub": "(8)(d)",
+        "part": null
+      },
+      "relation": "split",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "Granular child-level statutory alignment (TF-IDF + token + metric check)"
+      ],
+      "note": "Granular alignment conf=0.71"
+    },
+    "decision": "reopen",
+    "reason": "Power to include an additional class of applicants differs from power to exclude a class.",
+    "new_excerpt": "(b) the class or classes of persons in clause (a) may include such persons–– (i) by whom tax is payable under this Act; or (ii) by whom any tax or duty is payab",
+    "old_excerpt": "(d) class or classes of persons to whom the provisions of this section shall not apply;"
+  }
+]

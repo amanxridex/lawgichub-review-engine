@@ -1,0 +1,89 @@
+{
+  "frozen_at": "2026-12-14T18:27:04Z",
+  "backup_path": "C:\\Users\\91836\\.gemini\\antigravity\\brain\\d0ca69cc-d043-448d-9854-2d75408b47df\\scratch\\p4_phase0_backup_20261214_235647\\project-4",
+  "map_counts": {
+    "pairs": 8634,
+    "new_only": 47,
+    "old_only": 2881,
+    "unconfirmed": 3867,
+    "conflicts": 153
+  },
+  "inventory_counts": {
+    "act_1961_total_incl_chapters": 12656,
+    "act_1961_excl_chapters": 12611,
+    "act_1961_top_level": 910,
+    "act_1961_dup_ids": 199,
+    "act_2025_total_incl_chapters": 9146,
+    "act_2025_excl_chapters": 9123,
+    "act_2025_top_level": 553,
+    "act_2025_dup_ids": 192
+  },
+  "coverage_baseline": {
+    "act_1961": {
+      "structural_inventory_completeness": {
+        "top_level_units": 910,
+        "top_level_accounted": 910,
+        "top_level_pct": 100.0
+      },
+      "provision_level_accounting_coverage": {
+        "accounted": 12412,
+        "total_excl_chapters": 12611,
+        "pct": 98.42
+      },
+      "confirmed_mapping_coverage": {
+        "confirmed_mapped_provisions": 7124,
+        "partially_mapped_parents": 78,
+        "total_excl_chapters": 12611,
+        "pct_strict_confirmed": 56.49,
+        "operative_leaf_confirmed": 5107,
+        "operative_leaf_total": 8659,
+        "pct_operative_leaf_confirmed": 58.98
+      },
+      "unconfirmed_provision_count": 2323,
+      "completely_missing_provisions": 0,
+      "duplicate_flagged_provisions": 199,
+      "parser_exceptions_in_act": 0,
+      "source_verified_items_count": 7244
+    },
+    "act_2025": {
+      "structural_inventory_completeness": {
+        "top_level_units": 553,
+        "top_level_accounted": 553,
+        "top_level_pct": 100.0
+      },
+      "provision_level_accounting_coverage": {
+        "accounted": 8931,
+        "total_excl_chapters": 9123,
+        "pct": 97.9
+      },
+      "confirmed_mapping_coverage": {
+        "confirmed_mapped_provisions": 7192,
+        "partially_mapped_parents": 82,
+        "total_excl_chapters": 9123,
+        "pct_strict_confirmed": 78.83,
+        "operative_leaf_confirmed": 5515,
+        "operative_leaf_total": 6887,
+        "pct_operative_leaf_confirmed": 80.08
+      },
+      "unconfirmed_provision_count": 1608,
+      "completely_missing_provisions": 0,
+      "duplicate_flagged_provisions": 192,
+      "parser_exceptions_in_act": 0,
+      "source_verified_items_count": 7290
+    }
+  },
+  "accuracy_audit_baseline": {
+    "total_pairs_audited": 234,
+    "verdict_counts": {
+      "PASS": 209,
+      "UNCERTAIN_NEEDS_HUMAN_REVIEW": 14,
+      "PASS_STRUCTURAL_OR_INCORPORATED": 11
+    }
+  },
+  "preserved_artifacts": [
+    "pre_repair_baseline.json",
+    "pre_repair_checksums.json",
+    "NOTE.md",
+    "code/README.md"
+  ]
+}

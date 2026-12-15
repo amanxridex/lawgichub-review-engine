@@ -1,0 +1,1247 @@
+[
+  {
+    "ids": [
+      "UC_0541",
+      "UC_1539"
+    ],
+    "pair": {
+      "new": {
+        "section": "458",
+        "sub": "(b)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "271GA",
+        "sub": "(ii)",
+        "part": null
+      },
+      "relation": "moved",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S458/CLAUSE_B",
+        "ITA1961/S271GA/CLAUSE_II"
+      ],
+      "note": "Residual penalty for the Indian concern reporting default. Five hundred thousand equals 500000. The separate control-transfer limb is excluded."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S458/CLAUSE_B",
+        "hash": "81fe9b50847c724c8eed14933f0eab790327a04f162896aed6da1d0391abb535",
+        "excerpt": "(b) ` 500000, in any other case."
+      },
+      {
+        "id": "ITA1961/S271GA/CLAUSE_II",
+        "hash": "080ad7fa32cf3df93bfc24f4dcd14fb9b76b2940f34fcd64bf7c18524b1fac1f",
+        "excerpt": "(ii) a sum of five hundred thousand rupees in any other case."
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_0240",
+      "UC_1015"
+    ],
+    "pair": {
+      "new": {
+        "section": "177",
+        "sub": "(7)(c)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "94B",
+        "sub": "(5)(iii)",
+        "part": null
+      },
+      "relation": "moved",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S177/SS7/CLAUSE_C",
+        "ITA1961/S94B/SS5/CLAUSE_III"
+      ],
+      "note": "Interest limitation definition of permanent establishment. Section 173(c) supplies the fixed place wording by reference."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S177/SS7/CLAUSE_C",
+        "hash": "fffd9cdb9c1e332e3f092a38bade384c9e1a4227cea28f7e1a4f7da24b3da11a",
+        "excerpt": "(c) “permanent establishment” shall have the meaning assigned to it in section 173(c)."
+      },
+      {
+        "id": "ITA1961/S94B/SS5/CLAUSE_III",
+        "hash": "3f87feba45b45da3dea850d76a95026e95d302eb8dd2b377a4cf360e52103e2b",
+        "excerpt": "(iii) \"permanent establishment\" includes a fixed place of business through which the business of the enterprise is wholly or partly carried on;"
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_1871"
+    ],
+    "pair": {
+      "new": {
+        "section": "Schedule XIII",
+        "sub": "(8)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "Eleventh Schedule",
+        "sub": "(9)",
+        "part": null
+      },
+      "relation": "moved",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/SCHEDULE13/PARA8",
+        "ITA1961/SCHEDULE11/PARA9"
+      ],
+      "note": "Projectors appear as a separate list entry in both Schedules. The link is for this item alone."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/SCHEDULE13/PARA8",
+        "hash": "bb3c3bd3dda65fc33beb5d89183e90c0a203006211c7cde4ada08eb45842e66a",
+        "excerpt": "8. Projectors."
+      },
+      {
+        "id": "ITA1961/SCHEDULE11/PARA9",
+        "hash": "8900b9e2e00a15d2dc08235467056444203d0eb6ec9608a3f697540492adecbf",
+        "excerpt": "9. Projectors."
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_0675"
+    ],
+    "pair": {
+      "new": {
+        "section": "340",
+        "sub": "(b)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(23C)(via)(a)",
+        "part": "Third Proviso; Explanation 1A"
+      },
+      "relation": "merged",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S340/CLAUSE_B",
+        "ITA1961/S10/CLAUSE_23C/SUBCLAUSE_VIA/PROVISO3/EXPLANATION1A/CLAUSE_A"
+      ],
+      "note": "Restricted use of the renovation corpus for the donor purpose. Compare the parallel section 11 rule. The institutional scope has changed."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S340/CLAUSE_B",
+        "hash": "486a025b5ea4f503e7c8b4ca24b5b50b043c18b8c601a9cc2fd32864d41fd1aa",
+        "excerpt": "(b) applies such corpus only for the purpose for which the donation was made;"
+      },
+      {
+        "id": "ITA1961/S10/CLAUSE_23C/SUBCLAUSE_VIA/PROVISO3/EXPLANATION1A/CLAUSE_A",
+        "hash": "5cd7a414f4927b2618cd043b5216d8492e6cb6099723dbe3d2ae08ac98e3ed3b",
+        "excerpt": "(a) applies such corpus only for the purpose for which the voluntary contribution was made;"
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_0676"
+    ],
+    "pair": {
+      "new": {
+        "section": "340",
+        "sub": "(a)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(23C)(via)(c)",
+        "part": "Third Proviso; Explanation 1A"
+      },
+      "relation": "merged",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S340/CLAUSE_A",
+        "ITA1961/S10/CLAUSE_23C/SUBCLAUSE_VIA/PROVISO3/EXPLANATION1A/CLAUSE_C"
+      ],
+      "note": "Separate identification of the renovation corpus. Compare the parallel section 11 rule. The institutional scope has changed."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S340/CLAUSE_A",
+        "hash": "c38db313d5478fa8d8782f0732294def0bf87e62015fa394c2f7d3fda37c477a",
+        "excerpt": "(a) maintains such corpus as separately identifiable;"
+      },
+      {
+        "id": "ITA1961/S10/CLAUSE_23C/SUBCLAUSE_VIA/PROVISO3/EXPLANATION1A/CLAUSE_C",
+        "hash": "ea863f06748e0f6a3c2cdf8a8dc540b63725520bbc2ade79abc2843c525e1d9e",
+        "excerpt": "(c) maintains such corpus as separately identifiable; and"
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_0674"
+    ],
+    "pair": {
+      "new": {
+        "section": "340",
+        "sub": null,
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(23C)(via)",
+        "part": "Third Proviso; Explanation 1A"
+      },
+      "relation": "partly",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S340",
+        "ITA1961/S10/CLAUSE_23C/SUBCLAUSE_VIA/PROVISO3/EXPLANATION1A"
+      ],
+      "note": "The optional renovation corpus treatment continues in the registered non-profit framework. Check institution eligibility and permitted investment separately."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S340",
+        "hash": "e623151b5c9841814ce9b632ff491e36edfb26d990508257d71b58227d6da37b",
+        "excerpt": "Deemed corpus donation. 340. Where the property of a registered non-profit organisation includes any temple, mosque, gurudwara, church or other place notified under section 133(1)(b)(vi), any sum or sums received by such registered non-profit organisation as donation for the purpose of renovation or repair of such temple, mosque, gurud- wara, church or other place, may, at its option, be deemed as forming part of the corpus under section 339, if it— (a) maintains such corpus as separately identifiable; (b) applies such corpus only for the purpo"
+      },
+      {
+        "id": "ITA1961/S10/CLAUSE_23C/SUBCLAUSE_VIA/PROVISO3/EXPLANATION1A",
+        "hash": "1d02046730f942e62fb5b62c8c94d8698ff502432e9ae120d95e10a1a560c338",
+        "excerpt": "Explanation 1A.—For the purposes of this proviso, where the property held under a trust or institution referred to in clause (v) includes any temple, mosque, gurdwara, church or other place notified under clause (b) of sub-section (2) of section 80G, any sum received by such trust or institution as a voluntary contribution for the purpose of renovation or repair of such temple, mosque, gurdwara, church or other place, may, at its option, be treated by such trust or institution as forming part of the corpus of that trust or institution, subject "
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_0470"
+    ],
+    "pair": {
+      "new": {
+        "section": "365",
+        "sub": "(10)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "260",
+        "sub": "(1A)",
+        "part": null
+      },
+      "relation": "moved",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S365/SS10",
+        "ITA1961/S260/SS1A"
+      ],
+      "note": "Effect to High Court appellate judgment by Assessing Officer using certified copy. Old cross-reference to 260A becomes an internal appeal reference."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S365/SS10",
+        "hash": "14cffa41ad95ee182fb98ae076765c86463711bae93cbe897e761010de28299f",
+        "excerpt": "(10) Where the High Court delivers a judgment in an appeal filed before it under this section, effect shall be given to such order by the Assessing Officer, on the basis of a certified copy of the judgment."
+      },
+      {
+        "id": "ITA1961/S260/SS1A",
+        "hash": "067c68a9681ab3ddebbc587cc76076cb31ddaeade0af58803395ad250613a1ac",
+        "excerpt": "(1A) Where the High Court delivers a judgment in an appeal filed before it under section 260A, effect shall be given to the order passed on the appeal by the Assessing Officer on the basis of a certified copy of the judgment."
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_0020"
+    ],
+    "pair": {
+      "new": {
+        "section": "2",
+        "sub": "(90)(a)(iv)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "2",
+        "sub": "(37A)(ii)",
+        "part": null
+      },
+      "relation": "partly",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S2/SS90/CLAUSE_A/SUBCLAUSE_IV",
+        "ITA1961/S2/SS37A/CLAUSE_II",
+        "CBDT incometaxactcompares API (id=17504578)"
+      ],
+      "note": "Finance Act rate definition for deduction at source. Compare the individual section 393 table entries separately."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S2/SS90/CLAUSE_A/SUBCLAUSE_IV",
+        "hash": "0357c6d98cd25ad6b739432ae05e15861cb62c4444020046c7ee443c43d0566c",
+        "excerpt": "(iv) deducting tax under section 393(1) [Table: Sl. No. 1(i)], [Table: Sl. No. 5(i)], [Table: Sl. No. 5(ii)], [Table: Sl. No. 5(iii)] and (Table: Sl. No. 7) or in section 393(3)(Table: Sl. No. 1), (Table: Sl. No. 2) and (Table: Sl. No. 3), means the rate or rates of income-tax specified in this behalf in the Finance Act of the relevant year;"
+      },
+      {
+        "id": "ITA1961/S2/SS37A/CLAUSE_II",
+        "hash": "68055158595d79d58ececf14a27d7d82f3518736dddd2d943df03f00d7c23205",
+        "excerpt": "(ii) for the purposes of deduction of tax under sections 193, 194, 194A, 194B, 194BA, 194BB and 194D, the rate or rates of income-tax specified in this behalf in the Finance Act of the relevant year;"
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_0123",
+      "UC_0906"
+    ],
+    "pair": {
+      "new": {
+        "section": "59",
+        "sub": "(3)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "44DA",
+        "sub": "(1)",
+        "part": "Second Proviso"
+      },
+      "relation": "partly",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S59/SS3",
+        "ITA1961/S44DA/SS1/PROVISO2",
+        "CBDT incometaxactcompares API (id=17690574)"
+      ],
+      "note": "Exclusion of the mineral-oil business computation rule for the covered royalty or technical services income."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S59/SS3",
+        "hash": "271baa72639a2bb4e154e0eeb16d8e0a7302a1b767be9a462863961db7fbd926",
+        "excerpt": "(3) The provisions of section 61 in so far as it relates to business referred to in section 61(2) (Table: Sl. No. 5), shall not apply in respect of the income referred to in this section."
+      },
+      {
+        "id": "ITA1961/S44DA/SS1/PROVISO2",
+        "hash": "98263bc3d1c3ecfdd5f721aca17cbd04115b5cb2a01988b5c5214848c7219844",
+        "excerpt": "Provided further that the provisions of section 44BB shall not apply in respect of the income referred to in this section."
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_0249"
+    ],
+    "pair": {
+      "new": {
+        "section": "192",
+        "sub": "(2)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "113",
+        "sub": null,
+        "part": "Proviso"
+      },
+      "relation": "partly",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S192/SS2",
+        "ITA1961/S113/PROVISO1",
+        "CBDT incometaxactcompares API (id=17690976)"
+      ],
+      "note": "Surcharge on block assessment tax. Apply each text’s own timing condition."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S192/SS2",
+        "hash": "5851e15473ec271d28d441063399fa1c5644fc5be41f30d37bb69b17187ea945",
+        "excerpt": "(2) The tax chargeable under sub-section (1) shall be increased by a surcharge, if any, levied by any Central Act. Tax on income from Global Depository Receipts purchased in foreign currency or capital gains arising from their transfer."
+      },
+      {
+        "id": "ITA1961/S113/PROVISO1",
+        "hash": "a921323b4e8434b7e42fc2fa3b90e0fff55c3a37af3a2d98260e10ef037c2a68",
+        "excerpt": "Provided that the tax chargeable under this section shall be increased by a surcharge, if any, levied by any Central Act [***]. Tax on capital gains in cases of assessees other than companies. 114. [Omitted by the Finance (No. 2) Act, 1967, w.e.f. 1-4-1968 and reintroduced with material modifications in section 80T. Section 114 was substituted first by the Finance (No. 2) Act, 1962, w.e.f. 1-4-1962 and later on amended by the Finance Act, 1964, w.e.f. 1-4-1964, the Finance Act, 1965, w.e.f. 1-4- 1965, the Finance (No. 2) Act, 1965, w.e.f. 11-9-1965 and the Finance Act, 1966, w.e.f. 1-4-1966.]"
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_0346"
+    ],
+    "pair": {
+      "new": {
+        "section": "250",
+        "sub": "(2)(c)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "132B",
+        "sub": "(1)(i)",
+        "part": "First Proviso"
+      },
+      "relation": "split",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S250/SS2/CLAUSE_C",
+        "ITA1961/S132B/SS1/CLAUSE_I/PROVISO1",
+        "CBDT incometaxactcompares API (id=17691274)"
+      ],
+      "note": "Only prior approval for releasing seized assets. Application and satisfaction conditions are outside this clause."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S250/SS2/CLAUSE_C",
+        "hash": "5c5225c59bb4a265650b256556fbb901fb0acdcad766eaa15de87b3c56e9691f",
+        "excerpt": "(c) after obtaining prior approval of the Principal Chief Commissioner or Chief Commissioner or Principal Commissioner or Commissioner."
+      },
+      {
+        "id": "ITA1961/S132B/SS1/CLAUSE_I/PROVISO1",
+        "hash": "a6526e5d6d39dd7017b6a6200935f721ba523122bdc09a95ac05af47e6a7d90e",
+        "excerpt": "Provided that where the person concerned makes an application to the Assessing Officer within thirty days from the end of the month in which the asset was seized, for release of asset and the nature and source of acquisition of any such asset is explained to the satisfaction of the Assessing Officer, the amount of any existing liability referred to in this clause may be recovered out of such asset and the remaining portion, if any, of the asset may be released, with the prior approval of the Principal Chief Commissioner or Chief Commissioner or Principal Commissioner or Commissioner, to the person from whose custody the assets were seized:"
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_0352"
+    ],
+    "pair": {
+      "new": {
+        "section": "257",
+        "sub": "(1)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "136",
+        "sub": null,
+        "part": null
+      },
+      "relation": "split",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S257/SS1",
+        "ITA1961/S136",
+        "CBDT incometaxactcompares API (id=17691298)"
+      ],
+      "note": "Judicial proceeding fiction before tax authorities. Criminal statute citations changed."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S257/SS1",
+        "hash": "cf164ff208c19ea3e00157085713cbe3fb3415b27e24cb4f7921b6d33f3552be",
+        "excerpt": "(1) Any proceeding under this Act before an income-tax authority shall be deemed to be a judicial proceeding within the meaning of sections 229 and 267 and for the purposes of section 233 of the Bharatiya Nyaya Sanhita, 2023 (45 of 2023)."
+      },
+      {
+        "id": "ITA1961/S136",
+        "hash": "b5356ea3593b409336fd05d789ccbeec4841e6373199f20b48b35e9daa275089",
+        "excerpt": "Proceedings before income-tax authorities to be judicial proceedings. 136. Any proceeding under this Act before an income-tax authority shall be deemed to be a judicial proceeding within the meaning of sections 193 and 228 and for the purposes of Section 196 of the Indian Penal Code (45 of 1860) and every income-tax authority shall be deemed to be a Civil Court for the purposes of section 195, but not for the purposes of Chapter XXVI of the Code of Criminal Procedure, 1973 (2 of 1974). D.—Disclosure of information"
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_0353"
+    ],
+    "pair": {
+      "new": {
+        "section": "257",
+        "sub": "(2)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "136",
+        "sub": null,
+        "part": null
+      },
+      "relation": "split",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S257/SS2",
+        "ITA1961/S136",
+        "CBDT incometaxactcompares API (id=17691298)"
+      ],
+      "note": "Civil court fiction for income-tax authorities. Separate from judicial proceeding status."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S257/SS2",
+        "hash": "9ce22b04f56ca8c2ce370d7573381b44397da9c5abeb9938f02d9c95aa682917",
+        "excerpt": "(2) Every income-tax authority shall be deemed to be a Civil Court for the purposes of section 215 of the Bharatiya Nagarik Suraksha Sanhita, 2023 (46 of 2023), but not for the purposes of Chapter XXVIII of the Bharatiya Nagarik Suraksha Sanhita, 2023 (46 of 2023)."
+      },
+      {
+        "id": "ITA1961/S136",
+        "hash": "b5356ea3593b409336fd05d789ccbeec4841e6373199f20b48b35e9daa275089",
+        "excerpt": "Proceedings before income-tax authorities to be judicial proceedings. 136. Any proceeding under this Act before an income-tax authority shall be deemed to be a judicial proceeding within the meaning of sections 193 and 228 and for the purposes of Section 196 of the Indian Penal Code (45 of 1860) and every income-tax authority shall be deemed to be a Civil Court for the purposes of section 195, but not for the purposes of Chapter XXVI of the Code of Criminal Procedure, 1973 (2 of 1974). D.—Disclosure of information"
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_0420"
+    ],
+    "pair": {
+      "new": {
+        "section": "318",
+        "sub": "(2)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "174A",
+        "sub": null,
+        "part": null
+      },
+      "relation": "split",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S318/SS2",
+        "ITA1961/S174A",
+        "CBDT incometaxactcompares API (id=17691476)"
+      ],
+      "note": "Incorporates the procedure for persons leaving India into the dissolution assessment. Compare incorporated subsections separately."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S318/SS2",
+        "hash": "c5718697af2f673e9dc24e5d5919f20a91421b79813926d2dc28bcfc744eea85",
+        "excerpt": "(2) For the purpose of sub-section (1), the provisions of section 317(2) to (6) shall, so far as may be, apply to any proceedings in the case of any such person as they apply in the case of persons leaving India. 11. —Persons trying to alienate their assets"
+      },
+      {
+        "id": "ITA1961/S174A",
+        "hash": "15e46706dde94e36c674629616d57755af241b88e553672fc277751862aab1ec",
+        "excerpt": "174A. Notwithstanding anything contained in section 4, where it appears to the Assessing Officer that any association of persons or a body of individuals or an artificial juridical person, formed or established or incorporated for a particular event or purpose is likely to be dissolved in the assessment year in which such association of persons or a body of individuals or an artificial juridical person was formed or established or incorporated or immediately after such assessment year, the total income of such association or body or juridical person for the period from the expiry of the previous year for that assessment year up to the date of its dissolution shall be chargeable to tax in that assessment year, and the provisions of sub-secti"
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_0423"
+    ],
+    "pair": {
+      "new": {
+        "section": "326",
+        "sub": "(b)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "185",
+        "sub": null,
+        "part": null
+      },
+      "relation": "split",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S326/CLAUSE_B",
+        "ITA1961/S185",
+        "CBDT incometaxactcompares API (id=17691494)"
+      ],
+      "note": "Partner-side exclusion from charge for the listed firm payments. The deduction rule for the firm is separate."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S326/CLAUSE_B",
+        "hash": "76da0edbd2ab8a6965190ac0f30e9d045cfd80db73dec782791487ac1a9cda6a",
+        "excerpt": "(b) such interest, salary, bonus, commission or remuneration shall not be chargeable to income-tax under section 26(2)(g) in the hands of partners of such firm. 15.—Change in constitution, succession and dissolution"
+      },
+      {
+        "id": "ITA1961/S185",
+        "hash": "435973880286d3ee497ecd08fe7ce797af48e181c60ca2304c18379f13dee921",
+        "excerpt": "Assessment when section 184 not complied with. 185. Notwithstanding anything contained in any other provision of this Act, where a firm does not comply with the provisions of section 184 for any assessment year, the firm shall be so assessed that no deduction by way of any payment of interest, salary, bonus, commission or remuneration, by whatever name called, made by such firm to any partner of such firm shall be allowed in computing the income chargeable under the head \"Profits and gains of business or profession\" and such interest, salary, bonus, commission or remuneration shall not be chargeable to income-tax under clause (v) of section 28."
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_0475",
+      "UC_1475"
+    ],
+    "pair": {
+      "new": {
+        "section": "387",
+        "sub": "(2)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "245U",
+        "sub": "(2)",
+        "part": null
+      },
+      "relation": "partly",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S387/SS2",
+        "ITA1961/S245U/SS2",
+        "CBDT incometaxactcompares API (id=17691914)"
+      ],
+      "note": "Civil court status for advance ruling proceedings. Board and Authority designations differ."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S387/SS2",
+        "hash": "d09542c8c5abc49cfb0aad2ef090daeee8b93107dfc20beefb4d74d7852b6b0b",
+        "excerpt": "(2) The Board for Advance Rulings shall be deemed to be a civil court for the pur- poses of section 215 but not for the purposes of Chapter XXVIII of the Bharatiya Nagarik Suraksha Sanhita, 2023 (46 of 2023) and every proceeding before the Board for Advance Rulings shall be deemed to be a judicial proceeding under sections 229 and 267 and for the purposes of section 233 of the Bharatiya Nyaya Sanhita, 2023 (45 of 2023)."
+      },
+      {
+        "id": "ITA1961/S245U/SS2",
+        "hash": "6f56847505eebaa716c78e3a69bbe29001d7b06b484504a95f6bdf08c3ef9745",
+        "excerpt": "(2) The Authority shall be deemed to be a civil court for the purposes of section 195, but not for the purposes of Chapter XXVI, of the Code of Criminal Procedure, 1973 (2 of 1974) and every proceeding before the Authority shall be deemed to be a judicial proceeding within the meaning of sections 193 and 228, and for the purpose of section 196, of the Indian Penal Code (45 of 1860)."
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_0548"
+    ],
+    "pair": {
+      "new": {
+        "section": "500",
+        "sub": "(1)(a)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "281B",
+        "sub": "(1)",
+        "part": null
+      },
+      "relation": "split",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S500/SS1/CLAUSE_A",
+        "ITA1961/S281B/SS1",
+        "CBDT incometaxactcompares API (id=17692248)"
+      ],
+      "note": "Pending assessment or reassessment trigger only for provisional attachment."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S500/SS1/CLAUSE_A",
+        "hash": "ab87589ed53408a5aa7545a028b556c90c57aa384403942746129bc082472084",
+        "excerpt": "(a) the assessment of any income or for the assessment or reassessment of any income, which has escaped assessment; or"
+      },
+      {
+        "id": "ITA1961/S281B/SS1",
+        "hash": "4987062b1bf7431479105b7aecfd693b7da95f78ac94a9ce31d17842fd266b73",
+        "excerpt": "(1) Where, during the pendency of any proceeding for the assessment of any income or for the assessment or reassessment of any income which has escaped assessment or for imposition of penalty under section 271AAD where the amount or aggregate of amounts of penalty likely to be imposed under the said section exceeds two crore rupees, the Assessing Officer is of the opinion that for the purpose of protecting the interests of the revenue it is necessary so to do, he may, with the previous approval of the Principal Chief Commissioner or Chief Commissioner, Principal Commissioner or Commissioner, Principal Director General or Director General or Principal Director or Director, by order in writing, attach provisionally any property belonging to t"
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_1122"
+    ],
+    "pair": {
+      "new": {
+        "section": "352",
+        "sub": "(5)",
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "115TD",
+        "sub": "(7)",
+        "part": null
+      },
+      "relation": "partly",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S352/SS5",
+        "ITA1961/S115TD/SS7",
+        "CBDT incometaxactcompares API (id=17691118)"
+      ],
+      "note": "Bar on deducting tax paid on accreted income. No inference about exemptions or the charging rule."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S352/SS5",
+        "hash": "68f23f3d03a5a184e386827168632f0f215148107002dae5122e7aa0f4c0a0b3",
+        "excerpt": "(5) The payment of tax on the accreted income by the specified person under this section shall be deemed as the final payment of tax in respect of the said income and no further credit therefor shall be claimed by, or any deduction be allowed to, the specified person or any other person in respect of the amount of tax so paid under any other provision of this Act."
+      },
+      {
+        "id": "ITA1961/S115TD/SS7",
+        "hash": "8b2c05fe4358a2a0febb632f6f795f1e76b96a6516b1a7971ca394f9a38ce91d",
+        "excerpt": "(7) No deduction under any other provision of this Act shall be allowed to the specified person or any other person in respect of the income which has been charged to tax under sub-section (1) or the tax thereon."
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_1385"
+    ],
+    "pair": {
+      "new": {
+        "section": "393",
+        "sub": "(1)",
+        "part": "Table: Sl. No. 8; Note 2"
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "194R",
+        "sub": null,
+        "part": "Explanation 2"
+      },
+      "relation": "moved",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S393/SS1/TABLE1/ROW_8/NOTE2",
+        "ITA1961/S194R/EXPLANATION2",
+        "CBDT incometaxactcompares API (id=17691640)"
+      ],
+      "note": "Cash, kind and mixed benefits or perquisites under serial 8(iv) only."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S393/SS1/TABLE1/ROW_8/NOTE2",
+        "hash": "7e64b919f11df5cfd4b493957567752c00c8049fb937a46eefc9c3be03662995",
+        "excerpt": "Note 2.—The provisions of serial number 8(iv) shall also apply to any benefit or perquisite, whether in cash or in kind or partly in cash and partly in kind, provided to a resident and before providing such benefit or perquisite, as the case may be, the person responsible for providing such benefit or perquisite shall ensure that tax has been deducted."
+      },
+      {
+        "id": "ITA1961/S194R/EXPLANATION2",
+        "hash": "dcf049071c9db6c9ae4a8d065403d924c1af4515c468bd98991286485ee2aa43",
+        "excerpt": "Explanation 2.— For the removal of doubts, it is clarified that the provisions of sub-section (1) shall apply to any benefit or perquisite, whether in cash or in kind or partly in cash and partly in kind."
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_1526"
+    ],
+    "pair": {
+      "new": {
+        "section": "448",
+        "sub": null,
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "271C",
+        "sub": "(2)",
+        "part": null
+      },
+      "relation": "partly",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S448",
+        "ITA1961/S271C/SS2",
+        "CBDT incometaxactcompares API (id=17692110)"
+      ],
+      "note": "Penalty authority provision replaced. The Joint Commissioner wording does not carry forward. Read the dated proviso separately."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S448",
+        "hash": "2e5603dd1a42be4d4e9a64a31ea891e2d470874aaddc20ed36c7103b54e2d479",
+        "excerpt": "Penalty for failure to deduct tax at source. 448. If any person fails to— (a) deduct the whole or any part of the tax as required under Chapter XIX-B; or (b) pay or ensure the payment of, the whole or any part of the tax as required by or under— (i) Note 2 below the Table in section 393(3); or (ii) Note 6 to section 393(1) (Table: Sl. No. 8), then, the Assessing Officer may impose on him, a penalty equal to the tax which such person failed to deduct or pay or ensure payment of, as aforesaid."
+      },
+      {
+        "id": "ITA1961/S271C/SS2",
+        "hash": "1fdf3637a852a3dca57df7184f029aee6b0cdd9b5cd6f4aaba816e3f06c90d9e",
+        "excerpt": "(2) Any penalty imposable under sub-section (1) shall be imposed by the Joint Commissioner:"
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_1527"
+    ],
+    "pair": {
+      "new": {
+        "section": "448",
+        "sub": null,
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "271C",
+        "sub": "(2)",
+        "part": "Proviso"
+      },
+      "relation": "merged",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S448",
+        "ITA1961/S271C/SS2/PROVISO1",
+        "CBDT incometaxactcompares API (id=17692110)"
+      ],
+      "note": "Only the Assessing Officer designation from the proviso applicable on or after 1 April 2025. The new provision integrates that role with the penalty rule. No identical discretion inferred."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S448",
+        "hash": "2e5603dd1a42be4d4e9a64a31ea891e2d470874aaddc20ed36c7103b54e2d479",
+        "excerpt": "Penalty for failure to deduct tax at source. 448. If any person fails to— (a) deduct the whole or any part of the tax as required under Chapter XIX-B; or (b) pay or ensure the payment of, the whole or any part of the tax as required by or under— (i) Note 2 below the Table in section 393(3); or (ii) Note 6 to section 393(1) (Table: Sl. No. 8), then, the Assessing Officer may impose on him, a penalty equal to the tax which such person failed to deduct or pay or ensure payment of, as aforesaid."
+      },
+      {
+        "id": "ITA1961/S271C/SS2/PROVISO1",
+        "hash": "07edf0b4c1218225c76eef8e96fc86f4346480e804cade2d5ad6692a75369f62",
+        "excerpt": "[Provided that any penalty under sub-section (1) on or after the 1st day of April, 2025, shall be imposed by the Assessing Officer.]"
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_1528"
+    ],
+    "pair": {
+      "new": {
+        "section": "449",
+        "sub": null,
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "271CA",
+        "sub": "(2)",
+        "part": null
+      },
+      "relation": "partly",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S449",
+        "ITA1961/S271CA/SS2",
+        "CBDT incometaxactcompares API (id=17692112)"
+      ],
+      "note": "Penalty authority provision replaced. The Joint Commissioner wording does not carry forward. Read the dated proviso separately."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S449",
+        "hash": "3eac37262fb93e4f54096ec19e60e498f44fa480cce78e668da85da7b6324f58",
+        "excerpt": "Penalty for failure to collect tax at source. 449. If any person fails to collect the whole or any part of the tax as required under Chapter XIX-B, the Assessing Officer may impose on him, a penalty equal to the tax which such person failed to collect."
+      },
+      {
+        "id": "ITA1961/S271CA/SS2",
+        "hash": "1fdf3637a852a3dca57df7184f029aee6b0cdd9b5cd6f4aaba816e3f06c90d9e",
+        "excerpt": "(2) Any penalty imposable under sub-section (1) shall be imposed by the Joint Commissioner:"
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_1529"
+    ],
+    "pair": {
+      "new": {
+        "section": "449",
+        "sub": null,
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "271CA",
+        "sub": "(2)",
+        "part": "Proviso"
+      },
+      "relation": "merged",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S449",
+        "ITA1961/S271CA/SS2/PROVISO1",
+        "CBDT incometaxactcompares API (id=17692112)"
+      ],
+      "note": "Only the Assessing Officer designation from the proviso applicable on or after 1 April 2025. The new provision integrates that role with the penalty rule. No identical discretion inferred."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S449",
+        "hash": "3eac37262fb93e4f54096ec19e60e498f44fa480cce78e668da85da7b6324f58",
+        "excerpt": "Penalty for failure to collect tax at source. 449. If any person fails to collect the whole or any part of the tax as required under Chapter XIX-B, the Assessing Officer may impose on him, a penalty equal to the tax which such person failed to collect."
+      },
+      {
+        "id": "ITA1961/S271CA/SS2/PROVISO1",
+        "hash": "e32d773209cbabb309a95b28c584a7af08317b09acce24d8c08b47fb18f98032",
+        "excerpt": "[Provided that any penalty under sub-section (1), on or after the 1st day of April, 2025, shall be imposed by the Assessing Officer.]"
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_1530"
+    ],
+    "pair": {
+      "new": {
+        "section": "450",
+        "sub": null,
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "271D",
+        "sub": "(2)",
+        "part": null
+      },
+      "relation": "partly",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S450",
+        "ITA1961/S271D/SS2",
+        "CBDT incometaxactcompares API (id=17692114)"
+      ],
+      "note": "Penalty authority provision replaced. The Joint Commissioner wording does not carry forward. Read the dated proviso separately."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S450",
+        "hash": "f4d9525e6b7f87f81e7f5f6e5c6939b906193fef1bb1eb8ee63b871867d48202",
+        "excerpt": "Penalty for failure to comply with provisions of section 185. 450. If a person takes or accepts any loan or deposit or specified sum in contravention of the provisions of section 185, the Assessing Officer may im- pose on him, a penalty equal to the amount of the loan or deposit or specified sum so taken or accepted."
+      },
+      {
+        "id": "ITA1961/S271D/SS2",
+        "hash": "1fdf3637a852a3dca57df7184f029aee6b0cdd9b5cd6f4aaba816e3f06c90d9e",
+        "excerpt": "(2) Any penalty imposable under sub-section (1) shall be imposed by the Joint Commissioner:"
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_1531"
+    ],
+    "pair": {
+      "new": {
+        "section": "450",
+        "sub": null,
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "271D",
+        "sub": "(2)",
+        "part": "Proviso"
+      },
+      "relation": "merged",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S450",
+        "ITA1961/S271D/SS2/PROVISO1",
+        "CBDT incometaxactcompares API (id=17692114)"
+      ],
+      "note": "Only the Assessing Officer designation from the proviso applicable on or after 1 April 2025. The new provision integrates that role with the penalty rule. No identical discretion inferred."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S450",
+        "hash": "f4d9525e6b7f87f81e7f5f6e5c6939b906193fef1bb1eb8ee63b871867d48202",
+        "excerpt": "Penalty for failure to comply with provisions of section 185. 450. If a person takes or accepts any loan or deposit or specified sum in contravention of the provisions of section 185, the Assessing Officer may im- pose on him, a penalty equal to the amount of the loan or deposit or specified sum so taken or accepted."
+      },
+      {
+        "id": "ITA1961/S271D/SS2/PROVISO1",
+        "hash": "e32d773209cbabb309a95b28c584a7af08317b09acce24d8c08b47fb18f98032",
+        "excerpt": "[Provided that any penalty under sub-section (1), on or after the 1st day of April, 2025, shall be imposed by the Assessing Officer.]"
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_1532"
+    ],
+    "pair": {
+      "new": {
+        "section": "451",
+        "sub": null,
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "271DA",
+        "sub": "(1)",
+        "part": null
+      },
+      "relation": "partly",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S451",
+        "ITA1961/S271DA/SS1",
+        "CBDT incometaxactcompares API (id=17692116)"
+      ],
+      "note": "Penalty measured by the prohibited receipt. Do not infer identical discretion or exceptions."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S451",
+        "hash": "882e58240fbd5f6144b67c4dc1d1908cecafd1f9b39454cb1c5d306a551f9395",
+        "excerpt": "Penalty for failure to comply with provisions of section 186. 451. The Assessing Officer may impose on a person, a penalty equal to the sum received by him in contravention of the provisions of section 186."
+      },
+      {
+        "id": "ITA1961/S271DA/SS1",
+        "hash": "36b4cf8ec17c1cfc3bd4068917fda063eadcc8fedd5dfa1cc6e55759b8fce66e",
+        "excerpt": "(1) If a person receives any sum in contravention of the provisions of section 269ST, he shall be liable to pay, by way of penalty, a sum equal to the amount of such receipt:"
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_1533"
+    ],
+    "pair": {
+      "new": {
+        "section": "451",
+        "sub": null,
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "271DA",
+        "sub": "(2)",
+        "part": null
+      },
+      "relation": "partly",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S451",
+        "ITA1961/S271DA/SS2",
+        "CBDT incometaxactcompares API (id=17692116)"
+      ],
+      "note": "Penalty authority provision replaced. The Joint Commissioner wording does not carry forward. Read the dated proviso separately."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S451",
+        "hash": "882e58240fbd5f6144b67c4dc1d1908cecafd1f9b39454cb1c5d306a551f9395",
+        "excerpt": "Penalty for failure to comply with provisions of section 186. 451. The Assessing Officer may impose on a person, a penalty equal to the sum received by him in contravention of the provisions of section 186."
+      },
+      {
+        "id": "ITA1961/S271DA/SS2",
+        "hash": "1fdf3637a852a3dca57df7184f029aee6b0cdd9b5cd6f4aaba816e3f06c90d9e",
+        "excerpt": "(2) Any penalty imposable under sub-section (1) shall be imposed by the Joint Commissioner:"
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_1534"
+    ],
+    "pair": {
+      "new": {
+        "section": "451",
+        "sub": null,
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "271DA",
+        "sub": "(2)",
+        "part": "Proviso"
+      },
+      "relation": "merged",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S451",
+        "ITA1961/S271DA/SS2/PROVISO1",
+        "CBDT incometaxactcompares API (id=17692116)"
+      ],
+      "note": "Only the Assessing Officer designation from the proviso applicable on or after 1 April 2025. The new provision integrates that role with the penalty rule. No identical discretion inferred."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S451",
+        "hash": "882e58240fbd5f6144b67c4dc1d1908cecafd1f9b39454cb1c5d306a551f9395",
+        "excerpt": "Penalty for failure to comply with provisions of section 186. 451. The Assessing Officer may impose on a person, a penalty equal to the sum received by him in contravention of the provisions of section 186."
+      },
+      {
+        "id": "ITA1961/S271DA/SS2/PROVISO1",
+        "hash": "e32d773209cbabb309a95b28c584a7af08317b09acce24d8c08b47fb18f98032",
+        "excerpt": "[Provided that any penalty under sub-section (1), on or after the 1st day of April, 2025, shall be imposed by the Assessing Officer.]"
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_1535"
+    ],
+    "pair": {
+      "new": {
+        "section": "452",
+        "sub": null,
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "271DB",
+        "sub": "(2)",
+        "part": null
+      },
+      "relation": "partly",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S452",
+        "ITA1961/S271DB/SS2",
+        "CBDT incometaxactcompares API (id=17692120)"
+      ],
+      "note": "Penalty authority provision replaced. The Joint Commissioner wording does not carry forward. Read the dated proviso separately."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S452",
+        "hash": "8f38c51e6d4dda609196be63acc114133ebdc69de6125e5ba22c572dc0fa9083",
+        "excerpt": "Penalty for failure to comply with provisions of section 187. 452. The Assessing Officer may impose on a person, a penalty of ` 5000 for every day of the duration of failure where he fails to provide a facility for accepting payments through the prescribed electronic modes of payment, as referred to in section 187."
+      },
+      {
+        "id": "ITA1961/S271DB/SS2",
+        "hash": "933d34b78ea5e59f1dfe398cecbe8ed987ec81f2bbf377f420e05516939652f6",
+        "excerpt": "(2) Any penalty imposable under sub-section (1) shall be imposed by the Joint Commissioner of Income-tax:"
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_1536"
+    ],
+    "pair": {
+      "new": {
+        "section": "452",
+        "sub": null,
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "271DB",
+        "sub": "(2)",
+        "part": "Proviso"
+      },
+      "relation": "merged",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S452",
+        "ITA1961/S271DB/SS2/PROVISO1",
+        "CBDT incometaxactcompares API (id=17692120)"
+      ],
+      "note": "Only the Assessing Officer designation from the proviso applicable on or after 1 April 2025. The new provision integrates that role with the penalty rule. No identical discretion inferred."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S452",
+        "hash": "8f38c51e6d4dda609196be63acc114133ebdc69de6125e5ba22c572dc0fa9083",
+        "excerpt": "Penalty for failure to comply with provisions of section 187. 452. The Assessing Officer may impose on a person, a penalty of ` 5000 for every day of the duration of failure where he fails to provide a facility for accepting payments through the prescribed electronic modes of payment, as referred to in section 187."
+      },
+      {
+        "id": "ITA1961/S271DB/SS2/PROVISO1",
+        "hash": "e32d773209cbabb309a95b28c584a7af08317b09acce24d8c08b47fb18f98032",
+        "excerpt": "[Provided that any penalty under sub-section (1), on or after the 1st day of April, 2025, shall be imposed by the Assessing Officer.]"
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_1537"
+    ],
+    "pair": {
+      "new": {
+        "section": "453",
+        "sub": null,
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "271E",
+        "sub": "(2)",
+        "part": null
+      },
+      "relation": "partly",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S453",
+        "ITA1961/S271E/SS2",
+        "CBDT incometaxactcompares API (id=17692124)"
+      ],
+      "note": "Penalty authority provision replaced. The Joint Commissioner wording does not carry forward. Read the dated proviso separately."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S453",
+        "hash": "8359f536d674d48e79cb89ce068e0a1385e420d7c214c5f1c55889cff61bdb64",
+        "excerpt": "Penalty for failure to comply with provisions of section 188. 453. If a person repays any loan or deposit or specified advance referred to in section 188 otherwise than in accordance with the provisions of that section, the Assessing Officer may impose on him, a penalty equal to the loan or deposit or specified advance so repaid. 12[Penalty for failure to furnish statement of financial transaction or reportable account after a notice."
+      },
+      {
+        "id": "ITA1961/S271E/SS2",
+        "hash": "1fdf3637a852a3dca57df7184f029aee6b0cdd9b5cd6f4aaba816e3f06c90d9e",
+        "excerpt": "(2) Any penalty imposable under sub-section (1) shall be imposed by the Joint Commissioner:"
+      }
+    ]
+  },
+  {
+    "ids": [
+      "UC_1538"
+    ],
+    "pair": {
+      "new": {
+        "section": "453",
+        "sub": null,
+        "part": null
+      },
+      "old": {
+        "act": "43 of 1961",
+        "section": "271E",
+        "sub": "(2)",
+        "part": "Proviso"
+      },
+      "relation": "merged",
+      "confirmed_against": [
+        "new text",
+        "old text",
+        "ITA2025/S453",
+        "ITA1961/S271E/SS2/PROVISO1",
+        "CBDT incometaxactcompares API (id=17692124)"
+      ],
+      "note": "Only the Assessing Officer designation from the proviso applicable on or after 1 April 2025. The new provision integrates that role with the penalty rule. No identical discretion inferred."
+    },
+    "evidence": [
+      {
+        "id": "ITA2025/S453",
+        "hash": "8359f536d674d48e79cb89ce068e0a1385e420d7c214c5f1c55889cff61bdb64",
+        "excerpt": "Penalty for failure to comply with provisions of section 188. 453. If a person repays any loan or deposit or specified advance referred to in section 188 otherwise than in accordance with the provisions of that section, the Assessing Officer may impose on him, a penalty equal to the loan or deposit or specified advance so repaid. 12[Penalty for failure to furnish statement of financial transaction or reportable account after a notice."
+      },
+      {
+        "id": "ITA1961/S271E/SS2/PROVISO1",
+        "hash": "e32d773209cbabb309a95b28c584a7af08317b09acce24d8c08b47fb18f98032",
+        "excerpt": "[Provided that any penalty under sub-section (1), on or after the 1st day of April, 2025, shall be imposed by the Assessing Officer.]"
+      }
+    ]
+  }
+]

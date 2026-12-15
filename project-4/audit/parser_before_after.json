@@ -1,0 +1,141 @@
+{
+  "generated_at": "2026-12-14T19:36:41Z",
+  "before": {
+    "1961": {
+      "total_entries": 12656,
+      "dup_entries": 199,
+      "by_provision_type": {
+        "chapter": 45,
+        "clause": 4288,
+        "definition": 94,
+        "explanation": 883,
+        "item": 498,
+        "omitted_provision": 270,
+        "proviso": 1213,
+        "repealed_provision": 1,
+        "savings_provision": 1,
+        "schedule": 11,
+        "schedule_clause": 314,
+        "schedule_paragraph": 204,
+        "schedule_part": 19,
+        "section": 816,
+        "sub_clause": 1553,
+        "sub_item": 28,
+        "subsection": 2349,
+        "table": 13,
+        "table_row": 52,
+        "transitional_provision": 4
+      }
+    },
+    "2025": {
+      "total_entries": 9146,
+      "dup_entries": 192,
+      "by_provision_type": {
+        "chapter": 23,
+        "clause": 3083,
+        "definition": 112,
+        "item": 456,
+        "omitted_provision": 2,
+        "proviso": 1,
+        "repealed_provision": 1,
+        "savings_provision": 40,
+        "schedule": 16,
+        "schedule_clause": 700,
+        "schedule_note": 53,
+        "schedule_paragraph": 121,
+        "schedule_part": 8,
+        "section": 534,
+        "sub_clause": 1227,
+        "sub_item": 74,
+        "subsection": 2162,
+        "table": 59,
+        "table_row": 474
+      }
+    }
+  },
+  "after": {
+    "1961": {
+      "total_entries": 12834,
+      "dup_entries": 0,
+      "alt_branch_entries": 0,
+      "by_provision_type": {
+        "chapter": 42,
+        "clause": 4621,
+        "definition": 95,
+        "explanation": 882,
+        "item": 351,
+        "omitted_provision": 283,
+        "proviso": 1214,
+        "repealed_provision": 1,
+        "savings_provision": 1,
+        "schedule": 11,
+        "schedule_clause": 326,
+        "schedule_paragraph": 264,
+        "schedule_part": 20,
+        "section": 816,
+        "sub_clause": 1284,
+        "sub_item": 62,
+        "subsection": 2492,
+        "table": 13,
+        "table_row": 52,
+        "transitional_provision": 4
+      }
+    },
+    "2025": {
+      "total_entries": 9520,
+      "dup_entries": 0,
+      "alt_branch_entries": 0,
+      "by_provision_type": {
+        "chapter": 23,
+        "clause": 3442,
+        "definition": 112,
+        "item": 353,
+        "omitted_provision": 2,
+        "proviso": 1,
+        "repealed_provision": 1,
+        "savings_provision": 38,
+        "schedule": 16,
+        "schedule_clause": 618,
+        "schedule_note": 62,
+        "schedule_paragraph": 121,
+        "schedule_part": 8,
+        "section": 534,
+        "sub_clause": 1332,
+        "sub_item": 106,
+        "subsection": 2147,
+        "table": 56,
+        "table_column": 66,
+        "table_row": 482
+      }
+    }
+  },
+  "phase2_suspicious_stats_verification": {
+    "2025_provisos": {
+      "count": 1,
+      "verified_genuine": true,
+      "evidence": "Verified across all 536 enacted sections of ITA 2025 in extract.sqlite: only section 35 contains a traditional 'provided that—' proviso line; the 2025 Act deliberately replaces provisos with numbered subsections/clauses."
+    },
+    "2025_explanations": {
+      "count": 0,
+      "verified_genuine": true,
+      "evidence": "Verified across all 536 enacted sections of ITA 2025 in extract.sqlite: 0 standalone 'Explanation.—' blocks exist; interpretive rules are drafted as 'For the purposes of...' subsections or 'where,— (A)...' definition limbs."
+    },
+    "schedules_vs_schedule_items": {
+      "1961_schedules": 11,
+      "2025_schedules": 16,
+      "verified_genuine": true,
+      "evidence": "Top-level schedule entries (11 in ITA 1961; 16 in ITA 2025) own their child schedule_part, schedule_paragraph, schedule_clause, table, table_row, and schedule_note nodes hierarchically."
+    },
+    "1961_recovered_embedded_omitted_stubs": {
+      "count": 74,
+      "verified_genuine": true,
+      "evidence": "Single-file extract.sqlite rows for 1961 sections bundled adjacent '[Omitted...]' stubs at the end of the preceding section; _strip_embedded_omitted_sections_1961 separates and inventories all 74 stubs cleanly (836 + 74 = 910 top-level 1961 units)."
+    },
+    "1961_chapters": {
+      "count_before": 45,
+      "count_after": 42,
+      "verified_genuine": true,
+      "evidence": "Investigated all 3 previously empty 1961 chapters: ITA1961/CH_XVII_D was a false-positive prose reference ('Chapter XVII-D shall, so far as may be, apply accordingly') removed via case-sensitive ^CHAPTER header matching; CH_VI_B and CH_XII_C are genuinely omitted 1961 chapters marked is_omitted=True."
+    }
+  }
+}

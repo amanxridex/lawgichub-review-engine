@@ -1,0 +1,103 @@
+{
+  "generated_at": "2026-12-14T22:23:25Z",
+  "primary_reference_date": "2026-04-01 (commencement of Income-tax Act, 2025 per s. 1(3), incorporating Finance Act 4 of 2026 & Ordinance 2 of 2026)",
+  "source_count": 8,
+  "sources": [
+    {
+      "source_id": "SRC_EXTRACT_SQLITE",
+      "official_url": "https://www.incometaxindia.gov.in (consolidated Income-tax Act, 1961 & Income-tax Act, 2025 text database)",
+      "title": "Consolidated Statutory Text SQLite Corpus (Income-tax Act, 1961 & Income-tax Act, 2025)",
+      "publication_date": "2026-06-05 (reflects Finance Act, 2026 + Ordinance No. 2 of 2026 patch)",
+      "retrieval_date": "2026-12-01T19:33:06Z",
+      "legislative_version": "Act 30 of 2025 (amended by Finance Act 4 of 2026 + Ordinance 2 of 2026) & Act 43 of 1961 (amended up to Finance Act 2026)",
+      "sha256": "b097394555be4e2733b14ce9e6adccbea90291134966a6f5d15c081cd149c0b5",
+      "size_bytes": 296509440,
+      "local_path": "data/extract.sqlite",
+      "locator": "sections table (8514 total rows; 2025=551 rows/553 merged units; 1961=837 rows/836 merged units)"
+    },
+    {
+      "source_id": "SRC_CBDT_ACT2025_INDEX",
+      "official_url": "https://www.incometaxindia.gov.in/income-tax-act-202511",
+      "title": "Income-tax Act, 2025 Chapter & Section Metadata Index (/o/c/act2025/)",
+      "publication_date": null,
+      "retrieval_date": "2026-12-14T05:29:31Z",
+      "legislative_version": "Enacted Act 30 of 2025 as amended by Finance Act, 2026 (portal JSON snapshot)",
+      "sha256": "e86e88a4148cb91a2694398501af5d529c82507af45036c9ba77f01a8844c936",
+      "size_bytes": 13305,
+      "local_path": "project-4/sources/cbdt_act2025_index.json.gz",
+      "locator": "553 JSON records"
+    },
+    {
+      "source_id": "SRC_CBDT_ENACTED_COMPARE_API",
+      "official_url": "https://www.incometaxindia.gov.in/utility-to-check-provisions-of-income-tax-act-1961-vis-a-vis-income-tax-act-2025",
+      "title": "CBDT Enacted Comparison Utility (/o/c/incometaxactcompares/ — 1961 vis-a-vis 2025)",
+      "publication_date": null,
+      "retrieval_date": "2026-12-14T05:29:31Z",
+      "legislative_version": "CBDT Enacted Compare API snapshot (secondary official mapping table; verified vs statute)",
+      "sha256": "e9c61c66310de715c20f636e23acae24270d1af752d43f817d56add9b3f8d0ac",
+      "size_bytes": 202937,
+      "local_path": "project-4/sources/cbdt_incometaxactcompares.json.gz",
+      "locator": "1943 JSON records"
+    },
+    {
+      "source_id": "SRC_CBDT_BILL_UTILITY",
+      "official_url": "https://www.incometaxindia.gov.in/income-tax-act-202511",
+      "title": "CBDT Income-tax Bill, 2025 Clause-by-Clause Utility (/o/c/utilityincometaxacts/)",
+      "publication_date": "2025-02-13 (Income-tax Bill, 2025 baseline utility)",
+      "retrieval_date": "2026-12-14T05:29:31Z",
+      "legislative_version": "Draft Bill 2025 utility snapshot (known to diverge from Select Committee / Enacted Act / FA 2026)",
+      "sha256": "d6fd9ad659e1829281937ae8be0705cba234f0f4411ab919a5979e7e27949a4b",
+      "size_bytes": 98069,
+      "local_path": "project-4/sources/cbdt_utilityincometaxacts.json.gz",
+      "locator": "1156 JSON records"
+    },
+    {
+      "source_id": "SRC_CBDT_FAQS_536",
+      "official_url": "https://www.incometaxindia.gov.in (CBDT TPL Division OM F. No. 370149/107/2026-TPL)",
+      "title": "CBDT Official Transition FAQs on Section 536 Repeal & Savings (OM F. No. 370149/107/2026-TPL)",
+      "publication_date": "2026 (post-Finance Act 2026 transition guidance)",
+      "retrieval_date": "2026-12-14T05:29:31Z",
+      "legislative_version": "CBDT TPL FAQs Q1-Q23 explaining s. 536(1)-(4) transition w.e.f. 2026-04-01",
+      "sha256": "864d9e560e324bd96185e755e675471206fa6efaf52efc5391afa4038cdd8f15",
+      "size_bytes": 15858,
+      "local_path": "project-4/sources/faqs_transition_536.txt",
+      "locator": "253 text lines"
+    },
+    {
+      "source_id": "SRC_STATUTES_SNAPSHOT_GZ",
+      "official_url": "https://www.incometaxindia.gov.in (deterministic export of consolidated statutory store)",
+      "title": "Compact Redistributable Statutory Text Snapshot (Income-tax Act, 2025 & 1961)",
+      "publication_date": "2026-06-05 (reflects Finance Act, 2026 + Ordinance No. 2 of 2026 patch)",
+      "retrieval_date": "2026-12-14T20:08:45Z",
+      "legislative_version": "Act 30 of 2025 (553 sections/Schedules) & Act 43 of 1961 (836 sections/Schedules)",
+      "sha256": "d2aa378140b4037a659702d4b7672000191ac8cdd7126bb0580f6c4678e6442b",
+      "size_bytes": 1390199,
+      "local_path": "project-4/sources/income_tax_acts_snapshot.json.gz",
+      "locator": "2025=553 + 1961=836 statutory units"
+    },
+    {
+      "source_id": "SRC_CBDT_BILL_NAVIGATOR_PDF",
+      "official_url": "https://www.incometaxindia.gov.in/documents/20117/43138/new-income-tax-bill-2025-navigator.pdf/8df3eecc-8a0d-e28d-85c7-4db6310a52dd",
+      "title": "New Income-tax Bill 2025 Navigator (1961 vs. 2025 Draft Mapping PDF pages)",
+      "publication_date": "2025-02-13 (Income-tax Bill, 2025 Navigator PDF)",
+      "retrieval_date": "2026-12-14T05:29:32Z",
+      "legislative_version": "Draft Bill 2025 PDF (37 pages; secondary official table; audited for Bill-to-Act shifts)",
+      "sha256": "fdb01c0ecaadff65581299fa99fffe0bf930566b1910f712ba88b7b72498323d",
+      "size_bytes": 100525,
+      "local_path": "project-4/sources/new_bill_navigator_pages.json",
+      "locator": "22 page/item entries"
+    },
+    {
+      "source_id": "SRC_ORDINANCE_2_2026",
+      "official_url": "Gazette of India Extraordinary CG-DL-E-05062026-273164 (Official Gazette PDF transcription)",
+      "title": "The Income-tax (Amendment) Ordinance, 2026 (No. 2 of 2026)",
+      "publication_date": "2026-06-05 (deemed in force w.e.f. 2026-04-01)",
+      "retrieval_date": "2026-12-14T05:29:31Z",
+      "legislative_version": "Ordinance 2 of 2026 amending Schedule IV (Sl. Nos. 13D, 13E, Note 4)",
+      "sha256": "34b76790783784e41ac0f8bd690572fadf6738993af1cf4fd9967788a7853086",
+      "size_bytes": 3764,
+      "local_path": "project-4/sources/ordinance_2_2026.txt",
+      "locator": "200 text lines"
+    }
+  ]
+}

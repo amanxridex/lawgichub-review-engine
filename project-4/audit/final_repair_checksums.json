@@ -1,0 +1,150 @@
+{
+  "generated_at": "2026-12-14T21:14:55.899462+00:00",
+  "backup_path": "C:\\Users\\91836\\.gemini\\antigravity\\brain\\d0ca69cc-d043-448d-9854-2d75408b47df\\scratch\\p4_final_backup_20261214_211442\\project-4",
+  "files": {
+    "BRIEF.md": {
+      "sha256": "4d2c74b8cb081b230025c787da27ab392f8cca5cd99449a6f7495dd712b275a8",
+      "size_bytes": 11014
+    },
+    "NOTE.md": {
+      "sha256": "d97e3fbf529b9d5826156b44c656119fefdbaf0f1155c9efcf27852aa4fb4c46",
+      "size_bytes": 17200
+    },
+    ".gitignore": {
+      "sha256": "65c70d232397858789a6f21cc1e4c905417b2cdf51a0f86f6e06d708314aecbf",
+      "size_bytes": 275
+    },
+    "maps/income_tax_2025.json": {
+      "sha256": "39098613a501c9ee3560a46f6ed5bdbaa391b377bfc264a07b8fdee3f2fe1be0",
+      "size_bytes": 7037362
+    },
+    "audit/inventory_1961.json": {
+      "sha256": "77bed88689cf969751551004d4a61b8a9b80019003e453d2d98820c1a9917485",
+      "size_bytes": 19220723
+    },
+    "audit/inventory_2025.json": {
+      "sha256": "550d88d2932d4a4e8bbfafcc74b5650c4d6bf810656a6e8a281f44bab6862e3c",
+      "size_bytes": 12529319
+    },
+    "audit/inventory_summary.json": {
+      "sha256": "f29a15719aef7ef61f8c909a2294d51cc8e36bb304154a80ae26add8bc4c52d5",
+      "size_bytes": 1597
+    },
+    "audit/accuracy_audit.json": {
+      "sha256": "5ba6c926ec502b971f730e22d6591bed4b829b6a42576f36ab3f4528eba39bd7",
+      "size_bytes": 595618
+    },
+    "audit/conflict_review.json": {
+      "sha256": "85b545b48363e122b79b5ffbc90c3fbdeba62e784eaca83ef683589b8b2b3b88",
+      "size_bytes": 177276
+    },
+    "audit/coverage_gaps.json": {
+      "sha256": "c4a7305a1a0971bbb136e6defee9d9ad17a64c83414f7ca49cc64836170bdab8",
+      "size_bytes": 10259
+    },
+    "audit/coverage_report.md": {
+      "sha256": "3b314e618ca728418e97e5fe963f5a38c106c760c2ed809a4b51bd8a2de95731",
+      "size_bytes": 3967
+    },
+    "sources/cbdt_act2025_index.json.gz": {
+      "sha256": "e86e88a4148cb91a2694398501af5d529c82507af45036c9ba77f01a8844c936",
+      "size_bytes": 13305
+    },
+    "sources/cbdt_incometaxactcompares.json.gz": {
+      "sha256": "e9c61c66310de715c20f636e23acae24270d1af752d43f817d56add9b3f8d0ac",
+      "size_bytes": 202937
+    },
+    "sources/cbdt_utilityincometaxacts.json.gz": {
+      "sha256": "d6fd9ad659e1829281937ae8be0705cba234f0f4411ab919a5979e7e27949a4b",
+      "size_bytes": 98069
+    },
+    "sources/faqs_transition_536.txt": {
+      "sha256": "864d9e560e324bd96185e755e675471206fa6efaf52efc5391afa4038cdd8f15",
+      "size_bytes": 15858
+    },
+    "sources/income_tax_acts_snapshot.json.gz": {
+      "sha256": "d2aa378140b4037a659702d4b7672000191ac8cdd7126bb0580f6c4678e6442b",
+      "size_bytes": 1390199
+    },
+    "sources/new_bill_navigator_pages.json": {
+      "sha256": "fdb01c0ecaadff65581299fa99fffe0bf930566b1910f712ba88b7b72498323d",
+      "size_bytes": 100525
+    },
+    "sources/ordinance_2_2026.txt": {
+      "sha256": "34b76790783784e41ac0f8bd690572fadf6738993af1cf4fd9967788a7853086",
+      "size_bytes": 3764
+    },
+    "code/README.md": {
+      "sha256": "ad6db7c9ce80c1a9f98eefcfb6a3b2b21967fd0888a1b3c25439da41922f2585",
+      "size_bytes": 6416
+    },
+    "code/analyse_mapping_gaps.py": {
+      "sha256": "3121a082d9fd2321e1000f0fadf4a96880b5bb9684708684ced796f5726b14de",
+      "size_bytes": 27455
+    },
+    "code/apply_phase9_adjudication.py": {
+      "sha256": "509fb289a20590f30df6781008ad2b51a20e067fbe69928ced9417891b59af92",
+      "size_bytes": 25611
+    },
+    "code/audit_investigations.py": {
+      "sha256": "a5f3d008b4226b7df34e86d2d889966a6f3b20b7aa69ded5dc12c5f114fe6d0e",
+      "size_bytes": 67137
+    },
+    "code/audit_sample.py": {
+      "sha256": "04f4c5c9fa28aadb428bf1cf780beda3b354e06b9287224e42c3070a718a923b",
+      "size_bytes": 20300
+    },
+    "code/build_income_tax_map.py": {
+      "sha256": "840e121f154f5b10960e17f2678665538ade4c6cbfe9965df320175a4933ea53",
+      "size_bytes": 59260
+    },
+    "code/build_provision_inventory.py": {
+      "sha256": "071afb278f4ac10358290b7fe0fb746bb0f9ef2a471870374a6db3708176a3f0",
+      "size_bytes": 91016
+    },
+    "code/check_coverage.py": {
+      "sha256": "ef190e71da1107e82718bf612896058fcbd409c5856c57c2c0964aa562fa118d",
+      "size_bytes": 21638
+    },
+    "code/common.py": {
+      "sha256": "6318123964eb7294bc5a159aa94b59e204b1adc4e57763330092b81289a017bd",
+      "size_bytes": 33414
+    },
+    "code/diagnose_parser_collisions.py": {
+      "sha256": "c10bc04cb03c9e2207a12acc85922aacb2264cbccbce139022f3bc340102d7b1",
+      "size_bytes": 33732
+    },
+    "code/granular_mapper.py": {
+      "sha256": "c578abc9175c7cd2af13edadc352e74f71630cc5cb3757e78f00b1e110ad0977",
+      "size_bytes": 30326
+    },
+    "code/migrate_and_revalidate_map.py": {
+      "sha256": "3b41489fe9a1a6febd002bba9dd767aa4eff0f611506e961976e37b556cb2f12",
+      "size_bytes": 34501
+    },
+    "code/prepare_sources.py": {
+      "sha256": "2375dba106bfb8e8466445eb88b6b6d0a3f6785618703937573127131cb5eb55",
+      "size_bytes": 2975
+    },
+    "code/resolve_unconfirmed.py": {
+      "sha256": "0ff7140ad602ab02f556c2e643d3d98e0b4b10a73b0b8de95127f727df600ed7",
+      "size_bytes": 53206
+    },
+    "code/sources_io.py": {
+      "sha256": "c99e274cac1b6e7d718cd4a2d575881d1eac2aa8e95f862c23a1dc7ac74e5557",
+      "size_bytes": 9996
+    },
+    "code/verify_reproducibility.py": {
+      "sha256": "c64755e5c90451a5c22d13b49af19244ba65b68d80798b2a38bf5873744d7dc2",
+      "size_bytes": 2403
+    },
+    "code/tests/__init__.py": {
+      "sha256": "5d50c06f5e89bfe099854ac411743771b3943c4351c111d265574b39e48f0558",
+      "size_bytes": 60
+    },
+    "code/tests/test_income_tax_map.py": {
+      "sha256": "0bec62f15cbebb3f99ee39ef3599fe6956b56165bf4a53eca83f3aa434d7c7f4",
+      "size_bytes": 20519
+    }
+  }
+}

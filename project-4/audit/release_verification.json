@@ -1,0 +1,23 @@
+{
+  "audited_pairs": 11123,
+  "base_pairs": 11060,
+  "release_decision_ledger_used": true,
+  "replayed_pairs": 11123,
+  "accounting": {
+    "act_2025_accounting_pct": 100.0,
+    "act_2025_confirmed_pct": 87.68,
+    "act_2025_operative_leaf_confirmed_pct": 92.33,
+    "act_2025_partial_parents": 535,
+    "act_2025_unconfirmed_nodes": 562,
+    "act_2025_missing_granular": 0,
+    "act_1961_accounting_pct": 100.0,
+    "act_1961_confirmed_pct": 62.18,
+    "act_1961_operative_leaf_confirmed_pct": 68.6,
+    "act_1961_partial_parents": 760,
+    "act_1961_unconfirmed_nodes": 1019,
+    "act_1961_missing_granular": 0
+  },
+  "canonical_sha256": "7a47cba9eb648d5b8544122a2333305fd1a812625f73bfa4a6e3bbca3d543e07",
+  "production_exact_match": true,
+  "inventory_ids_and_text_hashes_match": true
+}

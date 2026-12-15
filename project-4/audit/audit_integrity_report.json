@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-14T23:42:03Z",
+  "total_pairs_audited": 11123,
+  "verdict_counts": {
+    "UNCERTAIN_NEEDS_HUMAN_REVIEW": 313,
+    "PASS": 9681,
+    "PASS_STRUCTURAL_OR_INCORPORATED": 503,
+    "PASS_CONTAINER_CONSENSUS": 610,
+    "FLAG_RELATION_OVERCLAIM_SAME": 16
+  },
+  "verdict_counts_sum": 11123,
+  "reported_anomaly_count": 329,
+  "actual_anomaly_count": 329,
+  "non_passing_audited_pairs_count": 329,
+  "duplicate_anomaly_records": 0,
+  "omitted_anomaly_records": 0,
+  "invariants_passed": true,
+  "all_flagged_pairs_json": "C:\\Users\\91836\\Documents\\Codex\\2026-12-14\\have-we-got-the-scraping-done\\work\\r6\\project-4\\audit\\all_flagged_pairs.json",
+  "all_flagged_pairs_csv": "C:\\Users\\91836\\Documents\\Codex\\2026-12-14\\have-we-got-the-scraping-done\\work\\r6\\project-4\\audit\\all_flagged_pairs.csv",
+  "json_record_count": 329,
+  "csv_record_count": 329,
+  "json_csv_parity": true
+}

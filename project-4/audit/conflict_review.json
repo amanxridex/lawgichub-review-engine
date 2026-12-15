@@ -1,0 +1,3565 @@
+{
+  "generated_at": "2026-12-14T23:18:22Z",
+  "total_conflicts_investigated": 153,
+  "conflicts_resolved_in_final_map": 153,
+  "conflicts_reverified_against_post_phase3_map": 153,
+  "conflicts_unresolved_or_pending_official_sync": 0,
+  "counts_by_classification": {
+    "omitted_provision": 1,
+    "amendment_related_discrepancy": 3,
+    "version_mismatch": 143,
+    "parser_error": 2,
+    "official_comparison_table_error": 3,
+    "split_or_merged_correspondence": 1
+  },
+  "counts_by_resolution_status": {
+    "resolved_against_enacted_act": 1,
+    "resolved_post_assent_fa2026": 3,
+    "resolved_verified_against_enacted_text": 142,
+    "resolved_ordinance_incorporated": 1,
+    "resolved_merged_loader_fragment": 2,
+    "resolved_corrected_against_statute": 3,
+    "resolved_verified_against_schedules": 1
+  },
+  "conflicts": [
+    {
+      "index": 1,
+      "what": "Section 80CCE (1961) — aggregate ₹1.5 lakh deduction cap",
+      "classification": "omitted_provision",
+      "original_official_claim": "CBDT New Income-tax Bill, 2025 Navigator PDF & /o/c/utilityincometaxacts/ mark 1961 s. 80CCE as 'Omitted'.",
+      "actual_statutory_evidence": "Enacted Income-tax Act, 2025 s. 123 retains the ₹1,50,000 aggregate cap across Schedule XV sums, and CBDT enacted /o/c/incometaxactcompares/ pairs 80CCE -> 123.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Paired 80CCE -> 123 based on enacted statutory text and enacted Compare API.",
+      "resolution_status": "resolved_against_enacted_act",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "Draft Bill utility marked 1961 provision omitted, whereas Enacted Act retained it (e.g. s. 123); mapped per Enacted Act.",
+      "final_map_sections_checked": [
+        "123",
+        "5",
+        "80CCE"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 2,
+      "what": "Section 218 (2025) & Section 115-I (1961) — post-assent Finance Act, 2026 substitution",
+      "classification": "amendment_related_discrepancy",
+      "original_official_claim": "CBDT /o/c/incometaxactcompares/ API & Bill Navigator map 1961 s. 115-I ('Chapter not to apply if assessee so chooses') -> 2025 s. 218.",
+      "actual_statutory_evidence": "Finance Act, 2026 (4 of 2026, w.e.f. 2026-04-01) wholly substituted s. 218 with a 15% tax schedule on OBU/IFSC income u/s 147(3).",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Placed Finance Act, 2026 substituted s. 218 in new_only, 1961 s. 115-I in old_only (superseded), and logged the stale Compare API link.",
+      "resolution_status": "resolved_post_assent_fa2026",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "Incorporated Finance Act, 2026 (4 of 2026) w.e.f. 2026-04-01 additions/omissions/substitutions over pre-FA2026 Compare API.",
+      "final_map_sections_checked": [
+        "115I",
+        "218"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 3,
+      "what": "Sections 443, 446, and 447 (2025) — post-assent Finance Act, 2026 omissions & substitution",
+      "classification": "amendment_related_discrepancy",
+      "original_official_claim": "CBDT /o/c/incometaxactcompares/ API & Bill Navigator map 271AAC -> 443, 271B -> 446, and 271BA -> 447 as 'VALID-HTML'.",
+      "actual_statutory_evidence": "Finance Act, 2026 (No. 4 of 2026, w.e.f. 2026-04-01) omitted ss. 443 and 447, moved s. 63/44AB audit failure (271B) & s. 172/92E report failure (271BA) into fees u/s 428(c) and 428(d), and substituted s. 446 with a crypto-asset statement penalty u/s 509.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Replaced stale 271B -> 446 link with verified 271B -> 428(c), put substituted s. 446 in new_only, and flagged 443/447 omissions.",
+      "resolution_status": "resolved_post_assent_fa2026",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "Incorporated Finance Act, 2026 (4 of 2026) w.e.f. 2026-04-01 additions/omissions/substitutions over pre-FA2026 Compare API.",
+      "final_map_sections_checked": [
+        "271B",
+        "428",
+        "443",
+        "446",
+        "447"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 4,
+      "what": "Sections 354A, 147A, 234-I, 292BA, 292BC — Finance Act, 2026 additions missing in Compare API",
+      "classification": "amendment_related_discrepancy",
+      "original_official_claim": "CBDT /o/c/incometaxactcompares/ API omits 2025 s. 354A and 1961 ss. 147A, 234-I, 292BA, 292BC.",
+      "actual_statutory_evidence": "Finance Act, 2026 statutory texts in both Acts directly establish 12AC <-> 354A, 147A <-> 279(3), 234-I <-> 428(b), 292BA <-> 522(2), and 292BC <-> 522(3).",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Added all five Finance Act, 2026 pairs verified directly from both Acts' texts.",
+      "resolution_status": "resolved_post_assent_fa2026",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "Incorporated Finance Act, 2026 (4 of 2026) w.e.f. 2026-04-01 additions/omissions/substitutions over pre-FA2026 Compare API.",
+      "final_map_sections_checked": [
+        "147A",
+        "234I",
+        "292BA",
+        "292BC",
+        "354A"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 5,
+      "what": "Sections 107, 336, 343 (2025) — present in Bill Navigator, absent in Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "CBDT /o/c/incometaxactcompares/ omits sections 107, 336, and 343 on the 2025 side, whereas /o/c/utilityincometaxacts/ links 11(1)(a)/(b) -> 336 and lists 107 & 343.",
+      "actual_statutory_evidence": "All three are active provisions in enacted Act 30 of 2025 (s. 107 bridges ss. 102-106 to s. 195; s. 336 & s. 343 codify regular/deemed accumulated NPO income).",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Included 11(1)(a)/(b) -> 336, 11(1)(a) -> 343, and 115BBE(1) -> 107 verified against statutory texts.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "107",
+        "11",
+        "115BBE",
+        "336",
+        "343"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 6,
+      "what": "Schedule IV Sl. Nos. 13D, 13E, Note 4 (2025) — Ordinance No. 2 of 2026 missing in extract.sqlite",
+      "classification": "version_mismatch",
+      "original_official_claim": "extract.sqlite Schedule IV ends at Sl. No. 13C and CBDT Compare API stops before 13D/13E.",
+      "actual_statutory_evidence": "Income-tax (Amendment) Ordinance, 2026 (No. 2 of 2026, Gazette No. 21 dated 2026-06-05, deemed w.e.f. 2026-04-01) & CBDT 2026-08-25 PDF (pp. 641-642) insert 13D, 13E, and Note 4.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Documented Ordinance No. 2 of 2026 amendments in Schedule IV text & new_only per official Gazette PDF.",
+      "resolution_status": "resolved_ordinance_incorporated",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "Appended Income-tax (Amendment) Ordinance, 2026 (2 of 2026) Schedule IV Sl. Nos. 13D, 13E, Note 4 over stale SQLite/API.",
+      "final_map_sections_checked": [
+        "SCH_4"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 7,
+      "what": "1961 Section 211 split (`unnumbered` fragment in extract.sqlite) & unamended Act 30/2025 portal date typo",
+      "classification": "parser_error",
+      "original_official_claim": "extract.sqlite stores second half of 1961 s. 211 table under section='unnumbered'; unamended 2025 portal prints 'ACT NO. 30 OF 1.9.2025'.",
+      "actual_statutory_evidence": "Official 1961 text keeps the advance tax instalment table inside s. 211(1)(a); 2026 consolidated PDF corrects heading to '[30 OF 2025]*' (assented 21-8-2025).",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Merged `unnumbered` into 1961 s. 211 and recorded assent date 2025-08-21.",
+      "resolution_status": "resolved_merged_loader_fragment",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "Merged `unnumbered` SQLite table fragment into 1961 s. 211 and documented portal assent date clerical variance.",
+      "final_map_sections_checked": [
+        "21",
+        "211"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 8,
+      "what": "Section 284 (2025) & Sections 148A / 151 (1961) — Compare API mispairs sanction authority to s. 148A",
+      "classification": "official_comparison_table_error",
+      "original_official_claim": "CBDT /o/c/incometaxactcompares/ API maps 1961 s. 148A -> 2025 s. 284 alongside s. 281.",
+      "actual_statutory_evidence": "1961 s. 148A ('Procedure before issuance of notice') maps to 2025 s. 281; 2025 s. 284 ('Sanction for issue of notice') corresponds verbatim to 1961 s. 151.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Corrected mapping to 151 -> 284 (and 148A -> 281) based on primary statutory text, discarding the false 148A -> 284 link.",
+      "resolution_status": "resolved_corrected_against_statute",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "Corrected mispaired section link using primary statutory text and retained error record in conflicts.",
+      "final_map_sections_checked": [
+        "148A",
+        "151",
+        "281",
+        "284"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 9,
+      "what": "Section 514 (2025) & Section 287A (1961) — Compare API links registered valuer appearance to both 513 and 514",
+      "classification": "official_comparison_table_error",
+      "original_official_claim": "CBDT /o/c/incometaxactcompares/ maps 287A to both 513 and 514, while /o/c/utilityincometaxacts/ marks 514 as NEW.",
+      "actual_statutory_evidence": "1961 s. 287A ('Appearance by registered valuer') maps 1:1 to 2025 s. 513; 2025 s. 514 ('Registration of valuers') incorporates Wealth-tax Act, 1957 s. 34AB (referenced in s. 287A Explanation).",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Paired 287A -> 513, classified 514 in new_only (vis-a-vis Income-tax Act, 1961), and logged the ancillary API edge 514 <-> 287A in unconfirmed.",
+      "resolution_status": "resolved_corrected_against_statute",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "Corrected mispaired section link using primary statutory text and retained error record in conflicts.",
+      "final_map_sections_checked": [
+        "287A",
+        "513",
+        "514"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 10,
+      "what": "1961 s. 10 — CBDT Bill Navigator vs Enacted Compare API target Schedules/sections",
+      "classification": "split_or_merged_correspondence",
+      "original_official_claim": "Bill Navigator targets [] missing in Enacted Compare API; Enacted Compare API adds ['19'].",
+      "actual_statutory_evidence": "Parliamentary Select Committee & Enacted Act 30/2025 reorganized s. 10 clauses across Schedules II-VII, ss. 11, 19, 121, etc.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained clause-by-clause enacted Schedule II-VII mappings verified individually against statutory text.",
+      "resolution_status": "resolved_verified_against_schedules",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "Bill Navigator vs Enacted Compare API diverged due to Select Committee Schedule reorganizations; reconciled per enacted clauses/rows.",
+      "final_map_sections_checked": [
+        "10",
+        "SCH_2"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 11,
+      "what": "1961 s. 11 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['333', '335', '336', '337', '338', '339', '340', '341', '342', '344', '345', '350']; Enacted Compare API lists ['332', '333', '334', '335', '337', '338', '339', '340', '341', '342', '344', '345', '350', '355', 'SCH_16'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['332', '333', '334', '335', '337', '338', '339', '340', '341', '342', '344', '345', '350', '355', 'SCH_16']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "11",
+        "16",
+        "332",
+        "333",
+        "334",
+        "335",
+        "337",
+        "338",
+        "339",
+        "340",
+        "341",
+        "342",
+        "344",
+        "345",
+        "350",
+        "355"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 12,
+      "what": "1961 s. 111A — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['196']; Enacted Compare API lists ['196', '2'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['196', '2']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "111A",
+        "196"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 13,
+      "what": "1961 s. 112A — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['198']; Enacted Compare API lists ['198', '2'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['198', '2']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "112A",
+        "198"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 14,
+      "what": "1961 s. 115A — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['207']; Enacted Compare API lists ['2', '207'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '207']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "115A",
+        "207"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 15,
+      "what": "1961 s. 115AB — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['208']; Enacted Compare API lists ['2', '208'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '208']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "115AB",
+        "208"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 16,
+      "what": "1961 s. 115ACA — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['193']; Enacted Compare API lists ['193', '2'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['193', '2']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "115ACA",
+        "193"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 17,
+      "what": "1961 s. 115BA — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['199']; Enacted Compare API lists ['199', '205'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['199', '205']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "115BA",
+        "199",
+        "205"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 18,
+      "what": "1961 s. 115BAA — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['200']; Enacted Compare API lists ['200', '205'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['200', '205']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "115BAA",
+        "200",
+        "205"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 19,
+      "what": "1961 s. 115BAB — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['201']; Enacted Compare API lists ['201', '205'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['201', '205']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "115BAB",
+        "201",
+        "205"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 20,
+      "what": "1961 s. 115BAD — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['203']; Enacted Compare API lists ['203', '205'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['203', '205']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "115BAD",
+        "203",
+        "205"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 21,
+      "what": "1961 s. 115BAE — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['204']; Enacted Compare API lists ['204', '205'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['204', '205']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "115BAE",
+        "204",
+        "205"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 22,
+      "what": "1961 s. 115BBC — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['337']; Enacted Compare API lists ['334', '337', '355'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['334', '337', '355']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "115BBC",
+        "334",
+        "337",
+        "355"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 23,
+      "what": "1961 s. 115BBI — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['337']; Enacted Compare API lists ['334', '337', '353'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['334', '337', '353']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "115BBI",
+        "334",
+        "337",
+        "353"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 24,
+      "what": "1961 s. 115C — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['212']; Enacted Compare API lists ['2', '212'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '212']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "115C",
+        "212"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 25,
+      "what": "1961 s. 115JB — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['206']; Enacted Compare API lists ['2', '206'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '206']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "115JB",
+        "206"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 26,
+      "what": "1961 s. 115JF — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['206']; Enacted Compare API lists ['2', '206'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '206']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "115JF",
+        "206"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 27,
+      "what": "1961 s. 115TD — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['352']; Enacted Compare API lists ['352', '355'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['352', '355']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "115TD",
+        "352",
+        "355"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 28,
+      "what": "1961 s. 115TE — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['352']; Enacted Compare API lists ['352', '355'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['352', '355']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "115TE",
+        "352",
+        "355"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 29,
+      "what": "1961 s. 115TF — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['352']; Enacted Compare API lists ['352', '355'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['352', '355']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "115TF",
+        "352",
+        "355"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 30,
+      "what": "1961 s. 115VE — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['226']; Enacted Compare API lists ['226', '235'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['226', '235']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "115VE",
+        "226",
+        "235"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 31,
+      "what": "1961 s. 115VP — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['231']; Enacted Compare API lists ['2', '231'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '231']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "115VP",
+        "231"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 32,
+      "what": "1961 s. 12 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['335', '337']; Enacted Compare API lists ['335', '337', '355'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['335', '337', '355']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "12",
+        "335",
+        "337",
+        "355"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 33,
+      "what": "1961 s. 120 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['241']; Enacted Compare API lists ['241', '243'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['241', '243']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "120",
+        "241",
+        "243"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 34,
+      "what": "1961 s. 124 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['242']; Enacted Compare API lists ['242', '243'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['242', '243']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "124",
+        "242",
+        "243"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 35,
+      "what": "1961 s. 13 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['337', '342', '346', '350', '351', '353', '355']; Enacted Compare API lists ['337', '342', '351', '353', '355', 'SCH_16'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['337', '342', '351', '353', '355', 'SCH_16']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "13",
+        "16",
+        "337",
+        "342",
+        "351",
+        "353",
+        "355"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 36,
+      "what": "1961 s. 131 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['246']; Enacted Compare API lists ['246', '261'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['246', '261']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "131",
+        "246",
+        "261"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 37,
+      "what": "1961 s. 132 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['247', '249', '251']; Enacted Compare API lists ['247', '249', '251', '261'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['247', '249', '251', '261']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "132",
+        "247",
+        "249",
+        "251",
+        "261"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 38,
+      "what": "1961 s. 132A — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['248', '249']; Enacted Compare API lists ['248', '249', '261'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['248', '249', '261']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "132A",
+        "248",
+        "249",
+        "261"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 39,
+      "what": "1961 s. 132B — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['250']; Enacted Compare API lists ['250', '261'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['250', '261']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "132B",
+        "250",
+        "261"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 40,
+      "what": "1961 s. 133 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['252']; Enacted Compare API lists ['252', '261'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['252', '261']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "133",
+        "252",
+        "261"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 41,
+      "what": "1961 s. 133A — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['253']; Enacted Compare API lists ['253', '261'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['253', '261']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "133A",
+        "253",
+        "261"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 42,
+      "what": "1961 s. 135 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['256']; Enacted Compare API lists ['256', '261'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['256', '261']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "135",
+        "256",
+        "261"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 43,
+      "what": "1961 s. 139 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['263']; Enacted Compare API lists ['2', '263', '349', 'SCH_8'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '263', '349', 'SCH_8']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "139",
+        "263",
+        "349",
+        "8"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 44,
+      "what": "1961 s. 139A — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['262']; Enacted Compare API lists ['2', '262'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '262']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "139A",
+        "262"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 45,
+      "what": "1961 s. 139B — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['264']; Enacted Compare API lists ['264', '534'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['264', '534']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "139B",
+        "264",
+        "534"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 46,
+      "what": "1961 s. 13A — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['12']; Enacted Compare API lists ['12', 'SCH_8'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['12', 'SCH_8']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "12",
+        "13A",
+        "8"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 47,
+      "what": "1961 s. 13B — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['12']; Enacted Compare API lists ['12', 'SCH_8'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['12', 'SCH_8']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "12",
+        "13B",
+        "8"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 48,
+      "what": "1961 s. 142A — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['269']; Enacted Compare API lists ['2', '269'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '269']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "142A",
+        "269"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 49,
+      "what": "1961 s. 144C — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['275']; Enacted Compare API lists ['275', '532'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['275', '532']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "144C",
+        "275",
+        "532"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 50,
+      "what": "1961 s. 145A — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['277']; Enacted Compare API lists ['2', '277'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '277']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "145A",
+        "277"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 51,
+      "what": "1961 s. 148A — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['281']; Enacted Compare API lists ['281', '284'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['281', '284']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "148A",
+        "281",
+        "284"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 52,
+      "what": "1961 s. 167B — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['311']; Enacted Compare API lists ['309', '311'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['309', '311']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "167B",
+        "309",
+        "311"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 53,
+      "what": "1961 s. 192 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['392']; Enacted Compare API lists ['392', '402'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['392', '402']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "192",
+        "392",
+        "402"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 54,
+      "what": "1961 s. 194A — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['393']; Enacted Compare API lists ['2', '393', '400', '402'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '393', '400', '402']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "194A",
+        "393",
+        "400",
+        "402"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 55,
+      "what": "1961 s. 194B — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['393']; Enacted Compare API lists ['393', '402'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['393', '402']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "194B",
+        "393",
+        "402"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 56,
+      "what": "1961 s. 194BA — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['393']; Enacted Compare API lists ['393', '400', '402'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['393', '400', '402']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "194BA",
+        "393",
+        "400",
+        "402"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 57,
+      "what": "1961 s. 194C — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['393']; Enacted Compare API lists ['393', '402'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['393', '402']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "194C",
+        "393",
+        "402"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 58,
+      "what": "1961 s. 194H — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['393']; Enacted Compare API lists ['393', '402'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['393', '402']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "194H",
+        "393",
+        "402"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 59,
+      "what": "1961 s. 194I — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['393']; Enacted Compare API lists ['393', '402'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['393', '402']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "194I",
+        "393",
+        "402"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 60,
+      "what": "1961 s. 194IA — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['393']; Enacted Compare API lists ['2', '393', '397', '402'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '393', '397', '402']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "194IA",
+        "393",
+        "397",
+        "402"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 61,
+      "what": "1961 s. 194IB — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['393']; Enacted Compare API lists ['393', '397', '402'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['393', '397', '402']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "194IB",
+        "393",
+        "397",
+        "402"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 62,
+      "what": "1961 s. 194J — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['393']; Enacted Compare API lists ['393', '402'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['393', '402']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "194J",
+        "393",
+        "402"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 63,
+      "what": "1961 s. 194K — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['393']; Enacted Compare API lists ['393', '402'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['393', '402']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "194K",
+        "393",
+        "402"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 64,
+      "what": "1961 s. 194LA — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['393']; Enacted Compare API lists ['393', '402'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['393', '402']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "194LA",
+        "393",
+        "402"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 65,
+      "what": "1961 s. 194LBB — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['393']; Enacted Compare API lists ['393', '402'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['393', '402']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "194LBB",
+        "393",
+        "402"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 66,
+      "what": "1961 s. 194LBC — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['393']; Enacted Compare API lists ['393', '402'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['393', '402']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "194LBC",
+        "393",
+        "402"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 67,
+      "what": "1961 s. 194LC — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['393']; Enacted Compare API lists ['2', '393', '402'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '393', '402']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "194LC",
+        "393",
+        "402"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 68,
+      "what": "1961 s. 194M — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['393']; Enacted Compare API lists ['393', '397', '402'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['393', '397', '402']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "194M",
+        "393",
+        "397",
+        "402"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 69,
+      "what": "1961 s. 194N — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['393']; Enacted Compare API lists ['393', '400'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['393', '400']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "194N",
+        "393",
+        "400"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 70,
+      "what": "1961 s. 194O — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['393']; Enacted Compare API lists ['393', '400', '402'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['393', '400', '402']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "194O",
+        "393",
+        "400",
+        "402"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 71,
+      "what": "1961 s. 194P — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['393']; Enacted Compare API lists ['263', '393', '402'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['263', '393', '402']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "194P",
+        "263",
+        "393",
+        "402"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 72,
+      "what": "1961 s. 194Q — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['393']; Enacted Compare API lists ['393', '400', '402'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['393', '400', '402']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "194Q",
+        "393",
+        "400",
+        "402"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 73,
+      "what": "1961 s. 194R — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['393']; Enacted Compare API lists ['393', '400', '402'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['393', '400', '402']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "194R",
+        "393",
+        "400",
+        "402"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 74,
+      "what": "1961 s. 194S — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['393']; Enacted Compare API lists ['393', '397', '400'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['393', '397', '400']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "194S",
+        "393",
+        "397",
+        "400"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 75,
+      "what": "1961 s. 195 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['393']; Enacted Compare API lists ['393', '395', '397', '400'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['393', '395', '397', '400']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "195",
+        "393",
+        "395",
+        "397",
+        "400"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 76,
+      "what": "1961 s. 196A — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['393']; Enacted Compare API lists ['2', '393', '402'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '393', '402']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "196A",
+        "393",
+        "402"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 77,
+      "what": "1961 s. 197 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['395']; Enacted Compare API lists ['395', '400'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['395', '400']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "197",
+        "395",
+        "400"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 78,
+      "what": "1961 s. 197A — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['393']; Enacted Compare API lists ['393', '400', '402'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['393', '400', '402']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "197A",
+        "393",
+        "400",
+        "402"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 79,
+      "what": "1961 s. 2 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['2', '346']; Enacted Compare API lists ['2', '346', '355'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '346', '355']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "346",
+        "355"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 80,
+      "what": "1961 s. 200A — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['399']; Enacted Compare API lists ['399', '402'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['399', '402']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "200A",
+        "399",
+        "402"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 81,
+      "what": "1961 s. 201 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['398']; Enacted Compare API lists ['2', '398'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '398']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "201",
+        "398"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 82,
+      "what": "1961 s. 206C — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['394', '395', '397', '398']; Enacted Compare API lists ['2', '390', '394', '395', '397', '398', '400', '402'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '390', '394', '395', '397', '398', '400', '402']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "206C",
+        "390",
+        "394",
+        "395",
+        "397",
+        "398",
+        "400",
+        "402"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 83,
+      "what": "1961 s. 206CB — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['399']; Enacted Compare API lists ['399', '402'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['399', '402']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "206CB",
+        "399",
+        "402"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 84,
+      "what": "1961 s. 209 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['405']; Enacted Compare API lists ['405', '406', '407'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['405', '406', '407']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "209",
+        "405",
+        "406",
+        "407"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 85,
+      "what": "1961 s. 211 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "parser_error",
+      "original_official_claim": "Bill Navigator lists ['408']; Enacted Compare API lists ['407', '408'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['407', '408']) verified against statutory text.",
+      "resolution_status": "resolved_merged_loader_fragment",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "Merged `unnumbered` SQLite table fragment into 1961 s. 211 and documented portal assent date clerical variance.",
+      "final_map_sections_checked": [
+        "211",
+        "407",
+        "408"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 86,
+      "what": "1961 s. 245MA — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['379']; Enacted Compare API lists ['379', '532'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['379', '532']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "245MA",
+        "379",
+        "532"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 87,
+      "what": "1961 s. 245R — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['384']; Enacted Compare API lists ['384', '532'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['384', '532']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "245R",
+        "384",
+        "532"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 88,
+      "what": "1961 s. 245W — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['389']; Enacted Compare API lists ['389', '532'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['389', '532']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "245W",
+        "389",
+        "532"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 89,
+      "what": "1961 s. 25 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['23']; Enacted Compare API lists ['22'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['22']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "22",
+        "25"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 90,
+      "what": "1961 s. 250 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['359']; Enacted Compare API lists ['359', '532'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['359', '532']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "250",
+        "359",
+        "532"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 91,
+      "what": "1961 s. 253 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['362']; Enacted Compare API lists ['362', '532'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['362', '532']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "253",
+        "362",
+        "532"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 92,
+      "what": "1961 s. 255 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['364']; Enacted Compare API lists ['364', '532'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['364', '532']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "255",
+        "364",
+        "532"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 93,
+      "what": "1961 s. 269SS — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['185']; Enacted Compare API lists ['185', '189', '2'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['185', '189', '2']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "185",
+        "189",
+        "269SS"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 94,
+      "what": "1961 s. 269ST — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['186']; Enacted Compare API lists ['186', '189', '2'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['186', '189', '2']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "186",
+        "189",
+        "269ST"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 95,
+      "what": "1961 s. 269T — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['188', '189']; Enacted Compare API lists ['188', '189', '2'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['188', '189', '2']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "188",
+        "189",
+        "269T"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 96,
+      "what": "1961 s. 27 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['25']; Enacted Compare API lists ['21', '25'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['21', '25']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "21",
+        "25",
+        "27"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 97,
+      "what": "1961 s. 271DA — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['451']; Enacted Compare API lists ['451', '470'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['451', '470']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "271DA",
+        "451",
+        "470"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 98,
+      "what": "1961 s. 271DB — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['452']; Enacted Compare API lists ['452', '470'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['452', '470']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "271DB",
+        "452",
+        "470"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 99,
+      "what": "1961 s. 271J — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['463']; Enacted Compare API lists ['2', '463'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '463']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "271J",
+        "463"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 100,
+      "what": "1961 s. 272A — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['465']; Enacted Compare API lists ['465', '471'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['465', '471']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "272A",
+        "465",
+        "471"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 101,
+      "what": "1961 s. 272AA — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['466']; Enacted Compare API lists ['466', '471'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['466', '471']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "272AA",
+        "466",
+        "471"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 102,
+      "what": "1961 s. 272B — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['467']; Enacted Compare API lists ['467', '471'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['467', '471']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "272B",
+        "467",
+        "471"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 103,
+      "what": "1961 s. 272BB — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['468']; Enacted Compare API lists ['468', '471'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['468', '471']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "272BB",
+        "468",
+        "471"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 104,
+      "what": "1961 s. 274 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['471']; Enacted Compare API lists ['471', '532'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['471', '532']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "274",
+        "471",
+        "532"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 105,
+      "what": "1961 s. 279 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['491']; Enacted Compare API lists ['491', '532'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['491', '532']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "279",
+        "491",
+        "532"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 106,
+      "what": "1961 s. 28 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['26']; Enacted Compare API lists ['26', '66'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['26', '66']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "26",
+        "28",
+        "66"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 107,
+      "what": "1961 s. 281B — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['500']; Enacted Compare API lists ['2', '500'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '500']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "281B",
+        "500"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 108,
+      "what": "1961 s. 287A — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "official_comparison_table_error",
+      "original_official_claim": "Bill Navigator lists ['513']; Enacted Compare API lists ['513', '514'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['513', '514']) verified against statutory text.",
+      "resolution_status": "resolved_corrected_against_statute",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "Corrected mispaired section link using primary statutory text and retained error record in conflicts.",
+      "final_map_sections_checked": [
+        "287A",
+        "513",
+        "514"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 109,
+      "what": "1961 s. 32 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['33']; Enacted Compare API lists ['33', '66'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['33', '66']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "32",
+        "33",
+        "66"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 110,
+      "what": "1961 s. 35 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['45']; Enacted Compare API lists ['45', '66'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['45', '66']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "35",
+        "45",
+        "66"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 111,
+      "what": "1961 s. 35DDA — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['52']; Enacted Compare API lists ['52', '66'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['52', '66']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "35DDA",
+        "52",
+        "66"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 112,
+      "what": "1961 s. 36 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['29', '30', '31', '32']; Enacted Compare API lists ['2', '29', '30', '31', '32', '66'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '29', '30', '31', '32', '66']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "29",
+        "31",
+        "32",
+        "36",
+        "66"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 113,
+      "what": "1961 s. 40 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['35']; Enacted Compare API lists ['35', '66'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['35', '66']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "35",
+        "40",
+        "66"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 114,
+      "what": "1961 s. 40A — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['29', '32', '36']; Enacted Compare API lists ['29', '36'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['29', '36']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "29",
+        "36",
+        "40A"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 115,
+      "what": "1961 s. 41 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['38']; Enacted Compare API lists ['38', '66'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['38', '66']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "38",
+        "41",
+        "66"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 116,
+      "what": "1961 s. 42 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['54']; Enacted Compare API lists ['54', '66'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['54', '66']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "42",
+        "54",
+        "66"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 117,
+      "what": "1961 s. 43 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['39', '41', '66']; Enacted Compare API lists ['2', '39', '41', '66'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '39', '41', '66']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "39",
+        "41",
+        "66"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 118,
+      "what": "1961 s. 43A — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['42']; Enacted Compare API lists ['2', '42', '66'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '42', '66']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "42",
+        "43A",
+        "66"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 119,
+      "what": "1961 s. 43B — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['37']; Enacted Compare API lists ['2', '37', '66'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '37', '66']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "37",
+        "43B",
+        "66"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 120,
+      "what": "1961 s. 43D — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['56']; Enacted Compare API lists ['2', '56', '66'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '56', '66']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "43D",
+        "56",
+        "66"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 121,
+      "what": "1961 s. 44AA — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['62']; Enacted Compare API lists ['58', '62'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['58', '62']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "44AA",
+        "58",
+        "62"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 122,
+      "what": "1961 s. 44AB — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['63']; Enacted Compare API lists ['2', '58', '63'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '58', '63']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "44AB",
+        "58",
+        "63"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 123,
+      "what": "1961 s. 44BB — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['61']; Enacted Compare API lists ['61', '66'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['61', '66']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "44BB",
+        "61",
+        "66"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 124,
+      "what": "1961 s. 44DA — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['59']; Enacted Compare API lists ['59', '66'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['59', '66']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "44DA",
+        "59",
+        "66"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 125,
+      "what": "1961 s. 44DB — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['65']; Enacted Compare API lists ['2', '64', '65'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '64', '65']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "44DB",
+        "64",
+        "65"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 126,
+      "what": "1961 s. 45 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['67']; Enacted Compare API lists ['2', '67'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '67']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "45",
+        "67"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 127,
+      "what": "1961 s. 47 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['70']; Enacted Compare API lists ['2', '70'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '70']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "47",
+        "70"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 128,
+      "what": "1961 s. 48 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['72']; Enacted Compare API lists ['2', '72'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '72']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "48",
+        "72"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 129,
+      "what": "1961 s. 49 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['73']; Enacted Compare API lists ['2', '73'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '73']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "49",
+        "73"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 130,
+      "what": "1961 s. 50C — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['78']; Enacted Compare API lists ['2', '78'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '78']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "50C",
+        "78"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 131,
+      "what": "1961 s. 54GA — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['88']; Enacted Compare API lists ['2', '88'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '88']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "54GA",
+        "88"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 132,
+      "what": "1961 s. 55 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['90']; Enacted Compare API lists ['2', '90'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '90']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "55",
+        "90"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 133,
+      "what": "1961 s. 55A — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['91']; Enacted Compare API lists ['2', '91'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '91']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "55A",
+        "91"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 134,
+      "what": "1961 s. 56 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['92']; Enacted Compare API lists ['2', '92'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['2', '92']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "56",
+        "92"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 135,
+      "what": "1961 s. 80C — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['123']; Enacted Compare API lists ['123', '2', 'SCH_15'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['123', '2', 'SCH_15']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "123",
+        "15",
+        "80C"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 136,
+      "what": "1961 s. 80CCD — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['124']; Enacted Compare API lists ['124', 'SCH_15'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['124', 'SCH_15']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "124",
+        "15",
+        "80CCD"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 137,
+      "what": "1961 s. 80D — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['126']; Enacted Compare API lists ['126', '2'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['126', '2']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "126",
+        "80D"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 138,
+      "what": "1961 s. 80DDB — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['128']; Enacted Compare API lists ['128', '2'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['128', '2']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "128",
+        "80DDB"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 139,
+      "what": "1961 s. 80EEA — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['131']; Enacted Compare API lists ['131', '2'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['131', '2']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "131",
+        "80EEA"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 140,
+      "what": "1961 s. 80G — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['133', '354']; Enacted Compare API lists ['133', '332', '354'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['133', '332', '354']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "133",
+        "332",
+        "354",
+        "80G"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 141,
+      "what": "1961 s. 80GGC — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['137']; Enacted Compare API lists ['136', '137'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['136', '137']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "136",
+        "137",
+        "80GGC"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 142,
+      "what": "1961 s. 80LA — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['147']; Enacted Compare API lists ['147', '2'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['147', '2']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "147",
+        "80LA"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 143,
+      "what": "1961 s. 80P — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['149']; Enacted Compare API lists ['149', '150', '2'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['149', '150', '2']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "149",
+        "150",
+        "80P"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 144,
+      "what": "1961 s. 86 — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['310']; Enacted Compare API lists ['309', '310'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['309', '310']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "309",
+        "310",
+        "86"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 145,
+      "what": "1961 s. 92CA — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['166']; Enacted Compare API lists ['166', '532'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['166', '532']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "166",
+        "532",
+        "92CA"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 146,
+      "what": "1961 s. 92CE — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['170']; Enacted Compare API lists ['162', '170'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['162', '170']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "162",
+        "170",
+        "92CE"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 147,
+      "what": "1961 s. 92F — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['173']; Enacted Compare API lists ['173', '2'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['173', '2']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "173",
+        "92F"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 148,
+      "what": "1961 s. 94B — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['177']; Enacted Compare API lists ['162', '177', '2'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['162', '177', '2']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "162",
+        "177",
+        "94B"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 149,
+      "what": "1961 s. 9A — CBDT Bill Navigator vs Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator lists ['9']; Enacted Compare API lists ['9', 'SCH_1'].",
+      "actual_statutory_evidence": "Enacted Act 30 of 2025 reflects Parliamentary Select Committee / Finance Act 2026 text restructurings.",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Retained enacted verified correspondences (['9', 'SCH_1']) verified against statutory text.",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "9",
+        "9A"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 150,
+      "what": "1961 s. 115JA — Bill Navigator maps to ['206'], absent/INVALID in Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator links 1961 s. 115JA -> ['206'], whereas Enacted Compare API omits or marks it without 2025 counterpart.",
+      "actual_statutory_evidence": "Checked against statutory text (omitted/subsumed into subordinate rulemaking or standalone Finance Act amendments).",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Followed statutory text & Enacted Compare API unless directly verified in both Acts (such as s. 12AC -> s. 354A).",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "115JA",
+        "12AC",
+        "206",
+        "354A"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 151,
+      "what": "1961 s. 139C — Bill Navigator maps to ['263'], absent/INVALID in Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator links 1961 s. 139C -> ['263'], whereas Enacted Compare API omits or marks it without 2025 counterpart.",
+      "actual_statutory_evidence": "Checked against statutory text (omitted/subsumed into subordinate rulemaking or standalone Finance Act amendments).",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Followed statutory text & Enacted Compare API unless directly verified in both Acts (such as s. 12AC -> s. 354A).",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "12AC",
+        "139C",
+        "263",
+        "354A"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 152,
+      "what": "1961 s. 206CA — Bill Navigator maps to ['397'], absent/INVALID in Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator links 1961 s. 206CA -> ['397'], whereas Enacted Compare API omits or marks it without 2025 counterpart.",
+      "actual_statutory_evidence": "Checked against statutory text (omitted/subsumed into subordinate rulemaking or standalone Finance Act amendments).",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Followed statutory text & Enacted Compare API unless directly verified in both Acts (such as s. 12AC -> s. 354A).",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "12AC",
+        "206CA",
+        "354A",
+        "397"
+      ],
+      "final_map_verified_present": true
+    },
+    {
+      "index": 153,
+      "what": "1961 s. 80PA — Bill Navigator maps to ['150'], absent/INVALID in Enacted Compare API",
+      "classification": "version_mismatch",
+      "original_official_claim": "Bill Navigator links 1961 s. 80PA -> ['150'], whereas Enacted Compare API omits or marks it without 2025 counterpart.",
+      "actual_statutory_evidence": "Checked against statutory text (omitted/subsumed into subordinate rulemaking or standalone Finance Act amendments).",
+      "source_references": [
+        "CBDT Enacted Compare API (/o/c/incometaxactcompares/)",
+        "CBDT Bill 2025 Utility (/o/c/utilityincometaxacts/) & Navigator PDF",
+        "extract.sqlite consolidated statutory texts + FA 2026 + Ordinance 2/2026"
+      ],
+      "corrected_interpretation": "Followed statutory text & Enacted Compare API unless directly verified in both Acts (such as s. 12AC -> s. 354A).",
+      "resolution_status": "resolved_verified_against_enacted_text",
+      "resolved_in_final_map": true,
+      "official_source_still_diverges": true,
+      "effect_on_final_mapping": "CBDT Feb-2025 Bill Navigator / Utility reflects pre-enactment Bill numbering vs Enacted Act 30 of 2025; enacted verified mappings kept.",
+      "final_map_sections_checked": [
+        "12AC",
+        "150",
+        "354A",
+        "80PA"
+      ],
+      "final_map_verified_present": true
+    }
+  ]
+}

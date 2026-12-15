@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-12-14T19:35:52Z",
+  "act_2025": {
+    "total_entries": 9520,
+    "top_level_units_and_recovered_stubs": 553,
+    "by_provision_type": {
+      "chapter": 23,
+      "clause": 3442,
+      "definition": 112,
+      "item": 353,
+      "omitted_provision": 2,
+      "proviso": 1,
+      "repealed_provision": 1,
+      "savings_provision": 38,
+      "schedule": 16,
+      "schedule_clause": 618,
+      "schedule_note": 62,
+      "schedule_paragraph": 121,
+      "schedule_part": 8,
+      "section": 534,
+      "sub_clause": 1332,
+      "sub_item": 106,
+      "subsection": 2147,
+      "table": 56,
+      "table_column": 66,
+      "table_row": 482
+    },
+    "omitted_or_repealed_count": 2,
+    "leaf_operative_count": 7037
+  },
+  "act_1961": {
+    "total_entries": 12834,
+    "top_level_units_and_recovered_stubs": 910,
+    "by_provision_type": {
+      "chapter": 42,
+      "clause": 4621,
+      "definition": 95,
+      "explanation": 882,
+      "item": 351,
+      "omitted_provision": 283,
+      "proviso": 1214,
+      "repealed_provision": 1,
+      "savings_provision": 1,
+      "schedule": 11,
+      "schedule_clause": 326,
+      "schedule_paragraph": 264,
+      "schedule_part": 20,
+      "section": 816,
+      "sub_clause": 1284,
+      "sub_item": 62,
+      "subsection": 2492,
+      "table": 13,
+      "table_row": 52,
+      "transitional_provision": 4
+    },
+    "omitted_or_repealed_count": 290,
+    "leaf_operative_count": 8808
+  },
+  "recovered_1961_embedded_omitted_count": 74,
+  "parser_exception_count": 4
+}

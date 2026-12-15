@@ -1,0 +1,161 @@
+{
+  "mission": "Project 4 Part 1 - Final Correction and Completion (ITA 1961 <-> ITA 2025)",
+  "started_at": "2026-12-14T23:56:47+05:30",
+  "updated_at": "2026-12-14T19:56:51Z",
+  "phases": {
+    "phase_0_backup_and_baseline": {
+      "status": "completed",
+      "backup_dir": "C:\\Users\\91836\\.gemini\\antigravity\\brain\\d0ca69cc-d043-448d-9854-2d75408b47df\\scratch\\p4_phase0_backup_20261214_235647\\project-4",
+      "artifacts": [
+        "audit/pre_repair_baseline.json",
+        "audit/pre_repair_checksums.json"
+      ]
+    },
+    "phase_1_resolve_parser_collisions": {
+      "status": "completed",
+      "baseline_dup_entries_total": 391,
+      "resolved_dup_entries_count": 391,
+      "unresolved_dup_entries_count": 0,
+      "remaining_dup_ids_1961": 0,
+      "remaining_dup_ids_2025": 0,
+      "artifacts": [
+        "audit/parser_collision_diagnostics.json",
+        "audit/parser_collision_review.md",
+        "audit/parser_collision_resolution.json",
+        "audit/canonical_id_migration.json",
+        "audit/parser_before_after.json"
+      ]
+    },
+    "phase_2_rebuild_and_verify_inventories": {
+      "status": "completed",
+      "act_1961_total": 12834,
+      "act_1961_top_level": 910,
+      "act_1961_leaf_operative": 8404,
+      "act_2025_total": 9520,
+      "act_2025_top_level": 553,
+      "act_2025_leaf_operative": 7037,
+      "exact_id_dups": 0,
+      "orphans": 0,
+      "empty_operative_leaves": 0,
+      "deterministic": true,
+      "cbdt_and_amg_round_trip_mismatches": 0,
+      "suspicious_stats_verified": {
+        "ita2025_single_proviso": "Verified directly against 2025 text: only s. 35 contains a formal standalone 'Provided that...' block across all 536 sections.",
+        "ita2025_zero_explanations": "Verified directly against 2025 text: zero standalone 'Explanation.—' blocks across all 536 sections (1961 Explanations were integrated into numbered subsections/definitions).",
+        "ita2025_16_schedules_vs_11_container_count": "Verified: all 16 Schedules in 2025 are inventoried; 11 own finer paragraph/table children while 5 are unitary/short Schedules.",
+        "ita1961_74_recovered_omitted_stubs": "Verified: genuine single-section omitted/repealed strings concatenated in source text.",
+        "chapters_omitted_vs_prose_leak": "Fixed ITA1961/CH_XVII_D inline prose false positive; retained genuinely omitted CH_VI_B and CH_XII_C."
+      },
+      "artifacts": [
+        "audit/inventory_1961.json",
+        "audit/inventory_2025.json",
+        "audit/inventory_summary.json",
+        "audit/parser_exceptions.json",
+        "audit/coverage_gaps.json",
+        "audit/coverage_report.md"
+      ]
+    },
+    "phase_3_migrate_and_revalidate_mappings": {
+      "status": "completed",
+      "pre_repair_pairs_audited": 8634,
+      "post_expansion_pairs_total": 8863,
+      "reopened_to_unconfirmed": 49,
+      "artifacts": [
+        "audit/existing_mapping_revalidation.json",
+        "audit/mapping_migration_report.md",
+        "maps/income_tax_2025.json"
+      ]
+    },
+    "phase_4_resolve_unconfirmed": {
+      "status": "completed",
+      "processed_entries": 4431,
+      "baseline_unconfirmed_entries": 3867,
+      "post_phase3_work_queue_entries": 4431,
+      "final_unconfirmed_count": 1893,
+      "disposition_counts": {
+        "PASS_F_RETAINED_UNCONFIRMED": 1894,
+        "PASS_A_CONTAINER_CHILD_CONSENSUS": 652,
+        "ALREADY_RESOLVED_IN_PREVIOUS_PASS": 467,
+        "PASS_C_ALIGNMENT_RESOLVED": 1047,
+        "PASS_B_OFFICIAL_PAIR_CONFIRMED": 69,
+        "PASS_C_STATUTORY_INCORPORATION": 292,
+        "PASS_E_HISTORICAL_SLAB_OLD_ONLY": 7,
+        "PASS_A_STRUCTURAL_HIERARCHY_RECOVERED": 1,
+        "PASS_A_REANCHORED_EXPLANATION_PROVISO": 1,
+        "PASS_A_TABLE_SUBROW_RECOVERED": 1
+      }
+    },
+    "phase_5_reexamine_conflicts": {
+      "status": "completed",
+      "conflicts_investigated": 153,
+      "conflicts_resolved_in_map": 153,
+      "original_43_unconfirmed_verified_post_repair": 43,
+      "artifacts": [
+        "audit/conflict_review.json",
+        "audit/unconfirmed_review.json",
+        "audit/applicability_repeal_savings.json",
+        "audit/source_manifest.json"
+      ]
+    },
+    "phase_6_resolve_14_high_risk_pairs": {
+      "status": "completed",
+      "high_risk_pairs_reviewed": 14,
+      "map_edits_applied": [
+        "Removed false pair 207(2) <-> 115A(2) and placed 115A(2) in unconfirmed",
+        "Verified 207(2) <-> 115A(1)(b)"
+      ],
+      "artifacts": [
+        "audit/high_risk_pair_review.json"
+      ]
+    },
+    "phase_7_harden_validator": {
+      "status": "completed",
+      "python_and_python_o_verified": true,
+      "partially_mapped_parents_2025": 669,
+      "partially_mapped_parents_1961": 817,
+      "artifacts": [
+        "code/check_coverage.py",
+        "code/analyse_mapping_gaps.py",
+        "audit/coverage_gaps.json",
+        "audit/coverage_report.md"
+      ]
+    },
+    "phase_8_regression_and_mutation_tests": {
+      "status": "completed",
+      "unit_and_mutation_tests": 12,
+      "mutation_assertions": 16,
+      "python_and_python_o_verified": true,
+      "artifacts": [
+        "code/tests/test_income_tax_map.py"
+      ]
+    },
+    "phase_9_expanded_accuracy_audit": {
+      "status": "completed",
+      "random_seed": 20260401,
+      "total_pairs_audited": 566,
+      "spot_checks_new_old_unconfirmed": 70,
+      "false_pairs_removed": 36,
+      "verified_replacements_added": 9,
+      "artifacts": [
+        "audit/accuracy_audit.json",
+        "audit/accuracy_audit.md",
+        "audit/phase9_adjudication.json",
+        "code/apply_phase9_adjudication.py"
+      ]
+    },
+    "phase_10_reproducibility_and_docs": {
+      "status": "completed",
+      "standalone_snapshot_path": "sources/income_tax_acts_snapshot.json.gz",
+      "snapshot_size_mb": 1.326,
+      "reproducible_without_extract_sqlite": true,
+      "artifacts": [
+        "sources/income_tax_acts_snapshot.json.gz",
+        "code/prepare_sources.py",
+        "code/verify_reproducibility.py",
+        "audit/source_manifest.json",
+        "NOTE.md",
+        "code/README.md"
+      ]
+    }
+  }
+}

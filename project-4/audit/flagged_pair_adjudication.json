@@ -1,0 +1,3086 @@
+{
+  "generated_at": "2026-12-14T22:21:55Z",
+  "total_flagged_baseline": 52,
+  "adjudicated_count": 52,
+  "omitted_audit_ids": [],
+  "duplicate_audit_ids": [],
+  "includes_previously_truncated_ids": [
+    562,
+    563
+  ],
+  "numeric_normalization_verified": {
+    "audit_id_409_safe_for_same": true,
+    "audit_id_454_safe_for_same": true
+  },
+  "map_updates_summary": {
+    "removed_spurious_or_redundant_edges": 49,
+    "added_verified_replacement_edges": 43,
+    "reclassified_old_only_entries": 7,
+    "resulting_pairs": 10894,
+    "resulting_old_only": 3031
+  },
+  "outcome_counts": {
+    "Replaced with better-supported correspondence": 5,
+    "Confirmed unchanged": 31,
+    "Confirmed with corrected reference": 10,
+    "Reclassified as old-only with evidence": 2,
+    "Incorrect mapping removed": 2,
+    "Confirmed after numerical normalization": 2
+  },
+  "adjudications": [
+    {
+      "audit_id": 61,
+      "anomaly_id": "ANOM_0001",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "merged",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.39)"
+      ],
+      "original_new": [
+        "2",
+        null,
+        null
+      ],
+      "original_old": [
+        "115A",
+        "(1)(a)(iii)(A)",
+        null
+      ],
+      "outcome": "Replaced with better-supported correspondence",
+      "corrected_new": [
+        "207",
+        "(1)",
+        "Table: Sl. No. 1"
+      ],
+      "corrected_old": [
+        "115A",
+        "(1)(a)(iii)(A)",
+        null
+      ],
+      "corrected_relation": "moved",
+      "reasoning": "Prior Pass C cluster subsumption misassigned 1961 s. 115A(1)(a)(iii)(A) (20% tax rate on non-resident dividend income) to 2025 s. 2 ('Definitions'). Verified statutory counterpart is 2025 s. 207(1) Table Sl. No. 1 ('1. Dividend [other than dividends specified against serial number 2] — 20%').",
+      "original_new_ref": {
+        "section": "2",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "115A",
+        "sub": "(1)(a)(iii)(A)",
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "207",
+        "sub": "(1)",
+        "part": "Table: Sl. No. 1"
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "115A",
+        "sub": "(1)(a)(iii)(A)",
+        "part": null
+      },
+      "original_new_excerpt": "Definitions. 2. In this Act, unless the context otherwise requires,— (1) “accountant” shall have the meaning assigned to it in section 515(3)(b); (2) “Additional Commissioner” means a person appointed to be an Additional",
+      "original_old_excerpt": "(A) the amount of income-tax calculated on the amount of income by way of dividends, if any, included in the total income, at the rate of twenty per cent :",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 63,
+      "anomaly_id": "ANOM_0002",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "partly",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.30)"
+      ],
+      "original_new": [
+        "2",
+        null,
+        null
+      ],
+      "original_old": [
+        "115ACA",
+        null,
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "2",
+        null,
+        null
+      ],
+      "corrected_old": [
+        "115ACA",
+        null,
+        null
+      ],
+      "corrected_relation": "partly",
+      "reasoning": "Verified against CBDT API id=17690990 and child pairs 2(61) <-> 115ACA Explanation (ca) ('International Financial Services Centre') & 2(68) <-> 115ACA(1)(b)(ii). Top-level container flags only occurred because prior audit clipped s. 2 children after index 8.",
+      "original_new_ref": {
+        "section": "2",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "115ACA",
+        "sub": null,
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "2",
+        "sub": null,
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "115ACA",
+        "sub": null,
+        "part": null
+      },
+      "original_new_excerpt": "Definitions. 2. In this Act, unless the context otherwise requires,— (1) “accountant” shall have the meaning assigned to it in section 515(3)(b); (2) “Additional Commissioner” means a person appointed to be an Additional",
+      "original_old_excerpt": "115ACA. (1) Where the total income of an assessee, being an individual, who is a resident and an employee of an Indian company engaged in specified knowledge based industry or service, or an employee of its subsidiary en",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 67,
+      "anomaly_id": "ANOM_0003",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "partly",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.33)"
+      ],
+      "original_new": [
+        "2",
+        null,
+        null
+      ],
+      "original_old": [
+        "115AB",
+        null,
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "2",
+        null,
+        null
+      ],
+      "corrected_old": [
+        "115AB",
+        null,
+        null
+      ],
+      "corrected_relation": "partly",
+      "reasoning": "Verified against CBDT API id=17690984 and 6 child pairs mapping 115AB Explanation definitions into 2025 s. 2(47) ('foreign currency') & 2(101)(b)(ii). Substantive Offshore Fund tax rates map separately to 2025 s. 208.",
+      "original_new_ref": {
+        "section": "2",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "115AB",
+        "sub": null,
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "2",
+        "sub": null,
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "115AB",
+        "sub": null,
+        "part": null
+      },
+      "original_new_excerpt": "Definitions. 2. In this Act, unless the context otherwise requires,— (1) “accountant” shall have the meaning assigned to it in section 515(3)(b); (2) “Additional Commissioner” means a person appointed to be an Additional",
+      "original_old_excerpt": "Tax on income from units purchased in foreign currency or capital gains arising from their transfer. 115AB. (1) Where the total income of an assessee, being an overseas financial organisation (hereinafter referred to as ",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 68,
+      "anomaly_id": "ANOM_0004",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "partly",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.40)"
+      ],
+      "original_new": [
+        "2",
+        null,
+        null
+      ],
+      "original_old": [
+        "269ST",
+        null,
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "2",
+        null,
+        null
+      ],
+      "corrected_old": [
+        "269ST",
+        null,
+        null
+      ],
+      "corrected_relation": "partly",
+      "reasoning": "Verified against CBDT API id=17692038 and child pairs 269ST Explanation (a)/(b) ('person', 'specified date' / 2(71), 2(98)). Substantive cash-transaction prohibition maps to 2025 s. 188 / s. 452.",
+      "original_new_ref": {
+        "section": "2",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "269ST",
+        "sub": null,
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "2",
+        "sub": null,
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "269ST",
+        "sub": null,
+        "part": null
+      },
+      "original_new_excerpt": "Definitions. 2. In this Act, unless the context otherwise requires,— (1) “accountant” shall have the meaning assigned to it in section 515(3)(b); (2) “Additional Commissioner” means a person appointed to be an Additional",
+      "original_old_excerpt": "Mode of undertaking transactions. 269ST. No person shall receive an amount of two lakh rupees or more— (a) in aggregate from a person in a day; or (b) in respect of a single transaction; or (c) in respect of transactions",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 69,
+      "anomaly_id": "ANOM_0005",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "merged",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.30)"
+      ],
+      "original_new": [
+        "2",
+        "(68)",
+        null
+      ],
+      "original_old": [
+        "115AB",
+        "(1)(b)(ii)",
+        null
+      ],
+      "outcome": "Replaced with better-supported correspondence",
+      "corrected_new": [
+        "208",
+        "(1)",
+        "Table: Sl. No. 2"
+      ],
+      "corrected_old": [
+        "115AB",
+        "(1)(b)(ii)",
+        null
+      ],
+      "corrected_relation": "moved",
+      "reasoning": "1961 s. 115AB(1)(b)(ii) computes income-tax on long-term capital gains from Offshore Fund units; pairing it with 2025 s. 2(68) (definition of 'long-term capital gain', already mapped to 2(29B)) was wrong. Re-anchored to 2025 s. 208(1) Table Sl. No. 2 ('Long-term capital gains arising from transfer of units — 12.5%').",
+      "original_new_ref": {
+        "section": "2",
+        "sub": "(68)",
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "115AB",
+        "sub": "(1)(b)(ii)",
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "208",
+        "sub": "(1)",
+        "part": "Table: Sl. No. 2"
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "115AB",
+        "sub": "(1)(b)(ii)",
+        "part": null
+      },
+      "original_new_excerpt": "(68) “long-term capital gain” means capital gains arising from the transfer of a long-term capital asset;",
+      "original_old_excerpt": "[(ii) the amount of income-tax calculated on the income by way of long-term capital gains referred to in clause (b), if any, included in the total income,––",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 71,
+      "anomaly_id": "ANOM_0006",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "partly",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.30)"
+      ],
+      "original_new": [
+        "2",
+        null,
+        null
+      ],
+      "original_old": [
+        "281B",
+        null,
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "2",
+        null,
+        null
+      ],
+      "corrected_old": [
+        "281B",
+        null,
+        null
+      ],
+      "corrected_relation": "partly",
+      "reasoning": "Verified against CBDT API id=17692250 and child pair 2(98) <-> 281B Explanation ('fair market value' / scheduled bank reference centralization). Substantive provisional attachment maps to 2025 s. 418.",
+      "original_new_ref": {
+        "section": "2",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "281B",
+        "sub": null,
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "2",
+        "sub": null,
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "281B",
+        "sub": null,
+        "part": null
+      },
+      "original_new_excerpt": "Definitions. 2. In this Act, unless the context otherwise requires,— (1) “accountant” shall have the meaning assigned to it in section 515(3)(b); (2) “Additional Commissioner” means a person appointed to be an Additional",
+      "original_old_excerpt": "Provisional attachment to protect revenue in certain cases. 281B. (1) Where, during the pendency of any proceeding for the assessment of any income or for the assessment or reassessment of any income which has escaped as",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 79,
+      "anomaly_id": "ANOM_0007",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "partly",
+      "original_flags": [
+        "low_ngram_overlap(c4=0.16,j4=0.02)"
+      ],
+      "original_new": [
+        "2",
+        "(77)",
+        null
+      ],
+      "original_old": [
+        "80C",
+        "(4)(a)",
+        null
+      ],
+      "outcome": "Replaced with better-supported correspondence",
+      "corrected_new": [
+        "Schedule XV",
+        "(1)(e)(ii)",
+        null
+      ],
+      "corrected_old": [
+        "80C",
+        "(4)(a)",
+        null
+      ],
+      "corrected_relation": "split",
+      "reasoning": "False match caused by 'Hindu undivided family' lexical overlap in child 2(77)(b) <-> 80C(4)(a)(i). 2025 s. 2(77) defines 'person' (= 1961 s. 2(31)), whereas 1961 s. 80C(4)(a) specifies eligible life-insurance/annuity beneficiaries governed in 2025 Schedule XV para. 1(e)(ii), 1(j)(ii) & 1(k)(ii). Removed spurious s. 2(77) link.",
+      "original_new_ref": {
+        "section": "2",
+        "sub": "(77)",
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "80C",
+        "sub": "(4)(a)",
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "Schedule XV",
+        "sub": "(1)(e)(ii)",
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "80C",
+        "sub": "(4)(a)",
+        "part": null
+      },
+      "original_new_excerpt": "(77) “person” includes—",
+      "original_old_excerpt": "(a) for the purposes of clauses (i), (v), (x) and (xi) of that sub-section,—",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 88,
+      "anomaly_id": "ANOM_0008",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "partly",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.30)"
+      ],
+      "original_new": [
+        "2",
+        null,
+        null
+      ],
+      "original_old": [
+        "80C",
+        null,
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "2",
+        null,
+        null
+      ],
+      "corrected_old": [
+        "80C",
+        null,
+        null
+      ],
+      "corrected_relation": "partly",
+      "reasoning": "Verified against CBDT API id=17690748 and child link 2(23)(b) <-> 80C(2)(xvii)(b) ('child' / definition centralization into s. 2; substantive 80C provisions map to s. 123 & Schedule XV).",
+      "original_new_ref": {
+        "section": "2",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "80C",
+        "sub": null,
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "2",
+        "sub": null,
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "80C",
+        "sub": null,
+        "part": null
+      },
+      "original_new_excerpt": "Definitions. 2. In this Act, unless the context otherwise requires,— (1) “accountant” shall have the meaning assigned to it in section 515(3)(b); (2) “Additional Commissioner” means a person appointed to be an Additional",
+      "original_old_excerpt": "80C. (1) In computing the total income of an assessee, being an individual or a Hindu undivided family, there shall be deducted, in accordance with and subject to the provisions of this section, the whole of the amount p",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 105,
+      "anomaly_id": "ANOM_0009",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "partly",
+      "original_flags": [
+        "low_ngram_overlap(c4=0.03,j4=0.01)"
+      ],
+      "original_new": [
+        "Schedule VI",
+        null,
+        null
+      ],
+      "original_old": [
+        "10",
+        "(15)(h)(i)",
+        "Explanation (Unnumbered 4)"
+      ],
+      "outcome": "Confirmed with corrected reference",
+      "corrected_new": [
+        "Schedule VI",
+        null,
+        "Note 7"
+      ],
+      "corrected_old": [
+        "10",
+        "(15)(h)(i)",
+        "Explanation (Unnumbered 4)"
+      ],
+      "corrected_relation": "split",
+      "reasoning": "The unnumbered Explanation attached in 1961 after s. 10(15)(ix) defines 'International Financial Services Centre' (SEZ Act s. 2(q)) and 'unit' (SEZ Act s. 2(zc)). Re-anchored from broad Schedule VI container to exact Schedule VI Note 7 ('Unit' = SEZ Act s. 2(zc)) and 2025 s. 2(61) ('International Financial Services Centre').",
+      "original_new_ref": {
+        "section": "Schedule VI",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(15)(h)(i)",
+        "part": "Explanation (Unnumbered 4)"
+      },
+      "corrected_new_ref": {
+        "section": "Schedule VI",
+        "sub": null,
+        "part": "Note 7"
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(15)(h)(i)",
+        "part": "Explanation (Unnumbered 4)"
+      },
+      "original_new_excerpt": "TABLE Sl. No. Income not to be included in total income Eligible persons Conditions A B C D",
+      "original_old_excerpt": "Explanation.—For the purposes of this sub-clause,—",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 130,
+      "anomaly_id": "ANOM_0010",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "partly",
+      "original_flags": [
+        "low_ngram_overlap(c4=0.02,j4=0.01)"
+      ],
+      "original_new": [
+        "31",
+        "(1)",
+        null
+      ],
+      "original_old": [
+        "36",
+        "(1)(viia)",
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "31",
+        "(1)",
+        null
+      ],
+      "corrected_old": [
+        "36",
+        "(1)(viia)",
+        null
+      ],
+      "corrected_relation": "partly",
+      "reasoning": "Prior audit lookup shadowed ITA2025/S31/SS1 with its empty TABLE1 header node. Full container text plus 24 child pairs verify 2025 s. 31(1) Table (Sl. Nos. 1–2) directly re-enacts 1961 s. 36(1)(viia) bad-debt provision.",
+      "original_new_ref": {
+        "section": "31",
+        "sub": "(1)",
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "36",
+        "sub": "(1)(viia)",
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "31",
+        "sub": "(1)",
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "36",
+        "sub": "(1)(viia)",
+        "part": null
+      },
+      "original_new_excerpt": "TABLE Sl. No. Specified assessee Amount of deduction A B C",
+      "original_old_excerpt": "(viia) in respect of any provision for bad and doubtful debts made by—",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 143,
+      "anomaly_id": "ANOM_0011",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "partly",
+      "original_flags": [
+        "low_ngram_overlap(c4=0.17,j4=0.06)"
+      ],
+      "original_new": [
+        "Schedule X",
+        "(3)(2)(b)",
+        null
+      ],
+      "original_old": [
+        "33ABA",
+        "(4)",
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "Schedule X",
+        "(3)(2)(b)",
+        null
+      ],
+      "corrected_old": [
+        "33ABA",
+        "(4)",
+        null
+      ],
+      "corrected_relation": "partly",
+      "reasoning": "2025 Schedule X para. 3(2)(b) defines 'specified article or thing' using items (i)–(iv) (office premises plant, office appliances excluding computers, 100%-deductible plant, Eleventh/Thirteenth Schedule items), directly matching 1961 s. 33ABA(4)(a)–(d); child items already map verbatim.",
+      "original_new_ref": {
+        "section": "Schedule X",
+        "sub": "(3)(2)(b)",
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "33ABA",
+        "sub": "(4)",
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "Schedule X",
+        "sub": "(3)(2)(b)",
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "33ABA",
+        "sub": "(4)",
+        "part": null
+      },
+      "original_new_excerpt": "(b) for the purposes of this paragraph, “specified article or thing” means—",
+      "original_old_excerpt": "(4) Notwithstanding anything contained in sub-section (3), no deduction under sub-section (1) shall be allowed in respect of any amount utilised for the purchase of—",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 162,
+      "anomaly_id": "ANOM_0012",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "split",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.42)"
+      ],
+      "original_new": [
+        "470",
+        null,
+        null
+      ],
+      "original_old": [
+        "271DA",
+        "(1)",
+        "Proviso"
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "470",
+        null,
+        null
+      ],
+      "corrected_old": [
+        "271DA",
+        "(1)",
+        "Proviso"
+      ],
+      "corrected_relation": "split",
+      "reasoning": "2025 s. 470 consolidates the general reasonable-cause penalty immunity clause from multiple 1961 sections (including s. 271DA(1) Proviso and s. 273B); substantive s. 271DA maps to s. 452.",
+      "original_new_ref": {
+        "section": "470",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "271DA",
+        "sub": "(1)",
+        "part": "Proviso"
+      },
+      "corrected_new_ref": {
+        "section": "470",
+        "sub": null,
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "271DA",
+        "sub": "(1)",
+        "part": "Proviso"
+      },
+      "original_new_excerpt": "Penalty not to be imposed in certain cases. 470. Irrespective of anything contained in the provisions of section 441 or 442 or 446 15[***] or 448 or 449 or 450 or 451 or 452 or 453 or 454 or 455 or 456 or 457 or 458 or 4",
+      "original_old_excerpt": "Provided that no penalty shall be imposable if such person proves that there were good and sufficient reasons for the contravention.",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 176,
+      "anomaly_id": "ANOM_0013",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "merged",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.33)"
+      ],
+      "original_new": [
+        "262",
+        "(7)(a)",
+        null
+      ],
+      "original_old": [
+        "139A",
+        "(5A)",
+        "Proviso"
+      ],
+      "outcome": "Reclassified as old-only with evidence",
+      "corrected_new": null,
+      "corrected_old": [
+        "139A",
+        "(5A)",
+        "Proviso"
+      ],
+      "corrected_relation": "old_only",
+      "reasoning": "1961 s. 139A(5A) Second Proviso mandated quoting the General Index Register (GIR) Number pending PAN allotment; GIR number fallback is obsolete and omitted in 2025 s. 262. 2025 s. 262(7)(a) instead replaces it with Aadhaar-in-lieu from 1961 s. 139A(5E)(a) (already mapped).",
+      "original_new_ref": {
+        "section": "262",
+        "sub": "(7)(a)",
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "139A",
+        "sub": "(5A)",
+        "part": "Proviso"
+      },
+      "corrected_new_ref": null,
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "139A",
+        "sub": "(5A)",
+        "part": "Proviso"
+      },
+      "original_new_excerpt": "(a) has not been allotted a Permanent Account Number but possesses the Aadhaar number, may furnish or intimate or quote his Aadhaar number in lieu of the Permanent Account Number, and such person shall be allotted a Perm",
+      "original_old_excerpt": "Provided further that a person referred to in this sub-section shall intimate the General Index Register Number till such time permanent account number is allotted to such person.",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 189,
+      "anomaly_id": "ANOM_0014",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "merged",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.33)"
+      ],
+      "original_new": [
+        "207",
+        "(4)(b)",
+        null
+      ],
+      "original_old": [
+        "115A",
+        "(1)(b)(B)",
+        null
+      ],
+      "outcome": "Replaced with better-supported correspondence",
+      "corrected_new": [
+        "207",
+        "(2)(b)",
+        "Table: Sl. No. 2"
+      ],
+      "corrected_old": [
+        "115A",
+        "(1)(b)(B)",
+        null
+      ],
+      "corrected_relation": "moved",
+      "reasoning": "2025 s. 207(4)(b) defines 'fees for technical services' (= 1961 s. 115A Explanation (a)), NOT the 20% tax rate in s. 115A(1)(b)(B). Verified statutory counterpart of 115A(1)(b)(B) is 2025 s. 207(2)(b) Table Sl. No. 2 ('2. Fees for technical services other than income referred to in section 59(1) — 20%').",
+      "original_new_ref": {
+        "section": "207",
+        "sub": "(4)(b)",
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "115A",
+        "sub": "(1)(b)(B)",
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "207",
+        "sub": "(2)(b)",
+        "part": "Table: Sl. No. 2"
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "115A",
+        "sub": "(1)(b)(B)",
+        "part": null
+      },
+      "original_new_excerpt": "(b) “fees for technical services” shall have the meaning assigned to it in section 9;",
+      "original_old_excerpt": "(B) the amount of income-tax calculated on the income by way of fees for technical services, if any, included in the total income, at the rate of twenty per cent; and",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 197,
+      "anomaly_id": "ANOM_0015",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "merged",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.44)"
+      ],
+      "original_new": [
+        "70",
+        "(2)",
+        "Table: Sl. No. 11"
+      ],
+      "original_old": [
+        "47",
+        "(xix)(b)",
+        "Explanation (Unnumbered 2); Explanation"
+      ],
+      "outcome": "Incorrect mapping removed",
+      "corrected_new": [
+        "70",
+        "(2)(b)",
+        "Table: Sl. No. 11"
+      ],
+      "corrected_old": [
+        "47",
+        "(xix)(b)",
+        "Explanation (Unnumbered 2); Explanation"
+      ],
+      "corrected_relation": "moved",
+      "reasoning": "Redundant cross-limb edge removed: 70(2) Table Sl. No. 11 holds clause (zk)(a) ('consolidating plan' -> 47(xix)(a)), whereas 'consolidated plan' (47(xix)(b) Explanation) ALREADY maps accurately to child node 70(2)(b) Table Sl. No. 11.",
+      "original_new_ref": {
+        "section": "70",
+        "sub": "(2)",
+        "part": "Table: Sl. No. 11"
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "47",
+        "sub": "(xix)(b)",
+        "part": "Explanation (Unnumbered 2); Explanation"
+      },
+      "corrected_new_ref": {
+        "section": "70",
+        "sub": "(2)(b)",
+        "part": "Table: Sl. No. 11"
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "47",
+        "sub": "(xix)(b)",
+        "part": "Explanation (Unnumbered 2); Explanation"
+      },
+      "original_new_excerpt": "11. (zk) (a) “consolidating plan” means the plan within a scheme of a mutual fund which merges under the process of con - solidation of the plans within a scheme of mutual fund as per the Securities and Exchange Board of",
+      "original_old_excerpt": "(b) \"consolidated plan\" means the plan with which the consolidating plan merges or which is formed as a result of such merger;",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 209,
+      "anomaly_id": "ANOM_0016",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "merged",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.36)"
+      ],
+      "original_new": [
+        "Schedule II",
+        null,
+        null
+      ],
+      "original_old": [
+        "10",
+        "(15)",
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "Schedule II",
+        null,
+        null
+      ],
+      "corrected_old": [
+        "10",
+        "(15)",
+        null
+      ],
+      "corrected_relation": "merged",
+      "reasoning": "Verified Schedule II Table Sl. Nos. 11–13 & 17 re-enact/incorporate 1961 s. 10(15)(i), (ii), (iib), (iii), (iv)(c)–(h), (vi)–(vii); child provisions map cleanly (prior audit lookup shadowed root with header node).",
+      "original_new_ref": {
+        "section": "Schedule II",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(15)",
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "Schedule II",
+        "sub": null,
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(15)",
+        "part": null
+      },
+      "original_new_excerpt": "TABLE Sl. No. Income not to be included in total income Conditions A B C",
+      "original_old_excerpt": "(15)",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 229,
+      "anomaly_id": "ANOM_0017",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "moved",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.40)"
+      ],
+      "original_new": [
+        "Schedule XV",
+        "(3)(a)",
+        null
+      ],
+      "original_old": [
+        "80C",
+        "(2)(xviii)",
+        "Limb: Exclusion"
+      ],
+      "outcome": "Confirmed with corrected reference",
+      "corrected_new": [
+        "Schedule XV",
+        "(3)(b)",
+        null
+      ],
+      "corrected_old": [
+        "80C",
+        "(2)(xviii)",
+        "Limb: Exclusion"
+      ],
+      "corrected_relation": "moved",
+      "reasoning": "Inverted inclusion/exclusion limb repaired: Schedule XV para. 3(a) is 'include payments...' (= 80C(2)(xviii)(a)–(d)), whereas para. 3(b) is 'not include any payment...' (= 80C(2)(xviii) [Limb: Exclusion]). Corrected both para. 3(a) and 3(b).",
+      "original_new_ref": {
+        "section": "Schedule XV",
+        "sub": "(3)(a)",
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "80C",
+        "sub": "(2)(xviii)",
+        "part": "Limb: Exclusion"
+      },
+      "corrected_new_ref": {
+        "section": "Schedule XV",
+        "sub": "(3)(b)",
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "80C",
+        "sub": "(2)(xviii)",
+        "part": "Limb: Exclusion"
+      },
+      "original_new_excerpt": "(a) include payments that are made towards or by way of—",
+      "original_old_excerpt": "but shall not include any payment towards or by way of—",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 245,
+      "anomaly_id": "ANOM_0018",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "partly",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.39)"
+      ],
+      "original_new": [
+        "342",
+        null,
+        null
+      ],
+      "original_old": [
+        "13",
+        null,
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "342",
+        null,
+        null
+      ],
+      "corrected_old": [
+        "13",
+        null,
+        null
+      ],
+      "corrected_relation": "partly",
+      "reasoning": "Verified against CBDT API id=17690342 & Navigator p. 6: 2025 s. 342(1) absorbs 1961 s. 13(9) accumulation statement filing condition before return due date (child pairs s. 342(1) <-> 13(9) & 13(9)(i) already mapped).",
+      "original_new_ref": {
+        "section": "342",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "13",
+        "sub": null,
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "342",
+        "sub": null,
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "13",
+        "sub": null,
+        "part": null
+      },
+      "original_new_excerpt": "Accumulated income. 342. (1) A registered non-profit organisation may accumulate or set apart any part of its regular income during any tax year by furnishing a statement to the Assessing Officer in such form and manner,",
+      "original_old_excerpt": "Section 11 not to apply in certain cases. 13. (1) Nothing contained in section 11 or section 12 shall operate so as to exclude from the total income of the previous year of the person in receipt thereof— (a) any part of ",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 257,
+      "anomaly_id": "ANOM_0019",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "partly",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.34)"
+      ],
+      "original_new": [
+        "66",
+        null,
+        null
+      ],
+      "original_old": [
+        "41",
+        null,
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "66",
+        null,
+        null
+      ],
+      "corrected_old": [
+        "41",
+        null,
+        null
+      ],
+      "corrected_relation": "partly",
+      "reasoning": "Verified against CBDT API id=17690494 and 6 child pairs: 2025 s. 66(13) & s. 66(37) centralize 'moneys payable' and 'sold' definitions from 1961 s. 41(4) Explanation & s. 41(1) Explanation 2; substantive s. 41 maps to s. 38.",
+      "original_new_ref": {
+        "section": "66",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "41",
+        "sub": null,
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "66",
+        "sub": null,
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "41",
+        "sub": null,
+        "part": null
+      },
+      "original_new_excerpt": "Interpretation. 66. For the purposes of Part D of this Chapter,— (1) “agreement”, for the purposes of section 26(2)(h), includes any arrangement or understanding or action in concert,— (A) whether or not such arrangement",
+      "original_old_excerpt": "Profits chargeable to tax. 41. (1) Where an allowance or deduction has been made in the assessment for any year in respect of loss, expenditure or trading liability incurred by the assessee (hereinafter referred to as th",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 268,
+      "anomaly_id": "ANOM_0020",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "partly",
+      "original_flags": [
+        "low_ngram_overlap(c4=0.05,j4=0.02)"
+      ],
+      "original_new": [
+        "332",
+        "(3)",
+        null
+      ],
+      "original_old": [
+        "12AB",
+        "(3)",
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "332",
+        "(3)",
+        null
+      ],
+      "corrected_old": [
+        "12AB",
+        "(3)",
+        null
+      ],
+      "corrected_relation": "partly",
+      "reasoning": "Verified against CBDT Navigator p. 5 and full Table children: 2025 s. 332(3) tabularizes NPO registration application/order timelines directly from 1961 s. 12AB(3) (prior lookup shadowed container with empty TABLE1 header).",
+      "original_new_ref": {
+        "section": "332",
+        "sub": "(3)",
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "12AB",
+        "sub": "(3)",
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "332",
+        "sub": "(3)",
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "12AB",
+        "sub": "(3)",
+        "part": null
+      },
+      "original_new_excerpt": "TABLE Sl. No. Case Time limit for furnishing application Time limit for passing order Validity of registration A B C D E",
+      "original_old_excerpt": "[(3) The order under sub-section (1) shall be passed, in such form and manner as may be prescribed, within a period of,—",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 320,
+      "anomaly_id": "ANOM_0021",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "split",
+      "original_flags": [
+        "low_ngram_overlap(c4=0.17,j4=0.09)"
+      ],
+      "original_new": [
+        "336",
+        null,
+        null
+      ],
+      "original_old": [
+        "11",
+        "(1)(b)",
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "336",
+        null,
+        null
+      ],
+      "corrected_old": [
+        "11",
+        "(1)(b)",
+        null
+      ],
+      "corrected_relation": "split",
+      "reasoning": "Verified against CBDT Navigator p. 1 and statutory text: 2025 s. 336 extracts the taxable regular income computation ('nil where >=85% applied, else 85% minus applied/accumulated') formerly embedded in 1961 s. 11(1)(a)-(b).",
+      "original_new_ref": {
+        "section": "336",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "11",
+        "sub": "(1)(b)",
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "336",
+        "sub": null,
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "11",
+        "sub": "(1)(b)",
+        "part": null
+      },
+      "original_new_excerpt": "Taxable regular income. 336. The taxable regular income of a registered non-profit organisation for any tax year shall be— (a) nil, where 85% or more of the regular income of such tax year has been applied as per provisi",
+      "original_old_excerpt": "(b) income derived from property held under trust in part only for such purposes, the trust having been created before the commencement of this Act, to the extent to which such income is applied to such purposes in India",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 331,
+      "anomaly_id": "ANOM_0022",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "merged",
+      "original_flags": [
+        "low_ngram_overlap(c4=0.06,j4=0.01)"
+      ],
+      "original_new": [
+        "Schedule III",
+        null,
+        null
+      ],
+      "original_old": [
+        "10",
+        "(25)",
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "Schedule III",
+        null,
+        null
+      ],
+      "corrected_old": [
+        "10",
+        "(25)",
+        null
+      ],
+      "corrected_relation": "merged",
+      "reasoning": "Schedule III Table Row 32 directly corresponds to 1961 s. 10(25)(i) (Provident Funds Act, 1925) and sibling Schedule III rows cover RPF/superannuation/gratuity/coal-mines/EPF trustees under s. 10(25)(ii)-(v).",
+      "original_new_ref": {
+        "section": "Schedule III",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(25)",
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "Schedule III",
+        "sub": null,
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(25)",
+        "part": null
+      },
+      "original_new_excerpt": "TABLE Sl. No. Income not to be included in total income Eligible persons Conditions A B C D",
+      "original_old_excerpt": "(25)",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 333,
+      "anomaly_id": "ANOM_0023",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "split",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.42)"
+      ],
+      "original_new": [
+        "Schedule V",
+        "(f)(ii)",
+        "Note 5"
+      ],
+      "original_old": [
+        "10",
+        null,
+        null
+      ],
+      "outcome": "Confirmed with corrected reference",
+      "corrected_new": [
+        "Schedule V",
+        "(f)(ii)",
+        "Note 5"
+      ],
+      "corrected_old": [
+        "10",
+        "(23FE)(iii)(d)",
+        null
+      ],
+      "corrected_relation": "moved",
+      "reasoning": "Schedule V Note 5(f)(ii) ('having minimum 75% investments in one or more of the eligible infrastructure entities') re-enacts the exact limb inside 1961 s. 10(23FE)(iii)(d); replaced coarse s. 10 link from Pass C cluster subsumption.",
+      "original_new_ref": {
+        "section": "Schedule V",
+        "sub": "(f)(ii)",
+        "part": "Note 5"
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": null,
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "Schedule V",
+        "sub": "(f)(ii)",
+        "part": "Note 5"
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(23FE)(iii)(d)",
+        "part": null
+      },
+      "original_new_excerpt": "(ii) having minimum 75% investments in one or more of the eligible infrastruc- ture entities, computed in such manner, as may be prescribed;",
+      "original_old_excerpt": "Incomes not included in total income. 10. In computing the total income of a previous year of any person, any income falling within any of the following clauses shall not be included— (1) agricultural income ; (2) subjec",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 337,
+      "anomaly_id": "ANOM_0024",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "merged",
+      "original_flags": [
+        "low_ngram_overlap(c4=0.11,j4=0.05)"
+      ],
+      "original_new": [
+        "Schedule IV",
+        null,
+        null
+      ],
+      "original_old": [
+        "10",
+        "(15)(iiic)",
+        null
+      ],
+      "outcome": "Confirmed with corrected reference",
+      "corrected_new": [
+        "Schedule IV",
+        null,
+        "Table: Sl. No. 14"
+      ],
+      "corrected_old": [
+        "10",
+        "(15)(iiic)",
+        null
+      ],
+      "corrected_relation": "moved",
+      "reasoning": "2025 Schedule IV Table Sl. No. 14 expressly incorporates 'section ... (15)(iiic) ... of the Income-tax Act, 1961'. Re-anchored from un-targeted Schedule IV container (which also picked empty Ordinance TABLE2 in audit lookup) to Sl. No. 14.",
+      "original_new_ref": {
+        "section": "Schedule IV",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(15)(iiic)",
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "Schedule IV",
+        "sub": null,
+        "part": "Table: Sl. No. 14"
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(15)(iiic)",
+        "part": null
+      },
+      "original_new_excerpt": "",
+      "original_old_excerpt": "(iiic) interest payable to the European Investment Bank, on a loan granted by it in pursuance of the framework-agreement for financial co-operation entered into on the 25th day of November, 1993 by the Central Government",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 338,
+      "anomaly_id": "ANOM_0025",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "merged",
+      "original_flags": [
+        "low_ngram_overlap(c4=0.09,j4=0.03)"
+      ],
+      "original_new": [
+        "Schedule IV",
+        null,
+        null
+      ],
+      "original_old": [
+        "10",
+        "(15)(iv)(a)",
+        null
+      ],
+      "outcome": "Confirmed with corrected reference",
+      "corrected_new": [
+        "Schedule IV",
+        "(a)",
+        "Table: Sl. No. 14"
+      ],
+      "corrected_old": [
+        "10",
+        "(15)(iv)(a)",
+        null
+      ],
+      "corrected_relation": "moved",
+      "reasoning": "2025 Schedule IV Table Sl. No. 14 clause (a) expressly incorporates '(15)(iv)(a) ... of the Income-tax Act, 1961'. Re-anchored from un-targeted Schedule IV container to Schedule IV(a) Table Sl. No. 14.",
+      "original_new_ref": {
+        "section": "Schedule IV",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(15)(iv)(a)",
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "Schedule IV",
+        "sub": "(a)",
+        "part": "Table: Sl. No. 14"
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(15)(iv)(a)",
+        "part": null
+      },
+      "original_new_excerpt": "",
+      "original_old_excerpt": "(a) by Government or a local authority on moneys borrowed by it before the 1st day of June, 2001 from, or debts owed by it before the 1st day of June, 2001 to, sources outside India;",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 348,
+      "anomaly_id": "ANOM_0026",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "moved",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.44)"
+      ],
+      "original_new": [
+        "Schedule VIII",
+        null,
+        null
+      ],
+      "original_old": [
+        "13A",
+        null,
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "Schedule VIII",
+        null,
+        null
+      ],
+      "corrected_old": [
+        "13A",
+        null,
+        null
+      ],
+      "corrected_relation": "moved",
+      "reasoning": "Verified against CBDT API id=17690354 and 9 child pairs: Schedule VIII Table & Notes re-enact 1961 s. 13A special exemption relating to incomes of political parties.",
+      "original_new_ref": {
+        "section": "Schedule VIII",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "13A",
+        "sub": null,
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "Schedule VIII",
+        "sub": null,
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "13A",
+        "sub": null,
+        "part": null
+      },
+      "original_new_excerpt": "TABLE Sl. No. Income not to be included in total income Eligible persons Conditions A B C D",
+      "original_old_excerpt": "Special provision relating to incomes of political parties. 13A. Any income of a political party which is chargeable under the head \"Income from house property\" or \"Income from other sources\" or \"Capital gains\" or any in",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 358,
+      "anomaly_id": "ANOM_0027",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "split",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.41)"
+      ],
+      "original_new": [
+        "Schedule VI",
+        "(g)(i)(C)(I)",
+        "Note 1"
+      ],
+      "original_old": [
+        "10",
+        null,
+        null
+      ],
+      "outcome": "Confirmed with corrected reference",
+      "corrected_new": [
+        "Schedule VI",
+        "(g)(i)(C)(I)",
+        "Note 1"
+      ],
+      "corrected_old": [
+        "10",
+        "(4D)(c)(i)",
+        "Explanation; Proviso"
+      ],
+      "corrected_relation": "moved",
+      "reasoning": "Schedule VI Note 1(g)(i)(C)(I) ('where such non-resident becomes resident under section 6(2)-(7)...') verbatim re-enacts the First Proviso to clause (c)(i) of the Explanation to 1961 s. 10(4D); replaced coarse s. 10 target.",
+      "original_new_ref": {
+        "section": "Schedule VI",
+        "sub": "(g)(i)(C)(I)",
+        "part": "Note 1"
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": null,
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "Schedule VI",
+        "sub": "(g)(i)(C)(I)",
+        "part": "Note 1"
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(4D)(c)(i)",
+        "part": "Explanation; Proviso"
+      },
+      "original_new_excerpt": "(I) where such non-resident becomes resident under section 6(2) or (3) or (4) or (5) or (6) or (7) in any tax year subsequent to that tax year; and",
+      "original_old_excerpt": "Incomes not included in total income. 10. In computing the total income of a previous year of any person, any income falling within any of the following clauses shall not be included— (1) agricultural income ; (2) subjec",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 388,
+      "anomaly_id": "ANOM_0028",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "split",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.35)"
+      ],
+      "original_new": [
+        "423",
+        "(2)",
+        "Table: Sl. No. 3"
+      ],
+      "original_old": [
+        "234A",
+        "(3)(b)",
+        null
+      ],
+      "outcome": "Replaced with better-supported correspondence",
+      "corrected_new": [
+        "423",
+        "(2)",
+        "Table: Sl. No. 3"
+      ],
+      "corrected_old": [
+        "234A",
+        "(3)(a)",
+        null
+      ],
+      "corrected_relation": "split",
+      "reasoning": "Swapped statutory branch repaired: s. 423(2) Table Sl. No. 3 governs return FURNISHED after notice expiry (= 1961 s. 234A(3)(a)), whereas 234A(3)(b) ('where no return has been furnished') corresponds to s. 423(2) Table Sl. No. 4 (and Sl. No. 4(b)). Both Sl. No. 3 and Sl. No. 4 fixed cleanly.",
+      "original_new_ref": {
+        "section": "423",
+        "sub": "(2)",
+        "part": "Table: Sl. No. 3"
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "234A",
+        "sub": "(3)(b)",
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "423",
+        "sub": "(2)",
+        "part": "Table: Sl. No. 3"
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "234A",
+        "sub": "(3)(a)",
+        "part": null
+      },
+      "original_new_excerpt": "3. (a) Where return of income is required by a notice under section 280 is - sued after the determination of income under section 270(1)or after the com - pletion of an as- sessment under section 270(10) or 271 or 279; a",
+      "original_old_excerpt": "(b) where no return has been furnished, ending on the date of completion of the reassessment or recomputation under section 147 or reassessment under section 153A, on the amount by which the tax on the total income deter",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 394,
+      "anomaly_id": "ANOM_0029",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "moved",
+      "original_flags": [
+        "low_ngram_overlap(c4=0.05,j4=0.01)"
+      ],
+      "original_new": [
+        "Schedule IV",
+        null,
+        "Table: Sl. No. 14"
+      ],
+      "original_old": [
+        "10",
+        "(6A)",
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "Schedule IV",
+        null,
+        "Table: Sl. No. 14"
+      ],
+      "corrected_old": [
+        "10",
+        "(6A)",
+        null
+      ],
+      "corrected_relation": "moved",
+      "reasoning": "Schedule IV Table Sl. No. 14 expressly cites 'section 10(6A), (6B), (6BB)... of the Income-tax Act, 1961'; audit flag occurred only because the trailing phrase 'of the Income-tax Act, 1961' fell into child clause (a).",
+      "original_new_ref": {
+        "section": "Schedule IV",
+        "sub": null,
+        "part": "Table: Sl. No. 14"
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(6A)",
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "Schedule IV",
+        "sub": null,
+        "part": "Table: Sl. No. 14"
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(6A)",
+        "part": null
+      },
+      "original_new_excerpt": "14. Any income falling under section 10(6A), (6B), (6BB), (15A), (15)(iiia), (15)(iiib), (15)(iiic) or (15)(iv)",
+      "original_old_excerpt": "(6A) where in the case of a foreign company deriving income by way of royalty or fees for technical services received from Government or an Indian concern in pursuance of an agreement made by the foreign company with Gov",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 403,
+      "anomaly_id": "ANOM_0030",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "moved",
+      "original_flags": [
+        "low_ngram_overlap(c4=0.12,j4=0.02)"
+      ],
+      "original_new": [
+        "Schedule IV",
+        null,
+        "Table: Sl. No. 14"
+      ],
+      "original_old": [
+        "10",
+        "(15A)",
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "Schedule IV",
+        null,
+        "Table: Sl. No. 14"
+      ],
+      "corrected_old": [
+        "10",
+        "(15A)",
+        null
+      ],
+      "corrected_relation": "moved",
+      "reasoning": "Schedule IV Table Sl. No. 14 expressly cites 'section 10(6A), (6B), (6BB), (15A)... of the Income-tax Act, 1961'; audit flag occurred only because child clause (a) held the closing Act citation.",
+      "original_new_ref": {
+        "section": "Schedule IV",
+        "sub": null,
+        "part": "Table: Sl. No. 14"
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(15A)",
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "Schedule IV",
+        "sub": null,
+        "part": "Table: Sl. No. 14"
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(15A)",
+        "part": null
+      },
+      "original_new_excerpt": "14. Any income falling under section 10(6A), (6B), (6BB), (15A), (15)(iiia), (15)(iiib), (15)(iiic) or (15)(iv)",
+      "original_old_excerpt": "(15A) any payment made, by an Indian company engaged in the business of operation of aircraft, to acquire an aircraft or an aircraft engine (other than a payment for providing spares, facilities or services in connection",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 405,
+      "anomaly_id": "ANOM_0031",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "partly",
+      "original_flags": [
+        "low_ngram_overlap(c4=0.15,j4=0.04)"
+      ],
+      "original_new": [
+        "Schedule V",
+        "(a)",
+        "Table: Sl. No. 7; Col. 2"
+      ],
+      "original_old": [
+        "10",
+        "(23FE)",
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "Schedule V",
+        "(a)",
+        "Table: Sl. No. 7; Col. 2"
+      ],
+      "corrected_old": [
+        "10",
+        "(23FE)",
+        null
+      ],
+      "corrected_relation": "partly",
+      "reasoning": "Container node ITA2025/SCHEDULE5/TABLE1/ROW_7/COL_C1/CLAUSE_A holds investment window (1 Apr 2020 - 31 Mar 2030), 3-year holding period & eligible investee rules matching 1961 s. 10(23FE)(i)-(iii).",
+      "original_new_ref": {
+        "section": "Schedule V",
+        "sub": "(a)",
+        "part": "Table: Sl. No. 7; Col. 2"
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(23FE)",
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "Schedule V",
+        "sub": "(a)",
+        "part": "Table: Sl. No. 7; Col. 2"
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(23FE)",
+        "part": null
+      },
+      "original_new_excerpt": "(a) Such investment—",
+      "original_old_excerpt": "(23FE) any income of a specified person in the nature of dividend, interest, any sum referred to in clause (xii) of sub-section (2) of section 56 or long- term capital gains [(whether or not such capital gains are deemed",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 409,
+      "anomaly_id": "ANOM_0032",
+      "original_verdict": "FLAG_RELATION_OVERCLAIM_SAME",
+      "original_relation": "same",
+      "original_flags": [
+        "pct_mismatch([]->['20'])"
+      ],
+      "original_new": [
+        "210",
+        "(1)(a)",
+        "Table: Sl. No. 1"
+      ],
+      "original_old": [
+        "115AD",
+        "(1)(b)(i)(A)",
+        null
+      ],
+      "outcome": "Confirmed after numerical normalization",
+      "corrected_new": [
+        "210",
+        "(1)(a)",
+        "Table: Sl. No. 1"
+      ],
+      "corrected_old": [
+        "115AD",
+        "(1)(b)(i)(A)",
+        null
+      ],
+      "corrected_relation": "same",
+      "reasoning": "Verified full statutory text and context: 2025 s. 210(1) Table Sl. No. 1(a) ('20% in case of Foreign Institutional Investor') vs 1961 s. 115AD(1)(b)(i)(A) ('at the rate of twenty per cent in case of Foreign Institutional Investor') — '20%' == 'twenty per cent', identical taxpayer (FII), income base (securities other than s. 208/115AB units), and consequence.",
+      "original_new_ref": {
+        "section": "210",
+        "sub": "(1)(a)",
+        "part": "Table: Sl. No. 1"
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "115AD",
+        "sub": "(1)(b)(i)(A)",
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "210",
+        "sub": "(1)(a)",
+        "part": "Table: Sl. No. 1"
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "115AD",
+        "sub": "(1)(b)(i)(A)",
+        "part": null
+      },
+      "original_new_excerpt": "(a) 20% in case of Foreign Insti - tutional Inves- tor;",
+      "original_old_excerpt": "(A) at the rate of twenty per cent in case of Foreign Institutional Investor;",
+      "numeric_context_verification": {
+        "new": {
+          "pcts": [
+            "20"
+          ],
+          "money_inr": [],
+          "periods": [],
+          "dates": [],
+          "bounds": [],
+          "formulas": [],
+          "context": {
+            "person_entity": [
+              "fii"
+            ],
+            "income_base": [],
+            "consequence": [],
+            "polarity": []
+          }
+        },
+        "old": {
+          "pcts": [
+            "20"
+          ],
+          "money_inr": [],
+          "periods": [],
+          "dates": [],
+          "bounds": [],
+          "formulas": [],
+          "context": {
+            "person_entity": [
+              "fii"
+            ],
+            "income_base": [],
+            "consequence": [
+              "income_tax_rate"
+            ],
+            "polarity": []
+          }
+        },
+        "has_numeric_or_bound": true,
+        "numeric_equal": true,
+        "date_equal": true,
+        "context_compatible": true,
+        "context_diffs": [],
+        "flags": [],
+        "safe_for_same_after_norm": true
+      },
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 420,
+      "anomaly_id": "ANOM_0033",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "partly",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.33)"
+      ],
+      "original_new": [
+        "532",
+        null,
+        null
+      ],
+      "original_old": [
+        "144C",
+        null,
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "532",
+        null,
+        null
+      ],
+      "corrected_old": [
+        "144C",
+        null,
+        null
+      ],
+      "corrected_relation": "partly",
+      "reasoning": "Verified against CBDT API id=17691350 and 5 child pairs: 2025 s. 532(1),(2),(4) centralize faceless Dispute Resolution Panel scheme powers formerly in 1961 s. 144C(14B)-(14D).",
+      "original_new_ref": {
+        "section": "532",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "144C",
+        "sub": null,
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "532",
+        "sub": null,
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "144C",
+        "sub": null,
+        "part": null
+      },
+      "original_new_excerpt": "Power to frame schemes. 532. (1) The Central Government may, by notification, make a scheme 43a for any of the purposes of this Act, so as to impart greater efficiency, transparency and accountability by— (a) eliminating",
+      "original_old_excerpt": "Reference to dispute resolution panel. 144C. (1) The Assessing Officer shall, notwithstanding anything to the contrary contained in this Act, in the first instance, forward a draft of the proposed order of assessment (he",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 421,
+      "anomaly_id": "ANOM_0034",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "partly",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.30)"
+      ],
+      "original_new": [
+        "2",
+        null,
+        null
+      ],
+      "original_old": [
+        "80D",
+        null,
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "2",
+        null,
+        null
+      ],
+      "corrected_old": [
+        "80D",
+        null,
+        null
+      ],
+      "corrected_relation": "partly",
+      "reasoning": "Verified against CBDT API id=17690772 and child pair 2(100) ('senior citizen') <-> 80D Explanation (i); substantive health insurance deduction maps separately to s. 126.",
+      "original_new_ref": {
+        "section": "2",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "80D",
+        "sub": null,
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "2",
+        "sub": null,
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "80D",
+        "sub": null,
+        "part": null
+      },
+      "original_new_excerpt": "Definitions. 2. In this Act, unless the context otherwise requires,— (1) “accountant” shall have the meaning assigned to it in section 515(3)(b); (2) “Additional Commissioner” means a person appointed to be an Additional",
+      "original_old_excerpt": "Deduction in respect of health insurance premia. 80D. (1) In computing the total income of an assessee, being an individual or a Hindu undivided family, there shall be deducted such sum, as specified in sub-section (2) o",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 424,
+      "anomaly_id": "ANOM_0035",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "partly",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.34)"
+      ],
+      "original_new": [
+        "2",
+        null,
+        null
+      ],
+      "original_old": [
+        "36",
+        null,
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "2",
+        null,
+        null
+      ],
+      "corrected_old": [
+        "36",
+        null,
+        null
+      ],
+      "corrected_relation": "partly",
+      "reasoning": "Verified against CBDT API id=17690476 and 13 child pairs relocating definitions from 1961 s. 36 Explanations (e.g. 'infrastructure facility', 'public sector bank', 'scheduled bank') into 2025 s. 2.",
+      "original_new_ref": {
+        "section": "2",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "36",
+        "sub": null,
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "2",
+        "sub": null,
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "36",
+        "sub": null,
+        "part": null
+      },
+      "original_new_excerpt": "Definitions. 2. In this Act, unless the context otherwise requires,— (1) “accountant” shall have the meaning assigned to it in section 515(3)(b); (2) “Additional Commissioner” means a person appointed to be an Additional",
+      "original_old_excerpt": "Other deductions. 36. (1) The deductions provided for in the following clauses shall be allowed in respect of the matters dealt with therein, in computing the income referred to in section 28— (i) the amount of any premi",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 426,
+      "anomaly_id": "ANOM_0036",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "partly",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.37)"
+      ],
+      "original_new": [
+        "532",
+        null,
+        null
+      ],
+      "original_old": [
+        "92CA",
+        null,
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "532",
+        null,
+        null
+      ],
+      "corrected_old": [
+        "92CA",
+        null,
+        null
+      ],
+      "corrected_relation": "partly",
+      "reasoning": "Verified against CBDT API id=17690914 and 5 child pairs: 2025 s. 532(1),(2),(4) centralize faceless Transfer Pricing Officer arm's-length determination scheme powers from 1961 s. 92CA(8)-(10).",
+      "original_new_ref": {
+        "section": "532",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "92CA",
+        "sub": null,
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "532",
+        "sub": null,
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "92CA",
+        "sub": null,
+        "part": null
+      },
+      "original_new_excerpt": "Power to frame schemes. 532. (1) The Central Government may, by notification, make a scheme 43a for any of the purposes of this Act, so as to impart greater efficiency, transparency and accountability by— (a) eliminating",
+      "original_old_excerpt": "Reference to Transfer Pricing Officer. 92CA. (1) Where any person, being the assessee, has entered into an international transaction or specified domestic transaction in any previous year, and the Assessing Officer consi",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 428,
+      "anomaly_id": "ANOM_0037",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "split",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.28)"
+      ],
+      "original_new": [
+        "343",
+        null,
+        null
+      ],
+      "original_old": [
+        "11",
+        "(1)(a)",
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "343",
+        null,
+        null
+      ],
+      "corrected_old": [
+        "11",
+        "(1)(a)",
+        null
+      ],
+      "corrected_relation": "split",
+      "reasoning": "Verified against CBDT Compare utility and statutory text: 2025 s. 343 codifies the 15% unconditional deemed accumulation rule extracted from 1961 s. 11(1)(a).",
+      "original_new_ref": {
+        "section": "343",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "11",
+        "sub": "(1)(a)",
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "343",
+        "sub": null,
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "11",
+        "sub": "(1)(a)",
+        "part": null
+      },
+      "original_new_excerpt": "Deemed accumulated income. 343. (1) The regular income, as reduced by the application of income as per the provisions of section 341 and accumulated or set apart income under section 342, to the extent of 15% of regular ",
+      "original_old_excerpt": "(a) income derived from property held under trust wholly for charitable or religious purposes, to the extent to which such income is applied to such purposes in India; and, where any such income is accumulated or set apa",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 453,
+      "anomaly_id": "ANOM_0038",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "merged",
+      "original_flags": [
+        "low_ngram_overlap(c4=0.03,j4=0.01)"
+      ],
+      "original_new": [
+        "Schedule V",
+        null,
+        null
+      ],
+      "original_old": [
+        "10",
+        "(50)(i)",
+        "Proviso; Explanation 2"
+      ],
+      "outcome": "Reclassified as old-only with evidence",
+      "corrected_new": null,
+      "corrected_old": [
+        "10",
+        "(50)(i)",
+        "Proviso; Explanation 2"
+      ],
+      "corrected_relation": "old_only",
+      "reasoning": "1961 s. 10(50) (Equalisation Levy income exemption) expressly sunset via its First Proviso ('shall not apply to any income of the previous year relevant to the assessment year beginning on or after the 1st day of April, 2026') and has ZERO occurrences in Income-tax Act, 2025. Moved all 5 spurious s. 10(50) pairs to old_only.",
+      "original_new_ref": {
+        "section": "Schedule V",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(50)(i)",
+        "part": "Proviso; Explanation 2"
+      },
+      "corrected_new_ref": null,
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(50)(i)",
+        "part": "Proviso; Explanation 2"
+      },
+      "original_new_excerpt": "TABLE Sl. No. Income not to be included in total income Eligible persons Conditions A B C D",
+      "original_old_excerpt": "(i) \"e-commerce supply or services\" shall have the meaning assigned to it in clause (cb) of section 164 of the Finance Act, 2016 (28 of 2016);",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 454,
+      "anomaly_id": "ANOM_0039",
+      "original_verdict": "FLAG_RELATION_OVERCLAIM_SAME",
+      "original_relation": "same",
+      "original_flags": [
+        "pct_mismatch([]->['15'])"
+      ],
+      "original_new": [
+        "9",
+        "(10)(d)(ii)",
+        null
+      ],
+      "original_old": [
+        "9",
+        "(1)(i)(iv)(d)(ii)",
+        "Explanation (Unnumbered 3); Explanation 6"
+      ],
+      "outcome": "Confirmed after numerical normalization",
+      "corrected_new": [
+        "9",
+        "(10)(d)(ii)",
+        null
+      ],
+      "corrected_old": [
+        "9",
+        "(1)(i)(iv)(d)(ii)",
+        "Explanation (Unnumbered 3); Explanation 6"
+      ],
+      "corrected_relation": "same",
+      "reasoning": "Verified full statutory text and context: '15%' in 2025 s. 9(10)(d)(ii) vs 'fifteen per cent' in 1961 s. 9(1)(i) Explanation 6(d)(ii) are numerically identical, with identical company/entity subject, book-value asset appreciation base vs sub-clause (i) accounting-period end date, and resulting 'specified date' definition.",
+      "original_new_ref": {
+        "section": "9",
+        "sub": "(10)(d)(ii)",
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "9",
+        "sub": "(1)(i)(iv)(d)(ii)",
+        "part": "Explanation (Unnumbered 3); Explanation 6"
+      },
+      "corrected_new_ref": {
+        "section": "9",
+        "sub": "(10)(d)(ii)",
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "9",
+        "sub": "(1)(i)(iv)(d)(ii)",
+        "part": "Explanation (Unnumbered 3); Explanation 6"
+      },
+      "original_new_excerpt": "(ii) the date of transfer, if the book value of the assets of the company or, as the case may be, the entity on the date of transfer exceeds the book value of the assets as on the date referred to in sub-clause (i), by 1",
+      "original_old_excerpt": "(ii) date of transfer, if the book value of the assets of the company or, as the case may be, the entity on the date of transfer exceeds the book value of the assets as on the date referred to in sub-clause (i), by fifte",
+      "numeric_context_verification": {
+        "new": {
+          "pcts": [
+            "15"
+          ],
+          "money_inr": [],
+          "periods": [],
+          "dates": [],
+          "bounds": [
+            "GT"
+          ],
+          "formulas": [],
+          "context": {
+            "person_entity": [
+              "company"
+            ],
+            "income_base": [
+              "assets",
+              "book_value"
+            ],
+            "consequence": [
+              "specified_date"
+            ],
+            "polarity": []
+          }
+        },
+        "old": {
+          "pcts": [
+            "15"
+          ],
+          "money_inr": [],
+          "periods": [],
+          "dates": [],
+          "bounds": [
+            "GT"
+          ],
+          "formulas": [],
+          "context": {
+            "person_entity": [
+              "company"
+            ],
+            "income_base": [
+              "assets",
+              "book_value"
+            ],
+            "consequence": [
+              "specified_date"
+            ],
+            "polarity": []
+          }
+        },
+        "has_numeric_or_bound": true,
+        "numeric_equal": true,
+        "date_equal": true,
+        "context_compatible": true,
+        "context_diffs": [],
+        "flags": [],
+        "safe_for_same_after_norm": true
+      },
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 474,
+      "anomaly_id": "ANOM_0040",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "partly",
+      "original_flags": [
+        "low_ngram_overlap(c4=0.00,j4=0.00)"
+      ],
+      "original_new": [
+        "9",
+        "(7)(b)",
+        null
+      ],
+      "original_old": [
+        "9",
+        "(1)",
+        null
+      ],
+      "outcome": "Confirmed with corrected reference",
+      "corrected_new": [
+        "9",
+        "(7)(b)",
+        null
+      ],
+      "corrected_old": [
+        "9",
+        "(1)(vii)(c)",
+        "Proviso; Explanation 2"
+      ],
+      "corrected_relation": "split",
+      "reasoning": "Re-anchored 2025 s. 9(7)(b) ('fees for technical services' definition) from top-level s. 9(1) to exact counterpart 1961 s. 9(1)(vii)(c) [Proviso; Explanation 2]; simultaneously fixed sibling 9(7)(b)(ii) ('Salaries' exclusion) out of s. 9(1)(iii) and restored s. 9(1)(iii) to its true 2025 counterpart s. 9(3)(b).",
+      "original_new_ref": {
+        "section": "9",
+        "sub": "(7)(b)",
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "9",
+        "sub": "(1)",
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "9",
+        "sub": "(7)(b)",
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "9",
+        "sub": "(1)(vii)(c)",
+        "part": "Proviso; Explanation 2"
+      },
+      "original_new_excerpt": "(b) in this sub-section, “fees for technical services” means any consideration (including any lump sum consideration) for the rendering of any managerial, technical or consultancy services (including the provision of ser",
+      "original_old_excerpt": "(1) The following incomes shall be deemed to accrue or arise in India :—",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 484,
+      "anomaly_id": "ANOM_0041",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "partly",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.41)"
+      ],
+      "original_new": [
+        "397",
+        null,
+        null
+      ],
+      "original_old": [
+        "194M",
+        null,
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "397",
+        null,
+        null
+      ],
+      "corrected_old": [
+        "194M",
+        null,
+        null
+      ],
+      "corrected_relation": "partly",
+      "reasoning": "Verified against CBDT API id=17691614 and child pairs: 2025 s. 397(1)(c) integrates the TAN-exemption rule formerly in 1961 s. 194M(2) (while substantive TDS rates under 194M map to s. 393).",
+      "original_new_ref": {
+        "section": "397",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "194M",
+        "sub": null,
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "397",
+        "sub": null,
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "194M",
+        "sub": null,
+        "part": null
+      },
+      "original_new_excerpt": "Compliance and reporting. 397. (1)(a) Every person deducting or collecting tax shall apply for allotment of a tax deduction and collection account number to the Assessing Officer within such time as may be prescribed, if",
+      "original_old_excerpt": "Payment of certain sums by certain individuals or Hindu undivided family. 194M. (1) Any person, being an individual or a Hindu undivided family (other than those who are required to deduct income-tax as per the provision",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 493,
+      "anomaly_id": "ANOM_0042",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "moved",
+      "original_flags": [
+        "low_ngram_overlap(c4=0.19,j4=0.06)"
+      ],
+      "original_new": [
+        "394",
+        "(1)",
+        "Table: Sl. No. 9"
+      ],
+      "original_old": [
+        "206C",
+        "(1C)",
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "394",
+        "(1)",
+        "Table: Sl. No. 9"
+      ],
+      "corrected_old": [
+        "206C",
+        "(1C)",
+        null
+      ],
+      "corrected_relation": "moved",
+      "reasoning": "2025 s. 394(1) Table Sl. No. 9 ('Use of parking lot or toll plaza or mine or quarry ... 2%') directly re-enacts 1961 s. 206C(1C) TCS Table; low character 4-gram overlap resulted from tabular column reformatting across Acts.",
+      "original_new_ref": {
+        "section": "394",
+        "sub": "(1)",
+        "part": "Table: Sl. No. 9"
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "206C",
+        "sub": "(1C)",
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "394",
+        "sub": "(1)",
+        "part": "Table: Sl. No. 9"
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "206C",
+        "sub": "(1C)",
+        "part": null
+      },
+      "original_new_excerpt": "9. Use of parking lot or toll plaza or mine or quarry for the purpose of business, ex- cluding mining and quarrying of mineral oil (including petroleum and natural gas). Licensor or Lessor. 2%",
+      "original_old_excerpt": "Nature of contract or licence or lease, etc. Percentage (1) (2) (3) (i) Parking lot Two per cent",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 501,
+      "anomaly_id": "ANOM_0043",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "merged",
+      "original_flags": [
+        "low_ngram_overlap(c4=0.14,j4=0.02)"
+      ],
+      "original_new": [
+        "Schedule V",
+        null,
+        null
+      ],
+      "original_old": [
+        "10",
+        "(23F)(c)",
+        "Explanation"
+      ],
+      "outcome": "Confirmed with corrected reference",
+      "corrected_new": [
+        "Schedule V",
+        null,
+        "Table: Sl. No. 8"
+      ],
+      "corrected_old": [
+        "10",
+        "(23F)(c)",
+        "Explanation"
+      ],
+      "corrected_relation": "merged",
+      "reasoning": "2025 Schedule V Table Sl. No. 8 expressly incorporates 'section 10(23F) and (23FA) of the Income-tax Act, 1961'. Re-anchored from un-targeted Schedule V root to Schedule V Table Sl. No. 8 to match its sibling s. 10(23F) pairs.",
+      "original_new_ref": {
+        "section": "Schedule V",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(23F)(c)",
+        "part": "Explanation"
+      },
+      "corrected_new_ref": {
+        "section": "Schedule V",
+        "sub": null,
+        "part": "Table: Sl. No. 8"
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(23F)(c)",
+        "part": "Explanation"
+      },
+      "original_new_excerpt": "TABLE Sl. No. Income not to be included in total income Eligible persons Conditions A B C D",
+      "original_old_excerpt": "(c) \"venture capital undertaking\" means such domestic company whose shares are not listed in a recognised stock exchange in India and which is engaged in the business of generation or generation and distribution of elect",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 502,
+      "anomaly_id": "ANOM_0044",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "partly",
+      "original_flags": [
+        "low_ngram_overlap(c4=0.17,j4=0.09)"
+      ],
+      "original_new": [
+        "166",
+        "(7)",
+        null
+      ],
+      "original_old": [
+        "92CA",
+        "(3AA)",
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "166",
+        "(7)",
+        null
+      ],
+      "corrected_old": [
+        "92CA",
+        "(3AA)",
+        null
+      ],
+      "corrected_relation": "partly",
+      "reasoning": "Substantively valid 'partly' mapping: 2025 s. 166(7) replaces the 60-day TPO limitation calculation (1961 s. 92CA(3A)/(3AA), which yielded 30/31 Jan & 1 Nov) with 'one month prior to the month' (31 Jan & 31 Oct); relation 'partly' captures deadline delta.",
+      "original_new_ref": {
+        "section": "166",
+        "sub": "(7)",
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "92CA",
+        "sub": "(3AA)",
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "166",
+        "sub": "(7)",
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "92CA",
+        "sub": "(3AA)",
+        "part": null
+      },
+      "original_new_excerpt": "22[(7) Where a reference was made under sub-section (1), an order under sub-section (6) may be made at any time before one month prior to the month in which period of limitation referred to in section 286 or 296, for mak",
+      "original_old_excerpt": "[(3AA) Notwithstanding anything contained in any judgment, order or decree of any court, for the purposes of making order under sub-section (3), the calculation of sixty days shall be made and shall always be deemed to h",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 507,
+      "anomaly_id": "ANOM_0045",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "partly",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.33)"
+      ],
+      "original_new": [
+        "2",
+        null,
+        null
+      ],
+      "original_old": [
+        "43D",
+        null,
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "2",
+        null,
+        null
+      ],
+      "corrected_old": [
+        "43D",
+        null,
+        null
+      ],
+      "corrected_relation": "partly",
+      "reasoning": "Verified against CBDT API id=17690532: 1961 s. 43D Explanation terms ('co-operative bank', 'non-banking financial company', 'scheduled bank') centralize into 2025 s. 2(31), 2(71), 2(98) (while operative s. 43D rules map to ss. 56 & 66).",
+      "original_new_ref": {
+        "section": "2",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "43D",
+        "sub": null,
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "2",
+        "sub": null,
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "43D",
+        "sub": null,
+        "part": null
+      },
+      "original_new_excerpt": "Definitions. 2. In this Act, unless the context otherwise requires,— (1) “accountant” shall have the meaning assigned to it in section 515(3)(b); (2) “Additional Commissioner” means a person appointed to be an Additional",
+      "original_old_excerpt": "etc] Special provision in case of income of public financial institutions, [***] etc. 43D. Notwithstanding anything to the contrary contained in any other provision of this Act,— (a) in the case of a public financial ins",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 509,
+      "anomaly_id": "ANOM_0046",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "merged",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.36)"
+      ],
+      "original_new": [
+        "2",
+        null,
+        null
+      ],
+      "original_old": [
+        "2",
+        "(1A)(c)(i)(B)(II)",
+        "Proviso"
+      ],
+      "outcome": "Confirmed with corrected reference",
+      "corrected_new": [
+        "2",
+        "(22)(c)(iii)(B)",
+        "Table: Sl. No. 2"
+      ],
+      "corrected_old": [
+        "2",
+        "(1A)(c)(i)(B)(II)",
+        "Proviso"
+      ],
+      "corrected_relation": "moved",
+      "reasoning": "Prior Pass C subsumption attached 1961 s. 2(1A)(c)(i)(B)(I)&(II) to top-level s. 2. Exact counterparts are 2025 s. 2(22)(c)(iii)(B) Table Sl. No. 1 (population >10k-1L -> 2 km) and Table Sl. No. 2 (>1L-10L -> 6 km). Both (B)(I) and (B)(II) re-anchored cleanly.",
+      "original_new_ref": {
+        "section": "2",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "2",
+        "sub": "(1A)(c)(i)(B)(II)",
+        "part": "Proviso"
+      },
+      "corrected_new_ref": {
+        "section": "2",
+        "sub": "(22)(c)(iii)(B)",
+        "part": "Table: Sl. No. 2"
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "2",
+        "sub": "(1A)(c)(i)(B)(II)",
+        "part": "Proviso"
+      },
+      "original_new_excerpt": "Definitions. 2. In this Act, unless the context otherwise requires,— (1) “accountant” shall have the meaning assigned to it in section 515(3)(b); (2) “Additional Commissioner” means a person appointed to be an Additional",
+      "original_old_excerpt": "(II) not being more than six kilometres, from the local limits of any municipality or cantonment board referred to in item (A) and which has a population of more than one lakh but not exceeding ten lakh; or",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 524,
+      "anomaly_id": "ANOM_0047",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "partly",
+      "original_flags": [
+        "low_ngram_overlap(c4=0.23,j4=0.04)"
+      ],
+      "original_new": [
+        "352",
+        "(4)",
+        "Table: Sl. No. 8"
+      ],
+      "original_old": [
+        "12AC",
+        null,
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "352",
+        "(4)",
+        "Table: Sl. No. 8"
+      ],
+      "corrected_old": [
+        "12AC",
+        null,
+        null
+      ],
+      "corrected_relation": "partly",
+      "reasoning": "Verified against Finance Act 2026 amended 2025 s. 352(4) Table Sl. No. 8 and child clauses (a)-(c): covers NPO merger triggers & accreted-income dates formerly regulated under 1961 s. 12AC / s. 115TD.",
+      "original_new_ref": {
+        "section": "352",
+        "sub": "(4)",
+        "part": "Table: Sl. No. 8"
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "12AC",
+        "sub": null,
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "352",
+        "sub": "(4)",
+        "part": "Table: Sl. No. 8"
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "12AC",
+        "sub": null,
+        "part": null
+      },
+      "original_new_excerpt": "68[8. The specified per - son has merged with any other— The date of merger. The date of merger.]",
+      "original_old_excerpt": "12AC. Where any trust or institution registered under section 12AB or approved under sub-clause (iv) or sub-clause (v) or sub-clause (vi) or sub-clause (via) of clause (23C) of section 10, as the case may be, merges with",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 531,
+      "anomaly_id": "ANOM_0048",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "partly",
+      "original_flags": [
+        "low_ngram_overlap(c4=0.11,j4=0.03)"
+      ],
+      "original_new": [
+        "423",
+        "(2)",
+        null
+      ],
+      "original_old": [
+        "234A",
+        "(1)",
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "423",
+        "(2)",
+        null
+      ],
+      "corrected_old": [
+        "234A",
+        "(1)",
+        null
+      ],
+      "corrected_relation": "partly",
+      "reasoning": "Prior audit lookup shadowed ITA2025/S423/SS2 with its empty TABLE1 header node. Full container text and Table Sl. Nos. 1–2 confirm s. 423(2) tabularizes return-default interest starting/ending dates directly from 1961 s. 234A(1).",
+      "original_new_ref": {
+        "section": "423",
+        "sub": "(2)",
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "234A",
+        "sub": "(1)",
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "423",
+        "sub": "(2)",
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "234A",
+        "sub": "(1)",
+        "part": null
+      },
+      "original_new_excerpt": "TABLE Sl. No. Circumstances Starting date Ending date The amount of tax on which interest is payable A B C D E",
+      "original_old_excerpt": "(1) Where the return of income for any assessment year under sub-section (1) or sub-section (4) or sub-section (8A) of section 139, or in response to a notice under sub-section (1) of section 142, is furnished after the ",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 551,
+      "anomaly_id": "ANOM_0049",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "merged",
+      "original_flags": [
+        "low_ngram_overlap(c4=0.20,j4=0.07)"
+      ],
+      "original_new": [
+        "123",
+        null,
+        null
+      ],
+      "original_old": [
+        "80CCE",
+        null,
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "123",
+        null,
+        null
+      ],
+      "corrected_old": [
+        "80CCE",
+        null,
+        null
+      ],
+      "corrected_relation": "merged",
+      "reasoning": "Verified against CBDT API id=17690762 and statutory text: 2025 s. 123 ('does not exceed Rs. 1,50,000') merges the INR 1,50,000 aggregate ceiling from 1961 s. 80CCE across Schedule XV sums (pension double-claim barred u/s 124(5)).",
+      "original_new_ref": {
+        "section": "123",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "80CCE",
+        "sub": null,
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "123",
+        "sub": null,
+        "part": null
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "80CCE",
+        "sub": null,
+        "part": null
+      },
+      "original_new_excerpt": "Deduction for life insurance premia, deferred annuity, contributions to pro- vident fund, etc. 123. An individual or a Hindu undivided family, shall be allowed a deduction of the whole of the amount paid or deposited in ",
+      "original_old_excerpt": "Limit on deductions under sections 80C, 80CCC and 80CCD. 80CCE. The aggregate amount of deductions under section 80C, section 80CCC and sub-section (1) of section 80CCD shall not, in any case, exceed one hundred and fift",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 558,
+      "anomaly_id": "ANOM_0050",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "split",
+      "original_flags": [
+        "moderate_ngram_overlap(c4=0.43)"
+      ],
+      "original_new": [
+        "354",
+        "(2)",
+        "Table: Sl. No. 3"
+      ],
+      "original_old": [
+        "12AB",
+        "(3)(ii)",
+        null
+      ],
+      "outcome": "Confirmed unchanged",
+      "corrected_new": [
+        "354",
+        "(2)",
+        "Table: Sl. No. 3"
+      ],
+      "corrected_old": [
+        "12AB",
+        "(3)(ii)",
+        null
+      ],
+      "corrected_relation": "split",
+      "reasoning": "2025 s. 354(2) Table Sl. No. 3 ('Within six months of commencement of activities -> Six months from end of quarter...') directly mirrors the 6-month order timeline in 1961 s. 12AB(3)(ii) / s. 80G(5).",
+      "original_new_ref": {
+        "section": "354",
+        "sub": "(2)",
+        "part": "Table: Sl. No. 3"
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "12AB",
+        "sub": "(3)(ii)",
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "354",
+        "sub": "(2)",
+        "part": "Table: Sl. No. 3"
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "12AB",
+        "sub": "(3)(ii)",
+        "part": null
+      },
+      "original_new_excerpt": "3. Where the applicant has provisional ap - proval and activities have commenced. Within six months of the commence - ment of activities. Six months from the end of the quarter in which appli- cation is made. Five tax ye",
+      "original_old_excerpt": "(ii) six months calculated from the end of the quarter in which the application was received in case of sub-clause (ii) of clause (b); and",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 562,
+      "anomaly_id": "ANOM_0051",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "merged",
+      "original_flags": [
+        "low_ngram_overlap(c4=0.00,j4=0.00)"
+      ],
+      "original_new": [
+        "Schedule II",
+        null,
+        null
+      ],
+      "original_old": [
+        "10",
+        "(15)(iii)",
+        null
+      ],
+      "outcome": "Incorrect mapping removed",
+      "corrected_new": [
+        "Schedule II",
+        null,
+        "Table: Sl. No. 17"
+      ],
+      "corrected_old": [
+        "10",
+        "(15)(iii)",
+        null
+      ],
+      "corrected_relation": "moved",
+      "reasoning": "Previously concealed by `anomalies[:50]` truncation. Exact counterpart 2025 Schedule II Table Sl. No. 17 <-> 1961 s. 10(15)(iii) ('Any income covered under section 10(15)(iii)... of the Income-tax Act, 1961') ALREADY exists in production pairs; removed the redundant un-targeted Schedule II container edge.",
+      "original_new_ref": {
+        "section": "Schedule II",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(15)(iii)",
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "Schedule II",
+        "sub": null,
+        "part": "Table: Sl. No. 17"
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(15)(iii)",
+        "part": null
+      },
+      "original_new_excerpt": "TABLE Sl. No. Income not to be included in total income Conditions A B C",
+      "original_old_excerpt": "(iii) interest on securities held by the Issue Department of the Central Bank of Ceylon constituted under the Ceylon Monetary Law Act, 1949;",
+      "present_in_repaired_map": true
+    },
+    {
+      "audit_id": 563,
+      "anomaly_id": "ANOM_0052",
+      "original_verdict": "UNCERTAIN_NEEDS_HUMAN_REVIEW",
+      "original_relation": "merged",
+      "original_flags": [
+        "low_ngram_overlap(c4=0.07,j4=0.03)"
+      ],
+      "original_new": [
+        "Schedule IV",
+        null,
+        null
+      ],
+      "original_old": [
+        "10",
+        "(15)(iiia)",
+        null
+      ],
+      "outcome": "Confirmed with corrected reference",
+      "corrected_new": [
+        "Schedule IV",
+        null,
+        "Table: Sl. No. 14"
+      ],
+      "corrected_old": [
+        "10",
+        "(15)(iiia)",
+        null
+      ],
+      "corrected_relation": "moved",
+      "reasoning": "Previously concealed by `anomalies[:50]` truncation (and failed audit lookup due to Ordinance 2/2026 empty TABLE2 shadowing Schedule IV). 2025 Schedule IV Table Sl. No. 14 expressly cites 'section ... (15)(iiia)... of the Income-tax Act, 1961'. Re-anchored cleanly to Schedule IV Table Sl. No. 14.",
+      "original_new_ref": {
+        "section": "Schedule IV",
+        "sub": null,
+        "part": null
+      },
+      "original_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(15)(iiia)",
+        "part": null
+      },
+      "corrected_new_ref": {
+        "section": "Schedule IV",
+        "sub": null,
+        "part": "Table: Sl. No. 14"
+      },
+      "corrected_old_ref": {
+        "act": "43 of 1961",
+        "section": "10",
+        "sub": "(15)(iiia)",
+        "part": null
+      },
+      "original_new_excerpt": "",
+      "original_old_excerpt": "(iiia) interest payable to any bank incorporated in a country outside India and authorised to perform central banking functions in that country on any deposits made by it, with the approval of the Reserve Bank of India, ",
+      "present_in_repaired_map": true
+    }
+  ]
+}

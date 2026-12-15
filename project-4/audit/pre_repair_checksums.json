@@ -1,0 +1,125 @@
+{
+  "generated_at": "2026-12-14T18:27:02Z",
+  "files": {
+    "data\\extract.sqlite": {
+      "sha256": "b097394555be4e2733b14ce9e6adccbea90291134966a6f5d15c081cd149c0b5",
+      "bytes": 296509440
+    },
+    "project-4\\BRIEF.md": {
+      "sha256": "4d2c74b8cb081b230025c787da27ab392f8cca5cd99449a6f7495dd712b275a8",
+      "bytes": 11014
+    },
+    "project-4\\NOTE.md": {
+      "sha256": "2900878ba832429a309357b556aea5e5e517fcb214db578fb1c200e019e80366",
+      "bytes": 18268
+    },
+    "project-4\\maps\\income_tax_2025.json": {
+      "sha256": "af150208d7ae9b01a749ec8f62f268a170296c9f09d8bebdfa3e627cbba63988",
+      "bytes": 6117001
+    },
+    "project-4\\audit\\inventory_1961.json": {
+      "sha256": "40216b5ff9280869aca3ca33cd3053f334e106909c1a5814b71023eb81d40b08",
+      "bytes": 19002399
+    },
+    "project-4\\audit\\inventory_2025.json": {
+      "sha256": "153f123d584c4049d480ba62853c52fb1235cf4812d7a53b142d9360cc34e287",
+      "bytes": 12087436
+    },
+    "project-4\\audit\\inventory_summary.json": {
+      "sha256": "a10d88b96d3f19d74bd4ffe00cea9de8df2431910f59405b463fed55e9697534",
+      "bytes": 1569
+    },
+    "project-4\\audit\\coverage_gaps.json": {
+      "sha256": "8db8815a5d6c3003515b557a927dab4530481dc6e529a10a2146eb13f6b10978",
+      "bytes": 9667
+    },
+    "project-4\\audit\\accuracy_audit.json": {
+      "sha256": "ee1980253b43aa464748f71127f8a493252ab3eafe869c4ec3104589364e62ed",
+      "bytes": 237071
+    },
+    "project-4\\audit\\conflict_review.json": {
+      "sha256": "92f9d4c931348f638613b584ef4c59901e5f337ced819bb8f95f598afa66ebca",
+      "bytes": 161798
+    },
+    "project-4\\audit\\unconfirmed_review.json": {
+      "sha256": "4426179280627137cd28058da91ab32d24e7e59aeb070d9a04f4c090132ec96e",
+      "bytes": 67334
+    },
+    "project-4\\audit\\applicability_repeal_savings.json": {
+      "sha256": "63bddc752db5527c9e7b2ff0c2823f70c118d743f331f93524a5eb764673c9f6",
+      "bytes": 25622
+    },
+    "project-4\\audit\\source_manifest.json": {
+      "sha256": "ec3903dbb0e1d12b95bf695b426499fc294e1c85705b69227b3c4ed5f9cb3fab",
+      "bytes": 5460
+    },
+    "project-4\\sources\\cbdt_act2025_index.json.gz": {
+      "sha256": "e86e88a4148cb91a2694398501af5d529c82507af45036c9ba77f01a8844c936",
+      "bytes": 13305
+    },
+    "project-4\\sources\\cbdt_incometaxactcompares.json.gz": {
+      "sha256": "e9c61c66310de715c20f636e23acae24270d1af752d43f817d56add9b3f8d0ac",
+      "bytes": 202937
+    },
+    "project-4\\sources\\cbdt_utilityincometaxacts.json.gz": {
+      "sha256": "d6fd9ad659e1829281937ae8be0705cba234f0f4411ab919a5979e7e27949a4b",
+      "bytes": 98069
+    },
+    "project-4\\sources\\faqs_transition_536.txt": {
+      "sha256": "864d9e560e324bd96185e755e675471206fa6efaf52efc5391afa4038cdd8f15",
+      "bytes": 15858
+    },
+    "project-4\\sources\\new_bill_navigator_pages.json": {
+      "sha256": "fdb01c0ecaadff65581299fa99fffe0bf930566b1910f712ba88b7b72498323d",
+      "bytes": 100525
+    },
+    "project-4\\sources\\ordinance_2_2026.txt": {
+      "sha256": "34b76790783784e41ac0f8bd690572fadf6738993af1cf4fd9967788a7853086",
+      "bytes": 3764
+    },
+    "project-4\\code\\analyse_mapping_gaps.py": {
+      "sha256": "0b10403cb4f28c8c79fb7713fbe06eb83ce6fc9a218c23fd8547f0bf3442bb4d",
+      "bytes": 24004
+    },
+    "project-4\\code\\audit_investigations.py": {
+      "sha256": "7f7a4ebf936d0b2794a3f71dca97e69d324293f9288254a134537b18bfe1d058",
+      "bytes": 51264
+    },
+    "project-4\\code\\audit_sample.py": {
+      "sha256": "284be4d37c5ce036b921ceb9f22435e2faaaaba24a4c844f4bb614571fbd5997",
+      "bytes": 17578
+    },
+    "project-4\\code\\build_income_tax_map.py": {
+      "sha256": "840e121f154f5b10960e17f2678665538ade4c6cbfe9965df320175a4933ea53",
+      "bytes": 59260
+    },
+    "project-4\\code\\build_provision_inventory.py": {
+      "sha256": "bcfbebd0f450fb4cc5eac2bd40e25bcd5dcad7850501bf522eb7a0669eb83d8c",
+      "bytes": 53979
+    },
+    "project-4\\code\\check_coverage.py": {
+      "sha256": "13c6246cf5d71765bfa5b46fb6d134b530a545f92a412ee36818e0125877720f",
+      "bytes": 16279
+    },
+    "project-4\\code\\common.py": {
+      "sha256": "22d7b46cde96c11b58e97af46979767409b27abdb7a0471dbfac30de4ef4e97d",
+      "bytes": 31053
+    },
+    "project-4\\code\\granular_mapper.py": {
+      "sha256": "d7be140e6b3e8311cf1deb14224cb52bc7eef301e8c7661050d3a88711de1b1d",
+      "bytes": 30239
+    },
+    "project-4\\code\\sources_io.py": {
+      "sha256": "fb5661e7f159903f80d2797cc5710d85e1c76bad6cccf052299c4571fd0ef7c5",
+      "bytes": 9260
+    },
+    "project-4\\code\\tests\\__init__.py": {
+      "sha256": "5d50c06f5e89bfe099854ac411743771b3943c4351c111d265574b39e48f0558",
+      "bytes": 60
+    },
+    "project-4\\code\\tests\\test_income_tax_map.py": {
+      "sha256": "f2472a86cb0a2f7537542ada9a8494d34947dd5274006ebbaa5aeffd5624c8a8",
+      "bytes": 10805
+    }
+  }
+}

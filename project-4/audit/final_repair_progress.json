@@ -1,0 +1,27 @@
+{
+  "started_at": "2026-12-14T21:14:55.899462+00:00",
+  "backup_path": "C:\\Users\\91836\\.gemini\\antigravity\\brain\\d0ca69cc-d043-448d-9854-2d75408b47df\\scratch\\p4_final_backup_20261214_211442\\project-4",
+  "phases": {
+    "phase_0_backup_and_baseline": "completed",
+    "phase_1_fix_audit_truncation": "completed",
+    "phase_2_adjudicate_52_flagged": "completed",
+    "phase_3_resolve_1891_unconfirmed": "completed",
+    "phase_4_reverify_153_conflicts": "completed",
+    "phase_5_harden_validators": "completed",
+    "phase_6_expanded_accuracy_audit": "completed",
+    "phase_7_verify_reproducibility": "completed",
+    "phase_8_docs_and_final_checks": "completed"
+  },
+  "phase_3_checkpoint": {
+    "processed": 1891,
+    "total": 1891,
+    "dispositions_so_far": {
+      "retained_unconfirmed": 1578,
+      "retired_resolved_in_phase2": 24,
+      "confirmed_mapped": 235,
+      "reclassified_new_only": 23,
+      "reclassified_old_only": 31
+    },
+    "updated_at": "2026-12-14T22:23:21Z"
+  }
+}
