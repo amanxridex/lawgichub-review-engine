@@ -1,23 +1,24 @@
 {
-  "audited_pairs": 11123,
+  "audited_pairs": 10972,
   "base_pairs": 11060,
   "release_decision_ledger_used": true,
-  "replayed_pairs": 11123,
+  "replayed_pairs": 10972,
   "accounting": {
     "act_2025_accounting_pct": 100.0,
-    "act_2025_confirmed_pct": 87.68,
-    "act_2025_operative_leaf_confirmed_pct": 92.33,
-    "act_2025_partial_parents": 535,
-    "act_2025_unconfirmed_nodes": 562,
+    "act_2025_confirmed_pct": 86.34,
+    "act_2025_operative_leaf_confirmed_pct": 91.69,
+    "act_2025_partial_parents": 567,
+    "act_2025_unconfirmed_nodes": 657,
     "act_2025_missing_granular": 0,
     "act_1961_accounting_pct": 100.0,
-    "act_1961_confirmed_pct": 62.18,
-    "act_1961_operative_leaf_confirmed_pct": 68.6,
-    "act_1961_partial_parents": 760,
-    "act_1961_unconfirmed_nodes": 1019,
+    "act_1961_confirmed_pct": 61.7,
+    "act_1961_operative_leaf_confirmed_pct": 68.51,
+    "act_1961_partial_parents": 775,
+    "act_1961_unconfirmed_nodes": 1065,
     "act_1961_missing_granular": 0
   },
-  "canonical_sha256": "7a47cba9eb648d5b8544122a2333305fd1a812625f73bfa4a6e3bbca3d543e07",
+  "canonical_sha256": "26539a73a6b32c4eada756fab2e0cc45c91c49e03e65d09a2c982b90c7f9282f",
   "production_exact_match": true,
-  "inventory_ids_and_text_hashes_match": true
+  "inventory_ids_and_text_hashes_match": true,
+  "method": "Replay final ledger on previously rebuilt source-only baseline and compare every field, ordered inventory IDs and hashes. Full deterministic audit rerun."
 }

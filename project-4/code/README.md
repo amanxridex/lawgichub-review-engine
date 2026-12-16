@@ -45,10 +45,12 @@ Use Python 3.11 from project-4. The generator uses Python standard library modul
 ```sh
 python code/verify_reproducibility.py --export rebuilt-map.json
 python code/analyse_mapping_gaps.py
-python code/audit_sample.py --n 11098 --seed 20261215
+python code/audit_sample.py --seed 20261215
 python code/review_candidates.py
 python code/section_review.py
 python code/release_gate.py
+python code/statutory_review.py
+python code/source_locations.py
 python code/check_coverage.py
 python -O code/check_coverage.py
 python -m unittest discover -s code/tests -v
@@ -57,7 +59,7 @@ python -O -m unittest discover -s code/tests -v
 
 The export filename must be unused. Omit the export option for verification alone. The verifier starts a fresh interpreter with hash seed zero in a temporary project-4 folder. Only code, sources and decisions enter the build. The verifier reads the release map and inventories after the subprocess finishes. It checks ordered inventory IDs and text hashes, then compares complete mapping objects, including notes, evidence, conflicts and metadata. The saved release timestamps are historical provenance. Fresh stage timestamps are excluded from the baseline fingerprint.
 
-The source-only engine yields 11,060 pairs with the pinned seed. The versioned delta stores SHA-256 withdrawals, replacement records and ordered row digests. It preserves earlier human and automated editorial choices as data. Never auto-accept a changed baseline or regenerate a delta merely to satisfy a test. Review the differences and decision evidence first. The snapshot plus this ledger is required to reproduce all 11,123 entries.
+The source-only engine yields 11,060 pairs with the pinned seed. The versioned delta stores SHA-256 withdrawals, replacement records and ordered row digests. It preserves earlier human and automated editorial choices as data. Never auto-accept a changed baseline or regenerate a delta merely to satisfy a test. Review the differences and decision evidence first. The snapshot plus this ledger is required to reproduce all 10,972 entries.
 
 For consumers, add code to the module search path and call release_gate.checked_pairs with the project-4 Path. It verifies the release digest and checks each audit reference before filtering. Counts in historical investigation ledgers may differ from the current release. See NOTE.md for the reconciliation.
 

@@ -22,6 +22,10 @@ def verify(root):
     pairs={digest(p) for p in read(root/'maps/income_tax_2025.json')['pairs']}
     require(len(scope)==len({r['audit_id'] for r in scope})==444,'Incomplete earlier audit')
     require(len({digest(r['original']) for r in scope})==444,'Repeated scope review')
+    revision=read(root/'decisions/statutory_review.json')
+    from statutory_review import verify_revision
+    verify_revision(root,revision,nodes)
+    superseded={digest(c['original']) for c in revision['changes']}
     for r in scope+resolutions:
         if 'original' in r:
             require(r['decision'] in ('hold','limit_to_part'),'Bad decision')
@@ -33,7 +37,7 @@ def verify(root):
                         and r['section_support'] and p['note'],'Unsupported scope edit')
         else:
             p=r['pair']
-        require(digest(p) in pairs,'Decision missing from map')
+        require(digest(p) in pairs or (r.get('decision')=='hold' and digest(p) in superseded),'Decision missing from map')
         if r.get('decision')!='hold':
             require(len(r['evidence'])==2 and all(r['evidence']),'Missing witness')
         for e in r['evidence']:

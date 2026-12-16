@@ -1,0 +1,17 @@
+{
+  "previous_commit": "01bf79686d20987ebcbe9a25677f1f3caf50e8a0",
+  "snapshot_sha256": "d2aa378140b4037a659702d4b7672000191ac8cdd7126bb0580f6c4678e6442b",
+  "decisions": {
+    "document": 165,
+    "open": 1455,
+    "reject": 11,
+    "quarantine": 277
+  },
+  "source_checks": {
+    "located": 3742,
+    "short fragment": 74
+  },
+  "raw_warnings": 121,
+  "unconfirmed": 1732,
+  "legal_signoff": false
+}

@@ -49,6 +49,10 @@ def reconcile(root):
     resolved=read(audit/'review_resolutions.json')
     reviews=read(audit/'review_32.json')+read(audit/'second_review.json')
     reopened=[r for r in reviews if r['decision']=='reopen']
+    later=read(root/'decisions/statutory_review.json')['changes']
+    quarantine=[r['hold'] for r in later if r['action']=='quarantine']
+    require(quarantine==[u for u in m['unconfirmed'] if u['why'].startswith('[F')],'Quarantine mismatch')
+    reopened.extend(quarantine)
     require(len(original)+len(reopened)==len(m['unconfirmed']),'Unexplained unconfirmed references')
     done={k:row['pair'] for row in resolved for k in row['ids']}
     for row in resolved:

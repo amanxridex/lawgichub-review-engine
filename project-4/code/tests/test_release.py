@@ -107,6 +107,49 @@ class ReleaseTests(unittest.TestCase):
         m=read(ROOT/'maps/income_tax_2025.json')
         flags=read(ROOT/'audit/all_flagged_pairs.json')['flagged_pairs']
         held={digest(m['pairs'][r['pair_index']]) for r in flags}
+        from statutory_review import verify_revision
+        from section_review import inventory
+        revision=read(ROOT/'decisions/statutory_review.json')
+        verify_revision(ROOT, revision, inventory(ROOT))
+        reviewed={digest(x['original']):x for x in revision['changes'] if x['previous_audit_id']}
         for rec in read(ROOT/'audit/scope_review.json'):
             if rec['decision']=='hold':
-                self.assertIn(digest(rec['original']),held)
+                key=digest(rec['original'])
+                self.assertIn(key,reviewed)
+                if key not in held:
+                    self.assertIn(reviewed[key]['action'],('reject','quarantine','document'))
+
+    def test_assignment_corrections(self):
+        from granular_mapper import _format_ref_string as fmt
+        pairs=read(ROOT/'maps/income_tax_2025.json')['pairs']
+        edges={(fmt(p['new']),fmt(p['old'])):p for p in pairs}
+        self.assertNotIn(('175(8)','94(8)'),edges)
+        self.assertIn(('175(9)(a)','94(8)(a)'),edges)
+        self.assertIn(('175(8)','94(7)'),edges)
+        self.assertIn(('61(2) (Table: Sl. No. 1)','44B(2)(ii)'),edges)
+        self.assertNotIn(('61(2) (Table: Sl. No. 3)','44B(2)(ii)'),edges)
+        self.assertIn(('6(8)','6(1A) (Explanation)'),edges)
+        for sub in ('ii','iii','iv','v'):
+            self.assertIn(('273(5)',f'144B(3)({sub})'),edges)
+        for new,old,rule in [('273(1)','144B(6)(v)','176(3)(e)'),
+                             ('379(1)','245MA(a)(ii) (Explanation; Proviso)','199(b)(A)(II)')]:
+            self.assertEqual(edges[new,old]['relation'],'partly')
+            self.assertIn(rule,edges[new,old]['note'])
+
+    def test_evidence_is_bound_to_each_claim(self):
+        from statutory_review import verify_revision
+        from section_review import inventory
+        revision=read(ROOT/'decisions/statutory_review.json')
+        nodes=inventory(ROOT)
+        revision['documented'][0]['evidence'][0]['hash']='stale'
+        with self.assertRaises(ValueError):
+            verify_revision(ROOT, revision, nodes)
+
+    def test_reconciliation_has_no_lost_rows(self):
+        import csv
+        with (ROOT/'audit/reconciliation_1908.csv').open(encoding='utf-8-sig') as f:
+            rows=list(csv.DictReader(f))
+        self.assertEqual(len(rows),1908)
+        self.assertEqual(len({r['Previous ID'] for r in rows}),1908)
+        self.assertEqual(sum(r['Decision'] in ('open','quarantine') for r in rows),
+                         len(read(ROOT/'maps/income_tax_2025.json')['unconfirmed']))

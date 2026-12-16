@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-14T23:39:17Z",
-  "map_path": "C:\\Users\\91836\\Documents\\Codex\\2026-12-14\\have-we-got-the-scraping-done\\work\\r6\\project-4\\maps\\income_tax_2025.json",
+  "generated_at": "2026-12-16T04:26:44Z",
+  "map_path": "C:\\Users\\91836\\Documents\\Codex\\2026-12-14\\have-we-got-the-scraping-done\\publish-p4\\project-4\\maps\\income_tax_2025.json",
   "top_level_vs_granular_audit": {
     "new_act_sections_in_pairs": 548,
-    "new_act_sections_with_fine_mappings": 468,
-    "new_act_sections_top_level_only": 80,
+    "new_act_sections_with_fine_mappings": 469,
+    "new_act_sections_top_level_only": 79,
     "old_act_sections_in_pairs": 637,
-    "old_act_sections_with_fine_mappings": 528,
-    "old_act_sections_top_level_only": 109
+    "old_act_sections_with_fine_mappings": 530,
+    "old_act_sections_top_level_only": 107
   },
-  "total_map_pairs": 11123,
+  "total_map_pairs": 10972,
   "total_new_only": 71,
   "total_old_only": 3060,
-  "total_unconfirmed": 1579,
+  "total_unconfirmed": 1732,
   "total_conflicts": 153,
   "parser_exceptions_total": 4,
   "act_2025": {
@@ -22,27 +22,27 @@
     "top_level_units": 553,
     "top_level_accounted": 553,
     "leaf_operative_provisions": 7037,
-    "leaf_operative_confirmed": 6497,
+    "leaf_operative_confirmed": 6452,
     "classification_counts_all": {
-      "confirmed_mapped": 8350,
-      "partially_mapped": 535,
+      "confirmed_mapped": 8223,
+      "partially_mapped": 567,
       "new_only": 73,
-      "unconfirmed": 562
+      "unconfirmed": 657
     },
     "classification_counts_excl_chapters": {
-      "confirmed_mapped": 8327,
-      "partially_mapped": 535,
+      "confirmed_mapped": 8200,
+      "partially_mapped": 567,
       "new_only": 73,
-      "unconfirmed": 562
+      "unconfirmed": 657
     },
     "by_provision_type": {
       "chapter": {
         "confirmed_mapped": 23
       },
       "clause": {
-        "confirmed_mapped": 3139,
-        "partially_mapped": 67,
-        "unconfirmed": 229,
+        "confirmed_mapped": 3097,
+        "partially_mapped": 73,
+        "unconfirmed": 265,
         "new_only": 7
       },
       "definition": {
@@ -52,9 +52,9 @@
         "unconfirmed": 2
       },
       "item": {
-        "confirmed_mapped": 318,
+        "confirmed_mapped": 312,
         "partially_mapped": 10,
-        "unconfirmed": 25
+        "unconfirmed": 31
       },
       "omitted_provision": {
         "new_only": 2
@@ -72,24 +72,24 @@
         "unconfirmed": 2
       },
       "schedule": {
-        "partially_mapped": 13,
-        "confirmed_mapped": 3
+        "partially_mapped": 14,
+        "confirmed_mapped": 2
       },
       "schedule_clause": {
-        "confirmed_mapped": 552,
-        "partially_mapped": 17,
-        "unconfirmed": 35,
+        "confirmed_mapped": 542,
+        "partially_mapped": 18,
+        "unconfirmed": 44,
         "new_only": 14
       },
       "schedule_note": {
-        "confirmed_mapped": 49,
-        "unconfirmed": 11,
+        "confirmed_mapped": 46,
+        "unconfirmed": 14,
         "new_only": 1,
         "partially_mapped": 1
       },
       "schedule_paragraph": {
-        "partially_mapped": 17,
-        "confirmed_mapped": 95,
+        "partially_mapped": 19,
+        "confirmed_mapped": 93,
         "new_only": 1,
         "unconfirmed": 8
       },
@@ -98,41 +98,41 @@
         "confirmed_mapped": 2
       },
       "section": {
-        "confirmed_mapped": 370,
-        "partially_mapped": 160,
+        "confirmed_mapped": 365,
+        "partially_mapped": 165,
         "unconfirmed": 1,
         "new_only": 3
       },
       "sub_clause": {
-        "confirmed_mapped": 1203,
-        "unconfirmed": 115,
-        "partially_mapped": 12,
+        "confirmed_mapped": 1188,
+        "unconfirmed": 129,
+        "partially_mapped": 13,
         "new_only": 2
       },
       "sub_item": {
-        "confirmed_mapped": 101,
+        "confirmed_mapped": 102,
         "partially_mapped": 1,
-        "unconfirmed": 4
+        "unconfirmed": 3
       },
       "subsection": {
-        "confirmed_mapped": 1922,
-        "unconfirmed": 96,
-        "partially_mapped": 121,
+        "confirmed_mapped": 1898,
+        "unconfirmed": 110,
+        "partially_mapped": 131,
         "new_only": 8
       },
       "table": {
-        "confirmed_mapped": 23,
-        "partially_mapped": 33
+        "confirmed_mapped": 21,
+        "partially_mapped": 35
       },
       "table_column": {
-        "confirmed_mapped": 37,
+        "confirmed_mapped": 36,
         "partially_mapped": 25,
-        "unconfirmed": 4
+        "unconfirmed": 5
       },
       "table_row": {
-        "confirmed_mapped": 396,
-        "unconfirmed": 30,
-        "partially_mapped": 45,
+        "confirmed_mapped": 379,
+        "unconfirmed": 43,
+        "partially_mapped": 49,
         "new_only": 11
       }
     },
@@ -157,13 +157,13 @@
         "pct": 100.0
       },
       "confirmed_mapping_coverage": {
-        "confirmed_mapped_provisions": 8327,
-        "partially_mapped_parents": 535,
+        "confirmed_mapped_provisions": 8200,
+        "partially_mapped_parents": 567,
         "total_excl_chapters": 9497,
-        "pct_strict_confirmed": 87.68,
-        "operative_leaf_confirmed": 6497,
+        "pct_strict_confirmed": 86.34,
+        "operative_leaf_confirmed": 6452,
         "operative_leaf_total": 7037,
-        "pct_operative_leaf_confirmed": 92.33
+        "pct_operative_leaf_confirmed": 91.69
       },
       "confirmed_no_counterpart_coverage": {
         "count": 73,
@@ -172,26 +172,26 @@
         "pct": 0.77
       },
       "partial_mapping_coverage": {
-        "count": 535,
+        "count": 567,
         "total_excl_chapters": 9497,
-        "pct": 5.63
+        "pct": 5.97
       },
       "unconfirmed_coverage": {
-        "count": 562,
+        "count": 657,
         "total_excl_chapters": 9497,
-        "pct": 5.92
+        "pct": 6.92
       },
       "source_verification_coverage": {
-        "verified_count": 8835,
+        "verified_count": 8732,
         "total_excl_chapters": 9497,
-        "pct": 93.03
+        "pct": 91.94
       },
-      "unconfirmed_provision_count": 562,
+      "unconfirmed_provision_count": 657,
       "completely_missing_provisions": 0,
       "ambiguous_provisions": 0,
       "duplicate_flagged_provisions": 0,
       "parser_exceptions_in_act": 0,
-      "source_verified_items_count": 8835
+      "source_verified_items_count": 8732
     }
   },
   "act_1961": {
@@ -201,18 +201,18 @@
     "top_level_units": 910,
     "top_level_accounted": 910,
     "leaf_operative_provisions": 8808,
-    "leaf_operative_confirmed": 6042,
+    "leaf_operative_confirmed": 6034,
     "classification_counts_all": {
-      "confirmed_mapped": 7994,
+      "confirmed_mapped": 7933,
       "old_only": 3061,
-      "partially_mapped": 760,
-      "unconfirmed": 1019
+      "partially_mapped": 775,
+      "unconfirmed": 1065
     },
     "classification_counts_excl_chapters": {
-      "confirmed_mapped": 7954,
-      "partially_mapped": 760,
+      "confirmed_mapped": 7893,
+      "partially_mapped": 775,
       "old_only": 3059,
-      "unconfirmed": 1019
+      "unconfirmed": 1065
     },
     "by_provision_type": {
       "chapter": {
@@ -220,9 +220,9 @@
         "old_only": 2
       },
       "clause": {
-        "confirmed_mapped": 3215,
-        "partially_mapped": 172,
-        "unconfirmed": 388,
+        "confirmed_mapped": 3203,
+        "partially_mapped": 185,
+        "unconfirmed": 387,
         "old_only": 846
       },
       "definition": {
@@ -232,25 +232,25 @@
         "unconfirmed": 1
       },
       "explanation": {
-        "confirmed_mapped": 561,
-        "unconfirmed": 113,
-        "partially_mapped": 43,
+        "confirmed_mapped": 549,
+        "unconfirmed": 121,
+        "partially_mapped": 47,
         "old_only": 165
       },
       "item": {
-        "confirmed_mapped": 234,
-        "unconfirmed": 60,
+        "confirmed_mapped": 228,
+        "unconfirmed": 67,
         "old_only": 55,
-        "partially_mapped": 2
+        "partially_mapped": 1
       },
       "omitted_provision": {
         "old_only": 282,
         "confirmed_mapped": 1
       },
       "proviso": {
-        "confirmed_mapped": 700,
-        "unconfirmed": 230,
-        "partially_mapped": 32,
+        "confirmed_mapped": 682,
+        "unconfirmed": 247,
+        "partially_mapped": 33,
         "old_only": 252
       },
       "repealed_provision": {
@@ -272,8 +272,8 @@
       },
       "schedule_paragraph": {
         "confirmed_mapped": 94,
-        "unconfirmed": 1,
-        "partially_mapped": 6,
+        "unconfirmed": 2,
+        "partially_mapped": 5,
         "old_only": 163
       },
       "schedule_part": {
@@ -282,15 +282,15 @@
         "old_only": 12
       },
       "section": {
-        "confirmed_mapped": 400,
-        "partially_mapped": 228,
+        "confirmed_mapped": 402,
+        "partially_mapped": 226,
         "old_only": 186,
         "unconfirmed": 2
       },
       "sub_clause": {
-        "confirmed_mapped": 908,
-        "partially_mapped": 42,
-        "unconfirmed": 106,
+        "confirmed_mapped": 909,
+        "partially_mapped": 40,
+        "unconfirmed": 107,
         "old_only": 228
       },
       "sub_item": {
@@ -299,10 +299,10 @@
         "old_only": 12
       },
       "subsection": {
-        "confirmed_mapped": 1582,
-        "partially_mapped": 209,
+        "confirmed_mapped": 1566,
+        "partially_mapped": 213,
         "old_only": 593,
-        "unconfirmed": 108
+        "unconfirmed": 120
       },
       "table": {
         "confirmed_mapped": 12,
@@ -311,8 +311,7 @@
       "table_row": {
         "old_only": 27,
         "confirmed_mapped": 23,
-        "unconfirmed": 1,
-        "partially_mapped": 1
+        "unconfirmed": 2
       },
       "transitional_provision": {
         "old_only": 4
@@ -339,13 +338,13 @@
         "pct": 100.0
       },
       "confirmed_mapping_coverage": {
-        "confirmed_mapped_provisions": 7954,
-        "partially_mapped_parents": 760,
+        "confirmed_mapped_provisions": 7893,
+        "partially_mapped_parents": 775,
         "total_excl_chapters": 12792,
-        "pct_strict_confirmed": 62.18,
-        "operative_leaf_confirmed": 6042,
+        "pct_strict_confirmed": 61.7,
+        "operative_leaf_confirmed": 6034,
         "operative_leaf_total": 8808,
-        "pct_operative_leaf_confirmed": 68.6
+        "pct_operative_leaf_confirmed": 68.51
       },
       "confirmed_no_counterpart_coverage": {
         "count": 3059,
@@ -354,26 +353,26 @@
         "pct": 23.91
       },
       "partial_mapping_coverage": {
-        "count": 760,
+        "count": 775,
         "total_excl_chapters": 12792,
-        "pct": 5.94
+        "pct": 6.06
       },
       "unconfirmed_coverage": {
-        "count": 1019,
+        "count": 1065,
         "total_excl_chapters": 12792,
-        "pct": 7.97
+        "pct": 8.33
       },
       "source_verification_coverage": {
-        "verified_count": 8754,
+        "verified_count": 8708,
         "total_excl_chapters": 12792,
-        "pct": 68.43
+        "pct": 68.07
       },
-      "unconfirmed_provision_count": 1019,
+      "unconfirmed_provision_count": 1065,
       "completely_missing_provisions": 0,
       "ambiguous_provisions": 0,
       "duplicate_flagged_provisions": 0,
       "parser_exceptions_in_act": 0,
-      "source_verified_items_count": 8754
+      "source_verified_items_count": 8708
     }
   }
 }

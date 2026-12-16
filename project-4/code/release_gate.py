@@ -48,13 +48,20 @@ def build(root):
     history={(fmt(r['original']['new']),fmt(r['original']['old'])):r
              for f in ('review_32','second_review') for r in read(folder/(f+'.json'))
              if r['decision']=='reopen'}
+    revision=read(root/'decisions/statutory_review.json')
+    prior={r['sha256']:r['id'] for r in revision['previous_open']}
+    for entry in revision['changes']:
+        if entry['action']=='quarantine':
+            u=entry['hold']
+            history[u['new'],u['old']]=entry
+            prior[digest(u)]='previous-audit-'+str(entry['previous_audit_id'])
     rows=[]
     for r in held:
         rows.append([r['verdict'],'audit-'+str(r['audit_id']),fmt(r['new']),fmt(r['old']),
                      r['relation'],' | '.join(r['flags']),r['new_excerpt'],r['old_excerpt'],'','','',''])
     for i,u in enumerate(m['unconfirmed']):
         match=re.search(r'UC_\d+',u['why'])
-        uid=match.group() if match else 'reopened-'+str(i+1)
+        uid=match.group() if match else prior[digest(u)]
         c=cand.pop(uid) if match else {}
         h=history.get((u['new'],u['old']),{})
         q=linked.get(uid,{})
@@ -63,7 +70,7 @@ def build(root):
         require(c or h,'Missing evidence for reopened link')
         rows.append(['UNCONFIRMED',uid,u['new'],u['old'],'',u['why'],
             c.get('text','') if c.get('id_2025') else h.get('new_excerpt',''),c.get('text','') if c and not c.get('id_2025') else h.get('old_excerpt',''),
-            ' | '.join(t['id'] for t in c.get('candidates',[])),q.get('reason','reopened'),
+            ' | '.join(t['id'] for t in c.get('candidates',[])),q.get('reason','quarantined' if uid.startswith('previous-audit-') else 'reopened'),
             best.get('id',''),best.get('excerpt','')])
     require(not cand,'Unmatched pending records')
     gate=dict(map_sha256=digest(m),pair_count=len(m['pairs']),automated_pass_count=len(passed),

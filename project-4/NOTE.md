@@ -1,32 +1,38 @@
-# Project 4 · Income-tax crosswalk review · 15 December 2026
+# Project 4 · Income-tax crosswalk review · 16 December 2026
 
 **Engineering review only.** The [map](maps/income_tax_2025.json) includes proposed correspondences still under review. Consult the [manual queue](audit/manual_review.csv) before relying on a link. No tax counsel sign-off is claimed.
 
-## Current results
+## Review status
 
-| Measure | 2025 | 1961 |
-|---|---:|---:|
-| Inventory entries excluding chapters | 9,497 | 12,792 |
-| Accounting within this inventory | 100% | 100% |
-| Structurally confirmed by the existing coverage classifier | 87.68% | 62.18% |
-| Operative leaf confirmation under that classifier | 92.33% | 68.60% |
+**Part 1 remains open.** The [review queue](audit/manual_review.csv) has 1,853 rows. Of these, 1,732 are unconfirmed and 121 are proposed links held by the independent audit. The gate excludes every held link. Of 10,972 proposed links, 10,851 passed automated screening. The map also records 71 new-only entries, 3,060 old-only entries and 153 source conflicts.
 
-These percentages measure the parser's inventory and classifications. They cannot establish completeness against the original statutes or legal accuracy. The structural classifier includes pairs awaiting review. See the [coverage report](audit/coverage_report.md) and [audit](audit/accuracy_audit.md).
+Both inventories have zero unaccounted entries. The [coverage report](audit/coverage_report.md) measures structural mapping at 86.34% for 2025 and 61.70% for 1961. These percentages include proposals still under review. No legal sign-off has been given.
 
-The map contains 11,123 proposed links, 71 new-only entries, 3,060 old-only entries, 1,579 unconfirmed entries and 153 logged conflicts. Stage-specific counts and dates in metadata are historical. The counts object describes this release.
+## Changes since 01bf796
 
-## Changes and evidence
+The [row-level reconciliation](audit/reconciliation_1908.csv) retains each original review ID. The [decision record](decisions/statutory_review.json) preserves the original wording, new evidence and withdrawals. The previous 1,908 investigations break down as follows.
 
-- The [first review](audit/review_32.json) kept seven limited correspondences and reopened 25. The [second review](audit/second_review.json) narrowed five to partial and reopened 14 additional links. Review identifiers belong to each individual audit. Use both statutory references when comparing runs.
-- [Nine prior investigations](audit/review_resolutions.json) resulted in seven granular links and one partial parent link. Two pairs of investigations covered opposite sides of the same correspondence. The blanket old-only entry for 260 and its 1A child were removed. Other residual subsections stay separate. Each new link has statutory locators. These are proposed research judgments.
-- The [resolution ledger](audit/review_resolutions.json) now covers 36 of the 1,576 original investigations. In this pass 27 investigations led to 25 links. Two links each reconciled two review records. Of those 25 links, 12 concern penalty authorities and remain flagged.
-- The [scope review](audit/scope_review.json) preserves all 444 previous warnings. It narrows 127 equality claims to partial links, with a specific scope, source excerpts and original warnings. Numeric and polarity warnings test equality only. Clearing that warning after narrowing a link does not verify that two legal rules have identical effects.
-- The [new audit](audit/accuracy_audit.md) checked 11,123 links. It held 313 for uncertain correspondence and 16 for possible overstatement of equality. All 317 unchanged holds from the previous audit remain on hold. The [release gate](audit/release_gate.json) excludes these and all 12 new flags from the 10,794 automated passes.
-- The [manual queue](audit/manual_review.csv) contains 1,908 investigations. It combines 329 flags, 1,540 pending original records and 39 reopened links. A provision can appear more than once. There are also 153 separately logged source conflicts.
-- The [section search](audit/section_candidates.json) orders suggestions within CBDT-linked sections and includes the original proposed counterpart where available. It scores up to eight candidates using the first 450 tokens and returns up to three. Section support alone cannot confirm a clause. The [global search](audit/candidate_review.json) is independent. Reopened rows retain their historical source excerpts.
+| Outcome | Count |
+|---|---:|
+| Open from the prior unconfirmed list | 1,455 |
+| Weak proposals transferred to unconfirmed | 277 |
+| Documented but still held by the screen | 114 |
+| Documented and screened | 51 |
+| Rejected incorrect links | 11 |
+
+The new screen also caught seven links outside those original rows. The net reduction is 55. A review row can involve several provisions and two rows can describe opposite ends of a single link. The number of closed rows does not measure legal accuracy.
+
+- Replaced a reference to the aircraft row with the shipping row for receipts under section 44B(2)(ii). See [old section 44B](https://www.incometaxindia.gov.in/w/section-44b-13) and section 61 of the [new Act](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf).
+- Separated exempt-income losses and bonus allotments under [section 94](https://www.incometaxindia.gov.in/hi/w/section-94-63) and section 175. Corrected the ordinary residence exclusion in section 6(8) and the four assigned officer definitions in section 273(5).
+- The local 1961 section 14 extract ends at the introduction. The five mappings to section 13 refer to the printed letters in [the published list](https://www.incometaxindia.gov.in/hi/w/section-14-63). The inventory still represents the old provision as a single node.
+- Where the new Act delegates details, 76 links identify the enabling provision and a rule locator. See [Rule 176](https://wmstatic-prd.incometaxindia.gov.in/web/guest/w/rule-176-1) and [Rule 199](https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=152). These links cannot establish that a prior procedure applies unchanged.
+
+## Limits of the evidence
+
+The [location checks](audit/source_locations.json) compare normalized inventory text with the stored Acts. Across 22,032 reference components, 20,461 were located directly, 1,291 only in the cleaned text, two through the Schedule IV ordinance merge, 269 were short fragments and nine had different parser hierarchies. Repeated references are counted each time. A text match only establishes that words occur in the source. The flags and unresolved entries require review of the full clauses, conditions, exceptions and effective dates. For candidate rows the opposite text may be a suggestion. The [department utility](https://www.incometaxindia.gov.in/utility-to-check-provisions-of-income-tax-act-1961-vis-a-vis-income-tax-act-2025) supports section associations. It cannot confirm every narrower clause.
 
 ## Rebuild and maintenance
 
 Follow [the release commands](code/README.md). The clean generator uses the bundled source snapshots. The [versioned change ledger](decisions/release_delta.json) preserves historical choices, references, investigation identifiers, evidence, ordering and the corrections above. It is an explicit input. The algorithm alone cannot infer those decisions. The verifier rejects changes to the clean baseline, repeated withdrawals, stale counts and any changed production field. Review source updates before rebasing the ledger.
 
-[Earlier methods and version notes](audit/previous_release_notes.md) describe the source material, repeal and savings analysis, earlier tests, and update cost assumptions. The historical statistics there and in previous phase files do not describe this release. The offline run needs no paid API. Recheck the statutory versions and all unresolved items before relying on the mapping. Rules and Forms remain outside this Act-to-Act deliverable.
+[Earlier methods and version notes](audit/previous_release_notes.md) describe the source material, repeal and savings analysis, earlier tests, and update cost assumptions. The historical statistics there and in previous phase files do not describe this release. The offline run needs no paid API. Recheck the statutory versions and all unresolved items before relying on the mapping. The selected rule references do not constitute a complete Rules or Forms crosswalk.
